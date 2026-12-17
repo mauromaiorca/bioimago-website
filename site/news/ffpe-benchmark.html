@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multiplexed tissue imaging: reproducibility starts before acquisition | bioimago.eu</title>
+<meta name="description" content="A multisite comparison of tissue-preparation and staining conditions puts upstream experimental variability at the centre of spatial proteomics quality assessment.">
+<meta name="theme-color" content="#111d2a">
+<link rel="canonical" href="https://bioimago.eu/news/ffpe-benchmark.html">
+<meta property="og:site_name" content="Bioimago">
+<meta property="og:url" content="https://bioimago.eu/news/ffpe-benchmark.html">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead shell">
+  <div class="masthead-inner">
+    <a class="wordmark" href="../index.html" aria-label="bioimago.eu home"><span class="symbol" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="brand-name">bioimago<span class="brand-domain">.eu</span></span></a>
+    <nav aria-label="Main navigation"><a href="../index.html">Home</a><a href="../news/index.html" aria-current="page">News</a><a href="../funding/index.html">Funding</a><a href="../perspectives/index.html">Perspectives</a><a href="../images/index.html">Images</a><a href="../methods/index.html">Methods</a><a href="../resources/index.html">Resources</a><a href="../software/index.html">Software</a><a href="../about/index.html" class="nav-about">About</a></nav>
+  </div>
+</header>
+<main id="main">
+<div class="shell">
+<div class="breadcrumb"><a href="../index.html">Home</a> / <a href="index.html">Research news</a></div>
+<header class="news-feature-header">
+  <img class="feature-art" src="../assets/art-ffpe-benchmark.webp" alt="AI-generated conceptual illustration: A tissue section shown with different illustrative staining patterns and signal levels across contiguous regions." width="1672" height="941" fetchpriority="high">
+  <div class="feature-shade"></div><div class="feature-header-copy">
+  <div class="section-label">Acquisition &amp; quality control · Research news &amp; analysis</div>
+  <h1>Multiplexed tissue imaging: reproducibility starts before acquisition</h1>
+  <p>A multisite comparison of tissue-preparation and staining conditions puts upstream experimental variability at the centre of spatial proteomics quality assessment.</p>
+  <div class="news-byline">Paper published <time datetime="2026-11-26">26 November 2026</time> · Nature Methods <span> | </span> Note prepared: <time datetime="2026-12-15">15 December 2026</time></div>
+  <p class="feature-ai-credit">AI-generated editorial illustration · Not experimental data · Visual reference: <a href="https://commons.wikimedia.org/wiki/File:Multiplex_immunofluorescence_of_an_ileal_lymphoid_follicle.jpg">DntsS (HEMS, i3S)</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>)</p>
+  </div>
+</header>
+<div class="reader">
+<article class="prose">
+<h2>What the study compares</h2>
+<p>Spatial proteomics relies on the relationship between the staining signal in a specimen and the abundance or location of the target protein. That relationship is affected by tissue processing. In formalin-fixed, paraffin-embedded (FFPE) material, fixation and antigen retrieval can change the accessibility of epitopes; subsequent antibody incubation introduces additional variation.</p>
+<p>Lee and colleagues benchmark 24 combinations of antigen retrieval and staining using an immune panel of 27 markers. They assess the protocols using measures of marker intensity, variability and failure, rather than relying on visual inspection alone. The comparison identifies Tris–EDTA retrieval combined with overnight antibody incubation at 4 °C as the highest-performing overall condition in the tested setting. Further studies across laboratories and imaging platforms support its transferability in the evaluated material.</p>
+<figure class="image-figure news-figure article-image"><div class="image-window"><img src="../assets/news-ffpe-benchmark.png" alt="Twenty-four tested condition combinations and twenty-seven markers in the immune panel. Schematic numbers represent study design, not individual measurements or rankings." width="1200" height="675" loading="lazy"></div><figcaption>Reported benchmark design, Lee et al. The tiles indicate tested condition combinations; marker symbols represent the panel size, not intensity measurements.</figcaption></figure>
+<h2>Why an overall ranking is not enough</h2>
+<p>A protocol that performs well across a panel may still be inadequate for one marker essential to a biological question. The authors' extended data include a CD4 example in which an additional incubation step improved staining. Such exceptions are consequential when the interpretation depends on identifying specific immune cell populations or comparing their spatial distributions.</p>
+<p>Higher signal is desirable when it increases the separation of specific labelling from background. It does not by itself establish antigen specificity or a proportional relationship to protein abundance. Sample composition, staining artefacts, segmentation and intensity normalisation can all influence the downstream cell-level measurements. A high-ranking protocol should therefore be assessed against the intended biological analysis and not adopted uncritically for every antibody panel.</p>
+<h2>A quality-control extension</h2>
+<p>Use shared reference tissue, or matched sections when appropriate, to measure between-run and between-site variation. Define marker-specific acceptance criteria with suitable positive and negative controls. Check the effect of changes in preparation on the final estimates of cell-type proportions or spatial relationships, and record markers that fail rather than removing them retrospectively. If comparing cohorts across sites, distinguish biological variation from preparation and acquisition differences through the experimental design.</p>
+<div class="callout"><strong>Editorial assessment.</strong><p>This is a useful example of why image-quality assurance cannot begin with the image-analysis pipeline. Standardisation of preparation and evaluation of the resulting biological measurements belong in the same validation plan.</p></div>
+
+<h2>Source and scope of this analysis</h2>
+<p class="source-citation">Lee JL, Schaffenrath J, Wang C et al. Large-scale quantitative assessment of tissue preparation and staining conditions for robust multiplexed imaging of FFPE tissue samples. <em>Nature Methods</em> (2026). <a href="https://doi.org/10.1038/s41592-026-03317-1">https://doi.org/10.1038/s41592-026-03317-1</a>.</p>
+<p>Indexed abstract, extended-data description and data/code availability statements. Protocol parameters and transfer to new panels require examination of the complete article. This commentary distinguishes the authors’ reported findings from proposed validation steps. It is not peer review or independent experimental verification.</p>
+<h2>Data and code reported by the authors</h2><ul class="reference-list"><li><a href="https://doi.org/10.6019/S-BIAD2491">Raw images and annotations · BioImage Archive</a></li><li><a href="https://doi.org/10.5281/zenodo.11410274">Pilot data · Zenodo</a></li><li><a href="https://doi.org/10.5281/zenodo.17843231">Cell-segmentation tables · Zenodo</a></li><li><a href="https://github.com/SizunJiangLab/Benchmarking_tissue_preparation">Analysis code</a></li></ul>
+</article>
+<aside class="sidebar">
+<h2>Original publication</h2>
+<p><strong>Lee JL, Schaffenrath J, Wang C et al.</strong><br><em>Nature Methods</em><br><time datetime="2026-11-26">26 November 2026</time></p>
+<p><a class="paper-link" href="https://doi.org/10.1038/s41592-026-03317-1">Read the original paper ↗</a></p>
+<p class="doi-text">DOI: 10.1038/s41592-026-03317-1</p>
+<h2>Data &amp; software</h2><ul><li><a href="https://doi.org/10.6019/S-BIAD2491">Raw images and annotations · BioImage Archive</a></li><li><a href="https://doi.org/10.5281/zenodo.11410274">Pilot data · Zenodo</a></li><li><a href="https://doi.org/10.5281/zenodo.17843231">Cell-segmentation tables · Zenodo</a></li><li><a href="https://github.com/SizunJiangLab/Benchmarking_tissue_preparation">Analysis code</a></li></ul>
+<h2>Related perspective</h2><p><a href="../methods/validation-worksheet.html">Designing a validation study</a></p>
+<h2>Other research news</h2><ul><li><a href="semaplex.html">Ten markers, four fluorescence channels: where does inference begin?</a></li><li><a href="adaptfm.html">Choosing a segmentation model is part of the experiment</a></li><li><a href="solvar.html">Cryo-EM heterogeneity: distinguishing motion from alignment error</a></li></ul>
+<p><a href="../about/index.html">Editorial scope &amp; corrections</a></p>
+</aside>
+</div></div>
+</main>
+<footer class="site-footer shell">
+ <span>bioimago.eu <span class="footer-context">Independent scientific editorial project</span></span>
+ <span><a href="../about/index.html">Editorial information &amp; contact</a></span>
+</footer>
+</body>
+</html>

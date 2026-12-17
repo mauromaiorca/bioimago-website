@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cryo-EM heterogeneity: distinguishing motion from alignment error | bioimago.eu</title>
+<meta name="description" content="A low-rank approach to cryo-EM heterogeneity estimates structural variability while refining particle poses. The reported benchmark illustrates the trade-off between computational cost and alignment accuracy.">
+<meta name="theme-color" content="#111d2a">
+<link rel="canonical" href="https://bioimago.eu/news/solvar.html">
+<meta property="og:site_name" content="Bioimago">
+<meta property="og:url" content="https://bioimago.eu/news/solvar.html">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead shell">
+  <div class="masthead-inner">
+    <a class="wordmark" href="../index.html" aria-label="bioimago.eu home"><span class="symbol" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="brand-name">bioimago<span class="brand-domain">.eu</span></span></a>
+    <nav aria-label="Main navigation"><a href="../index.html">Home</a><a href="../news/index.html" aria-current="page">News</a><a href="../funding/index.html">Funding</a><a href="../perspectives/index.html">Perspectives</a><a href="../images/index.html">Images</a><a href="../methods/index.html">Methods</a><a href="../resources/index.html">Resources</a><a href="../software/index.html">Software</a><a href="../about/index.html" class="nav-about">About</a></nav>
+  </div>
+</header>
+<main id="main">
+<div class="shell">
+<div class="breadcrumb"><a href="../index.html">Home</a> / <a href="index.html">Research news</a></div>
+<header class="news-feature-header">
+  <img class="feature-art" src="../assets/art-solvar.webp" alt="AI-generated conceptual illustration: A molecular assembly with overlapping conformations and differently oriented conceptual particle projections." width="1672" height="941" fetchpriority="high">
+  <div class="feature-shade"></div><div class="feature-header-copy">
+  <div class="section-label">Structural imaging · Research news &amp; analysis</div>
+  <h1>Cryo-EM heterogeneity: distinguishing motion from alignment error</h1>
+  <p>A low-rank approach to cryo-EM heterogeneity estimates structural variability while refining particle poses. The reported benchmark illustrates the trade-off between computational cost and alignment accuracy.</p>
+  <div class="news-byline">Paper published <time datetime="2026-11-16">16 November 2026</time> · npj Structural Biology <span> | </span> Note prepared: <time datetime="2026-12-15">15 December 2026</time></div>
+  <p class="feature-ai-credit">AI-generated editorial illustration · Not experimental data · Visual reference: <a href="https://commons.wikimedia.org/wiki/File:P._urativorans_70S_ribosome_with_Balon_and_RaiA.jpg">Helena-Bueno et al. · PDB 8RD8</a> (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>)</p>
+  </div>
+</header>
+<div class="reader">
+<article class="prose">
+<h2>Why pose matters</h2>
+<p>Single-particle cryo-electron microscopy combines many two-dimensional projections of molecular copies. If the population contains a continuum of molecular conformations, assigning orientations and translations under a homogeneous structural model may introduce alignment errors. A subsequent analysis may then attribute some of these errors to structural variation.</p>
+<h2>What SOLVAR changes</h2>
+<p>Yadgar and colleagues introduce a method that estimates principal components of structural variability using a low-rank covariance representation. Its optimisation formulation also allows refinement of particle poses. On synthetic Cryobench data, where reference poses and conformations are available, the authors report reduced pose errors on most datasets after starting with RELION homogeneous refinement. Their experimental examples include the 50S ribosome assembly and a spliceosome dataset (EMPIAR-10076 and EMPIAR-10180).</p>
+<p>The cost of pose refinement is visible in the study’s IgG-1D example: the SOLVAR runtime increases from 25 to 90 minutes when pose optimisation is enabled. The other reported runtimes are shown below under the same benchmark configuration. These timings describe one workload, not overall software performance or equivalent accuracy.</p>
+<figure class="image-figure news-figure article-image"><div class="image-window"><img src="../assets/news-solvar.png" alt="Reported run times on the synthetic IgG-1D dataset, in minutes: RECOVAR 20; SOLVAR with fixed poses 25; CryoDRGN 60; SOLVAR with pose refinement 90." width="1200" height="675" loading="lazy"></div><figcaption>Data: Yadgar et al., reported IgG-1D runtime comparison, 100,000 particles, 128-pixel images, latent dimension 10, NVIDIA A100. Editorial chart; not an independent benchmark.</figcaption></figure>
+<h2>What remains ambiguous</h2>
+<p>A low-rank model can represent dominant continuous variation efficiently, but its estimated components depend on the assumed dimensionality, alignment, sampling and noise. A weakly populated structural state may be poorly captured even when the main modes are recovered. For experimental data, the true poses and conformational distributions are not available in the way they are for a simulation. In particular, refinement can reduce apparent alignment error without proving that every recovered mode corresponds to physical molecular motion.</p>
+<p>Runtime must also be interpreted in the context of the task. Estimation with fixed reference poses and estimation that updates poses solve related but distinct problems; a timing comparison is insufficient without an accuracy criterion appropriate to the intended structural conclusion.</p>
+<h2>A test of structural interpretation</h2>
+<p>Compare estimated modes across independent particle subsets and alternative initial alignments, and examine their sensitivity to the rank and optimisation settings. Use simulated mixtures with known conformational variation and deliberate pose perturbations to estimate the ability to separate the two. For experimental samples, examine agreement of local density features and whether alternative structural explanations are consistent with the observations.</p>
+<div class="callout"><strong>Editorial assessment.</strong><p>Joint pose and variability estimation addresses a substantive methodological issue. Its value for a particular structure depends on whether the inferred variability is reproducible and distinguishable from the errors introduced by the reconstruction model.</p></div>
+
+<h2>Source and scope of this analysis</h2>
+<p class="source-citation">Yadgar R, Lederman RR, Shkolnisky Y. SOLVAR: fast covariance-based heterogeneity analysis with pose refinement for cryo-EM. <em>npj Structural Biology</em> (2026). <a href="https://doi.org/10.1038/s44511-026-00005-9">https://doi.org/10.1038/s44511-026-00005-9</a>.</p>
+<p>Indexed publisher methods, benchmark results, experimental dataset identifiers and availability statements. The benchmark was not rerun. This commentary distinguishes the authors’ reported findings from proposed validation steps. It is not peer review or independent experimental verification.</p>
+<h2>Data and code reported by the authors</h2><ul class="reference-list"><li><a href="https://github.com/RoeyYadgar/SOLVAR">SOLVAR implementation</a></li><li><a href="https://www.ebi.ac.uk/empiar/EMPIAR-10076/">50S ribosome assembly · EMPIAR-10076</a></li><li><a href="https://www.ebi.ac.uk/empiar/EMPIAR-10180/">Pre-catalytic spliceosome · EMPIAR-10180</a></li></ul>
+</article>
+<aside class="sidebar">
+<h2>Original publication</h2>
+<p><strong>Yadgar R, Lederman RR, Shkolnisky Y.</strong><br><em>npj Structural Biology</em><br><time datetime="2026-11-16">16 November 2026</time></p>
+<p><a class="paper-link" href="https://doi.org/10.1038/s44511-026-00005-9">Read the original paper ↗</a></p>
+<p class="doi-text">DOI: 10.1038/s44511-026-00005-9</p>
+<h2>Data &amp; software</h2><ul><li><a href="https://github.com/RoeyYadgar/SOLVAR">SOLVAR implementation</a></li><li><a href="https://www.ebi.ac.uk/empiar/EMPIAR-10076/">50S ribosome assembly · EMPIAR-10076</a></li><li><a href="https://www.ebi.ac.uk/empiar/EMPIAR-10180/">Pre-catalytic spliceosome · EMPIAR-10180</a></li></ul>
+<h2>Related perspective</h2><p><a href="../perspectives/cryo-em-map-quality.html">What is a better cryo-EM map?</a></p>
+<h2>Other research news</h2><ul><li><a href="semaplex.html">Ten markers, four fluorescence channels: where does inference begin?</a></li><li><a href="adaptfm.html">Choosing a segmentation model is part of the experiment</a></li><li><a href="ffpe-benchmark.html">Multiplexed tissue imaging: reproducibility starts before acquisition</a></li></ul>
+<p><a href="../about/index.html">Editorial scope &amp; corrections</a></p>
+</aside>
+</div></div>
+</main>
+<footer class="site-footer shell">
+ <span>bioimago.eu <span class="footer-context">Independent scientific editorial project</span></span>
+ <span><a href="../about/index.html">Editorial information &amp; contact</a></span>
+</footer>
+</body>
+</html>

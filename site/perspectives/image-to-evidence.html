@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When does an image become evidence? | bioimago.eu</title>
+<meta name="description" content="The validity of a biological inference depends on the relationship between the imaging process, the measurement and the scientific question.">
+<meta name="theme-color" content="#111d2a">
+<link rel="canonical" href="https://bioimago.eu/perspectives/image-to-evidence.html">
+<meta property="og:site_name" content="Bioimago">
+<meta property="og:url" content="https://bioimago.eu/perspectives/image-to-evidence.html">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead shell">
+  <div class="masthead-inner">
+    <a class="wordmark" href="../index.html" aria-label="bioimago.eu home"><span class="symbol" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="brand-name">bioimago<span class="brand-domain">.eu</span></span></a>
+    <nav aria-label="Main navigation"><a href="../index.html">Home</a><a href="../news/index.html">News</a><a href="../funding/index.html">Funding</a><a href="../perspectives/index.html" aria-current="page">Perspectives</a><a href="../images/index.html">Images</a><a href="../methods/index.html">Methods</a><a href="../resources/index.html">Resources</a><a href="../software/index.html">Software</a><a href="../about/index.html" class="nav-about">About</a></nav>
+  </div>
+</header>
+<main id="main">
+<div class="shell">
+<div class="breadcrumb"><a href="../index.html">Home</a> / <a href="../perspectives/index.html">Perspectives</a></div>
+<header class="page-heading"><div class="section-label">Perspective · Working note</div><h1>When does an image become evidence?</h1><p>The validity of a biological inference depends on the relationship between the imaging process, the measurement and the scientific question.</p></header>
+<div class="reader">
+<article class="prose">
+<h2>Image quality is not a single scientific outcome</h2>
+<p>An image may be visually clear, technically well reconstructed and still inadequate for the particular measurement of interest. Conversely, an imperfect image may contain sufficient information to answer a narrowly defined question. These statements are not contradictory: quality is conditional on the intended use of the data.</p>
+<p>The distinction becomes apparent when the same image is used to estimate different quantities. A segmentation that is adequate for counting cells might systematically bias a measure of their boundaries. A reconstruction that supports identification of a structure might not support a conclusion about its local conformational state.</p>
+<figure class="image-figure article-image"><div class="image-window"><img src="../assets/hela-confocal.jpg" alt="Confocal micrograph of living HeLa cells: mitochondria red, microtubules green and nuclei blue." width="1024" height="1024" loading=lazy></div><figcaption><span class="image-description">Confocal micrograph of living HeLa cells: mitochondria red, microtubules green and nuclei blue.</span><span class="image-credit"><a href="https://commons.wikimedia.org/wiki/File:Multicolor_fluorescence_image_of_living_HeLa_cells.jpg">8x57is</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · Original file, unmodified.</span></figcaption></figure><figure class="workflow">
+  <div class="workflow-header">The chain of evidence</div>
+  <div class="workflow-steps">
+    <div class="workflow-step"><strong>Acquisition</strong><span>What is recorded?</span></div>
+    <div class="workflow-step"><strong>Processing</strong><span>What is altered?</span></div>
+    <div class="workflow-step"><strong>Measurement</strong><span>What is estimated?</span></div>
+    <div class="workflow-step"><strong>Interpretation</strong><span>What is supported?</span></div>
+  </div>
+  <figcaption>Each stage introduces assumptions and uncertainty. Validation should address the links between stages, not only the final output.</figcaption>
+</figure>
+<h2>Follow the measurement back to the acquisition</h2>
+<p>Validation needs to identify the assumptions introduced at each stage. The acquisition determines which aspects of the specimen have been sampled; the processing pipeline transforms the recorded signal; a measurement procedure defines the estimated quantity. The interpretation should then be restricted to the claims that these steps, together, support.</p>
+<p>Calibration and metadata matter here because an apparently comparable pixel intensity or distance may have a different physical meaning in another acquisition. The REMBI framework [1] addresses the documentation of microscopy data to support interpretation and reuse. QUAREP-LiMi [2] provides a related community effort focused on the quality and reproducibility of light microscopy instruments and images. Neither replaces task-specific validation of a downstream biological measurement.</p>
+<h2>A practical criterion</h2>
+<p>Before choosing a processing method, state the biological variable or relationship that the study seeks to estimate. Then specify how the output of the analysis will estimate it, what reference or experimental control will be used to examine that relationship, and what discrepancy would be scientifically unacceptable.</p>
+<div class="callout"><strong>Question for review.</strong><p>If a processing step is changed while all else is held constant, is the resulting change in the measured quantity attributable to better recovery of the signal, the assumptions of the method, or an interaction between the two?</p></div>
+<p>This framing also makes collaboration more concrete: an imaging specialist, a software developer and a domain scientist need not share the same tools, but they do need to agree on the measurement and the claim before interpreting performance.</p>
+<h2>Selected references</h2>
+<ol class="reference-list"><li>Sarkans U et al. REMBI: Recommended Metadata for Biological Images—enabling reuse of microscopy data in biology. <em>Nature Methods</em> 18, 1418–1422 (2021). <a href="https://doi.org/10.1038/s41592-021-01166-8">DOI</a>.</li><li>QUAREP-LiMi. <a href="https://quarep.org/about/">Quality assessment and reproducibility for instruments and images in light microscopy</a>. Community initiative.</li></ol>
+</article>
+<aside class="sidebar"><h2>Editorial status</h2><p>Working material for methodological discussion; not peer-reviewed guidance.</p><h2>Related material</h2><ul><li><a href="../perspectives/beyond-a-single-score.html">Beyond a single performance score</a></li><li><a href="../methods/validation-worksheet.html">Designing a validation study</a></li></ul><p><a href="../about/index.html">Editorial information and contact</a></p></aside>
+</div></div>
+</main>
+<footer class="site-footer shell">
+ <span>bioimago.eu <span class="footer-context">Independent scientific editorial project</span></span>
+ <span><a href="../about/index.html">Editorial information &amp; contact</a></span>
+</footer>
+</body>
+</html>

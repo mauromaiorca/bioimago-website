@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beyond a single performance score | bioimago.eu</title>
+<meta name="description" content="A useful validation result should explain what a method measures well, where it fails and why those failures matter.">
+<meta name="theme-color" content="#111d2a">
+<link rel="canonical" href="https://bioimago.eu/perspectives/beyond-a-single-score.html">
+<meta property="og:site_name" content="Bioimago">
+<meta property="og:url" content="https://bioimago.eu/perspectives/beyond-a-single-score.html">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead shell">
+  <div class="masthead-inner">
+    <a class="wordmark" href="../index.html" aria-label="bioimago.eu home"><span class="symbol" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="brand-name">bioimago<span class="brand-domain">.eu</span></span></a>
+    <nav aria-label="Main navigation"><a href="../index.html">Home</a><a href="../news/index.html">News</a><a href="../funding/index.html">Funding</a><a href="../perspectives/index.html" aria-current="page">Perspectives</a><a href="../images/index.html">Images</a><a href="../methods/index.html">Methods</a><a href="../resources/index.html">Resources</a><a href="../software/index.html">Software</a><a href="../about/index.html" class="nav-about">About</a></nav>
+  </div>
+</header>
+<main id="main">
+<div class="shell">
+<div class="breadcrumb"><a href="../index.html">Home</a> / <a href="../perspectives/index.html">Perspectives</a></div>
+<header class="page-heading"><div class="section-label">Validation &amp; AI · Working note</div><h1>Beyond a single performance score</h1><p>A useful validation result should explain what a method measures well, where it fails and why those failures matter.</p></header>
+<div class="reader">
+<article class="prose">
+<h2>How the metric changes the question</h2>
+<p>Validation metrics quantify aspects of a discrepancy between a prediction and a reference. The central issue is not which metric is most popular, but whether the discrepancy it measures corresponds to a relevant scientific or operational error. Metrics Reloaded [1] develops a framework for selecting metrics in relation to properties of the task and data.</p>
+<p>Consider two hypothetical segmentation tasks. In the first, the aim is to count nuclei; detecting individual objects, including touching nuclei, is important. In the second, the aim is to estimate irregular cell boundaries. Two models with a similar overlap score may differ substantially in the errors relevant to these tasks. The same overlap metric can therefore be informative in both cases without being sufficient in either.</p>
+<div class="table-scroll"><table><caption>Illustrative examples of complementary evaluation criteria, not universal metric prescriptions.</caption><thead><tr><th scope="col">Scientific task</th><th scope="col">Potential failure</th><th scope="col">Relevant assessment</th></tr></thead><tbody><tr><td>Cell counting</td><td>Missed or merged instances</td><td>Count error and instance-level detection performance</td></tr><tr><td>Boundary measurement</td><td>Displaced contours</td><td>Boundary-distance measures alongside overlap</td></tr><tr><td>Volumetry</td><td>Systematic overestimation</td><td>Agreement and bias of estimated volumes</td></tr><tr><td>Classification</td><td>Errors in a rare class</td><td>Class-specific performance and error analysis</td></tr></tbody></table></div>
+<figure class="image-figure mask-thumb"><div class="image-window"><img src="../assets/mask-example.png" alt="Three constructed binary masks. Predictions A and B have equal Dice of 0.8889 but one and two connected components respectively." width="1200" height="675" loading="lazy"></div><figcaption><span class="image-credit">Constructed numerical example · <a href="../software/equal-dice.html">reproducible code and calculation</a>.</span></figcaption></figure>
+<h2>Evaluation units and data independence</h2>
+<p>Performance estimates depend not only on a metric, but on which measurements are treated as independent. Tiles, slices or particles derived from the same specimen may share acquisition conditions or biological information. A random split at an inappropriate level can consequently produce an optimistic picture of generalisation.</p>
+<p>Define the evaluation unit in advance, group related observations when constructing training and test partitions, and report variation across the independent units that matter to the research question. When available, use data from an independent acquisition or site to investigate transferability. External evaluation does not by itself establish validity for every target population.</p>
+<h2>Reporting results with the right limits</h2>
+<p>A report should describe the reference and its uncertainty, state how exceptions and missing observations are handled, show errors that affect the interpretation, and explain the relationship between the chosen metrics and the intended use. A single average score is rarely a complete answer to all these questions.</p>
+<div class="callout"><strong>Working principle.</strong><p>Evaluate the consequences of errors, not only their numerical magnitude. Avoid declaring one method universally superior when results depend on multiple outcomes, datasets or use conditions.</p></div>
+<h2>Selected reference</h2>
+<ol class="reference-list"><li>Maier-Hein L, Reinke A, Godau P et al. Metrics reloaded: recommendations for image analysis validation. <em>Nature Methods</em> 21, 195–212 (2024). <a href="https://doi.org/10.1038/s41592-023-02151-z">DOI</a>.</li></ol>
+</article>
+<aside class="sidebar"><h2>Editorial status</h2><p>Working material for methodological discussion; not peer-reviewed guidance.</p><h2>Related material</h2><ul><li><a href="../perspectives/image-to-evidence.html">When does an image become evidence?</a></li><li><a href="../methods/validation-worksheet.html">Designing a validation study</a></li><li><a href="../software/equal-dice.html">Equal overlap, different object counts</a></li></ul><p><a href="../about/index.html">Editorial information and contact</a></p></aside>
+</div></div>
+</main>
+<footer class="site-footer shell">
+ <span>bioimago.eu <span class="footer-context">Independent scientific editorial project</span></span>
+ <span><a href="../about/index.html">Editorial information &amp; contact</a></span>
+</footer>
+</body>
+</html>

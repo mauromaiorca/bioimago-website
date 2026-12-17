@@ -1,0 +1,480 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//bioimago.eu//Funding dates//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:bioimago.eu funding dates
+BEGIN:VEVENT
+UID:instruct-exchange-20261218@bioimmagini.it
+DTSTAMP:20261216T000000Z
+DTSTART;VALUE=DATE:20261218
+DTEND;VALUE=DATE:20261219
+SUMMARY:Instruct facility staff exchange – deadline or milestone
+DESCRIPTION:Calendar-date reminder only\; confirm actual deadline time and 
+ status on official source. Source review 2026-12-16. Flash call\; the port
+ al shows inconsistent cut-off times (12:00 and 16:00 CET). Confirm directl
+ y and submit well before noon.
+URL:https://instruct-eric.org/submit-proposal/?acid=181&t=instructeric
+END:VEVENT
+BEGIN:VEVENT
+UID:erc-cog-20270112@bioimmagini.it
+DTSTAMP:20261216T000000Z
+DTSTART;VALUE=DATE:20270112
+DTEND;VALUE=DATE:20270113
+SUMMARY:ERC Consolidator Grant 2027 – deadline or milestone
+DESCRIPTION:Calendar-date reminder only\; confirm actual deadline time and 
+ status on official source. Source review 2026-12-16. Call deadline\; confi
+ rm portal cut-off and extensions.
+URL:https://erc.europa.eu/apply-grant/consolidator-grant
+END:VEVENT
+BEGIN:VEVENT
+UID:instruct-access-20270115@bioimmagini.it
+DTSTAMP:20261216T000000Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:Access to Instruct-ERIC technologies – sixth 2026 call – deadli
+ ne or milestone
+DESCRIPTION:Calendar-date reminder only\; confirm actual deadline time and 
+ status on official source. Source review 2026-12-16. 16:00 CET. This is th
+ e sixth 2026 call\, with deadline in January 2027.
+URL:https://instruct-eric.org/submit-call
+END:VEVENT
+BEGIN:VEVENT
+UID:een-rollator-20270115@bioimmagini.it
+DTSTAMP:20261216T000000Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:German university seeks Horizon Europe R&D partners – deadline or
+  milestone
+DESCRIPTION:Calendar-date reminder only\; confirm actual deadline time and 
+ status on official source. Source review 2026-12-16. Expression of interes
+ t\; separate Horizon topic call has its own deadline.
+URL:https://een.ec.europa.eu/partnering-opportunities/german-university-see
+ ks-horizon-europe-research-partners-develop
+END:VEVENT
+BEGIN:VEVENT
+UID:eppermed-cgt-20270120@bioimmagini.it
+DTSTAMP:20261216T000000Z
+DTSTART;VALUE=DATE:20270120
+DTEND;VALUE=DATE:20270121
+SUMMARY:Cell and Gene Therapy for Personalised Medicine – JTC 2027 – de
+ adline or milestone
+DESCRIPTION:Calendar-date reminder only\; confirm actual deadline time and 
+ status on official source. Source review 2026-12-16. Pre-proposal 14:00 CE
+ T. Invited full proposals: 25 May 2027\, 14:00 CEST.
+URL:https://www.eppermed.eu/wp-content/uploads/EPPerMed_JTC2027_CGT4PM2027_
+ Call-Text.pdf
+END:VEVENT
+BEGIN:VEVENT
+UID:eic-accel-20270120@bioimmagini.it
+DTSTAMP:20261216T000000Z
+DTSTART;VALUE=DATE:20270120
+DTEND;VALUE=DATE:20270121
+SUMMARY:EIC Accelerator 2027 – full proposal batches – deadline or mile
+ stone
+DESCRIPTION:Calendar-date reminder only\; confirm actual deadline time and 
+ status on official source. Source review 2026-12-16. 17:00 Brussels time a
+ t each batch\; a GO on the short proposal is required first.
+URL:https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en
+END:VEVENT
+BEGIN:VEVENT
+UID:eic-accel-20270317@bioimmagini.it
+DTSTAMP:20261216T000000Z
+DTSTART;VALUE=DATE:20270317
+DTEND;VALUE=DATE:20270318
+SUMMARY:EIC Accelerator 2027 – full proposal batches – deadline or mile
+ stone
+DESCRIPTION:Calendar-date reminder only\; confirm actual deadline time and 
+ status on official source. Source review 2026-12-16. 17:00 Brussels time a
+ t each batch\; a GO on the short proposal is required first.
+URL:https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en
+END:VEVENT
+BEGIN:VEVENT
+UID:eic-accel-20270901@bioimmagini.it
+DTSTAMP:20261216T000000Z
+DTSTART;VALUE=DATE:20270901
+DTEND;VALUE=DATE:20270902
+SUMMARY:EIC Accelerator 2027 – full proposal batches – deadline or mile
+ stone
+DESCRIPTION:Calendar-date reminder only\; confirm actual deadline time and 
+ status on official source. Source review 2026-12-16. 17:00 Brussels time a
+ t each batch\; a GO on the short proposal is required first.
+URL:https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en
+END:VEVENT
+BEGIN:VEVENT
+UID:eic-accel-20271104@bioimmagini.it
+DTSTAMP:20261216T000000Z
+DTSTART;VALUE=DATE:20271104
+DTEND;VALUE=DATE:20271105
+SUMMARY:EIC Accelerator 2027 – full proposal batches – deadline or mile
+ stone
+DESCRIPTION:Calendar-date reminder only\; confirm actual deadline time and 
+ status on official source. Source review 2026-12-16. 17:00 Brussels time a
+ t each batch\; a GO on the short proposal is required first.
+URL:https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en
+END:VEVENT
+BEGIN:VEVENT
+UID:nihr01-brain-20270205@bioimmagini.it
+DTSTAMP:20261216T000000Z
+DTSTART;VALUE=DATE:20270205
+DTEND;VALUE=DATE:20270206
+SUMMARY:New Approaches for Measuring Brain Changes Across Longer Timespans 
+ (R01) – deadline or milestone
+DESCRIPTION:Calendar-date reminder only\; confirm actual deadline time and 
+ status on official source. Source review 2026-12-16. New R01 applications:
+  17:00 local time of applicant organisation\; resubmissions/revisions 5 Ma
+ rch 2027. NOFO expiry 8 May 2027 is not a submission deadline.
+URL:https://grants.nih.gov/grants/guide/pa-files/PAR-25-279.html
+END:VEVENT
+BEGIN:VEVENT
+UID:eic-pathfinder-20270225@bioimmagini.it
+DTSTAMP:20261216T000000Z
+DTSTART;VALUE=DATE:20270225
+DTEND;VALUE=DATE:20270226
+SUMMARY:EIC Pathfinder Open 2027 – deadline or milestone
+DESCRIPTION:Calendar-date reminder only\; confirm actual deadline time and 
+ status on official source. Source review 2026-12-16. Stage 1 17:00 Brussel
+ s time\; invited second stage 16 September 2027. Opening is specified in t
+ he 2027 Work Programme\; confirm portal status.
+URL:https://eic.ec.europa.eu/eic-funding-opportunities/eic-pathfinder/eic-p
+ athfinder-open-0_en
+END:VEVENT
+BEGIN:VEVENT
+UID:ebi-node-20270228@bioimmagini.it
+DTSTAMP:20261216T000000Z
+DTSTART;VALUE=DATE:20270228
+DTEND;VALUE=DATE:20270301
+SUMMARY:Euro-BioImaging Node upgrades 2027 – deadline or milestone
+DESCRIPTION:Calendar-date reminder only\; confirm actual deadline time and 
+ status on official source. Source review 2026-12-16. Expression of interes
+ t must be submitted before 28 February 2027\; confirm exact cut-off and su
+ bmit earlier.
+URL:https://www.eurobioimaging.eu/news/euro-bioimaging-opens-call-for-node-
+ upgrades-2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:embo-conf-20270301@bioimmagini.it
+DTSTAMP:20261216T000000Z
+DTSTART;VALUE=DATE:20270301
+DTEND;VALUE=DATE:20270302
+SUMMARY:EMBO scientific conferences 2027 – deadline or milestone
+DESCRIPTION:Calendar-date reminder only\; confirm actual deadline time and 
+ status on official source. Source review 2026-12-16. 12:00 noon CE(S)T at 
+ each deadline.
+URL:https://www.embo.org/funding/funding-for-conferences-and-training/confe
+ rences/benefits/
+END:VEVENT
+BEGIN:VEVENT
+UID:embo-conf-20270701@bioimmagini.it
+DTSTAMP:20261216T000000Z
+DTSTART;VALUE=DATE:20270701
+DTEND;VALUE=DATE:20270702
+SUMMARY:EMBO scientific conferences 2027 – deadline or milestone
+DESCRIPTION:Calendar-date reminder only\; confirm actual deadline time and 
+ status on official source. Source review 2026-12-16. 12:00 noon CE(S)T at 
+ each deadline.
+URL:https://www.embo.org/funding/funding-for-conferences-and-training/confe
+ rences/benefits/
+END:VEVENT
+BEGIN:VEVENT
+UID:eurostars-20270304@bioimmagini.it
+DTSTAMP:20261216T000000Z
+DTSTART;VALUE=DATE:20270304
+DTEND;VALUE=DATE:20270305
+SUMMARY:Eurostars Call 12 – deadline or milestone
+DESCRIPTION:Calendar-date reminder only\; confirm actual deadline time and 
+ status on official source. Source review 2026-12-16. Opening 17 December 2
+ 026\; deadline 14:00 CET.
+URL:https://www.eurekanetwork.org/programmes-and-calls/eurostars/eurostars-
+ call-12-for-projects-deadline-march-2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:erc-poc-20270310@bioimmagini.it
+DTSTAMP:20261216T000000Z
+DTSTART;VALUE=DATE:20270310
+DTEND;VALUE=DATE:20270311
+SUMMARY:ERC Proof of Concept 2027 – deadline or milestone
+DESCRIPTION:Calendar-date reminder only\; confirm actual deadline time and 
+ status on official source. Source review 2026-12-16. 17:00 Brussels time b
+ oth dates.
+URL:https://erc.europa.eu/apply-grant/proof-concept
+END:VEVENT
+BEGIN:VEVENT
+UID:erc-poc-20270916@bioimmagini.it
+DTSTAMP:20261216T000000Z
+DTSTART;VALUE=DATE:20270916
+DTEND;VALUE=DATE:20270917
+SUMMARY:ERC Proof of Concept 2027 – deadline or milestone
+DESCRIPTION:Calendar-date reminder only\; confirm actual deadline time and 
+ status on official source. Source review 2026-12-16. 17:00 Brussels time b
+ oth dates.
+URL:https://erc.europa.eu/apply-grant/proof-concept
+END:VEVENT
+BEGIN:VEVENT
+UID:hfsp-20270316@bioimmagini.it
+DTSTAMP:20261216T000000Z
+DTSTART;VALUE=DATE:20270316
+DTEND;VALUE=DATE:20270317
+SUMMARY:HFSP Research Grants – 2027 application cycle – deadline or mil
+ estone
+DESCRIPTION:Calendar-date reminder only\; confirm actual deadline time and 
+ status on official source. Source review 2026-12-16. Compulsory letter-of-
+ intent ID by 16 March\; LOI submission 24 March. These are sequential step
+ s\, not alternative deadlines.
+URL:https://www.hfsp.org/funding/hfsp-funding/research-grants
+END:VEVENT
+BEGIN:VEVENT
+UID:hfsp-20270324@bioimmagini.it
+DTSTAMP:20261216T000000Z
+DTSTART;VALUE=DATE:20270324
+DTEND;VALUE=DATE:20270325
+SUMMARY:HFSP Research Grants – 2027 application cycle – deadline or mil
+ estone
+DESCRIPTION:Calendar-date reminder only\; confirm actual deadline time and 
+ status on official source. Source review 2026-12-16. Compulsory letter-of-
+ intent ID by 16 March\; LOI submission 24 March. These are sequential step
+ s\, not alternative deadlines.
+URL:https://www.hfsp.org/funding/hfsp-funding/research-grants
+END:VEVENT
+BEGIN:VEVENT
+UID:snsf-20270401@bioimmagini.it
+DTSTAMP:20261216T000000Z
+DTSTART;VALUE=DATE:20270401
+DTEND;VALUE=DATE:20270402
+SUMMARY:SNSF Project Funding – spring 2027 – deadline or milestone
+DESCRIPTION:Calendar-date reminder only\; confirm actual deadline time and 
+ status on official source. Source review 2026-12-16. Next announced call\;
+  consult application portal for local time.
+URL:https://www.snf.ch/en/0G8rS40hlQVDGVqZ/news/supporting-outstanding-basi
+ c-research
+END:VEVENT
+BEGIN:VEVENT
+UID:msca-choice-20270406@bioimmagini.it
+DTSTAMP:20261216T000000Z
+DTSTART;VALUE=DATE:20270406
+DTEND;VALUE=DATE:20270407
+SUMMARY:MSCA Choose Europe for Science 2027 – deadline or milestone
+DESCRIPTION:Calendar-date reminder only\; confirm actual deadline time and 
+ status on official source. Source review 2026-12-16. 17:00 CEST.
+URL:https://marie-sklodowska-curie-actions.ec.europa.eu/actions/choose-euro
+ pe-for-science
+END:VEVENT
+BEGIN:VEVENT
+UID:msca-cofund-20270406@bioimmagini.it
+DTSTAMP:20261216T000000Z
+DTSTART;VALUE=DATE:20270406
+DTEND;VALUE=DATE:20270407
+SUMMARY:MSCA COFUND 2027 – deadline or milestone
+DESCRIPTION:Calendar-date reminder only\; confirm actual deadline time and 
+ status on official source. Source review 2026-12-16. 17:00 CEST.
+URL:https://marie-sklodowska-curie-actions.ec.europa.eu/actions/cofund
+END:VEVENT
+BEGIN:VEVENT
+UID:msca-se-20270413@bioimmagini.it
+DTSTAMP:20261216T000000Z
+DTSTART;VALUE=DATE:20270413
+DTEND;VALUE=DATE:20270414
+SUMMARY:MSCA Staff Exchanges 2027 – deadline or milestone
+DESCRIPTION:Calendar-date reminder only\; confirm actual deadline time and 
+ status on official source. Source review 2026-12-16. 17:00 CEST\; date in 
+ the 15 December launch announcement\, superseding an older indicative date
+ .
+URL:https://marie-sklodowska-curie-actions.ec.europa.eu/hr/node/1648
+END:VEVENT
+BEGIN:VEVENT
+UID:jsps-20270423@bioimmagini.it
+DTSTAMP:20261216T000000Z
+DTSTART;VALUE=DATE:20270423
+DTEND;VALUE=DATE:20270424
+SUMMARY:JSPS Invitational Fellowships – short-term second FY2027 round 
+ – deadline or milestone
+DESCRIPTION:Calendar-date reminder only\; confirm actual deadline time and 
+ status on official source. Source review 2026-12-16. 17:00 JST\, host subm
+ ission deadline. Host institutional deadlines may be earlier\; system open
+ s approximately two months before.
+URL:https://www.jsps.go.jp/english/e-inv/application/index.html
+END:VEVENT
+BEGIN:VEVENT
+UID:erc-synergy-20270511@bioimmagini.it
+DTSTAMP:20261216T000000Z
+DTSTART;VALUE=DATE:20270511
+DTEND;VALUE=DATE:20270512
+SUMMARY:ERC Synergy Grant 2027 – deadline or milestone
+DESCRIPTION:Calendar-date reminder only\; confirm actual deadline time and 
+ status on official source. Source review 2026-12-16. Scheduled opening 17 
+ February and deadline 11 May 2027.
+URL:https://erc.europa.eu/apply-grant/synergy-grant
+END:VEVENT
+BEGIN:VEVENT
+UID:infra-tech-20270615@bioimmagini.it
+DTSTAMP:20261216T000000Z
+DTSTART;VALUE=DATE:20270615
+DTEND;VALUE=DATE:20270616
+SUMMARY:Horizon Europe INFRATECH 2027 – deadline or milestone
+DESCRIPTION:Calendar-date reminder only\; confirm actual deadline time and 
+ status on official source. Source review 2026-12-16. Info day 10 March 202
+ 7\; scheduled call closure 15 June.
+URL:https://rea.ec.europa.eu/funding-and-grants/horizon-europe-research-inf
+ rastructures/next-generation-scientific-instrumentation-tools-and-methods-
+ and-advanced-digital-solutions_en?prefLang=sl
+END:VEVENT
+BEGIN:VEVENT
+UID:mrc-brain-20270724@bioimmagini.it
+DTSTAMP:20261216T000000Z
+DTSTART;VALUE=DATE:20270724
+DTEND;VALUE=DATE:20270725
+SUMMARY:Improving multimodal stratification of brain disorders – deadline
+  or milestone
+DESCRIPTION:Calendar-date reminder only\; confirm actual deadline time and 
+ status on official source. Source review 2026-12-16. Pre-announcement\; sc
+ heduled closing 13:00 UK time. Funder states information may change.
+URL:https://www.ukri.org/opportunity/improving-multimodal-stratification-of
+ -brain-disorders/
+END:VEVENT
+BEGIN:VEVENT
+UID:erc-adg-20270826@bioimmagini.it
+DTSTAMP:20261216T000000Z
+DTSTART;VALUE=DATE:20270826
+DTEND;VALUE=DATE:20270827
+SUMMARY:ERC Advanced Grant 2027 – deadline or milestone
+DESCRIPTION:Calendar-date reminder only\; confirm actual deadline time and 
+ status on official source. Source review 2026-12-16. Scheduled 27 May open
+ ing and 26 August deadline.
+URL:https://erc.europa.eu/apply-grant/advanced-grant
+END:VEVENT
+BEGIN:VEVENT
+UID:msca-pf-20270908@bioimmagini.it
+DTSTAMP:20261216T000000Z
+DTSTART;VALUE=DATE:20270908
+DTEND;VALUE=DATE:20270909
+SUMMARY:MSCA Postdoctoral Fellowships 2027 – deadline or milestone
+DESCRIPTION:Calendar-date reminder only\; confirm actual deadline time and 
+ status on official source. Source review 2026-12-16. 17:00 CEST.
+URL:https://marie-sklodowska-curie-actions.ec.europa.eu/nl/node/1496
+END:VEVENT
+BEGIN:VEVENT
+UID:eic-transition-20270914@bioimmagini.it
+DTSTAMP:20261216T000000Z
+DTSTART;VALUE=DATE:20270914
+DTEND;VALUE=DATE:20270915
+SUMMARY:EIC Transition 2027 – deadline or milestone
+DESCRIPTION:Calendar-date reminder only\; confirm actual deadline time and 
+ status on official source. Source review 2026-12-16. 17:00 Brussels time\;
+  work programme opening is indicative.
+URL:https://eic.ec.europa.eu/eic-funding-opportunities/eic-transition_en?pr
+ efLang=et
+END:VEVENT
+BEGIN:VEVENT
+UID:health-agi-20270916@bioimmagini.it
+DTSTAMP:20261216T000000Z
+DTSTART;VALUE=DATE:20270916
+DTEND;VALUE=DATE:20270917
+SUMMARY:Towards Artificial General Intelligence for healthcare – deadline
+  or milestone
+DESCRIPTION:Calendar-date reminder only\; confirm actual deadline time and 
+ status on official source. Source review 2026-12-16. 17:00 CEST\; single-s
+ tage call.
+URL:https://hadea.ec.europa.eu/calls-proposals/towards-artificial-general-i
+ ntelligence-agi-healthcare_en
+END:VEVENT
+BEGIN:VEVENT
+UID:msca-dn-20271123@bioimmagini.it
+DTSTAMP:20261216T000000Z
+DTSTART;VALUE=DATE:20271123
+DTEND;VALUE=DATE:20271124
+SUMMARY:MSCA Doctoral Networks 2027 – deadline or milestone
+DESCRIPTION:Calendar-date reminder only\; confirm actual deadline time and 
+ status on official source. Source review 2026-12-16. 17:00 CET.
+URL:https://marie-sklodowska-curie-actions.ec.europa.eu/funding/msca-doctor
+ al-networks-2027
+END:VEVENT
+BEGIN:VEVENT
+UID:loewe3-20270218@bioimmagini.it
+DTSTAMP:20261216T000000Z
+DTSTART;VALUE=DATE:20270218
+DTEND;VALUE=DATE:20270219
+SUMMARY:LOEWE funding line 3 – SME research collaboration – deadline or
+  milestone
+DESCRIPTION:Calendar-date reminder only\; confirm actual deadline time and 
+ status on official source. Source review 2026-12-16. Submission rounds\; t
+ he 15 December 2026 round has passed. Check project outline/application re
+ quirements before each round.
+URL:https://www.innovationsfoerderung-hessen.de/loewe-foerderlinie-3
+END:VEVENT
+BEGIN:VEVENT
+UID:loewe3-20270415@bioimmagini.it
+DTSTAMP:20261216T000000Z
+DTSTART;VALUE=DATE:20270415
+DTEND;VALUE=DATE:20270416
+SUMMARY:LOEWE funding line 3 – SME research collaboration – deadline or
+  milestone
+DESCRIPTION:Calendar-date reminder only\; confirm actual deadline time and 
+ status on official source. Source review 2026-12-16. Submission rounds\; t
+ he 15 December 2026 round has passed. Check project outline/application re
+ quirements before each round.
+URL:https://www.innovationsfoerderung-hessen.de/loewe-foerderlinie-3
+END:VEVENT
+BEGIN:VEVENT
+UID:loewe3-20270526@bioimmagini.it
+DTSTAMP:20261216T000000Z
+DTSTART;VALUE=DATE:20270526
+DTEND;VALUE=DATE:20270527
+SUMMARY:LOEWE funding line 3 – SME research collaboration – deadline or
+  milestone
+DESCRIPTION:Calendar-date reminder only\; confirm actual deadline time and 
+ status on official source. Source review 2026-12-16. Submission rounds\; t
+ he 15 December 2026 round has passed. Check project outline/application re
+ quirements before each round.
+URL:https://www.innovationsfoerderung-hessen.de/loewe-foerderlinie-3
+END:VEVENT
+BEGIN:VEVENT
+UID:loewe3-20270826@bioimmagini.it
+DTSTAMP:20261216T000000Z
+DTSTART;VALUE=DATE:20270826
+DTEND;VALUE=DATE:20270827
+SUMMARY:LOEWE funding line 3 – SME research collaboration – deadline or
+  milestone
+DESCRIPTION:Calendar-date reminder only\; confirm actual deadline time and 
+ status on official source. Source review 2026-12-16. Submission rounds\; t
+ he 15 December 2026 round has passed. Check project outline/application re
+ quirements before each round.
+URL:https://www.innovationsfoerderung-hessen.de/loewe-foerderlinie-3
+END:VEVENT
+BEGIN:VEVENT
+UID:loewe3-20271014@bioimmagini.it
+DTSTAMP:20261216T000000Z
+DTSTART;VALUE=DATE:20271014
+DTEND;VALUE=DATE:20271015
+SUMMARY:LOEWE funding line 3 – SME research collaboration – deadline or
+  milestone
+DESCRIPTION:Calendar-date reminder only\; confirm actual deadline time and 
+ status on official source. Source review 2026-12-16. Submission rounds\; t
+ he 15 December 2026 round has passed. Check project outline/application re
+ quirements before each round.
+URL:https://www.innovationsfoerderung-hessen.de/loewe-foerderlinie-3
+END:VEVENT
+BEGIN:VEVENT
+UID:fimm-leaders-20270117@bioimmagini.it
+DTSTAMP:20261216T000000Z
+DTSTART;VALUE=DATE:20270117
+DTEND;VALUE=DATE:20270118
+SUMMARY:FIMM–EMBL Group Leaders in Molecular Medicine and AI/Data Science
+  for Health – deadline or milestone
+DESCRIPTION:Calendar-date reminder only\; confirm actual deadline time and 
+ status on official source. Source review 2026-12-16. Advertised deadline 1
+ 7 January\; verify employer cut-off time and apply in advance.
+URL:https://euraxess.ec.europa.eu/jobs/486067
+END:VEVENT
+BEGIN:VEVENT
+UID:i3s-manager-20261227@bioimmagini.it
+DTSTAMP:20261216T000000Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:Scientific Project Manager – i3S-HEALTH – deadline or milestone
+DESCRIPTION:Calendar-date reminder only\; confirm actual deadline time and 
+ status on official source. Source review 2026-12-16. Deadline listed on EM
+ BL partner page\; follow the linked original vacancy for eligibility and p
+ recise deadline time.
+URL:https://www.embl.org/careers/partners/
+END:VEVENT
+END:VCALENDAR
