@@ -3,22 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bioimago | Bioimage analysis, microscopy and cryo-EM</title>
-<meta name="description" content="Explore how imaging methods shape biological measurements. Read research analysis, try a Python segmentation example and find bioimaging grants.">
-<meta name="theme-color" content="#111d2a">
-<link rel="canonical" href="https://bioimago.eu/">
-<meta property="og:site_name" content="Bioimago">
-<meta property="og:url" content="https://bioimago.eu/">
+<title>Bioimago | Independent analysis of biological imaging</title>
+<meta name="description" content="Independent commentary on biological imaging papers, in-depth analysis of microscopy and cryo-EM methods, interactive experiments and funding opportunities.">
+<meta name="theme-color" content="#122a30">
 <meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://bioimago.eu/">
 <link rel="alternate" type="application/rss+xml" title="Bioimago research news" href="https://bioimago.eu/feed.xml">
+<meta property="og:site_name" content="Bioimago">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_GB">
-<meta property="og:title" content="Bioimago | Bioimage analysis, microscopy and cryo-EM">
-<meta property="og:description" content="Explore how imaging methods shape biological measurements. Read research analysis, try a Python segmentation example and find bioimaging grants.">
-<meta property="og:image" content="https://bioimago.eu/assets/hela-intensity.jpg">
-<meta property="og:image:width" content="1345">
-<meta property="og:image:height" content="1345">
-<meta property="og:image:alt" content="Intensity-coded confocal micrograph of HeLa cells stained for F-actin and nuclei.">
+<meta property="og:title" content="Bioimago | Independent analysis of biological imaging">
+<meta property="og:description" content="Independent commentary on biological imaging papers, in-depth analysis of microscopy and cryo-EM methods, interactive experiments and funding opportunities.">
+<meta property="og:url" content="https://bioimago.eu/">
+<meta property="og:image" content="https://bioimago.eu/assets/brain-dapi.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="712">
+<meta property="og:image:alt" content="DAPI-labelled nuclei in a mouse brain section. Micrograph by Syed07, CC BY 4.0.">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -26,133 +26,66 @@
   "@id": "https://bioimago.eu/#website",
   "url": "https://bioimago.eu/",
   "name": "Bioimago",
-  "description": "Explore how imaging methods shape biological measurements. Read research analysis, try a Python segmentation example and find bioimaging grants.",
+  "description": "Independent commentary on biological imaging papers, in-depth analysis of microscopy and cryo-EM methods, interactive experiments and funding opportunities.",
   "inLanguage": "en-GB",
-  "alternateName": "bioimago.eu",
   "editor": {
     "@type": "Person",
     "@id": "https://bioimago.eu/about/#mauro-maiorca",
     "name": "Mauro Maiorca",
-    "url": "https://bioimago.eu/about/#mauro-maiorca"
-  }
+    "url": "https://bioimago.eu/about/#mauro-maiorca",
+    "sameAs": "https://orcid.org/0000-0001-8329-6967"
+  },
+  "image": "https://bioimago.eu/assets/brain-dapi.jpg",
+  "alternateName": "bioimago.eu"
 }</script>
-<link rel="icon" type="image/png" href="assets/favicon.png">
-<link rel="stylesheet" href="styles.css">
+<link rel="icon" type="image/png" href="./assets/favicon.png">
+<link rel="stylesheet" href="./styles.css">
+<link rel="stylesheet" href="./journal.css">
+<link rel="stylesheet" href="./methods-lab/lab.css">
 </head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="masthead shell">
-  <div class="masthead-inner">
-    <a class="wordmark" href="./" aria-label="bioimago.eu home"><span class="symbol" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="brand-name">bioimago<span class="brand-domain">.eu</span></span></a>
-    <nav aria-label="Main navigation"><a href="./" aria-current="page">Home</a><a href="news/">News</a><a href="funding/">Funding</a><a href="perspectives/">Perspectives</a><a href="images/">Images</a><a href="methods/">Methods</a><a href="resources/">Resources</a><a href="software/">Software</a><a class="nav-lab" href="methods-lab/">Methods Lab</a><a href="about/" class="nav-about">About</a></nav>
+<body class="edition">
+<a href="#main" class="skip">Skip to content</a>
+<header class="journal-head">
+  <div class="shell journal-bar">
+    <a class="wordmark" href="./" aria-label="Bioimago home"><span class="symbol" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>bioimago<span class="brand-domain">.eu</span></span></a>
+    <nav aria-label="Main navigation">
+      <a href="./" aria-current="page">Home</a>
+      <a href="./news/">News</a>
+      <a href="./funding/">Funding</a>
+      <a href="./perspectives/">In Depth</a>
+      <a href="./methods-lab/">Bioimago Lab</a>
+      <a href="./about/">About</a>
+    </nav>
   </div>
 </header>
-<main id="main">
-
-<section class="cover shell" aria-labelledby="home-heading">
-  <div class="cover-frame">
-    <div class="cover-copy">
-      <p class="section-label">Computational imaging &amp; methodology</p>
-      <h1 id="home-heading">Imaging,<br> measurement<br> <span>and scientific<br> interpretation.</span></h1>
-      <p class="cover-intro">How do biological images become quantitative evidence? Explore research on fluorescence microscopy, bioimage analysis and cryo-EM, from image acquisition to validation.</p>
-      <div class="cover-bottom"><a href="news/" class="cover-link">Latest research <span aria-hidden="true">→</span></a><a href="funding/" class="cover-link secondary">Funding &amp; opportunities <span aria-hidden="true">→</span></a></div>
-    </div>
-    <figure class="image-figure cover-image"><div class="image-window"><img src="assets/hela-intensity.jpg" alt="Intensity-coded confocal micrograph of HeLa cells stained for F-actin and nuclei." width="1345" height="1345" fetchpriority=high></div><figcaption><span class="image-description">Intensity-coded confocal micrograph of HeLa cells stained for F-actin and nuclei.</span><span class="image-credit"><a href="https://commons.wikimedia.org/wiki/File:Confocal_micrograph_of_stained_HeLa.jpg">Dedyseptiadi7</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · Original file, unmodified.</span></figcaption></figure>
-  </div>
+<main id="main" class="shell front">
+<section class="lead-story" aria-label="Featured essay">
+<div><div class="eyebrow">In Depth &nbsp; / &nbsp; Segmentation validation</div>
+<h1><a href="./perspectives/beyond-a-single-score.html">When averaging Dice reverses the ranking</a></h1>
+<p>Two specimens, two models. The same predictions produce opposite rankings depending on how much weight each specimen carries.</p>
+<a class="go" href="./perspectives/beyond-a-single-score.html">Read the Bioimago essay <span aria-hidden="true">→</span></a></div><figure class="front-figure">
+<img src="./assets/brain-dapi.jpg" alt="DAPI-labelled nuclei in a coronal section of mouse brain." width="1280" height="712" fetchpriority="high">
+<figcaption>Mouse brain, DAPI stain. Illustrative micrograph by <a href="https://commons.wikimedia.org/wiki/File:Fluorescently_labeled,_DAPI-stained_cell_nuclei_in_a_mouse_coronal_brain_section.jpg">Syed07 ↗</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0 ↗</a> · Reduced resolution.</figcaption>
+</figure>
 </section>
-<section class="perspective-section shell" aria-labelledby="latest-research">
-  <div class="section-heading"><h2 id="latest-research">Research news</h2><a href="news/">All research news <span aria-hidden="true">→</span></a></div>
-  <p class="issue-intro">December 2026 · Selected recent papers and independent methodological commentary.</p>
-  <div class="story-grid news-grid">
-    <article class="news-feature-card">
-      <a class="news-feature-link" href="news/semaplex.html">
-      <img class="feature-art" src="assets/art-semaplex.webp" alt="AI-generated conceptual illustration: Mixed fluorescence within a cell is conceptually separated into marker-specific image layers." width="1672" height="941" loading="lazy">
-      <div class="feature-shade"></div>
-      <div class="feature-copy">
-        <p class="feature-topic">Multiplexed microscopy <span>·</span> <time datetime="2026-12-15">15 December 2026</time></p>
-        <h3>Ten markers, four fluorescence channels: where does inference begin?</h3>
-        <p class="feature-summary">SemaPlex uses learned separation of co-acquired fluorescence markers. The key distinction is between information directly recorded and information inferred from its spatial and biological context.</p>
-        <div class="feature-bottom"><span>Read analysis →</span><span class="feature-ai">AI-generated illustration · not data</span></div>
-      </div>
-      </a>
-    </article><article class="news-feature-card">
-      <a class="news-feature-link" href="news/adaptfm.html">
-      <img class="feature-art" src="assets/art-adaptfm.webp" alt="AI-generated conceptual illustration: A fluorescent three-dimensional spheroid transitions into an illustrative object-segmentation overlay and optical sections." width="1672" height="941" loading="lazy">
-      <div class="feature-shade"></div>
-      <div class="feature-copy">
-        <p class="feature-topic">Image analysis &amp; AI <span>·</span> <time datetime="2026-12-09">9 December 2026</time></p>
-        <h3>Choosing a segmentation model is part of the experiment</h3>
-        <p class="feature-summary">AdaptFM brings annotation, model comparison and fine-tuning into a shared workflow for three-dimensional imaging. Its practical value depends on how the reference and evaluation data are defined.</p>
-        <div class="feature-bottom"><span>Read analysis →</span><span class="feature-ai">AI-generated illustration · not data</span></div>
-      </div>
-      </a>
-    </article><article class="news-feature-card">
-      <a class="news-feature-link" href="news/ffpe-benchmark.html">
-      <img class="feature-art" src="assets/art-ffpe-benchmark.webp" alt="AI-generated conceptual illustration: A tissue section shown with different illustrative staining patterns and signal levels across contiguous regions." width="1672" height="941" loading="lazy">
-      <div class="feature-shade"></div>
-      <div class="feature-copy">
-        <p class="feature-topic">Acquisition &amp; quality control <span>·</span> <time datetime="2026-11-26">26 November 2026</time></p>
-        <h3>Multiplexed tissue imaging: reproducibility starts before acquisition</h3>
-        <p class="feature-summary">A multisite comparison of tissue-preparation and staining conditions puts upstream experimental variability at the centre of spatial proteomics quality assessment.</p>
-        <div class="feature-bottom"><span>Read analysis →</span><span class="feature-ai">AI-generated illustration · not data</span></div>
-      </div>
-      </a>
-    </article><article class="news-feature-card">
-      <a class="news-feature-link" href="news/solvar.html">
-      <img class="feature-art" src="assets/art-solvar.webp" alt="AI-generated conceptual illustration: A molecular assembly with overlapping conformations and differently oriented conceptual particle projections." width="1672" height="941" loading="lazy">
-      <div class="feature-shade"></div>
-      <div class="feature-copy">
-        <p class="feature-topic">Structural imaging <span>·</span> <time datetime="2026-11-16">16 November 2026</time></p>
-        <h3>Cryo-EM heterogeneity: distinguishing motion from alignment error</h3>
-        <p class="feature-summary">A low-rank approach to cryo-EM heterogeneity estimates structural variability while refining particle poses. The reported benchmark illustrates the trade-off between computational cost and alignment accuracy.</p>
-        <div class="feature-bottom"><span>Read analysis →</span><span class="feature-ai">AI-generated illustration · not data</span></div>
-      </div>
-      </a>
-    </article>
-  </div>
+<div class="below-lead">
+<section aria-labelledby="latest-research">
+<div class="title-row"><h2 id="latest-research">News</h2><a class="go" href="./news/">All commentaries <span aria-hidden="true">→</span></a></div>
+<p class="subtitle">Bioimago’s reading of selected papers. The citations link to the original studies.</p>
+<article class="brief"><div><div class="eyebrow">Multiplexed microscopy</div><h3><a href="./news/semaplex.html">Ten markers in four channels. Which signals are inferred?</a></h3></div><div class="by-paper">Source paper &nbsp; <a href="https://doi.org/10.1038/s41592-026-03343-z">Gunawan et al. · <em>Nature Methods</em> ↗</a></div></article><article class="brief"><div><div class="eyebrow">3D segmentation</div><h3><a href="./news/adaptfm.html">How independent is a segmentation benchmark?</a></h3></div><div class="by-paper">Source paper &nbsp; <a href="https://doi.org/10.1038/s41592-026-03417-y">Bakhtiar et al. · <em>Nature Methods</em> ↗</a></div></article><article class="brief"><div><div class="eyebrow">Spatial proteomics</div><h3><a href="./news/ffpe-benchmark.html">Why an average staining score can hide a failed marker</a></h3></div><div class="by-paper">Source paper &nbsp; <a href="https://doi.org/10.1038/s41592-026-03317-1">Lee et al. · <em>Nature Methods</em> ↗</a></div></article>
 </section>
-<section class="fund-home shell" aria-labelledby="fund-home-title">
-    <div class="section-heading"><h2 id="fund-home-title">Funding &amp; opportunities</h2><a href="funding/">Browse all opportunities →</a></div>
-    <p class="issue-intro">Selected calls and leadership opportunities · Registry updated 16 Dec 2026</p>
-    <div class="fund-home-grid">
-    <a href="funding/#i3s-manager" class="fund-home-item"><time datetime="2026-12-27">27 Dec 2026</time><h3>Scientific Project Manager – i3S-HEALTH</h3><p>i3S, Porto · EMBL partner vacancy listing · Leadership &amp; careers</p><span>Opportunity details →</span></a><a href="funding/#erc-cog" class="fund-home-item"><time datetime="2027-01-12">12 Jan 2027</time><h3>ERC Consolidator Grant 2027</h3><p>European Research Council · Principal investigator grants</p><span>Opportunity details →</span></a><a href="funding/#instruct-access" class="fund-home-item"><time datetime="2027-01-15">15 Jan 2027</time><h3>Access to Instruct-ERIC technologies – sixth 2026 call</h3><p>Instruct-ERIC · Facility access &amp; exchange</p><span>Opportunity details →</span></a><a href="funding/#fimm-leaders" class="fund-home-item"><time datetime="2027-01-17">17 Jan 2027</time><h3>FIMM–EMBL Group Leaders in Molecular Medicine and AI/Data Science for Health</h3><p>University of Helsinki / FIMM · Leadership &amp; careers</p><span>Opportunity details →</span></a>
-    </div></section>
-<section class="modalities" aria-labelledby="modality-heading"><div class="shell">
-  <div class="modality-title"><h2 id="modality-heading">Across imaging scales</h2><p>Different modalities sample different features of biological systems. The questions of measurement, uncertainty and interpretation persist across scales. <a class="modality-link" href="images/">Explore image notes →</a></p></div>
-  <div class="modality-grid">
-    <div class="modality-item"><div class="modality-type">Fluorescence microscopy</div><figure class="image-figure atlas-image"><div class="image-window"><img src="assets/brain-dapi.jpg" alt="DAPI-labelled cell nuclei in a coronal section of mouse brain." width="1280" height="712" loading=lazy></div><figcaption><span class="image-description">DAPI-labelled cell nuclei in a coronal section of mouse brain.</span><span class="image-credit"><a href="https://commons.wikimedia.org/wiki/File:Fluorescently_labeled,_DAPI-stained_cell_nuclei_in_a_mouse_coronal_brain_section.jpg">Syed07</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Reduced-resolution Wikimedia rendition.</span></figcaption></figure></div>
-    <div class="modality-item"><div class="modality-type">Cryo-electron tomography</div><figure class="image-figure atlas-image"><div class="image-window"><img src="assets/tomography.jpg" alt="Central slice through a cryotomogram of a Bdellovibrio bacteriovorus cell; scale bar 200 nm." width="830" height="800" loading=lazy></div><figcaption><span class="image-description">Central slice through a cryotomogram of a Bdellovibrio bacteriovorus cell; scale bar 200 nm.</span><span class="image-credit"><a href="https://commons.wikimedia.org/wiki/File:Slice_from_electron_cryotomogram_of_Bdellovibrio_bacteriovorus_cell.jpg">Eikosi</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · Original file, unmodified.</span></figcaption></figure></div>
-  </div>
-</div></section>
-<section class="resource-band shell" aria-labelledby="resources-heading">
-  <div class="section-heading"><h2 id="resources-heading">Methods &amp; resources</h2><a href="resources/">Browse resources <span aria-hidden="true">→</span></a></div>
-  <div class="resource-grid">
-    <article class="resource-card">
-      <span class="section-label">Validation worksheet</span>
-      <h3><a href="methods/validation-worksheet.html">Designing a validation study</a></h3>
-      <p>Questions for defining the target measurement, reference, evaluation units, metrics and failure criteria before a study starts.</p>
-      <a class="readlink" href="methods/validation-worksheet.html">Open worksheet →</a>
-    </article>
-    <article class="resource-card">
-      <span class="section-label">Data &amp; reproducibility</span>
-      <h3><a href="resources/#data">Repositories and metadata</a></h3>
-      <p>Public image data, metadata guidance and infrastructure for repeatable analyses.</p>
-      <a class="readlink" href="resources/#data">Explore →</a>
-    </article>
-    <article class="resource-card">
-      <span class="section-label">Methods Lab · BML-001</span>
-      <h3><a href="methods-lab/bml-001/">Equal Dice, different object counts</a></h3>
-      <p>Move a few pixels. Can two objects become one without changing the Dice score? Test six masks, then draw your own.</p>
-      <a class="readlink" href="methods-lab/bml-001/">Try the interactive lab →</a>
-    </article>
-  </div>
+<section class="lab-spot" aria-labelledby="lab-heading">
+<div class="eyebrow">Bioimago Lab &nbsp; / &nbsp; Interactive exercise</div>
+<h2 id="lab-heading"><a href="./methods-lab/bml-001/">Equal Dice, different object counts</a></h2>
+<div class="dm-lab dm-preview"><div class="dm-masks"><div><div class="dm-plabel">A · Bridge</div><div class="dm-grid" aria-hidden="true"><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel miss"></i><i class="dm-pixel hit"></i><i class="dm-pixel hit"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel hit"></i><i class="dm-pixel hit"></i><i class="dm-pixel hit"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel hit"></i><i class="dm-pixel hit"></i><i class="dm-pixel hit"></i><i class="dm-pixel extra"></i><i class="dm-pixel extra"></i><i class="dm-pixel hit"></i><i class="dm-pixel hit"></i><i class="dm-pixel hit"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel hit"></i><i class="dm-pixel hit"></i><i class="dm-pixel hit"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel hit"></i><i class="dm-pixel hit"></i><i class="dm-pixel miss"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i></div><div class="dm-pcount"><b>1 region</b><span>Dice 0.8889</span></div></div><div><div class="dm-plabel">B · Margins</div><div class="dm-grid" aria-hidden="true"><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel miss"></i><i class="dm-pixel hit"></i><i class="dm-pixel hit"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel hit"></i><i class="dm-pixel hit"></i><i class="dm-pixel hit"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel extra"></i><i class="dm-pixel hit"></i><i class="dm-pixel hit"></i><i class="dm-pixel hit"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel hit"></i><i class="dm-pixel hit"></i><i class="dm-pixel hit"></i><i class="dm-pixel extra"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel hit"></i><i class="dm-pixel hit"></i><i class="dm-pixel hit"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel hit"></i><i class="dm-pixel hit"></i><i class="dm-pixel miss"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i><i class="dm-pixel empty"></i></div><div class="dm-pcount"><b>2 regions</b><span>Dice 0.8889</span></div></div></div></div>
+<p>Move two pixels to connect the objects. The Dice score stays the same. What would a cell counter report?</p>
+<a class="go" href="./methods-lab/bml-001/">Try BML-001 <span aria-hidden="true">→</span></a>
 </section>
-<section class="editor-note"><div class="editor-inner shell"><h2>About the project</h2><p>bioimago.eu is an independent editorial space for cross-disciplinary discussion of imaging research. Research news distinguishes reported findings from methodological commentary. Notes and proposed validation experiments are not peer-reviewed articles or formal guidance. <a href="perspectives/">Read the methodological perspectives</a> or explore our <a href="about/">editorial approach</a>.</p></div></section>
-
+</div>
 </main>
-<footer class="site-footer shell">
- <span>bioimago.eu <span class="footer-context">Independent scientific editorial project</span></span>
- <span><a href="feed.xml">Research news RSS</a> · <a href="about/">Editorial information &amp; contact</a></span>
+<footer class="journal-foot shell">
+  <div><a href="./">Bioimago</a> <span>Independent writing on biological imaging</span></div>
+  <div><a href="./about/#editorial">Editorial approach</a><a href="./about/#image-credits">Image credits</a><a href="./feed.xml">News RSS</a></div>
 </footer>
 </body>
 </html>

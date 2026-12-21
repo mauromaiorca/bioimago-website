@@ -3,34 +3,64 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bioimaging research news and analysis | Bioimago</title>
-<meta name="description" content="Read independent analysis of new microscopy, 3D image segmentation, spatial proteomics and cryo-EM papers, with links to the original studies.">
-<meta name="theme-color" content="#111d2a">
-<link rel="canonical" href="https://bioimago.eu/news/">
-<meta property="og:site_name" content="Bioimago">
-<meta property="og:url" content="https://bioimago.eu/news/">
+<title>Research news and paper analysis | Bioimago</title>
+<meta name="description" content="Independent commentaries on selected microscopy, image analysis and cryo-EM papers, with links to the original studies and proposed validation tests.">
+<meta name="theme-color" content="#122a30">
 <meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://bioimago.eu/news/">
 <link rel="alternate" type="application/rss+xml" title="Bioimago research news" href="https://bioimago.eu/feed.xml">
+<meta property="og:site_name" content="Bioimago">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_GB">
-<meta property="og:title" content="Bioimaging research news and analysis | Bioimago">
-<meta property="og:description" content="Read independent analysis of new microscopy, 3D image segmentation, spatial proteomics and cryo-EM papers, with links to the original studies.">
-<meta property="og:image" content="https://bioimago.eu/assets/art-semaplex.webp">
-<meta property="og:image:width" content="1672">
-<meta property="og:image:height" content="941">
-<meta property="og:image:alt" content="AI-generated conceptual illustration: Mixed fluorescence within a cell is conceptually separated into marker-specific image layers.">
+<meta property="og:title" content="Research news and paper analysis | Bioimago">
+<meta property="og:description" content="Independent commentaries on selected microscopy, image analysis and cryo-EM papers, with links to the original studies and proposed validation tests.">
+<meta property="og:url" content="https://bioimago.eu/news/">
+<meta property="og:image" content="https://bioimago.eu/assets/brain-dapi.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="712">
+<meta property="og:image:alt" content="DAPI-labelled nuclei in a mouse brain section. Micrograph by Syed07, CC BY 4.0.">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "CollectionPage",
-  "@id": "https://bioimago.eu/news/#webpage",
+  "@id": "https://bioimago.eu/news/#collection",
   "url": "https://bioimago.eu/news/",
-  "name": "Bioimaging research news and analysis",
-  "description": "Read independent analysis of new microscopy, 3D image segmentation, spatial proteomics and cryo-EM papers, with links to the original studies.",
+  "name": "News",
+  "description": "Independent commentaries on selected microscopy, image analysis and cryo-EM papers, with links to the original studies and proposed validation tests.",
   "inLanguage": "en-GB",
+  "editor": {
+    "@type": "Person",
+    "@id": "https://bioimago.eu/about/#mauro-maiorca",
+    "name": "Mauro Maiorca",
+    "url": "https://bioimago.eu/about/#mauro-maiorca",
+    "sameAs": "https://orcid.org/0000-0001-8329-6967"
+  },
   "isPartOf": {
     "@id": "https://bioimago.eu/#website"
-  }
+  },
+  "image": "https://bioimago.eu/assets/brain-dapi.jpg",
+  "hasPart": [
+    {
+      "@type": "Article",
+      "url": "https://bioimago.eu/news/semaplex.html",
+      "name": "Ten markers in four channels. Which signals are inferred?"
+    },
+    {
+      "@type": "Article",
+      "url": "https://bioimago.eu/news/adaptfm.html",
+      "name": "How independent is a segmentation benchmark?"
+    },
+    {
+      "@type": "Article",
+      "url": "https://bioimago.eu/news/ffpe-benchmark.html",
+      "name": "Why an average staining score can hide a failed marker"
+    },
+    {
+      "@type": "Article",
+      "url": "https://bioimago.eu/news/solvar.html",
+      "name": "Can a change in pose mimic molecular motion?"
+    }
+  ]
 }</script>
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -45,78 +75,56 @@
     {
       "@type": "ListItem",
       "position": 2,
-      "name": "Research news",
+      "name": "News",
       "item": "https://bioimago.eu/news/"
     }
   ]
 }</script>
 <link rel="icon" type="image/png" href="../assets/favicon.png">
 <link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../journal.css">
 </head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="masthead shell">
-  <div class="masthead-inner">
-    <a class="wordmark" href="../" aria-label="bioimago.eu home"><span class="symbol" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="brand-name">bioimago<span class="brand-domain">.eu</span></span></a>
-    <nav aria-label="Main navigation"><a href="../">Home</a><a href="../news/" aria-current="page">News</a><a href="../funding/">Funding</a><a href="../perspectives/">Perspectives</a><a href="../images/">Images</a><a href="../methods/">Methods</a><a href="../resources/">Resources</a><a href="../software/">Software</a><a class="nav-lab" href="../methods-lab/">Methods Lab</a><a href="../about/" class="nav-about">About</a></nav>
+<body class="edition">
+<a href="#main" class="skip">Skip to content</a>
+<header class="journal-head">
+  <div class="shell journal-bar">
+    <a class="wordmark" href="../" aria-label="Bioimago home"><span class="symbol" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>bioimago<span class="brand-domain">.eu</span></span></a>
+    <nav aria-label="Main navigation">
+      <a href="../">Home</a>
+      <a href="../news/" aria-current="page">News</a>
+      <a href="../funding/">Funding</a>
+      <a href="../perspectives/">In Depth</a>
+      <a href="../methods-lab/">Bioimago Lab</a>
+      <a href="../about/">About</a>
+    </nav>
   </div>
 </header>
-<main id="main">
-<div class="shell">
-<div class="breadcrumb"><a href="../">Home</a> / Research news</div>
-<header class="page-heading"><h1>Research news</h1><p>Independent analysis of recent papers in microscopy, image segmentation, spatial proteomics and cryo-EM. Each note links to the original study and examines how to validate its findings.</p></header>
-<p class="issue-intro news-archive-intro">Chronological selection · Dates refer to the original papers. <a href="../feed.xml">Subscribe via RSS</a>.</p>
-<div class="story-grid news-grid news-archive"><article class="news-feature-card">
-      <a class="news-feature-link" href="../news/semaplex.html">
-      <img class="feature-art" src="../assets/art-semaplex.webp" alt="AI-generated conceptual illustration: Mixed fluorescence within a cell is conceptually separated into marker-specific image layers." width="1672" height="941" loading="lazy">
-      <div class="feature-shade"></div>
-      <div class="feature-copy">
-        <p class="feature-topic">Multiplexed microscopy <span>·</span> <time datetime="2026-12-15">15 December 2026</time></p>
-        <h3>Ten markers, four fluorescence channels: where does inference begin?</h3>
-        <p class="feature-summary">SemaPlex uses learned separation of co-acquired fluorescence markers. The key distinction is between information directly recorded and information inferred from its spatial and biological context.</p>
-        <div class="feature-bottom"><span>Read analysis →</span><span class="feature-ai">AI-generated illustration · not data</span></div>
-      </div>
-      </a>
-    </article><article class="news-feature-card">
-      <a class="news-feature-link" href="../news/adaptfm.html">
-      <img class="feature-art" src="../assets/art-adaptfm.webp" alt="AI-generated conceptual illustration: A fluorescent three-dimensional spheroid transitions into an illustrative object-segmentation overlay and optical sections." width="1672" height="941" loading="lazy">
-      <div class="feature-shade"></div>
-      <div class="feature-copy">
-        <p class="feature-topic">Image analysis &amp; AI <span>·</span> <time datetime="2026-12-09">9 December 2026</time></p>
-        <h3>Choosing a segmentation model is part of the experiment</h3>
-        <p class="feature-summary">AdaptFM brings annotation, model comparison and fine-tuning into a shared workflow for three-dimensional imaging. Its practical value depends on how the reference and evaluation data are defined.</p>
-        <div class="feature-bottom"><span>Read analysis →</span><span class="feature-ai">AI-generated illustration · not data</span></div>
-      </div>
-      </a>
-    </article><article class="news-feature-card">
-      <a class="news-feature-link" href="../news/ffpe-benchmark.html">
-      <img class="feature-art" src="../assets/art-ffpe-benchmark.webp" alt="AI-generated conceptual illustration: A tissue section shown with different illustrative staining patterns and signal levels across contiguous regions." width="1672" height="941" loading="lazy">
-      <div class="feature-shade"></div>
-      <div class="feature-copy">
-        <p class="feature-topic">Acquisition &amp; quality control <span>·</span> <time datetime="2026-11-26">26 November 2026</time></p>
-        <h3>Multiplexed tissue imaging: reproducibility starts before acquisition</h3>
-        <p class="feature-summary">A multisite comparison of tissue-preparation and staining conditions puts upstream experimental variability at the centre of spatial proteomics quality assessment.</p>
-        <div class="feature-bottom"><span>Read analysis →</span><span class="feature-ai">AI-generated illustration · not data</span></div>
-      </div>
-      </a>
-    </article><article class="news-feature-card">
-      <a class="news-feature-link" href="../news/solvar.html">
-      <img class="feature-art" src="../assets/art-solvar.webp" alt="AI-generated conceptual illustration: A molecular assembly with overlapping conformations and differently oriented conceptual particle projections." width="1672" height="941" loading="lazy">
-      <div class="feature-shade"></div>
-      <div class="feature-copy">
-        <p class="feature-topic">Structural imaging <span>·</span> <time datetime="2026-11-16">16 November 2026</time></p>
-        <h3>Cryo-EM heterogeneity: distinguishing motion from alignment error</h3>
-        <p class="feature-summary">A low-rank approach to cryo-EM heterogeneity estimates structural variability while refining particle poses. The reported benchmark illustrates the trade-off between computational cost and alignment accuracy.</p>
-        <div class="feature-bottom"><span>Read analysis →</span><span class="feature-ai">AI-generated illustration · not data</span></div>
-      </div>
-      </a>
-    </article></div>
-<div class="archive-note"><h2>Background reading</h2><p>Explore the <a href="../perspectives/">methodological perspectives</a> for longer-term questions that are relevant across individual papers.</p></div>
-</div>
+<main id="main" class="shell ">
+<header class="section-top"><div class="eyebrow">Bioimago commentaries</div><h1>News</h1><p>An independent reading of selected papers in biological imaging. Each commentary separates the authors’ findings from our interpretation and suggests a way to test it.</p></header><div class="press-list"><article class="news-entry">
+<figure class="journal-art"><img class="feature-art" src="../assets/art-semaplex.webp" alt="Mixed fluorescence within a cell is conceptually separated into marker-specific image layers." width="1672" height="941" loading="lazy"><figcaption>Bioimago · AI-generated illustration</figcaption></figure>
+<div><div class="eyebrow">Multiplexed microscopy</div><h2><a class="news-feature-link" href="../news/semaplex.html">Ten markers in four channels. Which signals are inferred?</a></h2>
+<p>SemaPlex estimates individual stains from a mixture. What would count as an independent test of those estimates?</p><a class="go" href="../news/semaplex.html">Read the Bioimago commentary →</a></div>
+<aside><div class="eyebrow">Original paper · External</div><p>Generative semantic multiplexing (SemaPlex) for accessible and scalable multiplexed fluorescence imaging</p><a href="https://doi.org/10.1038/s41592-026-03343-z">Gunawan et al. · <em>Nature Methods</em> ↗</a><time>15 December 2026</time></aside>
+</article><article class="news-entry">
+<figure class="journal-art"><img class="feature-art" src="../assets/art-adaptfm.webp" alt="A fluorescent three-dimensional spheroid transitions into an illustrative object-segmentation overlay and optical sections." width="1672" height="941" loading="lazy"><figcaption>Bioimago · AI-generated illustration</figcaption></figure>
+<div><div class="eyebrow">3D segmentation</div><h2><a class="news-feature-link" href="../news/adaptfm.html">How independent is a segmentation benchmark?</a></h2>
+<p>AdaptFM brings annotation, model selection and fine-tuning into one workflow. The evaluation still needs a boundary between tuning and testing.</p><a class="go" href="../news/adaptfm.html">Read the Bioimago commentary →</a></div>
+<aside><div class="eyebrow">Original paper · External</div><p>AdaptFM: an interactive framework for empirical evaluation and fine-tuning of foundation and deep learning models for 3D biological image segmentation</p><a href="https://doi.org/10.1038/s41592-026-03417-y">Bakhtiar et al. · <em>Nature Methods</em> ↗</a><time>9 December 2026</time></aside>
+</article><article class="news-entry">
+<figure class="journal-art"><img class="feature-art" src="../assets/art-ffpe-benchmark.webp" alt="A tissue section shown with different illustrative staining patterns and signal levels across contiguous regions." width="1672" height="941" loading="lazy"><figcaption>Bioimago · AI-generated illustration</figcaption></figure>
+<div><div class="eyebrow">Spatial proteomics</div><h2><a class="news-feature-link" href="../news/ffpe-benchmark.html">Why an average staining score can hide a failed marker</a></h2>
+<p>A comparison of 24 preparation conditions raises a practical question. Which marker would invalidate an otherwise strong protocol?</p><a class="go" href="../news/ffpe-benchmark.html">Read the Bioimago commentary →</a></div>
+<aside><div class="eyebrow">Original paper · External</div><p>Large-scale quantitative assessment of tissue preparation and staining conditions for robust multiplexed imaging of FFPE tissue samples</p><a href="https://doi.org/10.1038/s41592-026-03317-1">Lee et al. · <em>Nature Methods</em> ↗</a><time>26 November 2026</time></aside>
+</article><article class="news-entry">
+<figure class="journal-art"><img class="feature-art" src="../assets/art-solvar.webp" alt="A molecular assembly with overlapping conformations and differently oriented conceptual particle projections." width="1672" height="941" loading="lazy"><figcaption>Bioimago · AI-generated illustration</figcaption></figure>
+<div><div class="eyebrow">Single-particle cryo-EM</div><h2><a class="news-feature-link" href="../news/solvar.html">Can a change in pose mimic molecular motion?</a></h2>
+<p>SOLVAR refines particle orientations as it estimates heterogeneity. How could a laboratory test whether the apparent motion is structural?</p><a class="go" href="../news/solvar.html">Read the Bioimago commentary →</a></div>
+<aside><div class="eyebrow">Original paper · External</div><p>SOLVAR: fast covariance-based heterogeneity analysis with pose refinement for cryo-EM</p><a href="https://doi.org/10.1038/s44511-026-00005-9">Yadgar et al. · <em>npj Structural Biology</em> ↗</a><time>16 November 2026</time></aside>
+</article></div>
 </main>
-<footer class="site-footer shell">
- <span>bioimago.eu <span class="footer-context">Independent scientific editorial project</span></span>
- <span><a href="../feed.xml">Research news RSS</a> · <a href="../about/">Editorial information &amp; contact</a></span>
+<footer class="journal-foot shell">
+  <div><a href="../">Bioimago</a> <span>Independent writing on biological imaging</span></div>
+  <div><a href="../about/#editorial">Editorial approach</a><a href="../about/#image-credits">Image credits</a><a href="../feed.xml">News RSS</a></div>
 </footer>
 </body>
 </html>

@@ -3,48 +3,56 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Multiplexed fluorescence imaging with SemaPlex | Bioimago</title>
-<meta name="description" content="How does SemaPlex separate ten markers recorded in four channels? Explore what a microscope measures and how to test the signals inferred by the model.">
-<meta name="theme-color" content="#111d2a">
-<link rel="canonical" href="https://bioimago.eu/news/semaplex.html">
-<meta property="og:site_name" content="Bioimago">
-<meta property="og:url" content="https://bioimago.eu/news/semaplex.html">
+<title>Ten markers in four channels. Which signals are inferred? | Bioimago</title>
+<meta name="description" content="SemaPlex estimates individual stains from a mixture. What would count as an independent test of those estimates?">
+<meta name="theme-color" content="#122a30">
 <meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://bioimago.eu/news/semaplex.html">
 <link rel="alternate" type="application/rss+xml" title="Bioimago research news" href="https://bioimago.eu/feed.xml">
+<meta property="og:site_name" content="Bioimago">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="en_GB">
-<meta property="og:title" content="Multiplexed fluorescence imaging with SemaPlex | Bioimago">
-<meta property="og:description" content="How does SemaPlex separate ten markers recorded in four channels? Explore what a microscope measures and how to test the signals inferred by the model.">
+<meta property="og:title" content="Ten markers in four channels. Which signals are inferred? | Bioimago">
+<meta property="og:description" content="SemaPlex estimates individual stains from a mixture. What would count as an independent test of those estimates?">
+<meta property="og:url" content="https://bioimago.eu/news/semaplex.html">
 <meta property="og:image" content="https://bioimago.eu/assets/news-semaplex.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="675">
-<meta property="og:image:alt" content="Schematic of the reported acquisition of ten markers in four channels: three groups of three co-acquired markers and one separately acquired marker. The model estimates marker-specific images.">
+<meta property="og:image:alt" content="Bioimago explanatory graphic for the commentary on Gunawan et al.">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "Article",
   "@id": "https://bioimago.eu/news/semaplex.html#article",
   "url": "https://bioimago.eu/news/semaplex.html",
-  "name": "Ten markers, four fluorescence channels: where does inference begin?",
-  "description": "How does SemaPlex separate ten markers recorded in four channels? Explore what a microscope measures and how to test the signals inferred by the model.",
+  "name": "Ten markers in four channels. Which signals are inferred?",
+  "description": "SemaPlex estimates individual stains from a mixture. What would count as an independent test of those estimates?",
   "inLanguage": "en-GB",
-  "isPartOf": {
-    "@id": "https://bioimago.eu/#website"
-  },
   "editor": {
     "@type": "Person",
     "@id": "https://bioimago.eu/about/#mauro-maiorca",
     "name": "Mauro Maiorca",
-    "url": "https://bioimago.eu/about/#mauro-maiorca"
+    "url": "https://bioimago.eu/about/#mauro-maiorca",
+    "sameAs": "https://orcid.org/0000-0001-8329-6967"
   },
-  "headline": "Ten markers, four fluorescence channels: where does inference begin?",
-  "articleSection": "Research news",
+  "isPartOf": {
+    "@id": "https://bioimago.eu/news/#collection"
+  },
+  "articleSection": "News",
+  "headline": "Ten markers in four channels. Which signals are inferred?",
   "mainEntityOfPage": "https://bioimago.eu/news/semaplex.html",
+  "dateModified": "2026-12-21",
   "image": "https://bioimago.eu/assets/news-semaplex.png",
   "dateCreated": "2026-12-15",
   "citation": {
     "@type": "ScholarlyArticle",
-    "url": "https://doi.org/10.1038/s41592-026-03343-z"
+    "name": "Generative semantic multiplexing (SemaPlex) for accessible and scalable multiplexed fluorescence imaging",
+    "url": "https://doi.org/10.1038/s41592-026-03343-z",
+    "datePublished": "2026-12-15",
+    "isPartOf": {
+      "@type": "Periodical",
+      "name": "Nature Methods"
+    }
   }
 }</script>
 <script type="application/ld+json">{
@@ -60,76 +68,61 @@
     {
       "@type": "ListItem",
       "position": 2,
-      "name": "Research news",
+      "name": "News",
       "item": "https://bioimago.eu/news/"
     },
     {
       "@type": "ListItem",
       "position": 3,
-      "name": "Ten markers, four fluorescence channels: where does inference begin?",
+      "name": "Ten markers in four channels. Which signals are inferred?",
       "item": "https://bioimago.eu/news/semaplex.html"
     }
   ]
 }</script>
 <link rel="icon" type="image/png" href="../assets/favicon.png">
 <link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../journal.css">
 </head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="masthead shell">
-  <div class="masthead-inner">
-    <a class="wordmark" href="../" aria-label="bioimago.eu home"><span class="symbol" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="brand-name">bioimago<span class="brand-domain">.eu</span></span></a>
-    <nav aria-label="Main navigation"><a href="../">Home</a><a href="../news/" aria-current="page">News</a><a href="../funding/">Funding</a><a href="../perspectives/">Perspectives</a><a href="../images/">Images</a><a href="../methods/">Methods</a><a href="../resources/">Resources</a><a href="../software/">Software</a><a class="nav-lab" href="../methods-lab/">Methods Lab</a><a href="../about/" class="nav-about">About</a></nav>
+<body class="edition">
+<a href="#main" class="skip">Skip to content</a>
+<header class="journal-head">
+  <div class="shell journal-bar">
+    <a class="wordmark" href="../" aria-label="Bioimago home"><span class="symbol" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>bioimago<span class="brand-domain">.eu</span></span></a>
+    <nav aria-label="Main navigation">
+      <a href="../">Home</a>
+      <a href="../news/" aria-current="true">News</a>
+      <a href="../funding/">Funding</a>
+      <a href="../perspectives/">In Depth</a>
+      <a href="../methods-lab/">Bioimago Lab</a>
+      <a href="../about/">About</a>
+    </nav>
   </div>
 </header>
-<main id="main">
-<div class="shell">
-<div class="breadcrumb"><a href="../">Home</a> / <a href="./">Research news</a></div>
-<header class="news-feature-header">
-  <img class="feature-art" src="../assets/art-semaplex.webp" alt="AI-generated conceptual illustration: Mixed fluorescence within a cell is conceptually separated into marker-specific image layers." width="1672" height="941" fetchpriority="high">
-  <div class="feature-shade"></div><div class="feature-header-copy">
-  <div class="section-label">Multiplexed microscopy · Research news &amp; analysis</div>
-  <h1>Ten markers, four fluorescence channels: where does inference begin?</h1>
-  <p>SemaPlex uses learned separation of co-acquired fluorescence markers. The key distinction is between information directly recorded and information inferred from its spatial and biological context.</p>
-  <div class="news-byline">Paper published <time datetime="2026-12-15">15 December 2026</time> · Nature Methods <span> | </span> Note prepared: <time datetime="2026-12-15">15 December 2026</time></div>
-  <p class="feature-ai-credit">AI-generated editorial illustration · Not experimental data · Visual reference: <a href="https://commons.wikimedia.org/wiki/File:Multicolor_fluorescence_image_of_a_living_HeLa_cell.jpg">8x57is</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>)</p>
-  </div>
-</header>
-<div class="reader">
-<article class="prose">
+<main id="main" class="shell ">
+<div class="paper-top"><header class="entry-head">
+<div class="eyebrow"><a href="../news/">News</a> &nbsp; / &nbsp; Multiplexed microscopy</div>
+<h1>Ten markers in four channels. Which signals are inferred?</h1><p>SemaPlex estimates individual stains from a mixture. What would count as an independent test of those estimates?</p><div class="signature">Bioimago commentary &nbsp; · &nbsp; Prepared 15 December 2026</div></header><figure class="journal-art"><img class="feature-art" src="../assets/art-semaplex.webp" alt="Mixed fluorescence within a cell is conceptually separated into marker-specific image layers." width="1672" height="941" fetchpriority="high"><figcaption>Bioimago · AI-generated editorial illustration. This is a conceptual cover. Visual reference by <a href="https://commons.wikimedia.org/wiki/File:Multicolor_fluorescence_image_of_a_living_HeLa_cell.jpg">8x57is</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</figcaption></figure></div><aside class="paper-source" aria-label="Source paper"><div><div class="eyebrow">Original paper · External</div><div>Published 15 December 2026</div></div>
+    <div><p>Gunawan I, Dey M, Neumann DP et al. Generative semantic multiplexing (SemaPlex) for accessible and scalable multiplexed fluorescence imaging. Nature Methods (2026).</p><a href="https://doi.org/10.1038/s41592-026-03343-z">Read the paper at Nature Methods ↗</a> <span>doi.org/10.1038/s41592-026-03343-z</span></div></aside><div class="article-shell"><article class="prose essay">
+<div class="part">01 &nbsp; / &nbsp; What the authors report</div>
 <h2>What the study addresses</h2>
 <p>Increasing the number of proteins observed in a cell typically requires more acquisition channels, imaging cycles or specialised instrumentation. SemaPlex approaches this constraint by deliberately combining markers within a fluorescence channel and using a learned model to infer their individual spatial distributions. This is different from conventional spectral unmixing, in which distinct emission signatures help identify fluorophores.</p>
 <h2>What the authors report</h2>
 <p>Gunawan and colleagues examine mixtures of two to eight markers constructed computationally. They also demonstrate an experimental configuration with ten markers distributed across four channels, comprising three co-labelled groups and one separate marker. The authors report recovery of single-cell phenotypic structures associated with the cell cycle and mitosis, an internal procedure for identifying errors, and improved separation when additional informative channels are supplied as semantic guides.</p>
-<figure class="image-figure news-figure article-image"><div class="image-window"><img src="../assets/news-semaplex.png" alt="Schematic of the reported acquisition of ten markers in four channels: three groups of three co-acquired markers and one separately acquired marker. The model estimates marker-specific images." width="1200" height="675" loading="lazy"></div><figcaption>Editorial acquisition schematic based on Gunawan et al.; marker colours are illustrative, not experimental data.</figcaption></figure>
+<figure class="image-figure news-figure article-image"><div class="image-window"><img src="../assets/news-semaplex.png" alt="Schematic of the reported acquisition of ten markers in four channels: three groups of three co-acquired markers and one separately acquired marker. The model estimates marker-specific images." width="1200" height="675" loading="lazy"></div><figcaption>Bioimago graphic · Editorial acquisition schematic based on Gunawan et al.; marker colours are illustrative, not experimental data.</figcaption></figure>
+<div class="part">02 &nbsp; / &nbsp; Bioimago analysis</div>
 <h2>The measurement problem</h2>
 <p>A combined channel has lost information about the identity of its contributing signals. A learned model can recover some of that information by exploiting patterns encountered during training, but it does not create an additional independent observation. A visually plausible distribution could therefore be incorrect in a cell whose molecular organisation differs from the training material. This matters particularly when the unexpected localisation or co-occurrence of two proteins is itself the biological finding sought.</p>
 <p>The distinction between experimentally co-stained images and computational mixtures is also important. A simulated mixture does not necessarily capture changes in background, staining efficiency, detector response or marker interactions during simultaneous acquisition. Good agreement on synthetic mixtures alone is not sufficient evidence for transfer to a different experimental protocol.</p>
+<div class="part">03 &nbsp; / &nbsp; A test proposed by Bioimago</div>
 <h2>A validation experiment</h2>
 <p>Acquire a matched, independently resolved reference set and retain whole biological specimens or experimental batches as the test set. Include perturbations that deliberately alter expected protein localisation, and quantify errors in abundance, subcellular position and co-localisation for each marker, not only an aggregate image-similarity measure. Examine whether the method's error indicators track errors in these held-out conditions. Stratify results by rare and atypical cell phenotypes.</p>
-<div class="callout"><strong>Editorial assessment.</strong><p>The approach may be useful when the target measurement is a reproducible phenotype within a validated population. A claim about previously unseen molecular relationships requires additional evidence that the inference has not imposed the relationship being investigated.</p></div>
-
-<h2>Source and scope of this analysis</h2>
-<p class="source-citation">Gunawan I, Dey M, Neumann DP et al. Generative semantic multiplexing (SemaPlex) for accessible and scalable multiplexed fluorescence imaging. <em>Nature Methods</em> (2026). <a href="https://doi.org/10.1038/s41592-026-03343-z">https://doi.org/10.1038/s41592-026-03343-z</a>.</p>
-<p>Publisher abstract and indexed article record; the full methods and supplementary experiments were not independently reviewed here. This commentary distinguishes the authors’ reported findings from proposed validation steps. It is not peer review or independent experimental verification.</p>
-
-</article>
-<aside class="sidebar">
-<h2>Original publication</h2>
-<p><strong>Gunawan I, Dey M, Neumann DP et al.</strong><br><em>Nature Methods</em><br><time datetime="2026-12-15">15 December 2026</time></p>
-<p><a class="paper-link" href="https://doi.org/10.1038/s41592-026-03343-z">Read the original paper ↗</a></p>
-<p class="doi-text">DOI: 10.1038/s41592-026-03343-z</p>
-
-<h2>Related perspective</h2><p><a href="../perspectives/image-to-evidence.html">When does an image become evidence?</a></p>
-<h2>Study design</h2><p><a href="../methods/validation-worksheet.html">Plan a validation study with the worksheet</a></p>
-<h2>Other research news</h2><ul><li><a href="adaptfm.html">Choosing a segmentation model is part of the experiment</a></li><li><a href="ffpe-benchmark.html">Multiplexed tissue imaging: reproducibility starts before acquisition</a></li><li><a href="solvar.html">Cryo-EM heterogeneity: distinguishing motion from alignment error</a></li></ul>
-<p><a href="../about/">Editorial scope &amp; corrections</a></p>
-</aside>
-</div></div>
+<div class="callout"><strong>Bioimago assessment</strong><p>The approach may be useful when the target measurement is a reproducible phenotype within a validated population. A claim about previously unseen molecular relationships requires additional evidence that the inference has not imposed the relationship being investigated.</p></div>
+<div class="part">Reading record</div>
+<p class="scope"><strong>Material consulted by Bioimago</strong><br>This commentary draws on the publisher’s abstract and the indexed record. Its scope excludes a full review of the methods and supplementary experiments.</p></article><aside class="read-next"><h2>Continue reading</h2><a href="../perspectives/image-to-evidence.html"><small>In Depth</small>From fluorescence intensity to evidence <span aria-hidden="true">→</span></a><a href="../methods-lab/validation-worksheet/"><small>Bioimago Lab</small>Design a validation study <span aria-hidden="true">→</span></a></aside></div>
 </main>
-<footer class="site-footer shell">
- <span>bioimago.eu <span class="footer-context">Independent scientific editorial project</span></span>
- <span><a href="../feed.xml">Research news RSS</a> · <a href="../about/">Editorial information &amp; contact</a></span>
+<footer class="journal-foot shell">
+  <div><a href="../">Bioimago</a> <span>Independent writing on biological imaging</span></div>
+  <div><a href="../about/#editorial">Editorial approach</a><a href="../about/#image-credits">Image credits</a><a href="../feed.xml">News RSS</a></div>
 </footer>
 </body>
 </html>

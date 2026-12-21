@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which images contain a compact spot? | Bioimago Lab</title>
+<meta name="description" content="Classify twelve synthetic images, edit predictions and see how precision, recall and the cost of errors respond to a decision threshold.">
+<meta name="theme-color" content="#122a30">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://bioimago.eu/methods-lab/image-classification/">
+<link rel="alternate" type="application/rss+xml" title="Bioimago research news" href="https://bioimago.eu/feed.xml">
+<meta property="og:site_name" content="Bioimago">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Which images contain a compact spot? | Bioimago Lab">
+<meta property="og:description" content="Classify twelve synthetic images, edit predictions and see how precision, recall and the cost of errors respond to a decision threshold.">
+<meta property="og:url" content="https://bioimago.eu/methods-lab/image-classification/">
+<meta property="og:image" content="https://bioimago.eu/assets/brain-dapi.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="712">
+<meta property="og:image:alt" content="DAPI-labelled nuclei in a mouse brain section. Micrograph by Syed07, CC BY 4.0.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "@id": "https://bioimago.eu/methods-lab/image-classification/#lesson",
+  "url": "https://bioimago.eu/methods-lab/image-classification/",
+  "name": "Which images contain a compact spot?",
+  "description": "Classify twelve synthetic images, edit predictions and see how precision, recall and the cost of errors respond to a decision threshold.",
+  "inLanguage": "en-GB",
+  "editor": {
+    "@type": "Person",
+    "@id": "https://bioimago.eu/about/#mauro-maiorca",
+    "name": "Mauro Maiorca",
+    "url": "https://bioimago.eu/about/#mauro-maiorca",
+    "sameAs": "https://orcid.org/0000-0001-8329-6967"
+  },
+  "isPartOf": {
+    "@id": "https://bioimago.eu/methods-lab/#collection"
+  },
+  "image": "https://bioimago.eu/assets/brain-dapi.jpg",
+  "learningResourceType": "Interactive exercise",
+  "educationalUse": "Practice",
+  "isAccessibleForFree": true,
+  "citation": [
+    "https://scikit-learn.org/stable/modules/model_evaluation.html",
+    "https://doi.org/10.1038/s41592-023-02150-0"
+  ],
+  "hasPart": {
+    "@type": "SoftwareSourceCode",
+    "url": "https://bioimago.eu/methods-lab/image-classification/bioimago-image-classification.zip",
+    "programmingLanguage": "JavaScript"
+  }
+}</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://bioimago.eu/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Bioimago Lab",
+      "item": "https://bioimago.eu/methods-lab/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Which images contain a compact spot?",
+      "item": "https://bioimago.eu/methods-lab/image-classification/"
+    }
+  ]
+}</script>
+<link rel="icon" type="image/png" href="../../assets/favicon.png">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../../journal.css">
+<link rel="stylesheet" href="../../methods-lab/practice.css">
+<script defer src="../../methods-lab/models.js"></script>
+<script defer src="../../methods-lab/practical.js"></script>
+</head>
+<body class="edition">
+<a href="#main" class="skip">Skip to content</a>
+<header class="journal-head">
+  <div class="shell journal-bar">
+    <a class="wordmark" href="../../" aria-label="Bioimago home"><span class="symbol" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>bioimago<span class="brand-domain">.eu</span></span></a>
+    <nav aria-label="Main navigation">
+      <a href="../../">Home</a>
+      <a href="../../news/">News</a>
+      <a href="../../funding/">Funding</a>
+      <a href="../../perspectives/">In Depth</a>
+      <a href="../../methods-lab/" aria-current="true">Bioimago Lab</a>
+      <a href="../../about/">About</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="shell short-lab">
+<header class="lesson-intro">
+<div><div class="eyebrow"><a href="../../methods-lab/">Bioimago Lab</a> &nbsp; / &nbsp; Image classification</div>
+<h1>Which images contain a compact spot?</h1><p>Classification assigns a category to an entire image or crop. Test a brightness rule on twelve crops and decide when a missed positive costs more than a false alarm.</p></div>
+<div class="lab-actions"><a class="source-down" download href="../../methods-lab/image-classification/bioimago-image-classification.zip">Offline lab and code (ZIP) ↓</a><a href="#exercises">Guided exercises ↓</a></div>
+</header>
+<p class="requires-js">Enable JavaScript for the interactive experiment. You can also follow the worked examples below.</p>
+<section class="practical" data-practical="classification" aria-label="Interactive image classification exercise" hidden>
+<div class="studio-head"><h2>Try it</h2><p>The target is a compact spot. The automated rule labels a crop compact when its peak reaches the threshold. Click any crop to override its prediction.</p></div>
+<div class="studio">
+<div class="instrument"></div>
+<div class="workspace"></div>
+</div>
+<dl class="measurements"></dl>
+<div class="statusline"><p class="observation" role="status" aria-atomic="true"></p><div>
+<button type="button" id="pr-reset">Reset</button><button type="button" id="pr-csv">Save CSV ↓</button></div></div>
+</section>
+<div class="lab-spec"><span>Bioimago exercise &nbsp;·&nbsp; Synthetic data</span><span>Calculated locally in your browser</span></div>
+<div class="article-shell">
+<article class="prose essay">
+<h2>How it works</h2><p>First define the class and the unit of analysis. Here each crop gets one label, compact or diffuse. Measure a feature, the brightest pixel, and choose a threshold. A true positive (TP) is a compact spot called compact. A false positive (FP) is a diffuse spot called compact. A false negative (FN) is a missed compact spot. A true negative (TN) is a correctly rejected diffuse spot.</p>
+<h2 id="exercises">Guided exercises</h2>
+<section class="task"><h3>1. Choose a conservative rule</h3><p>Set the threshold to 170. Reveal the reference labels. How many compact spots did the rule overlook?</p><details><summary>Check your reasoning</summary><p>The rule detects two of four compact spots and rejects all eight diffuse spots. Precision is 2/2 and recall is 2/4. The two missed positives cost six points when each miss costs three.</p></details></section>
+<section class="task"><h3>2. Change the cost of an error</h3><p>Compare thresholds of 170 and 110. First charge one point per miss, then five. A false alarm always costs one point.</p><details><summary>Check your reasoning</summary><p>At 110 all four compact spots are detected, with two false alarms. Both rules cost two points with equal penalties. At five points per miss, 170 costs ten points and 110 costs two.</p></details></section>
+<section class="task"><h3>3. Classify by shape</h3><p>Hide labels. Try changing the decisions by inspecting the width of each spot. Compare your labels with the reference.</p><details><summary>Check your reasoning</summary><p>The reference uses the width of the synthetic Gaussian, while the threshold uses its peak. A bright diffuse spot and a faint compact one can appear in the opposite order. Testing a new decision rule on the same twelve examples would overstate what you know about its generalisation.</p></details></section>
+<h2>Assumptions and limits</h2><p>The 15 × 15 crops contain one sampled Gaussian on a baseline of 13. Standard deviations are 1.15 and 2.85 pixels. All crops share the same display scale. Precision is TP/(TP + FP), undefined if there are no predicted positives. Recall is TP/(TP + FN). For a real comparison, choose the threshold on validation data and keep independent test specimens untouched.</p>
+<h2>External reading</h2><ul class="reference-list"><li><a href="https://scikit-learn.org/stable/modules/model_evaluation.html">Scikit-learn · Classification metrics ↗</a></li><li><a href="https://doi.org/10.1038/s41592-023-02150-0">Reinke et al. · Pitfalls in validation ↗</a></li></ul>
+<p class="scope">BioImago Methods Lab · Developed with assistance from OpenAI ChatGPT and Codex. These deterministic examples are intended for teaching. The archive includes the local application and its JavaScript source.</p>
+</article>
+<aside class="read-next"><h2>Next in Bioimago Lab</h2><a class="go" href="../../methods-lab/validation-worksheet/">Design a validation study <span aria-hidden="true">→</span></a><a href="../../methods-lab/">All lab topics →</a></aside></div>
+</main>
+<footer class="journal-foot shell">
+  <div><a href="../../">Bioimago</a> <span>Independent writing on biological imaging</span></div>
+  <div><a href="../../about/#editorial">Editorial approach</a><a href="../../about/#image-credits">Image credits</a><a href="../../feed.xml">News RSS</a></div>
+</footer>
+</body>
+</html>

@@ -35,7 +35,10 @@ def offline(out):
     lesson = re.sub(r'<div class="breadcrumb">.*?</div>',
                    '<div class="breadcrumb">Bioimago Methods Lab / BML-001 / Offline edition</div>',lesson)
     lesson = lesson.replace('../../assets/mask-example.png','assets/mask-example.png')
+    lesson = lesson.replace('href="../../assets/equal_dice_example.py"', 'href="equal_dice_example.py"')
+    lesson = lesson.replace('href="python/"', 'href="https://bioimago.eu/methods-lab/bml-001/python/"')
     lesson = lesson.replace('href="../../','href="https://bioimago.eu/')
+    lesson = lesson.replace('href="../','href="https://bioimago.eu/methods-lab/')
     lesson = re.sub(r'<a href="BML-001-[^"]+\.zip" download>offline package</a>', 'offline package', lesson)
     lesson = lesson.replace("Download the offline package, extract it and run", "Run")
     lesson = re.sub(r'<a href="BML-001-[^"]+\.zip" download>[^<]*</a>',

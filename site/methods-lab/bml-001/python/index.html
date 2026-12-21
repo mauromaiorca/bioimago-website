@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dice coefficient in Python | Bioimago Lab</title>
+<meta name="description" content="Run a Python example in which two binary predictions have matching Dice coefficients and different connected component counts.">
+<meta name="theme-color" content="#122a30">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://bioimago.eu/methods-lab/bml-001/python/">
+<link rel="alternate" type="application/rss+xml" title="Bioimago research news" href="https://bioimago.eu/feed.xml">
+<meta property="og:site_name" content="Bioimago">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Dice coefficient in Python | Bioimago Lab">
+<meta property="og:description" content="Run a Python example in which two binary predictions have matching Dice coefficients and different connected component counts.">
+<meta property="og:url" content="https://bioimago.eu/methods-lab/bml-001/python/">
+<meta property="og:image" content="https://bioimago.eu/assets/mask-example.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta property="og:image:alt" content="Two synthetic segmentation masks. Bioimago BML-001.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "@id": "https://bioimago.eu/methods-lab/bml-001/python/#lesson",
+  "url": "https://bioimago.eu/methods-lab/bml-001/python/",
+  "name": "BML-001 in Python",
+  "description": "Run a Python example in which two binary predictions have matching Dice coefficients and different connected component counts.",
+  "inLanguage": "en-GB",
+  "editor": {
+    "@type": "Person",
+    "@id": "https://bioimago.eu/about/#mauro-maiorca",
+    "name": "Mauro Maiorca",
+    "url": "https://bioimago.eu/about/#mauro-maiorca",
+    "sameAs": "https://orcid.org/0000-0001-8329-6967"
+  },
+  "isPartOf": {
+    "@id": "https://bioimago.eu/methods-lab/#collection"
+  },
+  "image": "https://bioimago.eu/assets/mask-example.png"
+}</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://bioimago.eu/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Bioimago Lab",
+      "item": "https://bioimago.eu/methods-lab/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Image segmentation",
+      "item": "https://bioimago.eu/methods-lab/image-segmentation/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "BML-001",
+      "item": "https://bioimago.eu/methods-lab/bml-001/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 5,
+      "name": "BML-001 in Python",
+      "item": "https://bioimago.eu/methods-lab/bml-001/python/"
+    }
+  ]
+}</script>
+<link rel="icon" type="image/png" href="../../../assets/favicon.png">
+<link rel="stylesheet" href="../../../styles.css">
+<link rel="stylesheet" href="../../../journal.css">
+</head>
+<body class="edition">
+<a href="#main" class="skip">Skip to content</a>
+<header class="journal-head">
+  <div class="shell journal-bar">
+    <a class="wordmark" href="../../../" aria-label="Bioimago home"><span class="symbol" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>bioimago<span class="brand-domain">.eu</span></span></a>
+    <nav aria-label="Main navigation">
+      <a href="../../../">Home</a>
+      <a href="../../../news/">News</a>
+      <a href="../../../funding/">Funding</a>
+      <a href="../../../perspectives/">In Depth</a>
+      <a href="../../../methods-lab/" aria-current="true">Bioimago Lab</a>
+      <a href="../../../about/">About</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="shell ">
+<header class="entry-head">
+<div class="eyebrow"><a href="../../../methods-lab/">Bioimago Lab</a> &nbsp; / &nbsp; Image segmentation &nbsp; / &nbsp; BML-001</div>
+<h1>The Dice example in Python</h1><p>Reproduce the two starting masks of BML-001 with the Python standard library. The reference and predictions are constructed by Bioimago.</p></header><div class="article-shell"><article class="prose essay"><h2>Question</h2>
+<p>Can two segmentations have the same Dice coefficient while producing different object counts? Yes. Dice measures foreground overlap; it does not directly measure the number of connected objects.</p>
+<figure class="mask-figure">
+<div class="mask-panels"><div class="mask-panel"><b>Reference</b><div class="mask-grid" role="img" aria-label="Reference. 2 connected components. Dice 1.0000."><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel reference"></span><span class="pixel reference"></span><span class="pixel reference"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel reference"></span><span class="pixel reference"></span><span class="pixel reference"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel reference"></span><span class="pixel reference"></span><span class="pixel reference"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel reference"></span><span class="pixel reference"></span><span class="pixel reference"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel reference"></span><span class="pixel reference"></span><span class="pixel reference"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel reference"></span><span class="pixel reference"></span><span class="pixel reference"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span></div><p>Dice: 1.0000 · Components: 2</p></div><div class="mask-panel"><b>Prediction A</b><div class="mask-grid" role="img" aria-label="Prediction A. 1 connected components. Dice 0.8889."><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel missing"></span><span class="pixel match"></span><span class="pixel match"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel match"></span><span class="pixel match"></span><span class="pixel match"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel match"></span><span class="pixel match"></span><span class="pixel match"></span><span class="pixel extra"></span><span class="pixel extra"></span><span class="pixel match"></span><span class="pixel match"></span><span class="pixel match"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel match"></span><span class="pixel match"></span><span class="pixel match"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel match"></span><span class="pixel match"></span><span class="pixel missing"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span></div><p>Dice: 0.8889 · Components: 1</p></div><div class="mask-panel"><b>Prediction B</b><div class="mask-grid" role="img" aria-label="Prediction B. 2 connected components. Dice 0.8889."><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel missing"></span><span class="pixel match"></span><span class="pixel match"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel match"></span><span class="pixel match"></span><span class="pixel match"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel extra"></span><span class="pixel match"></span><span class="pixel match"></span><span class="pixel match"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel match"></span><span class="pixel match"></span><span class="pixel match"></span><span class="pixel extra"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel match"></span><span class="pixel match"></span><span class="pixel match"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel match"></span><span class="pixel match"></span><span class="pixel missing"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span><span class="pixel background"></span></div><p>Dice: 0.8889 · Components: 2</p></div></div>
+<div class="mask-legend"><span><i class="pixel match"></i>Reference / matched</span><span><i class="pixel extra"></i>Extra</span><span><i class="pixel missing"></i>Missing</span></div>
+<figcaption>Constructed 12 × 8 binary masks. Both predictions contain 18 foreground pixels, of which 16 coincide with the reference. Edge-sharing connectivity is used for counting objects. No experimental data are used.</figcaption>
+</figure>
+<h2>Calculation</h2>
+<p>The reference contains two disconnected groups, each of nine pixels. Prediction A creates a two-pixel bridge between the groups while omitting two corner pixels. Prediction B adds two pixels to the exterior of the groups and omits the same two corners. Both predictions have 16 matching foreground pixels out of 18 in each mask.</p>
+<p>The Dice coefficient is 2 × 16 / (18 + 18) = 0.8889 for both predictions. With four-neighbour connectivity, the reference has two connected components; prediction A has one and prediction B has two. Thus the same overlap score is compatible with distinct count errors.</p>
+<h2>Reproduce the example</h2>
+<p>The figure and numerical values are generated from the same small Python script. It uses only the standard library.</p>
+<p><a class="download" href="../../../assets/equal_dice_example.py" download>Download Python example</a></p>
+<pre class="code-example"><code>python3 equal_dice_example.py</code></pre>
+<h2>Limits and interpretation</h2>
+<p>This intentionally small construction is not an empirical benchmark. In real microscopy data, connected components do not always correspond to individual biological objects; objects may touch, overlap or have ambiguous boundaries. The example isolates one mathematical property of the overlap metric and motivates evaluation at the appropriate object or measurement level.</p>
+<p>For a broader problem-aware approach to metric selection, see <a href="https://doi.org/10.1038/s41592-023-02151-z">Metrics Reloaded</a> (Nature Methods, 2024).</p><p>Code for BML-001 uses the <a href="../../../methods-lab/bml-001/LICENSE-MIT.txt">MIT licence</a>. See the <a href="../../../methods-lab/bml-001/#cite">lesson credits and reuse terms</a>.</p></article><aside class="read-next"><h2>Continue reading</h2><a href="../../../methods-lab/bml-001/"><small>BML-001</small>Return to the interactive lesson <span aria-hidden="true">→</span></a><a href="../../../methods-lab/image-segmentation/"><small>Image segmentation</small>Create a mask from intensities <span aria-hidden="true">→</span></a></aside></div>
+</main>
+<footer class="journal-foot shell">
+  <div><a href="../../../">Bioimago</a> <span>Independent writing on biological imaging</span></div>
+  <div><a href="../../../about/#editorial">Editorial approach</a><a href="../../../about/#image-credits">Image credits</a><a href="../../../feed.xml">News RSS</a></div>
+</footer>
+</body>
+</html>

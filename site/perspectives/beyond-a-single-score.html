@@ -3,44 +3,49 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Choosing metrics for image segmentation validation | Bioimago</title>
-<meta name="description" content="Compare overlap, object counts and boundary errors. Learn how the biological question and the choice of independent samples affect segmentation validation.">
-<meta name="theme-color" content="#111d2a">
-<link rel="canonical" href="https://bioimago.eu/perspectives/beyond-a-single-score.html">
-<meta property="og:site_name" content="Bioimago">
-<meta property="og:url" content="https://bioimago.eu/perspectives/beyond-a-single-score.html">
+<title>When averaging Dice reverses the ranking | Bioimago</title>
+<meta name="description" content="One segmentation model wins on pooled pixels. Another wins when specimens carry equal weight. The choice depends on what the study needs to estimate.">
+<meta name="theme-color" content="#122a30">
 <meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://bioimago.eu/perspectives/beyond-a-single-score.html">
 <link rel="alternate" type="application/rss+xml" title="Bioimago research news" href="https://bioimago.eu/feed.xml">
+<meta property="og:site_name" content="Bioimago">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="en_GB">
-<meta property="og:title" content="Choosing metrics for image segmentation validation | Bioimago">
-<meta property="og:description" content="Compare overlap, object counts and boundary errors. Learn how the biological question and the choice of independent samples affect segmentation validation.">
-<meta property="og:image" content="https://bioimago.eu/assets/mask-example.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="675">
-<meta property="og:image:alt" content="Three constructed binary masks. Predictions A and B have equal Dice of 0.8889 but one and two connected components respectively.">
+<meta property="og:title" content="When averaging Dice reverses the ranking | Bioimago">
+<meta property="og:description" content="One segmentation model wins on pooled pixels. Another wins when specimens carry equal weight. The choice depends on what the study needs to estimate.">
+<meta property="og:url" content="https://bioimago.eu/perspectives/beyond-a-single-score.html">
+<meta property="og:image" content="https://bioimago.eu/assets/brain-dapi.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="712">
+<meta property="og:image:alt" content="DAPI-labelled mouse brain section by Syed07, used as an illustration.">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "Article",
   "@id": "https://bioimago.eu/perspectives/beyond-a-single-score.html#article",
   "url": "https://bioimago.eu/perspectives/beyond-a-single-score.html",
-  "name": "Beyond a single performance score",
-  "description": "Compare overlap, object counts and boundary errors. Learn how the biological question and the choice of independent samples affect segmentation validation.",
+  "name": "When averaging Dice reverses the ranking",
+  "description": "One segmentation model wins on pooled pixels. Another wins when specimens carry equal weight. The choice depends on what the study needs to estimate.",
   "inLanguage": "en-GB",
-  "isPartOf": {
-    "@id": "https://bioimago.eu/#website"
-  },
   "editor": {
     "@type": "Person",
     "@id": "https://bioimago.eu/about/#mauro-maiorca",
     "name": "Mauro Maiorca",
-    "url": "https://bioimago.eu/about/#mauro-maiorca"
+    "url": "https://bioimago.eu/about/#mauro-maiorca",
+    "sameAs": "https://orcid.org/0000-0001-8329-6967"
   },
-  "headline": "Beyond a single performance score",
-  "articleSection": "Perspectives",
+  "isPartOf": {
+    "@id": "https://bioimago.eu/perspectives/#collection"
+  },
+  "articleSection": "In Depth",
+  "headline": "When averaging Dice reverses the ranking",
   "mainEntityOfPage": "https://bioimago.eu/perspectives/beyond-a-single-score.html",
-  "image": "https://bioimago.eu/assets/mask-example.png"
+  "dateModified": "2026-12-21",
+  "image": "https://bioimago.eu/assets/brain-dapi.jpg",
+  "citation": [
+    "https://doi.org/10.1038/s41592-023-02151-z"
+  ]
 }</script>
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -55,54 +60,69 @@
     {
       "@type": "ListItem",
       "position": 2,
-      "name": "Perspectives",
+      "name": "In Depth",
       "item": "https://bioimago.eu/perspectives/"
     },
     {
       "@type": "ListItem",
       "position": 3,
-      "name": "Beyond a single performance score",
+      "name": "When averaging Dice reverses the ranking",
       "item": "https://bioimago.eu/perspectives/beyond-a-single-score.html"
     }
   ]
 }</script>
 <link rel="icon" type="image/png" href="../assets/favicon.png">
 <link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../journal.css">
 </head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="masthead shell">
-  <div class="masthead-inner">
-    <a class="wordmark" href="../" aria-label="bioimago.eu home"><span class="symbol" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="brand-name">bioimago<span class="brand-domain">.eu</span></span></a>
-    <nav aria-label="Main navigation"><a href="../">Home</a><a href="../news/">News</a><a href="../funding/">Funding</a><a href="../perspectives/" aria-current="page">Perspectives</a><a href="../images/">Images</a><a href="../methods/">Methods</a><a href="../resources/">Resources</a><a href="../software/">Software</a><a class="nav-lab" href="../methods-lab/">Methods Lab</a><a href="../about/" class="nav-about">About</a></nav>
+<body class="edition">
+<a href="#main" class="skip">Skip to content</a>
+<header class="journal-head">
+  <div class="shell journal-bar">
+    <a class="wordmark" href="../" aria-label="Bioimago home"><span class="symbol" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>bioimago<span class="brand-domain">.eu</span></span></a>
+    <nav aria-label="Main navigation">
+      <a href="../">Home</a>
+      <a href="../news/">News</a>
+      <a href="../funding/">Funding</a>
+      <a href="../perspectives/" aria-current="true">In Depth</a>
+      <a href="../methods-lab/">Bioimago Lab</a>
+      <a href="../about/">About</a>
+    </nav>
   </div>
 </header>
-<main id="main">
-<div class="shell">
-<div class="breadcrumb"><a href="../">Home</a> / <a href="../perspectives/">Perspectives</a></div>
-<header class="page-heading"><div class="section-label">Validation &amp; AI · Working note</div><h1>Beyond a single performance score</h1><p>A useful validation result should explain what a method measures well, where it fails and why those failures matter.</p></header>
-<div class="reader">
-<article class="prose">
+<main id="main" class="shell ">
+<header class="entry-head">
+<div class="eyebrow"><a href="../perspectives/">In Depth</a> &nbsp; / &nbsp; Segmentation validation</div>
+<h1>When averaging Dice reverses the ranking</h1><p>One segmentation model wins on pooled pixels. Another wins when specimens carry equal weight. The choice depends on what the study needs to estimate.</p><div class="signature">Bioimago essay &nbsp; · &nbsp; 21 December 2026</div></header><div class="article-shell"><article class="prose essay"><p class="lead-para">Suppose two models segment the same two specimens. In each specimen, both models predict exactly as much foreground as the reference. Only the overlap differs. You can pick either model as the winner without changing a single pixel.</p>
+<figure class="evidence-table">
+<figcaption><strong>Two models, two specimens</strong><span>Bioimago worked example · synthetic counts</span></figcaption>
+<table><thead><tr><th scope="col">Specimen</th><th scope="col">Foreground<br>in each mask</th><th scope="col">Model A<br>overlap</th><th scope="col">Model B<br>overlap</th></tr></thead>
+<tbody><tr><th scope="row">Large</th><td>900</td><td>882</td><td>792</td></tr>
+<tr><th scope="row">Small</th><td>100</td><td>40</td><td>80</td></tr></tbody></table>
+<p>All entries are pixel counts. Each overlap is the intersection of one model’s prediction with the reference.</p></figure>
+<p>With equal predicted and reference areas, Dice reduces to overlap divided by reference area. Model A scores 0.98 and 0.40. Model B scores 0.88 and 0.80.</p>
+<p><strong>Pool the masks first.</strong> Model A scores (882 + 40) / 1,000 = <strong>0.922</strong>. Model B scores (792 + 80) / 1,000 = 0.872. The large specimen supplies nine tenths of the foreground.</p>
+<p><strong>Average the two scores.</strong> Model A scores (0.98 + 0.40) / 2 = 0.69. Model B scores (0.88 + 0.80) / 2 = <strong>0.84</strong>. The smaller specimen now carries half the weight.</p>
+<p>For unequal mask sizes, write the pooled Dice as Σ (wᵢ Dᵢ) / Σ wᵢ, where Dᵢ is each specimen’s Dice and wᵢ is the sum of its reference and predicted foreground areas. This identity holds for pairs with nonzero combined area. Define how you handle empty pairs before calculating the unweighted mean.</p>
+<p>For a randomly selected specimen from this pair, B has the higher expected Dice. If the task is to maximise pooled foreground agreement, A wins. In the general case, pooling weights each specimen by the sum of predicted and reference areas. That weight can itself depend on which model is under evaluation.</p>
+<p>In a multisite study, a further choice arises. Equal weight per specimen gives a high-volume site more influence. Equal weight per site answers a different question about transfer to a new centre. Specify the target population before comparing the scores, and show the paired specimen-level differences alongside the aggregate.</p>
 <h2>How the metric changes the question</h2>
 <p>Validation metrics quantify aspects of a discrepancy between a prediction and a reference. The central issue is not which metric is most popular, but whether the discrepancy it measures corresponds to a relevant scientific or operational error. Metrics Reloaded [1] develops a framework for selecting metrics in relation to properties of the task and data.</p>
-<p>Consider two hypothetical segmentation tasks. In the first, the aim is to count nuclei; detecting individual objects, including touching nuclei, is important. In the second, the aim is to estimate irregular cell boundaries. Two models with a similar overlap score may differ substantially in the errors relevant to these tasks. The same overlap metric can therefore be informative in both cases without being sufficient in either.</p>
+<p>Consider two hypothetical segmentation tasks. In the first, the aim is to count nuclei. The analysis must distinguish individual objects even where they touch. In the second, the aim is to estimate irregular cell boundaries. Two models with a similar overlap score may differ substantially in the errors relevant to these tasks. The same overlap metric can therefore be informative in both cases without being sufficient in either.</p>
 <div class="table-scroll"><table><caption>Illustrative examples of complementary evaluation criteria, not universal metric prescriptions.</caption><thead><tr><th scope="col">Scientific task</th><th scope="col">Potential failure</th><th scope="col">Relevant assessment</th></tr></thead><tbody><tr><td>Cell counting</td><td>Missed or merged instances</td><td>Count error and instance-level detection performance</td></tr><tr><td>Boundary measurement</td><td>Displaced contours</td><td>Boundary-distance measures alongside overlap</td></tr><tr><td>Volumetry</td><td>Systematic overestimation</td><td>Agreement and bias of estimated volumes</td></tr><tr><td>Classification</td><td>Errors in a rare class</td><td>Class-specific performance and error analysis</td></tr></tbody></table></div>
-<figure class="image-figure mask-thumb"><div class="image-window"><img src="../assets/mask-example.png" alt="Three constructed binary masks. Predictions A and B have equal Dice of 0.8889 but one and two connected components respectively." width="1200" height="675" loading="lazy"></div><figcaption><span class="image-credit">Constructed numerical example · <a href="../software/equal-dice.html">reproducible code and calculation</a>.</span></figcaption></figure>
+<figure class="image-figure mask-thumb"><div class="image-window"><img src="../assets/mask-example.png" alt="Three constructed binary masks. Predictions A and B have equal Dice of 0.8889 but one and two connected components respectively." width="1200" height="675" loading="lazy"></div><figcaption><span class="credit-key">Bioimago · Constructed example</span><span class="image-credit">Constructed numerical example · <a href="../methods-lab/bml-001/python/">reproducible code and calculation</a>.</span></figcaption></figure>
 <h2>Evaluation units and data independence</h2>
-<p>Performance estimates depend not only on a metric, but on which measurements are treated as independent. Tiles, slices or particles derived from the same specimen may share acquisition conditions or biological information. A random split at an inappropriate level can consequently produce an optimistic picture of generalisation.</p>
+<p>Performance estimates depend on both the metric and which measurements are treated as independent. Tiles, slices or particles derived from the same specimen may share acquisition conditions or biological information. A random split at an inappropriate level can consequently produce an optimistic picture of generalisation.</p>
 <p>Define the evaluation unit in advance, group related observations when constructing training and test partitions, and report variation across the independent units that matter to the research question. When available, use data from an independent acquisition or site to investigate transferability. External evaluation does not by itself establish validity for every target population.</p>
 <h2>Reporting results with the right limits</h2>
 <p>A report should describe the reference and its uncertainty, state how exceptions and missing observations are handled, show errors that affect the interpretation, and explain the relationship between the chosen metrics and the intended use. A single average score is rarely a complete answer to all these questions.</p>
-<div class="callout"><strong>Working principle.</strong><p>Evaluate the consequences of errors, not only their numerical magnitude. Avoid declaring one method universally superior when results depend on multiple outcomes, datasets or use conditions.</p></div>
-<h2>Selected reference</h2>
-<ol class="reference-list"><li>Maier-Hein L, Reinke A, Godau P et al. Metrics reloaded: recommendations for image analysis validation. <em>Nature Methods</em> 21, 195–212 (2024). <a href="https://doi.org/10.1038/s41592-023-02151-z">DOI</a>.</li></ol>
-</article>
-<aside class="sidebar"><h2>Editorial status</h2><p>Working material for methodological discussion; not peer-reviewed guidance.</p><h2>Related material</h2><ul><li><a href="../methods-lab/bml-001/">BML-001 · Compare six masks with equal Dice</a></li><li><a href="../news/adaptfm.html">Comparing 3D segmentation models with AdaptFM</a></li><li><a href="../perspectives/image-to-evidence.html">When does an image become evidence?</a></li><li><a href="../methods/validation-worksheet.html">Designing a validation study</a></li><li><a href="../software/equal-dice.html">Equal overlap, different object counts</a></li></ul><p><a href="../about/">Editorial information and contact</a></p></aside>
-</div></div>
+<div class="callout"><strong>Working principle.</strong><p>Report the size of each error and its consequences for the measurement. Avoid declaring one method universally superior when results depend on multiple outcomes, datasets or use conditions.</p></div>
+<h2>External references</h2>
+<ol class="reference-list"><li>Maier-Hein L, Reinke A, Godau P et al. Metrics reloaded: recommendations for image analysis validation. <em>Nature Methods</em> 21, 195–212 (2024). <a href="https://doi.org/10.1038/s41592-023-02151-z">DOI</a>.</li></ol></article><aside class="read-next"><h2>Continue reading</h2><a href="../methods-lab/bml-001/"><small>Bioimago Lab</small>Equal Dice, different object counts <span aria-hidden="true">→</span></a><a href="../news/adaptfm.html"><small>News</small>An independent test for AdaptFM <span aria-hidden="true">→</span></a></aside></div>
 </main>
-<footer class="site-footer shell">
- <span>bioimago.eu <span class="footer-context">Independent scientific editorial project</span></span>
- <span><a href="../feed.xml">Research news RSS</a> · <a href="../about/">Editorial information &amp; contact</a></span>
+<footer class="journal-foot shell">
+  <div><a href="../">Bioimago</a> <span>Independent writing on biological imaging</span></div>
+  <div><a href="../about/#editorial">Editorial approach</a><a href="../about/#image-credits">Image credits</a><a href="../feed.xml">News RSS</a></div>
 </footer>
 </body>
 </html>

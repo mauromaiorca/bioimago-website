@@ -3,32 +3,32 @@
   <channel>
     <title>Bioimago research news</title>
     <link>https://bioimago.eu/news/</link>
-    <description>Read independent analysis of new microscopy, 3D image segmentation, spatial proteomics and cryo-EM papers, with links to the original studies.</description>
+    <description>Independent commentaries on selected microscopy, image analysis and cryo-EM papers, with links to the original studies and proposed validation tests.</description>
     <language>en-GB</language>
     <atom:link rel="self" type="application/rss+xml" href="https://bioimago.eu/feed.xml" />
     <item>
-      <title>Multiplexed fluorescence imaging with SemaPlex</title>
+      <title>Ten markers in four channels. Which signals are inferred?</title>
       <link>https://bioimago.eu/news/semaplex.html</link>
       <guid isPermaLink="true">https://bioimago.eu/news/semaplex.html</guid>
-      <description>How does SemaPlex separate ten markers recorded in four channels? Explore what a microscope measures and how to test the signals inferred by the model.</description>
+      <description>SemaPlex estimates individual stains from a mixture. What would count as an independent test of those estimates?</description>
     </item>
     <item>
-      <title>Evaluating 3D image segmentation models with AdaptFM</title>
+      <title>How independent is a segmentation benchmark?</title>
       <link>https://bioimago.eu/news/adaptfm.html</link>
       <guid isPermaLink="true">https://bioimago.eu/news/adaptfm.html</guid>
-      <description>How should you compare segmentation models for 3D biological images? Explore reference annotations, fine-tuning and independent test data in AdaptFM.</description>
+      <description>AdaptFM brings annotation, model selection and fine-tuning into one workflow. The evaluation still needs a boundary between tuning and testing.</description>
     </item>
     <item>
-      <title>FFPE tissue preparation for spatial proteomics</title>
+      <title>Why an average staining score can hide a failed marker</title>
       <link>https://bioimago.eu/news/ffpe-benchmark.html</link>
       <guid isPermaLink="true">https://bioimago.eu/news/ffpe-benchmark.html</guid>
-      <description>How do tissue preparation and staining affect multiplexed imaging? Examine a multisite FFPE benchmark and its implications for reproducibility.</description>
+      <description>A comparison of 24 preparation conditions raises a practical question. Which marker would invalidate an otherwise strong protocol?</description>
     </item>
     <item>
-      <title>SOLVAR and conformational heterogeneity in cryo-EM</title>
+      <title>Can a change in pose mimic molecular motion?</title>
       <link>https://bioimago.eu/news/solvar.html</link>
       <guid isPermaLink="true">https://bioimago.eu/news/solvar.html</guid>
-      <description>How can particle alignment errors mimic molecular motion? Examine pose refinement in SOLVAR, reported runtimes and tests of structural variability.</description>
+      <description>SOLVAR refines particle orientations as it estimates heterogeneity. How could a laboratory test whether the apparent motion is structural?</description>
     </item>
   </channel>
 </rss>

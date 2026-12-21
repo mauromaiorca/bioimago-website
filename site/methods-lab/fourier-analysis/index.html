@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which frequencies survive the filter? | Bioimago Lab</title>
+<meta name="description" content="Compute a two-dimensional discrete Fourier transform, vary the phase and orientation of a cosine and inspect how a circular low-pass filter changes reconstruction.">
+<meta name="theme-color" content="#122a30">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://bioimago.eu/methods-lab/fourier-analysis/">
+<link rel="alternate" type="application/rss+xml" title="Bioimago research news" href="https://bioimago.eu/feed.xml">
+<meta property="og:site_name" content="Bioimago">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Which frequencies survive the filter? | Bioimago Lab">
+<meta property="og:description" content="Compute a two-dimensional discrete Fourier transform, vary the phase and orientation of a cosine and inspect how a circular low-pass filter changes reconstruction.">
+<meta property="og:url" content="https://bioimago.eu/methods-lab/fourier-analysis/">
+<meta property="og:image" content="https://bioimago.eu/assets/brain-dapi.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="712">
+<meta property="og:image:alt" content="DAPI-labelled nuclei in a mouse brain section. Micrograph by Syed07, CC BY 4.0.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "@id": "https://bioimago.eu/methods-lab/fourier-analysis/#lesson",
+  "url": "https://bioimago.eu/methods-lab/fourier-analysis/",
+  "name": "Which frequencies survive the filter?",
+  "description": "Compute a two-dimensional discrete Fourier transform, vary the phase and orientation of a cosine and inspect how a circular low-pass filter changes reconstruction.",
+  "inLanguage": "en-GB",
+  "editor": {
+    "@type": "Person",
+    "@id": "https://bioimago.eu/about/#mauro-maiorca",
+    "name": "Mauro Maiorca",
+    "url": "https://bioimago.eu/about/#mauro-maiorca",
+    "sameAs": "https://orcid.org/0000-0001-8329-6967"
+  },
+  "isPartOf": {
+    "@id": "https://bioimago.eu/methods-lab/#collection"
+  },
+  "image": "https://bioimago.eu/assets/brain-dapi.jpg",
+  "learningResourceType": "Interactive exercise",
+  "educationalUse": "Practice",
+  "isAccessibleForFree": true,
+  "citation": [
+    "https://homepages.inf.ed.ac.uk/rbf/HIPR2/fourier.htm",
+    "https://numpy.org/doc/stable/reference/routines.fft.html"
+  ],
+  "hasPart": {
+    "@type": "SoftwareSourceCode",
+    "url": "https://bioimago.eu/methods-lab/fourier-analysis/bioimago-fourier-analysis.zip",
+    "programmingLanguage": "JavaScript"
+  }
+}</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://bioimago.eu/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Bioimago Lab",
+      "item": "https://bioimago.eu/methods-lab/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Which frequencies survive the filter?",
+      "item": "https://bioimago.eu/methods-lab/fourier-analysis/"
+    }
+  ]
+}</script>
+<link rel="icon" type="image/png" href="../../assets/favicon.png">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../../journal.css">
+<link rel="stylesheet" href="../../methods-lab/practice.css">
+<script defer src="../../methods-lab/models.js"></script>
+<script defer src="../../methods-lab/practical.js"></script>
+</head>
+<body class="edition">
+<a href="#main" class="skip">Skip to content</a>
+<header class="journal-head">
+  <div class="shell journal-bar">
+    <a class="wordmark" href="../../" aria-label="Bioimago home"><span class="symbol" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>bioimago<span class="brand-domain">.eu</span></span></a>
+    <nav aria-label="Main navigation">
+      <a href="../../">Home</a>
+      <a href="../../news/">News</a>
+      <a href="../../funding/">Funding</a>
+      <a href="../../perspectives/">In Depth</a>
+      <a href="../../methods-lab/" aria-current="true">Bioimago Lab</a>
+      <a href="../../about/">About</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="shell short-lab">
+<header class="lesson-intro">
+<div><div class="eyebrow"><a href="../../methods-lab/">Bioimago Lab</a> &nbsp; / &nbsp; Fourier analysis</div>
+<h1>Which frequencies survive the filter?</h1><p>Fourier analysis represents an image as a sum of spatial waves. Change their frequency, direction and phase, then reconstruct the image after filtering.</p></div>
+<div class="lab-actions"><a class="source-down" download href="../../methods-lab/fourier-analysis/bioimago-fourier-analysis.zip">Offline lab and code (ZIP) ↓</a><a href="#exercises">Guided exercises ↓</a></div>
+</header>
+<p class="requires-js">Enable JavaScript for the interactive experiment. You can also follow the worked examples below.</p>
+<section class="practical" data-practical="fourier" aria-label="Interactive fourier analysis exercise" hidden>
+<div class="studio-head"><h2>Try it</h2><p>Adjust the main wave and the low-pass radius. Follow the opposing peaks in the spectrum and look for the finer bands in the reconstructed image.</p></div>
+<div class="studio">
+<div class="instrument"></div>
+<div class="workspace"></div>
+</div>
+<dl class="measurements"></dl>
+<div class="statusline"><p class="observation" role="status" aria-atomic="true"></p><div>
+<button type="button" id="pr-reset">Reset</button><button type="button" id="pr-csv">Save CSV ↓</button></div></div>
+</section>
+<div class="lab-spec"><span>Bioimago exercise &nbsp;·&nbsp; Synthetic data</span><span>Calculated locally in your browser</span></div>
+<div class="article-shell">
+<article class="prose essay">
+<h2>How it works</h2><p>The two-dimensional discrete Fourier transform assigns a complex coefficient to each frequency pair (u, v). Its magnitude measures the strength of the component. Its phase locates the wave in space. A cosine in a real image contributes two conjugate peaks at opposite coordinates. The centre represents the average intensity.</p>
+<h2 id="exercises">Guided exercises</h2>
+<section class="task"><h3>1. Remove the fine bands</h3><p>Start with the main pair at ±(5, 0). Compare a radius of 9 with a radius of 13. What changes?</p><details><summary>Check your reasoning</summary><p>A circular filter retains peaks whose distance from the centre is at most the selected radius. At 9 the pair at ±(0, 13) disappears. At 13 it passes. Both waves are then reconstructed and the root mean square error drops to zero within rounding.</p></details></section>
+<section class="task"><h3>2. Change phase without moving a peak</h3><p>Choose radius 9. Move the phase from 0° to 90°. Watch the intensity pattern and the positions of the peaks.</p><details><summary>Check your reasoning</summary><p>The main stripes shift by one quarter of their period. The magnitude of each coefficient is unchanged. The complex coefficients retain the phase that the peak display omits.</p></details></section>
+<section class="task"><h3>3. Rotate the frequency vector</h3><p>Select (k, k) and k = 8. Compare radii 9 and 12. Why does a component with coordinates below 9 disappear?</p><details><summary>Check your reasoning</summary><p>Its radial frequency is √(8² + 8²) ≈ 11.31. At radius 9 both waves vanish and the image is uniformly 128. At 12 only the diagonal wave returns. The stripes run perpendicular to the frequency vector.</p></details></section>
+<h2>Assumptions and limits</h2><p>The 32 × 32 array has mean 128, a cosine of amplitude 70 at (u, v) and a second of amplitude 34 at (0, 13). Frequencies are cycles across the image. Integer periods eliminate leakage in this construction. The spectrum marks nonzero peaks above a numerical tolerance of 10⁻⁶ after normalising by 1,024. Colours indicate pass or rejection. The CSV includes magnitudes. RMSE compares the inverse transform with the original input, including the fine bands.</p>
+<h2>External reading</h2><ul class="reference-list"><li><a href="https://homepages.inf.ed.ac.uk/rbf/HIPR2/fourier.htm">University of Edinburgh · Fourier transform ↗</a></li><li><a href="https://numpy.org/doc/stable/reference/routines.fft.html">NumPy · DFT conventions ↗</a></li></ul>
+<p class="scope">BioImago Methods Lab · Developed with assistance from OpenAI ChatGPT and Codex. These deterministic examples are intended for teaching. The archive includes the local application and its JavaScript source.</p>
+</article>
+<aside class="read-next"><h2>Next in Bioimago Lab</h2><a class="go" href="../../methods-lab/image-processing/">What does a convolution change? <span aria-hidden="true">→</span></a><a href="../../methods-lab/">All lab topics →</a></aside></div>
+</main>
+<footer class="journal-foot shell">
+  <div><a href="../../">Bioimago</a> <span>Independent writing on biological imaging</span></div>
+  <div><a href="../../about/#editorial">Editorial approach</a><a href="../../about/#image-credits">Image credits</a><a href="../../feed.xml">News RSS</a></div>
+</footer>
+</body>
+</html>

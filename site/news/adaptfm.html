@@ -3,48 +3,56 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Evaluating 3D image segmentation models with AdaptFM | Bioimago</title>
-<meta name="description" content="How should you compare segmentation models for 3D biological images? Explore reference annotations, fine-tuning and independent test data in AdaptFM.">
-<meta name="theme-color" content="#111d2a">
-<link rel="canonical" href="https://bioimago.eu/news/adaptfm.html">
-<meta property="og:site_name" content="Bioimago">
-<meta property="og:url" content="https://bioimago.eu/news/adaptfm.html">
+<title>How independent is a segmentation benchmark? | Bioimago</title>
+<meta name="description" content="AdaptFM brings annotation, model selection and fine-tuning into one workflow. The evaluation still needs a boundary between tuning and testing.">
+<meta name="theme-color" content="#122a30">
 <meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://bioimago.eu/news/adaptfm.html">
 <link rel="alternate" type="application/rss+xml" title="Bioimago research news" href="https://bioimago.eu/feed.xml">
+<meta property="og:site_name" content="Bioimago">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="en_GB">
-<meta property="og:title" content="Evaluating 3D image segmentation models with AdaptFM | Bioimago">
-<meta property="og:description" content="How should you compare segmentation models for 3D biological images? Explore reference annotations, fine-tuning and independent test data in AdaptFM.">
+<meta property="og:title" content="How independent is a segmentation benchmark? | Bioimago">
+<meta property="og:description" content="AdaptFM brings annotation, model selection and fine-tuning into one workflow. The evaluation still needs a boundary between tuning and testing.">
+<meta property="og:url" content="https://bioimago.eu/news/adaptfm.html">
 <meta property="og:image" content="https://bioimago.eu/assets/news-adaptfm.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="675">
-<meta property="og:image:alt" content="Editorial validation workflow: separate reference annotations into development and held-out specimens. Compare zero-shot models, adapt using development specimens only, and evaluate once on the held-out specimens.">
+<meta property="og:image:alt" content="Bioimago explanatory graphic for the commentary on Bakhtiar et al.">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "Article",
   "@id": "https://bioimago.eu/news/adaptfm.html#article",
   "url": "https://bioimago.eu/news/adaptfm.html",
-  "name": "Choosing a segmentation model is part of the experiment",
-  "description": "How should you compare segmentation models for 3D biological images? Explore reference annotations, fine-tuning and independent test data in AdaptFM.",
+  "name": "How independent is a segmentation benchmark?",
+  "description": "AdaptFM brings annotation, model selection and fine-tuning into one workflow. The evaluation still needs a boundary between tuning and testing.",
   "inLanguage": "en-GB",
-  "isPartOf": {
-    "@id": "https://bioimago.eu/#website"
-  },
   "editor": {
     "@type": "Person",
     "@id": "https://bioimago.eu/about/#mauro-maiorca",
     "name": "Mauro Maiorca",
-    "url": "https://bioimago.eu/about/#mauro-maiorca"
+    "url": "https://bioimago.eu/about/#mauro-maiorca",
+    "sameAs": "https://orcid.org/0000-0001-8329-6967"
   },
-  "headline": "Choosing a segmentation model is part of the experiment",
-  "articleSection": "Research news",
+  "isPartOf": {
+    "@id": "https://bioimago.eu/news/#collection"
+  },
+  "articleSection": "News",
+  "headline": "How independent is a segmentation benchmark?",
   "mainEntityOfPage": "https://bioimago.eu/news/adaptfm.html",
+  "dateModified": "2026-12-21",
   "image": "https://bioimago.eu/assets/news-adaptfm.png",
   "dateCreated": "2026-12-15",
   "citation": {
     "@type": "ScholarlyArticle",
-    "url": "https://doi.org/10.1038/s41592-026-03417-y"
+    "name": "AdaptFM: an interactive framework for empirical evaluation and fine-tuning of foundation and deep learning models for 3D biological image segmentation",
+    "url": "https://doi.org/10.1038/s41592-026-03417-y",
+    "datePublished": "2026-12-09",
+    "isPartOf": {
+      "@type": "Periodical",
+      "name": "Nature Methods"
+    }
   }
 }</script>
 <script type="application/ld+json">{
@@ -60,75 +68,62 @@
     {
       "@type": "ListItem",
       "position": 2,
-      "name": "Research news",
+      "name": "News",
       "item": "https://bioimago.eu/news/"
     },
     {
       "@type": "ListItem",
       "position": 3,
-      "name": "Choosing a segmentation model is part of the experiment",
+      "name": "How independent is a segmentation benchmark?",
       "item": "https://bioimago.eu/news/adaptfm.html"
     }
   ]
 }</script>
 <link rel="icon" type="image/png" href="../assets/favicon.png">
 <link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../journal.css">
 </head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="masthead shell">
-  <div class="masthead-inner">
-    <a class="wordmark" href="../" aria-label="bioimago.eu home"><span class="symbol" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="brand-name">bioimago<span class="brand-domain">.eu</span></span></a>
-    <nav aria-label="Main navigation"><a href="../">Home</a><a href="../news/" aria-current="page">News</a><a href="../funding/">Funding</a><a href="../perspectives/">Perspectives</a><a href="../images/">Images</a><a href="../methods/">Methods</a><a href="../resources/">Resources</a><a href="../software/">Software</a><a class="nav-lab" href="../methods-lab/">Methods Lab</a><a href="../about/" class="nav-about">About</a></nav>
+<body class="edition">
+<a href="#main" class="skip">Skip to content</a>
+<header class="journal-head">
+  <div class="shell journal-bar">
+    <a class="wordmark" href="../" aria-label="Bioimago home"><span class="symbol" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>bioimago<span class="brand-domain">.eu</span></span></a>
+    <nav aria-label="Main navigation">
+      <a href="../">Home</a>
+      <a href="../news/" aria-current="true">News</a>
+      <a href="../funding/">Funding</a>
+      <a href="../perspectives/">In Depth</a>
+      <a href="../methods-lab/">Bioimago Lab</a>
+      <a href="../about/">About</a>
+    </nav>
   </div>
 </header>
-<main id="main">
-<div class="shell">
-<div class="breadcrumb"><a href="../">Home</a> / <a href="./">Research news</a></div>
-<header class="news-feature-header">
-  <img class="feature-art" src="../assets/art-adaptfm.webp" alt="AI-generated conceptual illustration: A fluorescent three-dimensional spheroid transitions into an illustrative object-segmentation overlay and optical sections." width="1672" height="941" fetchpriority="high">
-  <div class="feature-shade"></div><div class="feature-header-copy">
-  <div class="section-label">Image analysis &amp; AI · Research news &amp; analysis</div>
-  <h1>Choosing a segmentation model is part of the experiment</h1>
-  <p>AdaptFM brings annotation, model comparison and fine-tuning into a shared workflow for three-dimensional imaging. Its practical value depends on how the reference and evaluation data are defined.</p>
-  <div class="news-byline">Paper published <time datetime="2026-12-09">9 December 2026</time> · Nature Methods <span> | </span> Note prepared: <time datetime="2026-12-15">15 December 2026</time></div>
-  <p class="feature-ai-credit">AI-generated editorial illustration · Not experimental data · Visual reference: <a href="https://commons.wikimedia.org/wiki/File:Brain_in_a_Dish_-_seeing_the_unknown.jpg">CatBS (iMed.ULisboa)</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>)</p>
-  </div>
-</header>
-<div class="reader">
-<article class="prose">
+<main id="main" class="shell ">
+<div class="paper-top"><header class="entry-head">
+<div class="eyebrow"><a href="../news/">News</a> &nbsp; / &nbsp; 3D segmentation</div>
+<h1>How independent is a segmentation benchmark?</h1><p>AdaptFM brings annotation, model selection and fine-tuning into one workflow. The evaluation still needs a boundary between tuning and testing.</p><div class="signature">Bioimago commentary &nbsp; · &nbsp; Prepared 15 December 2026</div></header><figure class="journal-art"><img class="feature-art" src="../assets/art-adaptfm.webp" alt="A fluorescent three-dimensional spheroid transitions into an illustrative object-segmentation overlay and optical sections." width="1672" height="941" fetchpriority="high"><figcaption>Bioimago · AI-generated editorial illustration. This is a conceptual cover. Visual reference by <a href="https://commons.wikimedia.org/wiki/File:Brain_in_a_Dish_-_seeing_the_unknown.jpg">CatBS (iMed.ULisboa)</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</figcaption></figure></div><aside class="paper-source" aria-label="Source paper"><div><div class="eyebrow">Original paper · External</div><div>Published 9 December 2026</div></div>
+    <div><p>Bakhtiar H, South H, Heninger E et al. AdaptFM: an interactive framework for empirical evaluation and fine-tuning of foundation and deep learning models for 3D biological image segmentation. Nature Methods (2026).</p><a href="https://doi.org/10.1038/s41592-026-03417-y">Read the paper at Nature Methods ↗</a> <span>doi.org/10.1038/s41592-026-03417-y</span></div></aside><div class="article-shell"><article class="prose essay">
+<div class="part">01 &nbsp; / &nbsp; What the authors report</div>
 <h2>What the framework changes</h2>
 <p>For three-dimensional biological images, performance measured on a public dataset is not necessarily predictive of performance on a new acquisition. Bakhtiar and colleagues present AdaptFM to make comparison and adaptation of existing segmentation models part of the researcher’s workflow, rather than requiring a separate implementation for each model.</p>
 <p>Reference labels can be created through interactive annotation and corrected by the user. Researchers can compare existing models, including CellSAM, CellposeSAM and MicroSAM, on these labels. Where zero-shot results are insufficient, supported models can be fine-tuned. The framework includes overlap, object-level and boundary-based measures, as well as comparison of object counts. The authors provide example data spanning microscopy of leukaemia cells and organoids, among other applications.</p>
-<figure class="image-figure news-figure article-image"><div class="image-window"><img src="../assets/news-adaptfm.png" alt="Editorial validation workflow: separate reference annotations into development and held-out specimens. Compare zero-shot models, adapt using development specimens only, and evaluate once on the held-out specimens." width="1200" height="675" loading="lazy"></div><figcaption>Proposed evaluation design for use with AdaptFM. This schematic adds an independent test boundary; it is not the authors’ interface or a reported result.</figcaption></figure>
+<div class="part">02 &nbsp; / &nbsp; Bioimago analysis</div>
+<figure class="image-figure news-figure article-image"><div class="image-window"><img src="../assets/news-adaptfm.png" alt="Editorial validation workflow: separate reference annotations into development and held-out specimens. Compare zero-shot models, adapt using development specimens only, and evaluate once on the held-out specimens." width="1200" height="675" loading="lazy"></div><figcaption>Bioimago proposal · A separate test set added to the workflow for discussion. This diagram was drawn for this commentary.</figcaption></figure>
 <h2>The reference is a measurement too</h2>
-<p>Human-generated labels should not be treated as error-free observations. For example, nuclear boundaries may become uncertain between adjacent optical sections; the number of cells in dense organoids may depend on how partially visible objects are annotated. If a candidate segmentation model assists in creating the reference against which it is evaluated, errors shared by the model and the reference may go undetected. Agreement between independent annotators on a subset can help establish how meaningful the resulting performance differences are.</p>
+<p>Human-generated labels should not be treated as error-free observations. For example, nuclear boundaries may become uncertain between adjacent optical sections. The number of cells in dense organoids may depend on how partially visible objects are annotated. If a candidate segmentation model assists in creating the reference against which it is evaluated, errors shared by the model and the reference may go undetected. Agreement between independent annotators on a subset can help establish how meaningful the resulting performance differences are.</p>
 <p>Model selection, hyperparameter tuning and iterative correction also create repeated opportunities to fit the evaluation dataset. A high score after several rounds of adaptation is not an unbiased estimate of behaviour on a new specimen if the same material influenced those decisions. Where a model processes a volume slice by slice, inspect three-dimensional object connectivity rather than relying solely on per-plane overlap.</p>
+<div class="part">03 &nbsp; / &nbsp; A test proposed by Bioimago</div>
 <h2>How to assess a deployment</h2>
-<p>Partition data by specimen or independent acquisition before annotation and tuning. Keep an untouched test set and define the primary metric according to the biological endpoint: instance detection for counting, boundary or volume agreement for morphometry. Record annotation effort, computational resources and the frequency of manual corrections. Compare the selected workflow with a simpler baseline on the same held-out data, including examples of failures.</p>
-<div class="callout"><strong>Editorial assessment.</strong><p>A shared model-testing environment is useful precisely because it makes comparison possible. The framework should facilitate a scientific evaluation, not substitute for the design of one.</p></div>
-
-<h2>Source and scope of this analysis</h2>
-<p class="source-citation">Bakhtiar H, South H, Heninger E et al. AdaptFM: an interactive framework for empirical evaluation and fine-tuning of foundation and deep learning models for 3D biological image segmentation. <em>Nature Methods</em> (2026). <a href="https://doi.org/10.1038/s41592-026-03417-y">https://doi.org/10.1038/s41592-026-03417-y</a>.</p>
-<p>Indexed publisher description of workflow, available models, evaluation metrics, data and code statements. The software was not installed or benchmarked for this note. This commentary distinguishes the authors’ reported findings from proposed validation steps. It is not peer review or independent experimental verification.</p>
-<h2>Data and code reported by the authors</h2><ul class="reference-list"><li><a href="https://github.com/Zhao-Lab-UW-DHO/AdaptFM">AdaptFM source code and documentation</a></li><li><a href="https://huggingface.co/datasets/hbakhtiar/AdaptFM_Testing/tree/main">Example benchmarking data</a></li></ul>
-</article>
-<aside class="sidebar">
-<h2>Original publication</h2>
-<p><strong>Bakhtiar H, South H, Heninger E et al.</strong><br><em>Nature Methods</em><br><time datetime="2026-12-09">9 December 2026</time></p>
-<p><a class="paper-link" href="https://doi.org/10.1038/s41592-026-03417-y">Read the original paper ↗</a></p>
-<p class="doi-text">DOI: 10.1038/s41592-026-03417-y</p>
-<h2>Data &amp; software</h2><ul><li><a href="https://github.com/Zhao-Lab-UW-DHO/AdaptFM">AdaptFM source code and documentation</a></li><li><a href="https://huggingface.co/datasets/hbakhtiar/AdaptFM_Testing/tree/main">Example benchmarking data</a></li></ul>
-<h2>Related perspective</h2><p><a href="../perspectives/beyond-a-single-score.html">Beyond a single performance score</a></p>
-<h2>Study design</h2><p><a href="../methods/validation-worksheet.html">Plan a validation study with the worksheet</a></p>
-<h2>Other research news</h2><ul><li><a href="semaplex.html">Ten markers, four fluorescence channels: where does inference begin?</a></li><li><a href="ffpe-benchmark.html">Multiplexed tissue imaging: reproducibility starts before acquisition</a></li><li><a href="solvar.html">Cryo-EM heterogeneity: distinguishing motion from alignment error</a></li></ul>
-<p><a href="../about/">Editorial scope &amp; corrections</a></p>
-</aside>
-</div></div>
+<p>Partition data by specimen or independent acquisition before annotation and tuning. Keep an untouched test set and define the primary metric according to the biological endpoint. Use instance detection for counting and boundary or volume agreement for morphometry. Record annotation effort, computational resources and the frequency of manual corrections. Compare the selected workflow with a simpler baseline on the same held-out data, including examples of failures.</p>
+<div class="callout"><strong>Bioimago assessment</strong><p>A shared model-testing environment is useful precisely because it makes comparison possible. The framework should facilitate a scientific evaluation, not substitute for the design of one.</p></div>
+<div class="part">Reading record</div>
+<p class="scope"><strong>Material consulted by Bioimago</strong><br>Indexed publisher description of workflow, available models, evaluation metrics, data and code statements. The software was not installed or benchmarked for this note.</p>
+<h2>External data and code linked by the authors</h2>
+<ul class="reference-list"><li><a href="https://github.com/Zhao-Lab-UW-DHO/AdaptFM">AdaptFM source code and documentation</a></li><li><a href="https://huggingface.co/datasets/hbakhtiar/AdaptFM_Testing/tree/main">Example benchmarking data</a></li></ul></article><aside class="read-next"><h2>Continue reading</h2><a href="../perspectives/beyond-a-single-score.html"><small>In Depth</small>A change in model ranking <span aria-hidden="true">→</span></a><a href="../methods-lab/validation-worksheet/"><small>Bioimago Lab</small>Design a validation study <span aria-hidden="true">→</span></a></aside></div>
 </main>
-<footer class="site-footer shell">
- <span>bioimago.eu <span class="footer-context">Independent scientific editorial project</span></span>
- <span><a href="../feed.xml">Research news RSS</a> · <a href="../about/">Editorial information &amp; contact</a></span>
+<footer class="journal-foot shell">
+  <div><a href="../">Bioimago</a> <span>Independent writing on biological imaging</span></div>
+  <div><a href="../about/#editorial">Editorial approach</a><a href="../about/#image-credits">Image credits</a><a href="../feed.xml">News RSS</a></div>
 </footer>
 </body>
 </html>

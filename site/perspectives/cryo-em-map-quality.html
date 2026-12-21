@@ -3,44 +3,50 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cryo-EM map validation, FSC and local resolution | Bioimago</title>
-<meta name="description" content="What makes a better cryo-EM map? Compare Fourier shell correlation (FSC), independent half-maps and local resolution when assessing a structural claim.">
-<meta name="theme-color" content="#111d2a">
-<link rel="canonical" href="https://bioimago.eu/perspectives/cryo-em-map-quality.html">
-<meta property="og:site_name" content="Bioimago">
-<meta property="og:url" content="https://bioimago.eu/perspectives/cryo-em-map-quality.html">
+<title>Does a sharper map support the same ligand pose? | Bioimago</title>
+<meta name="description" content="A gain in global resolution can come from the rigid core. A ligand assignment depends on the evidence inside a much smaller volume.">
+<meta name="theme-color" content="#122a30">
 <meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://bioimago.eu/perspectives/cryo-em-map-quality.html">
 <link rel="alternate" type="application/rss+xml" title="Bioimago research news" href="https://bioimago.eu/feed.xml">
+<meta property="og:site_name" content="Bioimago">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="en_GB">
-<meta property="og:title" content="Cryo-EM map validation, FSC and local resolution | Bioimago">
-<meta property="og:description" content="What makes a better cryo-EM map? Compare Fourier shell correlation (FSC), independent half-maps and local resolution when assessing a structural claim.">
+<meta property="og:title" content="Does a sharper map support the same ligand pose? | Bioimago">
+<meta property="og:description" content="A gain in global resolution can come from the rigid core. A ligand assignment depends on the evidence inside a much smaller volume.">
+<meta property="og:url" content="https://bioimago.eu/perspectives/cryo-em-map-quality.html">
 <meta property="og:image" content="https://bioimago.eu/assets/cryo-validation.jpg">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="789">
-<meta property="og:image:alt" content="Cryo-EM map analysis of the Kir6.2 ion channel: orientation distribution, FSC curves and local resolution maps.">
+<meta property="og:image:alt" content="Martin et al. (2017), eLife. Kir6.2 validation panels. CC BY-SA 4.0 via Commons.">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "Article",
   "@id": "https://bioimago.eu/perspectives/cryo-em-map-quality.html#article",
   "url": "https://bioimago.eu/perspectives/cryo-em-map-quality.html",
-  "name": "What is a better cryo-EM map?",
-  "description": "What makes a better cryo-EM map? Compare Fourier shell correlation (FSC), independent half-maps and local resolution when assessing a structural claim.",
+  "name": "Does a sharper map support the same ligand pose?",
+  "description": "A gain in global resolution can come from the rigid core. A ligand assignment depends on the evidence inside a much smaller volume.",
   "inLanguage": "en-GB",
-  "isPartOf": {
-    "@id": "https://bioimago.eu/#website"
-  },
   "editor": {
     "@type": "Person",
     "@id": "https://bioimago.eu/about/#mauro-maiorca",
     "name": "Mauro Maiorca",
-    "url": "https://bioimago.eu/about/#mauro-maiorca"
+    "url": "https://bioimago.eu/about/#mauro-maiorca",
+    "sameAs": "https://orcid.org/0000-0001-8329-6967"
   },
-  "headline": "What is a better cryo-EM map?",
-  "articleSection": "Perspectives",
+  "isPartOf": {
+    "@id": "https://bioimago.eu/perspectives/#collection"
+  },
+  "articleSection": "In Depth",
+  "headline": "Does a sharper map support the same ligand pose?",
   "mainEntityOfPage": "https://bioimago.eu/perspectives/cryo-em-map-quality.html",
-  "image": "https://bioimago.eu/assets/cryo-validation.jpg"
+  "dateModified": "2026-12-21",
+  "image": "https://bioimago.eu/assets/cryo-validation.jpg",
+  "citation": [
+    "https://doi.org/10.1038/nmeth.2115",
+    "https://doi.org/10.1038/s41592-024-02321-7"
+  ]
 }</script>
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -55,53 +61,61 @@
     {
       "@type": "ListItem",
       "position": 2,
-      "name": "Perspectives",
+      "name": "In Depth",
       "item": "https://bioimago.eu/perspectives/"
     },
     {
       "@type": "ListItem",
       "position": 3,
-      "name": "What is a better cryo-EM map?",
+      "name": "Does a sharper map support the same ligand pose?",
       "item": "https://bioimago.eu/perspectives/cryo-em-map-quality.html"
     }
   ]
 }</script>
 <link rel="icon" type="image/png" href="../assets/favicon.png">
 <link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../journal.css">
 </head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="masthead shell">
-  <div class="masthead-inner">
-    <a class="wordmark" href="../" aria-label="bioimago.eu home"><span class="symbol" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="brand-name">bioimago<span class="brand-domain">.eu</span></span></a>
-    <nav aria-label="Main navigation"><a href="../">Home</a><a href="../news/">News</a><a href="../funding/">Funding</a><a href="../perspectives/" aria-current="page">Perspectives</a><a href="../images/">Images</a><a href="../methods/">Methods</a><a href="../resources/">Resources</a><a href="../software/">Software</a><a class="nav-lab" href="../methods-lab/">Methods Lab</a><a href="../about/" class="nav-about">About</a></nav>
+<body class="edition">
+<a href="#main" class="skip">Skip to content</a>
+<header class="journal-head">
+  <div class="shell journal-bar">
+    <a class="wordmark" href="../" aria-label="Bioimago home"><span class="symbol" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>bioimago<span class="brand-domain">.eu</span></span></a>
+    <nav aria-label="Main navigation">
+      <a href="../">Home</a>
+      <a href="../news/">News</a>
+      <a href="../funding/">Funding</a>
+      <a href="../perspectives/" aria-current="true">In Depth</a>
+      <a href="../methods-lab/">Bioimago Lab</a>
+      <a href="../about/">About</a>
+    </nav>
   </div>
 </header>
-<main id="main">
-<div class="shell">
-<div class="breadcrumb"><a href="../">Home</a> / <a href="../perspectives/">Perspectives</a></div>
-<header class="page-heading"><div class="section-label">Structural imaging · Working note</div><h1>What is a better cryo-EM map?</h1><p>A reconstruction can improve in one sense without providing stronger evidence for every structural claim.</p></header>
-<div class="reader">
-<article class="prose">
+<main id="main" class="shell ">
+<header class="entry-head">
+<div class="eyebrow"><a href="../perspectives/">In Depth</a> &nbsp; / &nbsp; Single-particle cryo-EM</div>
+<h1>Does a sharper map support the same ligand pose?</h1><p>A gain in global resolution can come from the rigid core. A ligand assignment depends on the evidence inside a much smaller volume.</p><div class="signature">Bioimago essay &nbsp; · &nbsp; 21 December 2026</div></header><div class="article-shell"><article class="prose essay"><p class="lead-para">Two processing pipelines start from the same particle stack. One gives a sharper transmembrane domain. In a nearby pocket, the fitted ligand can still be rotated by half a turn without an obvious loss of agreement. What has the sharper reconstruction established?</p>
+<h2>Hold the comparison still</h2>
+<p>Consider a hypothetical test. Before inspecting the final maps, identify the substituent that distinguishes the two poses and the region where its density should appear. Use the same coordinates, sampling grid and display conventions for both reconstructions. Record the particle sets, masks and sharpening separately. A difference that appears only after changing the contour level deserves a closer look.</p>
+<p>Fit the alternatives against one half-map and examine the discriminating region in the other, keeping the models fixed. Preserve the independence of the particle halves throughout refinement. If the pocket or either pose was selected after inspecting both halves, this comparison is exploratory. The second half has already informed the choice.</p>
+<p><strong>A narrower conclusion may be the useful one.</strong> If both poses remain compatible with the local evidence, report the improvement in the rigid core and leave the orientation unresolved. The illustration below concerns a published ion-channel reconstruction. The ligand comparison here is a separate thought experiment.</p>
+<p>For an empirical comparison, Lawson and colleagues [3] assessed ligand models from multiple groups in the EMDataResource challenge. Their evaluation combined local density, model fit and chemical plausibility. A good fit to density can still leave a chemically improbable pose.</p>
 <h2>The distinction between a map and an interpretation</h2>
-<p>In single-particle cryo-electron microscopy (cryo-EM), a reconstructed map represents an estimate derived from particle images and a sequence of computational decisions. Its quality is assessed in multiple ways. Global resolution can be useful for summarising a reconstruction; it cannot, by itself, establish the reliability of every local feature or biological interpretation.</p>
+<p>In single-particle cryo-electron microscopy (cryo-EM), a reconstructed map represents an estimate derived from particle images and a sequence of computational decisions. Its quality is assessed in multiple ways. Global resolution can be useful for summarising a reconstruction. It cannot, by itself, establish the reliability of every local feature or biological interpretation.</p>
 <p>A flexible domain, an interface or a weak density feature may be the region most relevant to a biological question. It is therefore useful to distinguish a global improvement in the reconstruction from improvement in the local support for a particular interpretation.</p>
-<figure class="image-figure article-image cryo-article"><div class="image-window"><img src="../assets/cryo-validation.jpg" alt="Cryo-EM map analysis of the Kir6.2 ion channel: orientation distribution, FSC curves and local resolution maps." width="1280" height="789" loading=lazy></div><figcaption><span class="image-description">Cryo-EM map analysis of the Kir6.2 ion channel: orientation distribution, FSC curves and local resolution maps.</span><span class="image-credit"><a href="https://commons.wikimedia.org/wiki/File:Elife-24149-fig1-figsupp2-v2.jpg">Martin et al., eLife 2017, Fig. 1—figure supplement 2</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · Reduced-resolution Wikimedia rendition. DOI: 10.7554/eLife.24149.</span></figcaption></figure>
+<figure class="image-figure article-image cryo-article"><div class="image-window"><img src="../assets/cryo-validation.jpg" alt="Cryo-EM map analysis of the Kir6.2 ion channel: orientation distribution, FSC curves and local resolution maps." width="1280" height="789" loading="lazy"></div><figcaption><span class="credit-key">External figure · Original source below</span><span class="image-description">Cryo-EM map analysis of the Kir6.2 ion channel: orientation distribution, FSC curves and local resolution maps.</span><span class="image-credit"><a href="https://commons.wikimedia.org/wiki/File:Elife-24149-fig1-figsupp2-v2.jpg">Martin et al., eLife 2017, Fig. 1—figure supplement 2</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · Reduced-resolution Wikimedia rendition. DOI: 10.7554/eLife.24149.</span></figcaption></figure>
 <h2>Independence and local evidence</h2>
 <p>Fourier shell correlation (FSC) measures agreement between reconstructions in spatial-frequency shells. Scheres and Chen [1] demonstrate how shared refinement information can cause overfitting and inflate apparent resolution. Independent refinement of half datasets is one widely used strategy for reducing this problem. Half-map agreement should nevertheless be interpreted in the context of other assumptions and possible sources of systematic error [2].</p>
 <p>Changes in local resolution estimates, particle composition, masking or filtering may affect a map assessment. Comparison of two processing workflows should therefore document how the input data and key processing choices differ, as well as the conditions under which maps are evaluated. Improved local appearance is not sufficient evidence that the underlying biological state has been identified correctly.</p>
 <h2>Three questions for a comparison</h2>
 <ul><li>Does the change improve independently supported signal in the region of biological interest?</li><li>Is the comparison reproducible under clearly described processing and validation conditions?</li><li>Can an alternative explanation, such as a difference in particle selection or filtering, account for the apparent improvement?</li></ul>
 <div class="callout"><strong>Scope.</strong><p>This note does not prescribe a universal cryo-EM quality metric. Its aim is to separate reconstruction assessment from the specific structural inference and to make the criteria for improvement explicit.</p></div>
-<h2>Selected references</h2>
-<ol class="reference-list"><li>Scheres SHW, Chen S. Prevention of overfitting in cryo-EM structure determination. <em>Nature Methods</em> 9, 853–854 (2012). <a href="https://doi.org/10.1038/nmeth.2115">DOI</a>.</li><li>On bias, variance, overfitting, gold standard and consensus in single-particle analysis by cryo-electron microscopy (2022). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8972802/">Full text</a>.</li></ol>
-</article>
-<aside class="sidebar"><h2>Editorial status</h2><p>Working material for methodological discussion; not peer-reviewed guidance.</p><h2>Related material</h2><ul><li><a href="../news/solvar.html">SOLVAR and particle alignment in cryo-EM</a></li><li><a href="../perspectives/image-to-evidence.html">When does an image become evidence?</a></li><li><a href="../resources/">Selected literature and public data</a></li></ul><p><a href="../about/">Editorial information and contact</a></p></aside>
-</div></div>
+<h2>External references</h2>
+<ol class="reference-list"><li>Scheres SHW, Chen S. Prevention of overfitting in cryo-EM structure determination. <em>Nature Methods</em> 9, 853–854 (2012). <a href="https://doi.org/10.1038/nmeth.2115">DOI</a>.</li><li>On bias, variance, overfitting, gold standard and consensus in single-particle analysis by cryo-electron microscopy (2022). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8972802/">Full text</a>.</li><li>Lawson CL, Kryshtafovych A, Pintilie GD et al. Outcomes of the EMDataResource cryo-EM Ligand Modeling Challenge. <em>Nature Methods</em> 21, 1340–1348 (2024). <a href="https://doi.org/10.1038/s41592-024-02321-7">DOI</a>.</li></ol></article><aside class="read-next"><h2>Continue reading</h2><a href="../methods-lab/fourier-analysis/"><small>Bioimago Lab</small>Frequency, phase and filtering <span aria-hidden="true">→</span></a><a href="../news/solvar.html"><small>News</small>Molecular motion and pose error <span aria-hidden="true">→</span></a></aside></div>
 </main>
-<footer class="site-footer shell">
- <span>bioimago.eu <span class="footer-context">Independent scientific editorial project</span></span>
- <span><a href="../feed.xml">Research news RSS</a> · <a href="../about/">Editorial information &amp; contact</a></span>
+<footer class="journal-foot shell">
+  <div><a href="../">Bioimago</a> <span>Independent writing on biological imaging</span></div>
+  <div><a href="../about/#editorial">Editorial approach</a><a href="../about/#image-credits">Image credits</a><a href="../feed.xml">News RSS</a></div>
 </footer>
 </body>
 </html>

@@ -3,22 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dice coefficient and object counts | Bioimago Methods Lab</title>
+<title>Dice coefficient and object counts | Bioimago Lab</title>
 <meta name="description" content="Edit six segmentation masks, calculate the Dice similarity coefficient and see how splits and merges affect object counts. Includes a worksheet and Python code.">
-<meta name="theme-color" content="#111d2a">
-<link rel="canonical" href="https://bioimago.eu/methods-lab/bml-001/">
-<meta property="og:site_name" content="Bioimago">
-<meta property="og:url" content="https://bioimago.eu/methods-lab/bml-001/">
+<meta name="theme-color" content="#122a30">
 <meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://bioimago.eu/methods-lab/bml-001/">
 <link rel="alternate" type="application/rss+xml" title="Bioimago research news" href="https://bioimago.eu/feed.xml">
-<meta property="og:type" content="article">
+<meta property="og:site_name" content="Bioimago">
+<meta property="og:type" content="website">
 <meta property="og:locale" content="en_GB">
-<meta property="og:title" content="Dice coefficient and object counts | Bioimago Methods Lab">
+<meta property="og:title" content="Dice coefficient and object counts | Bioimago Lab">
 <meta property="og:description" content="Edit six segmentation masks, calculate the Dice similarity coefficient and see how splits and merges affect object counts. Includes a worksheet and Python code.">
+<meta property="og:url" content="https://bioimago.eu/methods-lab/bml-001/">
 <meta property="og:image" content="https://bioimago.eu/assets/mask-example.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="675">
-<meta property="og:image:alt" content="Two synthetic masks with identical Dice scores give different object counts.">
+<meta property="og:image:alt" content="Synthetic segmentations with identical Dice scores and different object counts.">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -28,7 +28,6 @@
   "name": "Equal Dice, different object counts",
   "description": "Edit six segmentation masks, calculate the Dice similarity coefficient and see how splits and merges affect object counts. Includes a worksheet and Python code.",
   "inLanguage": "en-GB",
-  "image": "https://bioimago.eu/assets/mask-example.png",
   "editor": {
     "@type": "Person",
     "@id": "https://bioimago.eu/about/#mauro-maiorca",
@@ -39,16 +38,11 @@
   "isPartOf": {
     "@id": "https://bioimago.eu/methods-lab/#collection"
   },
-  "identifier": "BML-001",
-  "datePublished": "2026-12-21",
-  "version": "1.0.0",
-  "learningResourceType": "Interactive lesson",
-  "timeRequired": "PT15M",
-  "isAccessibleForFree": true,
-  "teaches": [
-    "Calculate the Dice similarity coefficient for two binary masks",
-    "Distinguish foreground overlap from object correspondence",
-    "Compare four-neighbour and eight-neighbour connectivity"
+  "image": "https://bioimago.eu/assets/mask-example.png",
+  "citation": [
+    "https://doi.org/10.2307/1932409",
+    "https://doi.org/10.1038/s41592-023-02151-z",
+    "https://doi.org/10.1038/s41592-023-02150-0"
   ],
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "hasPart": {
@@ -66,11 +60,17 @@
     "encodingFormat": "application/pdf",
     "contentUrl": "https://bioimago.eu/methods-lab/bml-001/BML-001-workbook.pdf"
   },
-  "citation": [
-    "https://doi.org/10.2307/1932409",
-    "https://doi.org/10.1038/s41592-023-02151-z",
-    "https://doi.org/10.1038/s41592-023-02150-0"
-  ]
+  "identifier": "BML-001",
+  "version": "1.0.0",
+  "teaches": [
+    "Calculate the Dice similarity coefficient for two binary masks",
+    "Distinguish foreground overlap from object correspondence",
+    "Compare four-neighbour and eight-neighbour connectivity"
+  ],
+  "isAccessibleForFree": true,
+  "datePublished": "2026-12-21",
+  "learningResourceType": "Interactive lesson",
+  "timeRequired": "PT15M"
 }</script>
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -85,39 +85,53 @@
     {
       "@type": "ListItem",
       "position": 2,
-      "name": "Bioimago Methods Lab",
+      "name": "Bioimago Lab",
       "item": "https://bioimago.eu/methods-lab/"
     },
     {
       "@type": "ListItem",
       "position": 3,
-      "name": "BML-001",
+      "name": "Image segmentation",
+      "item": "https://bioimago.eu/methods-lab/image-segmentation/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "Equal Dice, different object counts",
       "item": "https://bioimago.eu/methods-lab/bml-001/"
     }
   ]
 }</script>
 <link rel="icon" type="image/png" href="../../assets/favicon.png">
 <link rel="stylesheet" href="../../styles.css">
-<link rel="stylesheet" href="../lab.css">
-<script defer src="dice.js"></script>
+<link rel="stylesheet" href="../../journal.css">
+<link rel="stylesheet" href="../../methods-lab/lab.css">
+<script defer src="../../methods-lab/bml-001/dice.js"></script>
 </head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="masthead shell">
-  <div class="masthead-inner">
-    <a class="wordmark" href="../../" aria-label="bioimago.eu home"><span class="symbol" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="brand-name">bioimago<span class="brand-domain">.eu</span></span></a>
-    <nav aria-label="Main navigation"><a href="../../">Home</a><a href="../../news/">News</a><a href="../../funding/">Funding</a><a href="../../perspectives/">Perspectives</a><a href="../../images/">Images</a><a href="../../methods/">Methods</a><a href="../../resources/">Resources</a><a href="../../software/">Software</a><a class="nav-lab" aria-current="page" href="../">Methods Lab</a><a href="../../about/" class="nav-about">About</a></nav>
+<body class="edition">
+<a href="#main" class="skip">Skip to content</a>
+<header class="journal-head">
+  <div class="shell journal-bar">
+    <a class="wordmark" href="../../" aria-label="Bioimago home"><span class="symbol" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>bioimago<span class="brand-domain">.eu</span></span></a>
+    <nav aria-label="Main navigation">
+      <a href="../../">Home</a>
+      <a href="../../news/">News</a>
+      <a href="../../funding/">Funding</a>
+      <a href="../../perspectives/">In Depth</a>
+      <a href="../../methods-lab/" aria-current="true">Bioimago Lab</a>
+      <a href="../../about/">About</a>
+    </nav>
   </div>
 </header>
 <main id="main" class="shell dm-lab">
-<div class="breadcrumb"><a href="../../">Home</a> / <a href="../">Bioimago Methods Lab</a> / BML-001</div>
+<div class="breadcrumb"><a href="../">Bioimago Lab</a> / <a href="../image-segmentation/">Image segmentation</a> / BML-001</div>
 <header class="dm-head">
   <div>
     <div class="section-label">BML-001 &nbsp;·&nbsp; Image segmentation &nbsp;·&nbsp; 15 min</div>
     <h1>Equal Dice, different object counts</h1>
     <p>The Dice coefficient measures how closely two masks overlap. Can a model merge two nuclei and still earn the same score as a model that keeps them apart?</p>
   </div>
-  <div class="dm-actions"><a class="dm-solid" href="BML-001-workbook.pdf" download>Download worksheet <span>PDF ↓</span></a><a href="#how">How Dice works ↓</a></div>
+  <div class="dm-actions"><a class="dm-solid" href="BML-001-workbook.pdf" download>Download worksheet <span>PDF ↓</span></a><a href="#downloads">Download code and data ↓</a><a href="#how">How Dice works ↓</a></div>
 </header>
 
 <section class="dm-board" id="experiment" aria-label="Interactive Dice experiment" hidden>
@@ -186,6 +200,7 @@
   <span>Synthetic masks · 12 × 8 pixels · No size filter</span>
   <span>Curated by <a href="../../about/#mauro-maiorca">Mauro Maiorca</a> · Version 1.0.0</span>
 </div>
+<p class="before-dice">Need a mask first? <a href="../image-segmentation/">Segment an image by intensity →</a></p>
 <div class="dm-reading-layout">
 <article class="dm-article">
   <section id="how">
@@ -261,7 +276,7 @@
       <li>Maier-Hein L, Reinke A, Godau P et al. (2024). <a href="https://doi.org/10.1038/s41592-023-02151-z">Metrics reloaded</a>. Nature Methods 21, 195–212. Choosing metrics for the intended task.</li>
       <li>Reinke A, Tizabi MD, Baumgartner M et al. (2024). <a href="https://doi.org/10.1038/s41592-023-02150-0">Understanding metric-related pitfalls in image analysis validation</a>. Nature Methods 21, 182–194.</li>
     </ul>
-    <p>This exercise extends Bioimago’s <a href="../../software/equal-dice.html">two-mask Python example</a>. It uses constructed binary masks without experimental or patient data. Each object in the exercise is a connected group of foreground pixels. Biological objects can touch or overlap, so a connected group may represent more than one object.</p>
+    <p>This exercise extends Bioimago’s <a href="python/">two-mask Python example</a>. It uses constructed binary masks without experimental or patient data. Each object in the exercise is a connected group of foreground pixels. Biological objects can touch or overlap, so a connected group may represent more than one object.</p>
     <p>OpenAI ChatGPT and Codex assisted with the examples, text, programming and computational checks. The accompanying code defines the synthetic masks and reproduces the reported numbers. This educational exercise has not undergone external peer review.</p>
   </section>
 </article>
@@ -277,9 +292,10 @@
       <li><a href="#sources">Sources and scope</a></li>
     </ol>
     <div id="downloads">
-      <h2>Teaching materials</h2>
+      <h2>Bioimago downloads</h2>
       <a href="BML-001-workbook.pdf" download>Worksheet and solutions ↓</a>
       <a href="BML-001-v1.0.0.zip" download>Offline lab, data and Python ↓</a>
+      <a href="../../assets/equal_dice_example.py" download>Python example (.py) ↓</a>
       <a href="distribution.csv" download>Frequency table (CSV) ↓</a>
     </div>
     <div id="cite">
@@ -291,15 +307,15 @@
     <div>
       <h2>Reuse</h2>
       <p>BML-001 text, diagrams and data use <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The exercise code uses the <a href="LICENSE-MIT.txt">MIT licence</a>.</p>
-      <a href="../../methods/validation-worksheet.html">Plan your validation study →</a>
+      <a href="../validation-worksheet/">Plan your validation study →</a>
     </div>
   </div>
 </aside>
 </div>
 </main>
-<footer class="site-footer shell">
- <span>bioimago.eu <span class="footer-context">Independent scientific editorial project</span></span>
- <span><a href="../../feed.xml">Research news RSS</a> · <a href="../../about/">Editorial information &amp; contact</a></span>
+<footer class="journal-foot shell">
+  <div><a href="../../">Bioimago</a> <span>Independent writing on biological imaging</span></div>
+  <div><a href="../../about/#editorial">Editorial approach</a><a href="../../about/#image-credits">Image credits</a><a href="../../feed.xml">News RSS</a></div>
 </footer>
 </body>
 </html>
