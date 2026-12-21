@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dice coefficient and object counts | Bioimago Methods Lab</title>
+<meta name="description" content="Edit six segmentation masks, calculate the Dice similarity coefficient and see how splits and merges affect object counts. Includes a worksheet and Python code.">
+<meta name="theme-color" content="#111d2a">
+<link rel="canonical" href="https://bioimago.eu/methods-lab/bml-001/">
+<meta property="og:site_name" content="Bioimago">
+<meta property="og:url" content="https://bioimago.eu/methods-lab/bml-001/">
+<meta name="robots" content="max-image-preview:large">
+<link rel="alternate" type="application/rss+xml" title="Bioimago research news" href="https://bioimago.eu/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Dice coefficient and object counts | Bioimago Methods Lab">
+<meta property="og:description" content="Edit six segmentation masks, calculate the Dice similarity coefficient and see how splits and merges affect object counts. Includes a worksheet and Python code.">
+<meta property="og:image" content="https://bioimago.eu/assets/mask-example.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta property="og:image:alt" content="Two synthetic masks with identical Dice scores give different object counts.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "@id": "https://bioimago.eu/methods-lab/bml-001/#lesson",
+  "url": "https://bioimago.eu/methods-lab/bml-001/",
+  "name": "Equal Dice, different object counts",
+  "description": "Edit six segmentation masks, calculate the Dice similarity coefficient and see how splits and merges affect object counts. Includes a worksheet and Python code.",
+  "inLanguage": "en-GB",
+  "image": "https://bioimago.eu/assets/mask-example.png",
+  "editor": {
+    "@type": "Person",
+    "@id": "https://bioimago.eu/about/#mauro-maiorca",
+    "name": "Mauro Maiorca",
+    "url": "https://bioimago.eu/about/#mauro-maiorca",
+    "sameAs": "https://orcid.org/0000-0001-8329-6967"
+  },
+  "isPartOf": {
+    "@id": "https://bioimago.eu/methods-lab/#collection"
+  },
+  "identifier": "BML-001",
+  "datePublished": "2026-12-21",
+  "version": "1.0.0",
+  "learningResourceType": "Interactive lesson",
+  "timeRequired": "PT15M",
+  "isAccessibleForFree": true,
+  "teaches": [
+    "Calculate the Dice similarity coefficient for two binary masks",
+    "Distinguish foreground overlap from object correspondence",
+    "Compare four-neighbour and eight-neighbour connectivity"
+  ],
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "hasPart": {
+    "@type": "SoftwareSourceCode",
+    "name": "BML-001 exercise code",
+    "programmingLanguage": [
+      "JavaScript",
+      "Python"
+    ],
+    "url": "https://bioimago.eu/methods-lab/bml-001/BML-001-v1.0.0.zip",
+    "license": "https://opensource.org/license/mit"
+  },
+  "encoding": {
+    "@type": "MediaObject",
+    "encodingFormat": "application/pdf",
+    "contentUrl": "https://bioimago.eu/methods-lab/bml-001/BML-001-workbook.pdf"
+  },
+  "citation": [
+    "https://doi.org/10.2307/1932409",
+    "https://doi.org/10.1038/s41592-023-02151-z",
+    "https://doi.org/10.1038/s41592-023-02150-0"
+  ]
+}</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://bioimago.eu/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Bioimago Methods Lab",
+      "item": "https://bioimago.eu/methods-lab/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "BML-001",
+      "item": "https://bioimago.eu/methods-lab/bml-001/"
+    }
+  ]
+}</script>
+<link rel="icon" type="image/png" href="../../assets/favicon.png">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../lab.css">
+<script defer src="dice.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead shell">
+  <div class="masthead-inner">
+    <a class="wordmark" href="../../" aria-label="bioimago.eu home"><span class="symbol" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="brand-name">bioimago<span class="brand-domain">.eu</span></span></a>
+    <nav aria-label="Main navigation"><a href="../../">Home</a><a href="../../news/">News</a><a href="../../funding/">Funding</a><a href="../../perspectives/">Perspectives</a><a href="../../images/">Images</a><a href="../../methods/">Methods</a><a href="../../resources/">Resources</a><a href="../../software/">Software</a><a class="nav-lab" aria-current="page" href="../">Methods Lab</a><a href="../../about/" class="nav-about">About</a></nav>
+  </div>
+</header>
+<main id="main" class="shell dm-lab">
+<div class="breadcrumb"><a href="../../">Home</a> / <a href="../">Bioimago Methods Lab</a> / BML-001</div>
+<header class="dm-head">
+  <div>
+    <div class="section-label">BML-001 &nbsp;·&nbsp; Image segmentation &nbsp;·&nbsp; 15 min</div>
+    <h1>Equal Dice, different object counts</h1>
+    <p>The Dice coefficient measures how closely two masks overlap. Can a model merge two nuclei and still earn the same score as a model that keeps them apart?</p>
+  </div>
+  <div class="dm-actions"><a class="dm-solid" href="BML-001-workbook.pdf" download>Download worksheet <span>PDF ↓</span></a><a href="#how">How Dice works ↓</a></div>
+</header>
+
+<section class="dm-board" id="experiment" aria-label="Interactive Dice experiment" hidden>
+  <div class="dm-setup">
+    <h2>Choose a mask</h2>
+    <div class="dm-presets" role="group" aria-label="Example masks">
+      <button type="button" data-case="A"><b>A</b> Bridge</button>
+      <button type="button" data-case="B"><b>B</b> Margins</button>
+      <button type="button" data-case="C"><b>C</b> Pair</button>
+      <button type="button" data-case="D"><b>D</b> Islands</button>
+      <button type="button" data-case="E"><b>E</b> Split</button>
+      <button type="button" data-case="F"><b>F</b> Merge + split</button>
+    </div>
+  </div>
+  <div class="dm-body">
+    <div class="dm-views">
+      <div class="dm-masks">
+        <figure>
+          <figcaption><strong>Reference</strong><span>2 regions</span></figcaption>
+          <div class="dm-grid" id="bml-reference" role="img" aria-label="A 12 by 8 grid with two separate three by three squares, 18 foreground pixels"></div>
+        </figure>
+        <figure>
+          <figcaption><strong>Prediction</strong><span id="bml-count"></span></figcaption>
+          <div class="dm-grid" id="bml-prediction" role="group" aria-label="Edit predicted foreground pixels" aria-describedby="bml-instructions"></div>
+        </figure>
+      </div>
+      <div class="dm-key">
+        <span><i class="dm-pixel hit"></i>Overlap</span>
+        <span><i class="dm-pixel extra"></i>Added</span>
+        <span><i class="dm-pixel miss"></i>Missed</span>
+        <span><i class="dm-pixel empty"></i>Background</span>
+      </div>
+      <div class="dm-edits">
+        <p id="bml-instructions">Select prediction pixels to toggle them. Use the arrow keys and Space on a keyboard.</p>
+        <div class="dm-buttons"><button id="bml-match" type="button">Match reference</button><button id="bml-clear" type="button">Clear</button><button id="bml-reset" type="button">Reset case</button></div>
+      </div>
+    </div>
+    <aside class="dm-stats" aria-label="Live results">
+      <div class="dm-reading">
+        <div class="dm-score"><div>Dice score</div><strong id="bml-score"></strong></div>
+        <div class="dm-calc"><span id="bml-fraction"></span><span id="bml-formula"></span></div>
+      </div>
+      <div class="dm-statline"><span>Shared pixels <small>TP</small></span><b id="bml-tp"></b></div>
+      <div class="dm-statline"><span>Extra pixels <small>FP</small></span><b id="bml-fp"></b></div>
+      <div class="dm-statline"><span>Missed pixels <small>FN</small></span><b id="bml-fn"></b></div>
+      <div class="dm-statline"><span>Shared background <small>TN</small></span><b id="bml-tn"></b></div>
+      <div class="dm-connect">
+        <div>Connected regions <b id="bml-change"></b></div>
+        <div class="dm-areas"><span>Areas in pixels</span><strong id="bml-areas"></strong></div>
+        <div class="dm-buttons" role="group" aria-label="Pixel connectivity">
+          <button type="button" data-neighbours="4">4 neighbours</button>
+          <button type="button" data-neighbours="8">8 neighbours</button>
+        </div>
+        <p>Use 4 for shared edges or 8 to include diagonal contact.</p>
+      </div>
+    </aside>
+  </div>
+  <div class="dm-observation"><b id="bml-type"></b><p id="bml-note"></p></div>
+  <div class="dm-sr" id="bml-spoken" role="status" aria-atomic="true"></div>
+</section>
+<figure id="bml-fallback">
+  <img src="../../assets/mask-example.png" alt="The reference contains two squares. Two predictions have identical Dice, but the first joins the squares." width="1200" height="675">
+  <figcaption>Cases A and B have equal overlap. Enable JavaScript for pixel editing, or use the printable worksheet.</figcaption>
+</figure>
+<div class="dm-meta">
+  <span>Synthetic masks · 12 × 8 pixels · No size filter</span>
+  <span>Curated by <a href="../../about/#mauro-maiorca">Mauro Maiorca</a> · Version 1.0.0</span>
+</div>
+<div class="dm-reading-layout">
+<article class="dm-article">
+  <section id="how">
+    <div class="section-label">01 / The measurement</div>
+    <h2>What does the Dice coefficient measure?</h2>
+    <p>Imagine tracing every nucleus in a microscope image. Your annotation produces a <strong>binary mask</strong> that marks each pixel as foreground (nucleus) or background. A segmentation model makes a second mask for the same image. Which pixels did you both mark as foreground?</p>
+    <p>The <strong>Dice similarity coefficient</strong>, also called the Sørensen–Dice index, measures that agreement. It ranges from 0 for no shared foreground to 1 for a perfect match when at least one mask contains foreground. Both masks must refer to the same locations on the same grid.</p>
+    <div class="dm-equation">
+      <div class="dm-ratio"><b>Dice</b><span>=</span><div><span>2 × shared foreground</span><span>reference area + predicted area</span></div></div>
+      <p>Equivalently, Dice = 2 TP / (2 TP + FP + FN).</p>
+    </div>
+    <p>Each shared foreground pixel is a true positive (TP). A pixel present only in the prediction is a false positive (FP). A pixel the prediction misses is a false negative (FN). The factor of two accounts for the shared pixels appearing in both areas. For binary masks this is also the foreground F1 score.</p>
+    <h3>Calculate case A by hand</h3>
+    <p>The reference contains 18 pixels, and the prediction contains 18. They share 16. Two extra pixels form a bridge, and two corner pixels are missing.</p>
+    <p class="dm-maths">2 × 16 / (18 + 18) = 32 / 36 ≈ <strong>0.8889</strong></p>
+    <p>The other 76 pixels are background in both masks (true negatives). They contribute nothing to Dice. Adding a wide, empty border to both masks leaves the score unchanged. A Dice score of 0.8889 gives no estimate of the percentage of nuclei counted correctly.</p>
+    <details><summary>What happens with empty masks?</summary><p>If just one mask is empty, the score is zero. If both are empty, the formula gives 0/0. For that case the accompanying Python example returns 1 by convention. In a study, specify the convention before averaging scores and report how many empty pairs occurred. The reference in this exercise always contains two squares.</p></details>
+  </section>
+
+  <section id="try">
+    <div class="section-label">02 / Guided experiments</div>
+    <h2>Can you spot the counting error?</h2>
+    <p>Predict the answer before opening each explanation. Each case link restores the original mask and starts with four neighbours.</p>
+    <h3>1. Move the bridge</h3>
+    <p>Compare <a href="#experiment" data-try="A">A · Bridge</a> with <a href="#experiment" data-try="B">B · Margins</a>. Which two pixels have moved? Would you trust both predictions to count nuclei?</p>
+    <details><summary>Compare the two counts</summary><p>A connects the squares. B places both extra pixels on the outer edges. Dice stays at 8/9, but the predicted count rises from one to two. You can recreate B from A by switching off the two bridge pixels and switching on one pixel at each outer edge.</p></details>
+    <h3>2. Keep the error budget fixed</h3>
+    <p>Start with <a href="#experiment" data-try="C">C · Pair</a>. Separate the two extra pixels below the squares as in <a href="#experiment" data-try="D">D · Islands</a>. Next, inspect the upper-left corner in <a href="#experiment" data-try="E">E · Split</a>. How many regions do you find?</p>
+    <details><summary>Check cases C, D and E</summary><p>C adds one connected pair. D adds two isolated pixels. E also separates a corner from the first square. The counts are three, four and five respectively. The exercise keeps every component, including single pixels. A minimum size filter would change these results.</p></details>
+    <h3>3. Get the right number for the wrong reason</h3>
+    <p>Compare <a href="#experiment" data-try="B">B · Margins</a> and <a href="#experiment" data-try="F">F · Merge + split</a>. They have the same Dice and the same count under four-neighbour connectivity. Would both give a useful area for each individual nucleus? Switch F to eight neighbours.</p>
+    <details><summary>Find the two errors that cancel</summary><p>In B, each predicted region covers a different reference square. In F, one region spans both squares and a detached corner forms a second region. The areas in F are 17 pixels and 1 pixel, compared with 9 and 9 in B and in the reference. Counting diagonals reconnects the corner, giving one region. The foreground mask never changed.</p></details>
+    <h3>4. Try the extremes</h3>
+    <p>Choose <strong>Match reference</strong> in the <a href="#experiment" data-try="A">experiment</a>. How much does the score fall when you remove just one pixel? Now choose <strong>Clear</strong> and mark two background pixels far apart.</p>
+    <details><summary>Check the calculation</summary><p>With one missed pixel, 17 pixels overlap and Dice is 34/35, about 0.9714. Two isolated pixels on background restore the reference count of two while Dice stays at zero. Matching the count tells you little about where those objects are.</p></details>
+  </section>
+
+  <section id="applications">
+    <div class="section-label">03 / Applications</div>
+    <h2>Choose a metric for the question</h2>
+    <p>Dice is useful for comparing two annotations, benchmarking a segmentation model or checking whether a processing change alters a selected region. Decide first what an error would change in your analysis.</p>
+    <dl class="dm-uses">
+      <dt>Fluorescence microscopy</dt><dd>Compare a predicted nuclear mask with a manual annotation. If the experiment measures cell number, also match individual objects and record missed nuclei, spurious detections, splits and merges.</dd>
+      <dt>3D organ segmentation</dt><dd>Compare labelled voxels in a scan. If the endpoint is volume, report signed volume error in physical units. If a boundary matters, measure surface distances in millimetres. A small shift can have a much larger effect on Dice for a small structure.</dd>
+      <dt>Cryo-EM and electron tomography</dt><dd>Compare binary regions of interest on aligned volumes sampled on a common grid. Document thresholding and resampling. The overlap of two masks alone cannot establish map resolution or the reliability of a structural interpretation.</dd>
+    </dl>
+    <p>A reference can contain annotation errors. Check agreement between annotators where possible. For multiple classes, define each foreground label and report how you average scores across classes, images and independent specimens. There is no universal threshold for a good Dice score.</p>
+  </section>
+
+  <section id="results">
+    <div class="section-label">04 / Reproduce the result</div>
+    <h2>How many predictions give the same Dice?</h2>
+    <p>Start with the same two squares. Remove any two of their 18 pixels and add any two of the 78 original background pixels. There are 153 ways to choose the omissions and 3,003 ways to choose the additions. Each choice gives a different prediction.</p>
+    <figure class="dm-chart">
+      <figcaption>All 459,459 masks with two omissions and two additions</figcaption>
+      <div class="dm-bars" role="list" aria-label="Number of masks by four-neighbour component count">
+        <div role="listitem"><span>1 region</span><i style="--width:0.149%"></i><b>340</b></div>
+        <div role="listitem"><span>2 regions</span><i style="--width:15.775%"></i><b>36,016</b></div>
+        <div role="listitem"><span>3 regions</span><i style="--width:80.17%"></i><b>183,044</b></div>
+        <div role="listitem"><span>4 regions</span><i style="--width:100%"></i><b>228,319</b></div>
+        <div role="listitem"><span>5 regions</span><i style="--width:5.142%"></i><b>11,740</b></div>
+      </div>
+      <p>Four neighbours · Fixed reference · Dice = 8/9 throughout</p>
+    </figure>
+    <p>Exactly 36,016 masks recover the reference count of two. Case F shows why even some of those masks would be unsuitable for measuring individual objects. These frequencies describe this grid and these rules. Real segmentation models produce spatially correlated errors, so the frequencies cannot predict model performance on real images.</p>
+    <p>Download the <a href="BML-001-v1.0.0.zip" download>offline package</a>, extract it and run <code>python3 explore_counts.py</code> from its directory with Python 3.9 or later. The script uses the standard library and regenerates all example masks, scores and the frequency table. Run <code>python3 verify.py</code> for a second calculation using a different counting algorithm.</p>
+  </section>
+  <section id="sources">
+    <div class="section-label">05 / Further reading</div>
+    <h2>Sources and scope</h2>
+    <ul class="dm-ref">
+      <li>Dice LR (1945). <a href="https://doi.org/10.2307/1932409">Measures of the amount of ecologic association between species</a>. Ecology 26, 297–302. The original overlap coefficient.</li>
+      <li>Maier-Hein L, Reinke A, Godau P et al. (2024). <a href="https://doi.org/10.1038/s41592-023-02151-z">Metrics reloaded</a>. Nature Methods 21, 195–212. Choosing metrics for the intended task.</li>
+      <li>Reinke A, Tizabi MD, Baumgartner M et al. (2024). <a href="https://doi.org/10.1038/s41592-023-02150-0">Understanding metric-related pitfalls in image analysis validation</a>. Nature Methods 21, 182–194.</li>
+    </ul>
+    <p>This exercise extends Bioimago’s <a href="../../software/equal-dice.html">two-mask Python example</a>. It uses constructed binary masks without experimental or patient data. Each object in the exercise is a connected group of foreground pixels. Biological objects can touch or overlap, so a connected group may represent more than one object.</p>
+    <p>OpenAI ChatGPT and Codex assisted with the examples, text, programming and computational checks. The accompanying code defines the synthetic masks and reproduces the reported numbers. This educational exercise has not undergone external peer review.</p>
+  </section>
+</article>
+
+<aside class="dm-aside">
+  <div class="dm-side-inner">
+    <h2>In this lab</h2>
+    <ol>
+      <li><a href="#how">How Dice works</a></li>
+      <li><a href="#try">Guided experiments</a></li>
+      <li><a href="#applications">Applications</a></li>
+      <li><a href="#results">All 459,459 masks</a></li>
+      <li><a href="#sources">Sources and scope</a></li>
+    </ol>
+    <div id="downloads">
+      <h2>Teaching materials</h2>
+      <a href="BML-001-workbook.pdf" download>Worksheet and solutions ↓</a>
+      <a href="BML-001-v1.0.0.zip" download>Offline lab, data and Python ↓</a>
+      <a href="distribution.csv" download>Frequency table (CSV) ↓</a>
+    </div>
+    <div id="cite">
+      <h2>Cite this lesson</h2>
+      <p>Maiorca, M. (curator, 2026). <em>Equal Dice, different object counts.</em> Bioimago Methods Lab, BML-001, v1.0.0.</p>
+      <a href="https://bioimago.eu/methods-lab/bml-001/">Permanent lesson URL</a>
+      <a href="BML-001.bib" download>Download BibTeX ↓</a>
+    </div>
+    <div>
+      <h2>Reuse</h2>
+      <p>BML-001 text, diagrams and data use <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The exercise code uses the <a href="LICENSE-MIT.txt">MIT licence</a>.</p>
+      <a href="../../methods/validation-worksheet.html">Plan your validation study →</a>
+    </div>
+  </div>
+</aside>
+</div>
+</main>
+<footer class="site-footer shell">
+ <span>bioimago.eu <span class="footer-context">Independent scientific editorial project</span></span>
+ <span><a href="../../feed.xml">Research news RSS</a> · <a href="../../about/">Editorial information &amp; contact</a></span>
+</footer>
+</body>
+</html>

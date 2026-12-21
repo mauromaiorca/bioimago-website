@@ -41,6 +41,17 @@
     </image:image>
   </url>
   <url>
+    <loc>https://bioimago.eu/methods-lab/</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://bioimago.eu/methods-lab/bml-001/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <image:image>
+      <image:loc>https://bioimago.eu/assets/mask-example.png</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://bioimago.eu/methods/</loc>
     <lastmod>2026-12-21</lastmod>
   </url>

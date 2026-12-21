@@ -554,3 +554,16 @@ td,th {padding:12px;vertical-align:top;border-bottom:1px solid var(--rule)}
 @media(max-width:540px){.profile-top{min-height:72px;gap:12px}.profile-site-link{font-size:.69rem;text-align:right;max-width:120px}.profile-main{padding-top:20px}.profile-hero-copy{padding:28px 22px}.profile-hero h1{font-size:clamp(3.35rem,15vw,4.8rem)}.profile-visual figcaption{padding:12px 16px}.profile-section{margin-top:36px}.profile-publication{grid-template-columns:1fr;gap:6px;padding:16px 0}.profile-pub-meta{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px}.profile-contact{padding:23px 18px;margin-top:36px;gap:18px}.profile-footer{flex-wrap:wrap}}
 
 .fund-review-stale{color:var(--rust);font-weight:700}
+
+/* Keep the section links together beside the wordmark. */
+.masthead nav a {white-space:nowrap}
+.masthead .nav-lab {color:var(--accent);font-weight:780}
+@media(min-width:1051px) and (max-width:1220px) {
+  .masthead-inner {gap:20px}
+  .masthead nav {column-gap:17px}
+  .masthead nav a {font-size:.83rem}
+}
+@media(min-width:821px) and (max-width:1050px) {
+  .masthead-inner {display:block;min-height:auto;padding:17px 0 11px}
+  .masthead nav {margin-top:7px;column-gap:18px}
+}
