@@ -3,12 +3,71 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Designing a validation study | bioimago.eu</title>
-<meta name="description" content="A set of questions to document the intended measurement, assessment conditions and limits of an imaging method before benchmarking.">
+<title>A validation worksheet for bioimage analysis | Bioimago</title>
+<meta name="description" content="Download a six-part Markdown worksheet to plan an imaging validation study, from reference data and independent samples to metrics and failure analysis.">
 <meta name="theme-color" content="#111d2a">
 <link rel="canonical" href="https://bioimago.eu/methods/validation-worksheet.html">
 <meta property="og:site_name" content="Bioimago">
 <meta property="og:url" content="https://bioimago.eu/methods/validation-worksheet.html">
+<meta name="robots" content="max-image-preview:large">
+<link rel="alternate" type="application/rss+xml" title="Bioimago research news" href="https://bioimago.eu/feed.xml">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="A validation worksheet for bioimage analysis | Bioimago">
+<meta property="og:description" content="Download a six-part Markdown worksheet to plan an imaging validation study, from reference data and independent samples to metrics and failure analysis.">
+<meta property="og:image" content="https://bioimago.eu/assets/hela-intensity.jpg">
+<meta property="og:image:width" content="1345">
+<meta property="og:image:height" content="1345">
+<meta property="og:image:alt" content="Bioimago cover image of HeLa cells by Dedyseptiadi7, CC BY-SA 4.0.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "@id": "https://bioimago.eu/methods/validation-worksheet.html#resource",
+  "url": "https://bioimago.eu/methods/validation-worksheet.html",
+  "name": "Designing a validation study",
+  "description": "Download a six-part Markdown worksheet to plan an imaging validation study, from reference data and independent samples to metrics and failure analysis.",
+  "inLanguage": "en-GB",
+  "isPartOf": {
+    "@id": "https://bioimago.eu/#website"
+  },
+  "editor": {
+    "@type": "Person",
+    "@id": "https://bioimago.eu/about/#mauro-maiorca",
+    "name": "Mauro Maiorca",
+    "url": "https://bioimago.eu/about/#mauro-maiorca"
+  },
+  "learningResourceType": "Worksheet",
+  "encoding": {
+    "@type": "MediaObject",
+    "contentUrl": "https://bioimago.eu/assets/validation-study-worksheet.md",
+    "encodingFormat": "text/markdown"
+  }
+}</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://bioimago.eu/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Methods",
+      "item": "https://bioimago.eu/methods/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Designing a validation study",
+      "item": "https://bioimago.eu/methods/validation-worksheet.html"
+    }
+  ]
+}</script>
 <link rel="icon" type="image/png" href="../assets/favicon.png">
 <link rel="stylesheet" href="../styles.css">
 </head>
@@ -16,13 +75,13 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="masthead shell">
   <div class="masthead-inner">
-    <a class="wordmark" href="../index.html" aria-label="bioimago.eu home"><span class="symbol" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="brand-name">bioimago<span class="brand-domain">.eu</span></span></a>
-    <nav aria-label="Main navigation"><a href="../index.html">Home</a><a href="../news/index.html">News</a><a href="../funding/index.html">Funding</a><a href="../perspectives/index.html">Perspectives</a><a href="../images/index.html">Images</a><a href="../methods/index.html" aria-current="page">Methods</a><a href="../resources/index.html">Resources</a><a href="../software/index.html">Software</a><a href="../about/index.html" class="nav-about">About</a></nav>
+    <a class="wordmark" href="../" aria-label="bioimago.eu home"><span class="symbol" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="brand-name">bioimago<span class="brand-domain">.eu</span></span></a>
+    <nav aria-label="Main navigation"><a href="../">Home</a><a href="../news/">News</a><a href="../funding/">Funding</a><a href="../perspectives/">Perspectives</a><a href="../images/">Images</a><a href="../methods/" aria-current="page">Methods</a><a href="../resources/">Resources</a><a href="../software/">Software</a><a href="../about/" class="nav-about">About</a></nav>
   </div>
 </header>
 <main id="main">
 <div class="shell">
-<div class="breadcrumb"><a href="../index.html">Home</a> / <a href="../methods/index.html">Methods</a></div>
+<div class="breadcrumb"><a href="../">Home</a> / <a href="../methods/">Methods</a></div>
 <header class="page-heading"><div class="section-label">Methodological worksheet · Working note</div><h1>Designing a validation study</h1><p>A set of questions to document the intended measurement, assessment conditions and limits of an imaging method before benchmarking.</p></header>
 <div class="reader">
 <article class="prose">
@@ -36,12 +95,12 @@
 <h2>6. Restrict conclusions to the evidence</h2><p>State which claims are supported, which are not, and which unresolved uncertainties should be examined in a subsequent study. Do not equate method-specific performance with general clinical or scientific validity.</p>
 <div class="callout"><strong>Related community guidance.</strong><p>For task-aware metric selection, see <a href="https://doi.org/10.1038/s41592-023-02151-z">Metrics Reloaded</a>. For microscopy metadata, see <a href="https://doi.org/10.1038/s41592-021-01166-8">REMBI</a>. This worksheet is independent of those initiatives.</p></div>
 </article>
-<aside class="sidebar"><h2>Editorial status</h2><p>Working material for methodological discussion; not peer-reviewed guidance.</p><h2>Related material</h2><ul><li><a href="../perspectives/beyond-a-single-score.html">Beyond a single performance score</a></li><li><a href="../resources/index.html">Selected literature and public data</a></li></ul><p><a href="../about/index.html">Editorial information and contact</a></p></aside>
+<aside class="sidebar"><h2>Editorial status</h2><p>Working material for methodological discussion; not peer-reviewed guidance.</p><h2>Related material</h2><ul><li><a href="../news/ffpe-benchmark.html">A multisite study of FFPE tissue preparation</a></li><li><a href="../perspectives/beyond-a-single-score.html">Beyond a single performance score</a></li><li><a href="../resources/">Selected literature and public data</a></li></ul><p><a href="../about/">Editorial information and contact</a></p></aside>
 </div></div>
 </main>
 <footer class="site-footer shell">
  <span>bioimago.eu <span class="footer-context">Independent scientific editorial project</span></span>
- <span><a href="../about/index.html">Editorial information &amp; contact</a></span>
+ <span><a href="../feed.xml">Research news RSS</a> · <a href="../about/">Editorial information &amp; contact</a></span>
 </footer>
 </body>
 </html>

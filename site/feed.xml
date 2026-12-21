@@ -1,0 +1,34 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
+  <channel>
+    <title>Bioimago research news</title>
+    <link>https://bioimago.eu/news/</link>
+    <description>Read independent analysis of new microscopy, 3D image segmentation, spatial proteomics and cryo-EM papers, with links to the original studies.</description>
+    <language>en-GB</language>
+    <atom:link rel="self" type="application/rss+xml" href="https://bioimago.eu/feed.xml" />
+    <item>
+      <title>Multiplexed fluorescence imaging with SemaPlex</title>
+      <link>https://bioimago.eu/news/semaplex.html</link>
+      <guid isPermaLink="true">https://bioimago.eu/news/semaplex.html</guid>
+      <description>How does SemaPlex separate ten markers recorded in four channels? Explore what a microscope measures and how to test the signals inferred by the model.</description>
+    </item>
+    <item>
+      <title>Evaluating 3D image segmentation models with AdaptFM</title>
+      <link>https://bioimago.eu/news/adaptfm.html</link>
+      <guid isPermaLink="true">https://bioimago.eu/news/adaptfm.html</guid>
+      <description>How should you compare segmentation models for 3D biological images? Explore reference annotations, fine-tuning and independent test data in AdaptFM.</description>
+    </item>
+    <item>
+      <title>FFPE tissue preparation for spatial proteomics</title>
+      <link>https://bioimago.eu/news/ffpe-benchmark.html</link>
+      <guid isPermaLink="true">https://bioimago.eu/news/ffpe-benchmark.html</guid>
+      <description>How do tissue preparation and staining affect multiplexed imaging? Examine a multisite FFPE benchmark and its implications for reproducibility.</description>
+    </item>
+    <item>
+      <title>SOLVAR and conformational heterogeneity in cryo-EM</title>
+      <link>https://bioimago.eu/news/solvar.html</link>
+      <guid isPermaLink="true">https://bioimago.eu/news/solvar.html</guid>
+      <description>How can particle alignment errors mimic molecular motion? Examine pose refinement in SOLVAR, reported runtimes and tests of structural variability.</description>
+    </item>
+  </channel>
+</rss>

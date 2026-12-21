@@ -23,8 +23,8 @@ applied to the source files.
 
 Manrope and Source Serif 4 from the Google Fonts repository, distributed under
 the SIL Open Font License. Font files and both OFL texts are included in
-`fonts/`. They are loaded locally, so the website does not make requests to a
-remote font service.
+`fonts/`. Both fonts are served locally as WOFF2, with the original TTF files as fallbacks.
+The WOFF2 files were compressed with FontTools without removing glyphs.
 
 
 ## Research news figures (December 2026)

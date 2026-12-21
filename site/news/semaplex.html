@@ -3,12 +3,74 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ten markers, four fluorescence channels: where does inference begin? | bioimago.eu</title>
-<meta name="description" content="SemaPlex uses learned separation of co-acquired fluorescence markers. The key distinction is between information directly recorded and information inferred from its spatial and biological context.">
+<title>Multiplexed fluorescence imaging with SemaPlex | Bioimago</title>
+<meta name="description" content="How does SemaPlex separate ten markers recorded in four channels? Explore what a microscope measures and how to test the signals inferred by the model.">
 <meta name="theme-color" content="#111d2a">
 <link rel="canonical" href="https://bioimago.eu/news/semaplex.html">
 <meta property="og:site_name" content="Bioimago">
 <meta property="og:url" content="https://bioimago.eu/news/semaplex.html">
+<meta name="robots" content="max-image-preview:large">
+<link rel="alternate" type="application/rss+xml" title="Bioimago research news" href="https://bioimago.eu/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Multiplexed fluorescence imaging with SemaPlex | Bioimago">
+<meta property="og:description" content="How does SemaPlex separate ten markers recorded in four channels? Explore what a microscope measures and how to test the signals inferred by the model.">
+<meta property="og:image" content="https://bioimago.eu/assets/news-semaplex.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta property="og:image:alt" content="Schematic of the reported acquisition of ten markers in four channels: three groups of three co-acquired markers and one separately acquired marker. The model estimates marker-specific images.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "@id": "https://bioimago.eu/news/semaplex.html#article",
+  "url": "https://bioimago.eu/news/semaplex.html",
+  "name": "Ten markers, four fluorescence channels: where does inference begin?",
+  "description": "How does SemaPlex separate ten markers recorded in four channels? Explore what a microscope measures and how to test the signals inferred by the model.",
+  "inLanguage": "en-GB",
+  "isPartOf": {
+    "@id": "https://bioimago.eu/#website"
+  },
+  "editor": {
+    "@type": "Person",
+    "@id": "https://bioimago.eu/about/#mauro-maiorca",
+    "name": "Mauro Maiorca",
+    "url": "https://bioimago.eu/about/#mauro-maiorca"
+  },
+  "headline": "Ten markers, four fluorescence channels: where does inference begin?",
+  "articleSection": "Research news",
+  "mainEntityOfPage": "https://bioimago.eu/news/semaplex.html",
+  "image": "https://bioimago.eu/assets/news-semaplex.png",
+  "dateCreated": "2026-12-15",
+  "citation": {
+    "@type": "ScholarlyArticle",
+    "url": "https://doi.org/10.1038/s41592-026-03343-z"
+  }
+}</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://bioimago.eu/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Research news",
+      "item": "https://bioimago.eu/news/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Ten markers, four fluorescence channels: where does inference begin?",
+      "item": "https://bioimago.eu/news/semaplex.html"
+    }
+  ]
+}</script>
 <link rel="icon" type="image/png" href="../assets/favicon.png">
 <link rel="stylesheet" href="../styles.css">
 </head>
@@ -16,13 +78,13 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="masthead shell">
   <div class="masthead-inner">
-    <a class="wordmark" href="../index.html" aria-label="bioimago.eu home"><span class="symbol" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="brand-name">bioimago<span class="brand-domain">.eu</span></span></a>
-    <nav aria-label="Main navigation"><a href="../index.html">Home</a><a href="../news/index.html" aria-current="page">News</a><a href="../funding/index.html">Funding</a><a href="../perspectives/index.html">Perspectives</a><a href="../images/index.html">Images</a><a href="../methods/index.html">Methods</a><a href="../resources/index.html">Resources</a><a href="../software/index.html">Software</a><a href="../about/index.html" class="nav-about">About</a></nav>
+    <a class="wordmark" href="../" aria-label="bioimago.eu home"><span class="symbol" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="brand-name">bioimago<span class="brand-domain">.eu</span></span></a>
+    <nav aria-label="Main navigation"><a href="../">Home</a><a href="../news/" aria-current="page">News</a><a href="../funding/">Funding</a><a href="../perspectives/">Perspectives</a><a href="../images/">Images</a><a href="../methods/">Methods</a><a href="../resources/">Resources</a><a href="../software/">Software</a><a href="../about/" class="nav-about">About</a></nav>
   </div>
 </header>
 <main id="main">
 <div class="shell">
-<div class="breadcrumb"><a href="../index.html">Home</a> / <a href="index.html">Research news</a></div>
+<div class="breadcrumb"><a href="../">Home</a> / <a href="./">Research news</a></div>
 <header class="news-feature-header">
   <img class="feature-art" src="../assets/art-semaplex.webp" alt="AI-generated conceptual illustration: Mixed fluorescence within a cell is conceptually separated into marker-specific image layers." width="1672" height="941" fetchpriority="high">
   <div class="feature-shade"></div><div class="feature-header-copy">
@@ -59,14 +121,15 @@
 <p class="doi-text">DOI: 10.1038/s41592-026-03343-z</p>
 
 <h2>Related perspective</h2><p><a href="../perspectives/image-to-evidence.html">When does an image become evidence?</a></p>
+<h2>Study design</h2><p><a href="../methods/validation-worksheet.html">Plan a validation study with the worksheet</a></p>
 <h2>Other research news</h2><ul><li><a href="adaptfm.html">Choosing a segmentation model is part of the experiment</a></li><li><a href="ffpe-benchmark.html">Multiplexed tissue imaging: reproducibility starts before acquisition</a></li><li><a href="solvar.html">Cryo-EM heterogeneity: distinguishing motion from alignment error</a></li></ul>
-<p><a href="../about/index.html">Editorial scope &amp; corrections</a></p>
+<p><a href="../about/">Editorial scope &amp; corrections</a></p>
 </aside>
 </div></div>
 </main>
 <footer class="site-footer shell">
  <span>bioimago.eu <span class="footer-context">Independent scientific editorial project</span></span>
- <span><a href="../about/index.html">Editorial information &amp; contact</a></span>
+ <span><a href="../feed.xml">Research news RSS</a> · <a href="../about/">Editorial information &amp; contact</a></span>
 </footer>
 </body>
 </html>

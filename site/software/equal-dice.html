@@ -3,12 +3,73 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Equal overlap, different object counts | bioimago.eu</title>
-<meta name="description" content="A constructed binary segmentation example illustrates why pixel-overlap metrics can fail to distinguish mistakes that change a scientific measurement.">
+<title>Dice coefficient in image segmentation with Python | Bioimago</title>
+<meta name="description" content="Run a Python example with two binary masks that both score 0.8889 on the Dice coefficient but give different object counts. Includes the formula and code.">
 <meta name="theme-color" content="#111d2a">
 <link rel="canonical" href="https://bioimago.eu/software/equal-dice.html">
 <meta property="og:site_name" content="Bioimago">
 <meta property="og:url" content="https://bioimago.eu/software/equal-dice.html">
+<meta name="robots" content="max-image-preview:large">
+<link rel="alternate" type="application/rss+xml" title="Bioimago research news" href="https://bioimago.eu/feed.xml">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Dice coefficient in image segmentation with Python | Bioimago">
+<meta property="og:description" content="Run a Python example with two binary masks that both score 0.8889 on the Dice coefficient but give different object counts. Includes the formula and code.">
+<meta property="og:image" content="https://bioimago.eu/assets/mask-example.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta property="og:image:alt" content="Two binary segmentations have the same Dice score and different object counts.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "@id": "https://bioimago.eu/software/equal-dice.html#resource",
+  "url": "https://bioimago.eu/software/equal-dice.html",
+  "name": "Equal overlap, different object counts",
+  "description": "Run a Python example with two binary masks that both score 0.8889 on the Dice coefficient but give different object counts. Includes the formula and code.",
+  "inLanguage": "en-GB",
+  "isPartOf": {
+    "@id": "https://bioimago.eu/#website"
+  },
+  "editor": {
+    "@type": "Person",
+    "@id": "https://bioimago.eu/about/#mauro-maiorca",
+    "name": "Mauro Maiorca",
+    "url": "https://bioimago.eu/about/#mauro-maiorca"
+  },
+  "learningResourceType": "Worked example",
+  "image": "https://bioimago.eu/assets/mask-example.png",
+  "hasPart": {
+    "@type": "SoftwareSourceCode",
+    "name": "Equal Dice example",
+    "programmingLanguage": "Python",
+    "url": "https://bioimago.eu/assets/equal_dice_example.py"
+  }
+}</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://bioimago.eu/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Software",
+      "item": "https://bioimago.eu/software/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Equal overlap, different object counts",
+      "item": "https://bioimago.eu/software/equal-dice.html"
+    }
+  ]
+}</script>
 <link rel="icon" type="image/png" href="../assets/favicon.png">
 <link rel="stylesheet" href="../styles.css">
 </head>
@@ -16,13 +77,13 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="masthead shell">
   <div class="masthead-inner">
-    <a class="wordmark" href="../index.html" aria-label="bioimago.eu home"><span class="symbol" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="brand-name">bioimago<span class="brand-domain">.eu</span></span></a>
-    <nav aria-label="Main navigation"><a href="../index.html">Home</a><a href="../news/index.html">News</a><a href="../funding/index.html">Funding</a><a href="../perspectives/index.html">Perspectives</a><a href="../images/index.html">Images</a><a href="../methods/index.html">Methods</a><a href="../resources/index.html">Resources</a><a href="../software/index.html" aria-current="page">Software</a><a href="../about/index.html" class="nav-about">About</a></nav>
+    <a class="wordmark" href="../" aria-label="bioimago.eu home"><span class="symbol" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="brand-name">bioimago<span class="brand-domain">.eu</span></span></a>
+    <nav aria-label="Main navigation"><a href="../">Home</a><a href="../news/">News</a><a href="../funding/">Funding</a><a href="../perspectives/">Perspectives</a><a href="../images/">Images</a><a href="../methods/">Methods</a><a href="../resources/">Resources</a><a href="../software/" aria-current="page">Software</a><a href="../about/" class="nav-about">About</a></nav>
   </div>
 </header>
 <main id="main">
 <div class="shell">
-<div class="breadcrumb"><a href="../index.html">Home</a> / <a href="../software/index.html">Software</a></div>
+<div class="breadcrumb"><a href="../">Home</a> / <a href="../software/">Software</a></div>
 <header class="page-heading"><div class="section-label">Reproducible example · Working note</div><h1>Equal overlap, different object counts</h1><p>A constructed binary segmentation example illustrates why pixel-overlap metrics can fail to distinguish mistakes that change a scientific measurement.</p></header>
 <div class="reader">
 <article class="prose">
@@ -40,12 +101,12 @@
 <h2>Limits and interpretation</h2><p>This intentionally small construction is not an empirical benchmark. In real microscopy data, connected components do not always correspond to individual biological objects; objects may touch, overlap or have ambiguous boundaries. The example isolates one mathematical property of the overlap metric and motivates evaluation at the appropriate object or measurement level.</p>
 <p>For a broader problem-aware approach to metric selection, see <a href="https://doi.org/10.1038/s41592-023-02151-z">Metrics Reloaded</a> (Nature Methods, 2024).</p>
 </article>
-<aside class="sidebar"><h2>Editorial status</h2><p>Working material for methodological discussion; not peer-reviewed guidance.</p><h2>Related material</h2><ul><li><a href="../perspectives/beyond-a-single-score.html">Beyond a single performance score</a></li><li><a href="../methods/validation-worksheet.html">Designing a validation study</a></li></ul><p><a href="../about/index.html">Editorial information and contact</a></p></aside>
+<aside class="sidebar"><h2>Editorial status</h2><p>Working material for methodological discussion; not peer-reviewed guidance.</p><h2>Related material</h2><ul><li><a href="../perspectives/beyond-a-single-score.html">Beyond a single performance score</a></li><li><a href="../methods/validation-worksheet.html">Designing a validation study</a></li></ul><p><a href="../about/">Editorial information and contact</a></p></aside>
 </div></div>
 </main>
 <footer class="site-footer shell">
  <span>bioimago.eu <span class="footer-context">Independent scientific editorial project</span></span>
- <span><a href="../about/index.html">Editorial information &amp; contact</a></span>
+ <span><a href="../feed.xml">Research news RSS</a> · <a href="../about/">Editorial information &amp; contact</a></span>
 </footer>
 </body>
 </html>
