@@ -98,38 +98,77 @@
   }
   function remember(options){
     try{
-      if(Object.keys(defaults).every(k=>defaults[k]===options[k]))window.localStorage.removeItem(storageKey);
-      else window.localStorage.setItem(storageKey,JSON.stringify(options));
+      const {median,invert}=processing();
+      if(!median&&!invert&&Object.keys(defaults).every(k=>defaults[k]===options[k]))window.localStorage.removeItem(storageKey);
+      else window.localStorage.setItem(storageKey,JSON.stringify({...options,processing:{median,invert}}));
       canRemember=true;
     }catch{canRemember=false;}
   }
   function config(){
     return {n,target:val('target'),sigma:num('blur'),sd:num('add-noise'),defocus:num('defocus'),wedgeX:num('acq-wedge-x'),seed:acqSeed};
   }
+  // The acquired image stays intact. A change of processing never draws new noise.
+  let recorded,inverted=false;
+  const processing=()=>({median:num('median'),invert:inverted,signed:num('defocus')!==0});
+  function setProcessing(settings){
+    set('median',[3,5,7].includes(settings?.median)?settings.median:0);
+    inverted=settings?.invert===true;
+  }
+  function showCopy(id,bitmap){
+    const c=$(id);
+    c.width=c.height=n;
+    c.getContext('2d').putImageData(bitmap,0,0);
+  }
+  function showWorkingImage(save,level){
+    const settings=processing(),{median,invert,signed}=settings;
+    model=optics.processImage(m,recorded,settings);
+    cache=null;
+    const image=pixels('processed-image',model,signed?v=>mono(.5+v):mono);
+    showCopy('mask-recording',image);
+    const applied=median||invert;
+    const steps=[];
+    if(median)steps.push(median+' × '+median+' median');
+    if(invert)steps.push('inverted contrast');
+    const description=applied?steps.join(' · '):'Processing off';
+    text('processing-status',description);
+    text('working-label',applied?'Working image · processed':'Working image · unchanged');
+    text('mask-grid-size',(applied?'Processed image':num('acq-wedge-x')?'Reconstruction':'Recorded intensity')+' · '+n+' × '+n+' · '+pitch()+' Å/px');
+    pressed('invert',invert);
+    $('reset-processing').disabled=!applied;
+    text('process-read',(median?'Median window spans '+median*pitch()+' Å per side. ':'')+
+      (invert?(signed?'Signed contrast reversed (−I). ':'Contrast reversed (1 − I). '):'')+
+      (applied?'The histogram, detection and mask editor now use the processed values.':'Processing is off. Both views show the same pixel values.'));
+    const lo=Math.min(...model),hi=Math.max(...model);
+    $('level').min=String(Math.floor(1000*lo)/1000);
+    $('level').max=String(Math.ceil(1000*hi)/1000);
+    set('level',fmt(level==null?lo+.52*(hi-lo):Math.max(lo,Math.min(hi,level)),3));
+    if(save)remember(config());
+    text('continuity',canRemember?
+      'This browser remembers acquisition and processing settings. Export your mask before reloading.':
+      'Acquisition and processing settings stay active while this page is open. Browser storage is unavailable.');
+  }
+  function editProcessing(invert){
+    const level=num('level');
+    // Keep the cut when filtering. Mirror it when reversing the contrast.
+    const cut=invert===inverted?level:(num('defocus')?0:1)-level;
+    inverted=invert;
+    showWorkingImage(true,cut);
+    inspection();
+  }
+  watch('median',()=>editProcessing(inverted));
+  on('invert',()=>editProcessing(!inverted));
+  on('reset-processing',()=>{set('median',0);editProcessing(false);});
   function acquire(save=true){
     const options=config(),key=[n,options.target,options.sigma,options.defocus].join('/');
     // Dragging a wedge only changes the sampled Fourier plane.
     if(detector?.key!==key)detector={...optics.detector(m,options),key};
     frame=optics.limitAngle(m,detector,options.wedgeX);
-    model=optics.record(m,frame.clean,options.sd,acqSeed,frame.coverage);
-    cache=null;
-    // One detector pixel per brush cell. All three views share the same greyscale bitmap.
-    const bitmap=pixels('focus-image',model,options.defocus?v=>mono(.5+v):mono);
-    for(const id of ['inspect-image','mask-recording']){
-      const canvas=$(id);
-      canvas.width=canvas.height=n;
-      canvas.getContext('2d').putImageData(bitmap,0,0);
-    }
-    const label='Recorded intensity · '+n+' × '+n+' · '+pitch()+' Å/px';
-    for(const id of ['recorded-label','inspect-label','mask-grid-size'])text(id,label);
-    if(save)remember(options);
-    text('continuity',canRemember?
-      'This browser remembers acquisition settings until you change or reset them. Export your mask before reloading.':
-      'Acquisition settings stay active while this page is open. Browser storage is unavailable.');
-    const lo=Math.min(...model),hi=Math.max(...model);
-    $('level').min=String(Math.floor(1000*lo)/1000);
-    $('level').max=String(Math.ceil(1000*hi)/1000);
-    set('level',fmt(lo+.52*(hi-lo),3));
+    recorded=optics.record(m,frame.clean,options.sd,acqSeed,frame.coverage);
+    const bitmap=pixels('focus-image',recorded,options.defocus?v=>mono(.5+v):mono);
+    showCopy('inspect-image',bitmap);
+    const label=(options.wedgeX?'Reconstruction':'Recorded intensity')+' · '+n+' × '+n+' · '+pitch()+' Å/px';
+    text('recorded-label',label);text('inspect-label',label);
+    showWorkingImage(save);
     text('session',n+' × '+n+'  ·  '+pitch()+' Å/px  ·  blur '+options.sigma+' Å  ·  noise '+fmt(options.sd,3)+'  ·  '+(options.defocus?'Δf '+fmt(options.defocus)+' µm':'EM off')+'  ·  wedge X '+options.wedgeX+'°  ·  seed '+acqSeed);
     if(page==='context')calibration();
   }
@@ -152,9 +191,20 @@
     stats('scale-stats',{'Field width':'128 Å','Pixel size':pitch()+' Å','Nyquist period':2*pitch()+' Å'});
     const peak=Math.max(...frame.psf.map(Math.abs))||1;
     pixels('psf',frame.psf,v=>(v<0?gold:cyan).map(c=>c*Math.sqrt(Math.abs(v)/peak)));
-    const F=m.dft(model),power=m.seq(size,i=>Math.log1p(m.power(F,m.centred(i))));
+    const F=m.dft(recorded),power=m.seq(size,i=>Math.log1p(m.power(F,m.centred(i))));
     const max=Math.max(...power)||1;
     pixels('power',power,v=>mono(v/max));
+    // Keep the same seed across both images, including changes to the wedge angle.
+    $('recon-views').hidden=!wedgeX;
+    text('compare-wedge',wedgeX?'Remove wedge':'Try a 60° wedge');
+    text('recon-status',wedgeX?'The limited-angle reconstruction goes to step 02.':
+      'All angles available. Step 02 uses the sampled image directly.');
+    if(wedgeX){
+      const complete=optics.record(m,detector.clean,sd,acqSeed);
+      pixels('full-view',complete,defocus?v=>mono(.5+v):mono);
+      pixels('recon-view',recorded,defocus?v=>mono(.5+v):mono);
+      text('recon-label','2D reconstruction · '+wedgeX+'° missing wedge');
+    }
     text('sampling-tip',wedgeX?'Follow the vertical edges and the horizontal spread of the point response. Compare the same noise draw with Missing wedge X set to 0°.':target==='binary'?'The binary silhouette is the original overlap control. Choose Fine structure to explore aliasing.':
       'The central stripe pattern repeats every 6.4 Å. '+(n===64?'At this sampling it spans 3.2 pixels per period. Try increasing blur.':
       'Its frequency exceeds the Nyquist limit. It can appear as a coarser pattern. Try 64 pixels per side.'));
@@ -188,6 +238,7 @@
   on('swap',()=>{swapped=!swapped;illusion();});
   watch('illusion',()=>{neutral=false;illusion();});
   watch('target blur add-noise defocus acq-wedge-x',()=>acquire());
+  on('compare-wedge',()=>{set('acq-wedge-x',num('acq-wedge-x')?0:60);acquire();});
   on('new-noise',()=>{acqSeed++;acquire();});
   function presetAcquisition(defocus,width){
     applyCapture({...config(),defocus,wedgeX:width,sigma:0,sd:.025});
@@ -208,7 +259,7 @@
     const {low,high,width,inside,length}=hist,max=Math.max(...inside)||1;
     const x=v=>52+432*clamp((v-low)/(high-low||1));
     const label=(x,y,v,anchor='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" font-size="14" fill="#304e52">'+v+'</text>';
-    let svg='<svg viewBox="0 0 510 259" role="img" aria-label="Histogram of the recording with detection threshold at '+fmt(t,3)+'">';
+    let svg='<svg viewBox="0 0 510 259" role="img" aria-label="Histogram of the working image with detection threshold at '+fmt(t,3)+'">';
     for(const portion of [0,.5,1]){
       const y=206-176*portion;
       svg+='<path d="M52 '+y+'h432" stroke="#bfd0c7"/>'+label(46,y+5,length?fmt(portion*max*100/length,1)+'%':'—','end');
@@ -218,10 +269,10 @@
       svg+='<rect x="'+(52+432*i/count)+'" y="'+(206-h)+'" width="'+(432/count-.6)+'" height="'+h+'" fill="'+(low+i*width>=t?'#12614f':'#768f99')+'"><title>'+fmt(low+i*width,3)+' to '+fmt(low+(i+1)*width,3)+' · '+v+' px</title></rect>';
     });
     for(const k of [0,.25,.5,.75,1])svg+=label(52+432*k,228,fmt(low+(high-low)*k,2));
-    svg+='<path d="M'+x(t)+' 17V206" stroke="#a3421c" stroke-width="2.6"/>'+label(268,254,'Recorded intensity');
+    svg+='<path d="M'+x(t)+' 17V206" stroke="#a3421c" stroke-width="2.6"/>'+label(268,254,'Working intensity');
     $('histogram').innerHTML=svg+'</svg>';
-    text('hist-read',length?'Range of the full recording '+fmt(low,3)+' to '+fmt(high,3)+'. '+(region?'Selection uses W > 0.1. ':'')+'Shaded bins start at or above the threshold. Pixel counts use the exact values.':'The mask selects no pixels. Switch to all pixels or paint a region.');
-    text('threshold-tip',num('defocus')?'Phase contrast can reverse sign. A bright-pixel threshold may isolate fringes or background. Compare the detected pixels with the reference.':
+    text('hist-read',length?'Working range '+fmt(low,3)+' to '+fmt(high,3)+'. '+(region?'Selection uses W > 0.1. ':'')+'Shaded bins start at or above the threshold. Pixel counts use the exact values.':'The mask selects no pixels. Switch to all pixels or paint a region.');
+    text('threshold-tip',inverted?'Contrast is inverted. A high threshold now selects pixels that were dark before inversion.':num('defocus')?'Phase contrast can reverse sign. A bright-pixel threshold may isolate fringes or background. Compare the detected pixels with the reference.':
       'Can one threshold preserve the fine stripes and reject the background? Try adding noise. A histogram loses the spatial arrangement of the pixels.');
   }
   on('histogram',e=>{
@@ -303,7 +354,7 @@
       cell.lastW=support[i];cell.lastI=model[i];cell.mode=mode;cell.alpha=alpha;
       const w=support[i];
       cell.style.background=mode==='weights'?grey(w):mode==='original'?'transparent':'rgba('+gold.join(',')+','+alpha*w+')';
-      cell.setAttribute('aria-label','Pixel '+i%n+', '+Math.floor(i/n)+', recorded intensity '+fmt(model[i],3)+', weight '+fmt(w));
+      cell.setAttribute('aria-label','Pixel '+i%n+', '+Math.floor(i/n)+', working intensity '+fmt(model[i],3)+', weight '+fmt(w));
     });
     text('weight-label',fmt(num('weight')));text('alpha-label',pct(alpha));
     pressed('eraser',erasing);$('undo').disabled=!undo.length;$('redo').disabled=!redo.length;
@@ -475,7 +526,7 @@
   }
   watch('dual-angle dual-z',dual);
   const curvesInfo={
-    shape:['Mask vs recording','#176553',''],
+    shape:['Mask vs image','#176553',''],
     raw:['Unmasked','#42537e','6 4'],
     weighted:['Current mask','#ad481d',''],
     soft:['Extra smoothing','#006d61','3 3']
@@ -515,7 +566,8 @@
   function results(){
     const params=options(),signature=JSON.stringify([params,mask]);
     if(cache?.signature!==signature){
-      const repeat=params.repeated?optics.record(m,frame.clean,num('add-noise'),acqSeed+987654321,frame.coverage):null;
+      const repeat=params.repeated?optics.processImage(m,
+        optics.record(m,frame.clean,num('add-noise'),acqSeed+987654321,frame.coverage),processing()):null;
       cache={signature,data:m.experiment(model,mask,{...params,clean:frame.clean,repeat})};
     }
     return cache.data;
@@ -530,14 +582,14 @@
     if(page==='mask'){
       pressed('ring-live',!d3);pressed('shell-live',d3);
       text('instant',unit+' '+k+'   ·   '+fmt(a.shape[k-1].value,3));
-      const info=d3?'3D extrusion with '+val('depth')+' mask slices and '+(6*n/16)+' recorded slices. ':'2D weights and the recording. ';
+      const info=d3?'3D extrusion with '+val('depth')+' mask slices and '+(6*n/16)+' image slices. ':'2D weights and the working image. ';
       text('instant-info',info+(a.shape[k-1].value==null?'No measurable power in at least one input.':'This measures shared geometry. Try changing one antenna.'));
     }
     text('axis-title',method+' by spatial frequency · cycles per field');
     $('depth-row').hidden=!d3;$('noise-row').hidden=shape||mode==='repeat';
-    text('control-state',shape?'The recording and weights come directly from the editor.':mode==='repeat'?
-      'Same acquisition with two independent draws of additive noise. '+(num('add-noise')?'':'Noise is off, so the two images are identical. ')+(d3?'Each plane is repeated in depth.':''):
-      'Separate synthetic control. '+(mode==='noise'?'There is no object signal.':'The pre-noise image is low-pass filtered at two cycles per field.')+' The control noise setting affects only this comparison.');
+    text('control-state',shape?'This compares the current working image with the final mask.':mode==='repeat'?
+      'Same acquisition and processing with two independent draws of additive noise. '+(num('add-noise')?'':'Noise is off, so the two images are identical. ')+(d3?'Each plane is repeated in depth.':''):
+      'This synthetic control bypasses the processing in step 02. '+(mode==='noise'?'There is no object signal.':'The pre-noise image is low-pass filtered at two cycles per field.')+' The control noise setting affects only this comparison.');
     text('depth-label',val('depth')+' slices · '+fmt(num('depth')*pitch(),3)+' Å');
     text('noise-label',fmt(num('noise')));text('seed','Seed '+seed);
     text('bin-label',unit+' '+k+' · '+rate(k));
@@ -550,7 +602,7 @@
     raster('curve-cut',d3?plane((x,z)=>Math.abs(z-(n-1)/2)<num('depth')/2?mask[x+n*n/2]:0):times(model,mask),d3?grey:signal);
     const v=j=>a[j][k-1].value;
     text('interpret-title',shape?'How much shape do they share?':mode==='repeat'?'Which features survive a repeat?':mode==='noise'?'Can a mask align independent noise?':'Where did the detail come from?');
-    text('interpret',shape?'The '+method+' compares the mask with the recording. Try the reference silhouette, then soften or shift its edge. Matching structure can be intentional. This comparison alone cannot establish overfitting.':
+    text('interpret',shape?'The '+method+' compares the mask with the working image. Try the reference silhouette, then soften or shift its edge. Matching structure can be intentional. This comparison alone cannot establish overfitting.':
       mode==='repeat'?'Acquisition settings fix the transfer function. Repeatable features can include the effects of blur, defocus and sampling. Compare the power spectrum with the original reference.':mode==='noise'?'Two noise fields have no common signal. A fixed mask can leave very few independent samples. Large positive or negative values can occur by chance. Resample to check.':
       'Both observations contain the same low frequencies and independent noise. A shared mask can spread the common signal into higher frequencies. Compare the current mask with a version smoothed by σ = 1 pixel.');
     let msg=shape?'Each value describes similarity at a particular scale. There is no universal safe cutoff.':
@@ -565,7 +617,7 @@
       keys.map(j=>'<td>'+fmt(a[j][i].value,3)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
   }
   function repeat(){
-    applyCapture({...defaults,n:16,target:'binary'});record();support=m.model.slice();set('edge-width',0);finishMask();seed=trial=42;
+    setProcessing();applyCapture({...defaults,n:16,target:'binary'});record();support=m.model.slice();set('edge-width',0);finishMask();seed=trial=42;
     set('dimension',3);set('comparison','halves');set('depth',6);set('bin',6);set('noise',.08);set('pick','top');
     if(page==='mask')renderEditor();else if(page==='soft-edge')edge();else{curves();selection();}
   }
@@ -589,9 +641,10 @@
   on('save',()=>{
     const f=output(),morphology={operation:val('operation'),shape:val('shape'),radius:num('radius')};
     download('experiment.json',JSON.stringify({
-      version:'1.2.1',grid:n,fieldAngstrom:optics.field,pixelSizeAngstrom:pitch(),order:'row-major, x fastest, zero based',
+      version:'1.3.0',grid:n,fieldAngstrom:optics.field,pixelSizeAngstrom:pitch(),order:'row-major, x fastest, zero based',
       model,support,edge:{sigmaPixels:num('edge-width'),sigmaAngstrom:num('edge-width')*pitch()},mask,weighted:times(model,mask),
-      acquisition:{...config(),blurUnit:'angstrom',defocusUnit:'micrometre',wedgeUnit:'degrees, full opening about Fourier X',coverage:frame.coverage,psf:frame.psf,clean:frame.clean,recorded:model},
+      acquisition:{...config(),blurUnit:'angstrom',defocusUnit:'micrometre',wedgeUnit:'degrees, full opening about Fourier X',coverage:frame.coverage,psf:frame.psf,clean:frame.clean,recorded},
+      processing:{...processing(),boundary:'reflect',order:'median then invert',output:'model'},
       inspection:{threshold:num('level'),binary:threshold(),region:val('region'),histogram:optics.histogram(model,num('bins'),val('region')==='mask'?mask:null)},
       morphology:{...morphology,preview:m.morphology(support,morphology.operation,morphology.shape,morphology.radius)},
       fourier:{source:val('source'),wedgeX:num('wedge-x'),wedgeY:num('wedge-y'),wedgeUnit:'degrees, full opening',angularCoverage:f.allowed,lo:num('lo'),hi:num('hi'),order:'DC at index 0',weights:f.weights,output:f.out,retainedPowerFraction:f.energy},
@@ -603,8 +656,8 @@
   on('save-csv',()=>{
     const a=results(),o=options(),method=o.dim===3?'FSC':'FRC';
     const rows=a.shape.map(({k,count},i)=>[method,pitch(),o.dim===3?o.depth:'',o.seed,o.sd,Number(o.noiseOnly),Number(o.repeated),
-      k,k/(n*pitch()),count,...['shape','raw','weighted','soft'].map(j=>a[j][i].value),num('acq-wedge-x'),num('edge-width')].join(','));
-    download(method+'.csv',['method,pitch_A,mask_depth,seed,noise_sd,noise_only,repeat_acquisition,bin,cycles_per_A,samples,mask_recording,raw,masked,smoothed_mask,acquisition_wedge_x_deg,edge_sigma_px',...rows].join('\r\n')+'\r\n','text/csv');
+      k,k/(n*pitch()),count,...['shape','raw','weighted','soft'].map(j=>a[j][i].value),num('acq-wedge-x'),num('edge-width'),num('median'),Number(inverted)].join(','));
+    download(method+'.csv',['method,pitch_A,mask_depth,seed,noise_sd,noise_only,repeat_acquisition,bin,cycles_per_A,samples,mask_recording,raw,masked,smoothed_mask,acquisition_wedge_x_deg,edge_sigma_px,median_width_px,invert_contrast',...rows].join('\r\n')+'\r\n','text/csv');
   });
   const next=()=>pages[(pages.indexOf(page)+1)%pages.length];
   function route(){
@@ -625,6 +678,8 @@
     $('ms-interactive').hidden=false;
   }
   on('next-panel',()=>{location.hash=next();});
-  applyCapture(lastAcquisition(),false);
+  const initial=lastAcquisition();
+  setProcessing(initial.processing);
+  applyCapture(initial,false);
   window.addEventListener('hashchange',route);route();
 })();

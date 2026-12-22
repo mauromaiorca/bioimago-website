@@ -12,8 +12,9 @@
 .ms-links {gap:7px 24px;margin-top:16px}
 .ms-links a,.ms-notes>a {font-size:.865rem;font-weight:720;text-decoration:none}
 .ms-links a:hover,.ms-notes>a:hover {text-decoration:underline}
-.ms-nav {gap:0;align-items:stretch;display:grid;grid-template-columns:1.35fr 1.12fr 1.08fr 1.26fr .82fr 1.13fr .87fr;border-top:1px solid var(--rule);margin-bottom:20px}
-.ms-nav a {font-size:.93rem;display:flex;align-items:center;justify-content:center;gap:9px;padding:14px 6px;border-bottom:2px solid var(--rule)}
+.ms-nav {gap:0;align-items:stretch;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));border-top:1px solid var(--rule);margin-bottom:20px}
+.ms-nav a {grid-column:span 2;min-width:0;font-size:.93rem;line-height:1.36;display:flex;align-items:center;justify-content:center;gap:9px;padding:14px 6px;border-bottom:2px solid var(--rule)}
+.ms-nav a:nth-child(-n+2) {grid-column:span 5}
 .ms-nav b {font:500 .83rem var(--mono);color:var(--accent)}
 .ms-nav a[aria-current],.ms-nav a:hover {color:var(--ink);background:#dcece3;border-color:var(--accent)}
 .ms-board {border:1px solid var(--rule);background:var(--paper);border-radius:7px;overflow:hidden;margin-bottom:22px}
@@ -90,7 +91,6 @@
   .ms-chart-pair .ms-row {max-width:495px}
 }
 @media(max-width:680px){
-  .ms-nav {display:flex;flex-wrap:wrap;gap:0}
   .ms-nav a {flex-direction:row;justify-content:flex-start;flex:1 0 48%;font-size:.82rem;padding:10px 4px;gap:5px}
   .ms-nav b {font-size:.74rem}
   .ms-notes {grid-template-columns:minmax(0,1fr)}
@@ -141,7 +141,6 @@
 .mask-lab code {font:500 .84rem/1.6 var(--mono);overflow-wrap:anywhere}
 .mask-lab pre {background:var(--night);color:white;overflow:auto;padding:16px;line-height:1.55;border-radius:5px}
 @media(max-width:1020px) {
-  .ms-nav {grid-template-columns:repeat(4,minmax(0,1fr))}
   .ms-nav a {flex-direction:row;font-size:.885rem}
   .ms-acquire {grid-template-columns:1fr}
   .ms-acquire>.ms-pane {min-width:0}
@@ -150,7 +149,8 @@
   .ms-perception {grid-template-columns:minmax(0,1fr)}
   .ms-perception figure {margin:0 auto 15px}
   .ms-nav {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-  .ms-nav a {font-size:.77rem}
+  .ms-nav a {font-size:.8rem;grid-column:span 1}
+  .ms-nav a:nth-child(-n+2) {grid-column:1/-1}
   .ms-acquire .ms-pane {width:100%}
   .ms-optics {gap:5px}
   .ms-optics figcaption {overflow-wrap:anywhere}
@@ -166,10 +166,22 @@
 #edge-status {color:var(--accent)}
 .ms-session a {white-space:normal}
 .ms-acquire .ms-stats {font-variant-numeric:tabular-nums}
-@media(min-width:1021px) and (max-width:1180px){
-  .ms-nav a {text-align:center;gap:4px;flex-direction:column}
-}
 @media(max-width:680px){
   .ms-four {grid-template-columns:repeat(2,minmax(0,1fr))}
   .ms-nav a:last-child {grid-column:1/-1}
+}
+
+/* Reconstruction and inspection */
+.ms-reconstruction p {max-width:88ch}
+.ms-recon-pair {max-width:680px;margin-inline:auto;align-items:end}
+.ms-processing {align-items:end}
+.ms-controls {gap:10px}
+.mask-lab #invert[aria-pressed=true] {background:var(--accent);color:white;border-color:var(--accent)}
+#invert[aria-pressed=true]::before {content:"✓ ";font-weight:bold}
+.ms-detection {display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.5fr);align-items:center;gap:clamp(20px,4vw,60px)}
+.ms-detection figure {max-width:320px;width:100%;margin-inline:auto}
+@media(max-width:680px){
+  .ms-detection {grid-template-columns:minmax(0,1fr)}
+  .ms-detection figure {max-width:200px}
+  .ms-footer #next-panel {white-space:normal}
 }

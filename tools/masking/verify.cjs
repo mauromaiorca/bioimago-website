@@ -149,3 +149,24 @@ for(const n of [16,32,64]){
   }
 }
 console.log('Verified wedge openings, symmetry and boundaries, dual-axis coverage, PSF and noise transfer.');
+for(const n of [16,32,64]){
+  const g=m.create(n),image=g.noise(g.size,17),original=image.slice();
+  const process=(a,median,invert=false,signed=false)=>acq.processImage(g,a,{median,invert,signed});
+  equal(process(image,0),original);
+  equal(process(image,0,true),image.map(v=>1-v));
+  equal(process(image,0,true,true),image.map(v=>-v));
+  assert.throws(()=>process(image,4),RangeError);
+  const ramp=g.plane((x,y)=>x+n*y);
+  assert.equal(process(ramp,3)[0],1); // reflected top-left window
+  assert.equal(process(ramp,3).at(-1),n*n-2);
+  for(const window of [3,5,7]){
+    const spike=g.plane((x,y)=>Number(x===n/2&&y===n/2));
+    near(sum(process(spike,window)),0);
+    const filtered=process(image,window);
+    equal(process(image,window,true),filtered.map(v=>1-v));
+    equal(process(image,window,true,true),filtered.map(v=>-v));
+    equal(process(g.preset('full'),window),g.preset('full'));
+  }
+  assert.deepEqual(image,original);
+}
+console.log('Median filtering, reflected edges, signed and unsigned inversion and input preservation verified.');

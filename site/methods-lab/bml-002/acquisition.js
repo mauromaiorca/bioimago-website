@@ -94,6 +94,25 @@
     const draws=coverage?.includes(0)?m.frequency(raw,0,m.n,coverage).out:raw;
     return clean.map((v,i)=>v+draws[i]*noise);
   }
+  // Process intensities before display clipping. Every pass reads the original input.
+  function processImage(m,image,{median=0,invert=false,signed=false}={}){
+    if(image.length!==m.size||![0,3,5,7].includes(median))throw RangeError('Check image and median window sizes');
+    let output=image;
+    if(median){
+      const n=m.n,r=(median-1)/2,values=new Float64Array(median*median);
+      // Half-sample symmetry, including the edge pixel, as in ndimage "reflect".
+      const reflect=i=>i<0?-1-i:i>=n?2*n-1-i:i;
+      output=m.plane((x,y)=>{
+        let k=0;
+        for(let j=y-r;j<=y+r;j++)for(let i=x-r;i<=x+r;i++){
+          values[k++]=image[reflect(j)*n+reflect(i)];
+        }
+        return values.sort()[values.length>>1];
+      });
+    }
+    // The reference scale spans [0,1] and the signed EM scale spans [-0.5,0.5].
+    return invert?output.map(v=>signed?-v:1-v):output;
+  }
   function histogram(a,count,mask=null){
     const low=Math.min(...a),high=Math.max(...a),width=(high-low||1)/count;
     const all=Array(count).fill(0),inside=all.slice();
@@ -108,7 +127,7 @@
     const sd=length?Math.sqrt(base.sum(selected.map(v=>(v-mean)**2))/length):null;
     return {low,high,width,all,inside,length,mean,sd};
   }
-  const api={angularMask,dualSlice,ctf,side,field,truth,binary,regrid,detector,limitAngle,imageFormation,record,histogram};
+  const api={angularMask,dualSlice,ctf,side,field,truth,binary,regrid,detector,limitAngle,imageFormation,record,processImage,histogram};
   if(typeof module==='object')module.exports=api;
   else host.BMLAcquisition=api;
 })(globalThis);

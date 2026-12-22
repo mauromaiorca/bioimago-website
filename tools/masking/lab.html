@@ -2,12 +2,12 @@
 <header class="ms-head">
 <div class="eyebrow"><a href="@LAB@">Bioimago Lab</a> &nbsp; / &nbsp; BML-002 &nbsp; · &nbsp; Image context and masking</div>
 <h1>What does a mask add?</h1>
-<p>Which details came from the specimen, the instrument or the way you selected the data? Follow one image from acquisition through inspection, masking and Fourier correlation.</p>
+<p>Which details came from the specimen, the instrument or the way you selected the data? Follow one image through image formation, processing, masking and Fourier correlation.</p>
 <div class="ms-links"><a href="@ESSAY@">Read the In Depth essay →</a><a href="#notes">Methods and sources ↓</a>@KIT@</div>
 </header>
 <nav class="ms-nav" aria-label="Masking experiments">
-<a id="context" href="#context"><b>01</b> Context &amp; acquisition</a>
-<a id="inspection" href="#inspection"><b>02</b> Image inspection</a>
+<a id="context" href="#context"><b>01</b> Image formation: context, acquisition, reconstruction</a>
+<a id="inspection" href="#inspection"><b>02</b> Image inspection and processing</a>
 <a id="mask" href="#mask"><b>03</b> Spatial masking</a>
 <a id="morphology" href="#morphology"><b>04</b> Image morphology</a>
 <a id="soft-edge" href="#soft-edge"><b>05</b> Soft edge</a>
@@ -16,10 +16,10 @@
 </nav>
 <noscript><p>Enable JavaScript to draw and calculate locally. The worked example and methods below can be read without scripts.</p></noscript>
 <div id="ms-interactive" hidden>
-<div class="ms-session" data-pages="inspection mask morphology soft-edge frequency correlation"><span id="session"></span><a href="#soft-edge" id="edge-status">Final edge off.</a><a href="#context">Change acquisition ↑</a></div>
+<div class="ms-session" data-pages="inspection mask morphology soft-edge frequency correlation"><span id="session"></span><a id="processing-status" href="#inspection" data-pages="mask morphology soft-edge frequency correlation">Processing off</a><a href="#soft-edge" id="edge-status">Final edge off.</a><a href="#context">Change acquisition ↑</a></div>
 <section class="ms-board ms-perception" data-pages="context" aria-labelledby="ms-see">
 <div class="ms-pane">
-<div class="eyebrow">01 · Perception</div><h2 id="ms-see">Which disc looks different?</h2>
+<div class="eyebrow">01 · Context and perception</div><h2 id="ms-see">Which disc looks different?</h2>
 <p>Compare the central discs. What changes if you take away the surround?</p>
 <div class="ms-row"><label>Illusion <select id="illusion"><option value="light">Simultaneous contrast</option><option value="size">Ebbinghaus illusion</option></select></label>
 <button id="reveal" class="ms-primary" aria-pressed="false">Remove context</button><button id="swap">Swap sides</button></div>
@@ -57,8 +57,18 @@
 </div>
 <p class="ms-small" id="optics-tip"></p>
 <p class="ms-small">PSF contrast is square-root scaled. Cyan indicates positive response and amber negative response. Predicted Thon rings show the ideal contrast transfer pattern. Mint marks sampled directions. Recorded power includes the effects of the object, detector, noise and angular coverage.</p>
-<a class="go" href="#inspection">Inspect this acquisition and its histogram →</a>
 </div>
+</section>
+<section class="ms-board ms-pane ms-reconstruction" data-pages="context" aria-labelledby="recon-title">
+<div class="eyebrow">03 · Reconstruction</div>
+<h2 id="recon-title">What fills the missing angles?</h2>
+<p>A limited tilt range leaves some Fourier coefficients unmeasured. In this 2D model we put zeros there, then take the inverse Fourier transform. Look for changes along the vertical edges. In a full cryo-ET reconstruction the input would be a series of aligned projections collected at different tilt angles.</p>
+<div class="ms-row"><button id="compare-wedge" class="ms-primary">Try a 60° wedge</button><span class="ms-small" id="recon-status" role="status"></span></div>
+<div class="ms-previews ms-recon-pair" id="recon-views" hidden>
+<figure><figcaption>Full angular coverage · same noise draw</figcaption><canvas id="full-view" aria-label="Sampled image before excluding any Fourier directions"></canvas></figure>
+<figure><figcaption id="recon-label">Limited-angle reconstruction</figcaption><canvas id="recon-view" aria-label="Reconstructed Fourier section used in the next step"></canvas></figure>
+</div>
+<a class="go" href="#inspection">Inspect and process this image →</a>
 </section>
 <details class="ms-theory" data-pages="context"><summary>How are the missing wedge, sampling, PSF and electron defocus simulated?</summary>
 <p>In <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5287356/">electron tomography</a>, a limited tilt range leaves a wedge of unsampled frequencies. Here X marks the horizontal direction of missing information in a 2D section across that wedge. The slider gives the full opening of each of the two opposite sectors. A symmetric tilt limit of ±θ gives an opening of 180° − 2θ. We retain DC and the two boundary rays.</p>
@@ -69,36 +79,56 @@
 </details>
 <section class="ms-board ms-duo" data-pages="inspection" aria-labelledby="inspect-heading">
 <div class="ms-pane">
-<div class="eyebrow">Image inspection</div><h2 id="inspect-heading">Which intensities belong together?</h2>
-<div class="ms-previews"><figure><figcaption id="inspect-label">Recorded intensity</figcaption><canvas id="inspect-image" aria-label="Same recording as the acquisition panel"></canvas></figure>
-<figure><figcaption>At or above threshold</figcaption><canvas id="focus-seg" aria-label="Pixels retained at the current threshold"></canvas></figure></div>
-<label class="ms-range" for="level">Detection threshold <span class="ms-value" id="level-label"></span><input id="level" type="range" min="0" max="1" step=".001" value=".50"></label>
-<dl class="ms-stats" id="segment-stats" aria-live="polite"></dl>
-<p class="ms-small">The threshold acts on the entire recording. Copying the detection replaces the mask. Undo in the editor restores the previous weights.</p>
-<div class="ms-row"><button id="transfer" class="ms-primary">Use detection as mask →</button><a class="go" href="#mask">Keep current mask →</a></div>
-<p class="ms-insight" id="threshold-tip"></p></div>
-<div class="ms-pane ms-tint"><div class="eyebrow">Recorded intensity</div><h2>Intensity histogram</h2>
+<div class="eyebrow">Image inspection and processing</div>
+<h2 id="inspect-heading">Which details survive a filter?</h2>
+<div class="ms-previews ms-processing">
+<figure><figcaption id="inspect-label">Input</figcaption><canvas id="inspect-image" aria-label="Unprocessed image from step 01"></canvas></figure>
+<figure><figcaption id="working-label">Working image</figcaption><canvas id="processed-image" aria-label="Working image used for thresholding and spatial masking"></canvas></figure>
+</div>
+<div class="ms-row ms-controls">
+<label>Median filter <select id="median" autocomplete="off"><option value="0">Off</option><option value="3">3 × 3</option><option value="5">5 × 5</option><option value="7">7 × 7</option></select></label>
+<button id="invert" aria-pressed="false">Invert contrast</button>
+<button id="reset-processing">Reset processing</button>
+</div>
+<p class="ms-small" id="process-read" role="status"></p>
+<p class="ms-insight">At 32 × 32, add a little noise in <a href="#context">Acquisition</a>. Compare the antennae after 3 × 3 and 5 × 5 median filtering. Which details disappear along with the noise? Invert contrast and watch which pixels cross the threshold.</p>
+<details><summary>What happens to the pixel values?</summary>
+<p>The filter replaces a pixel with the middle intensity in its sorted neighbourhood. In a 3 × 3 window, that is the fifth of nine values. An isolated bright pixel can disappear, even if it represents a real feature. At each image edge we reflect the neighbourhood, repeating the edge pixel.</p>
+<p>Inversion follows the median. On the 0 to 1 scale it computes 1 − I. For signed phase contrast it computes −I. The threshold reverses with the contrast. Both operations use numerical values before display clipping. Reversing the contrast cannot correct a frequency-dependent contrast transfer function.</p>
+<p>Each change starts from the input on the left. Reset processing recovers it exactly and keeps the sampling, noise draw and spatial mask. The histogram and subsequent steps use the working image.</p>
+<p class="ms-small">See the <a href="https://imagej.net/ij/docs/menus/process.html">ImageJ filtering guide</a> and the <a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.ndimage.median_filter.html">SciPy median filter</a> for the reflected boundary convention.</p></details>
+</div>
+<div class="ms-pane ms-tint"><div class="eyebrow">Working image</div><h2>Intensity histogram</h2>
 <div class="ms-row"><label>Bins <select id="bins"><option value="32">32</option><option value="16">16</option><option value="64">64</option><option value="128">128</option></select></label>
 <label>Region <select id="region"><option value="all">All pixels</option><option value="mask">Current mask · W &gt; 0.1</option></select></label></div>
 <div id="histogram"></div><p class="ms-small">Select a bar to place the threshold at its lower edge, or use the slider. The vertical line marks the threshold. Bar heights show the percentage of the selected population.</p>
 <dl id="hist-stats" class="ms-stats" aria-live="polite"></dl>
 <p class="ms-small" id="hist-read"></p>
-<h3>Inspect a real volume in JANAS</h3>
+<details><summary>Inspect a real volume in JANAS</summary>
 <p><code>janas_utils map_histogram</code> plots the distribution, quantiles and local extrema for a 3D MRC map. Its optional mask selects voxels with W &gt; 0.1, the convention used here.</p>
 <pre><code>janas_utils map_histogram half1.mrc --bins 128
 janas_utils map_histogram half1.mrc soft.mrc --bins 128</code></pre>
-<a class="go" href="@ESSAY@#histograms">Inspect apoferritin half-maps with JANAS →</a>
+<a class="go" href="@ESSAY@#histograms">Inspect apoferritin half-maps with JANAS →</a></details>
+</div></section>
+<section class="ms-board ms-pane ms-detection" data-pages="inspection" aria-labelledby="detect-heading">
+<figure><figcaption>At or above threshold</figcaption><canvas id="focus-seg" aria-label="Pixels of the working image retained at the current threshold"></canvas></figure>
+<div><div class="eyebrow">Detection</div><h2 id="detect-heading">Which intensities belong together?</h2>
+<label class="ms-range" for="level">Detection threshold <span class="ms-value" id="level-label"></span><input id="level" type="range" min="0" max="1" step=".001" value=".50"></label>
+<dl class="ms-stats" id="segment-stats" aria-live="polite"></dl>
+<p class="ms-small" id="threshold-tip"></p>
+<p class="ms-small">The threshold acts on the entire working image. Copying the detection replaces the mask. Undo in the editor restores the previous weights.</p>
+<div class="ms-row"><button id="transfer" class="ms-primary">Use detection as mask →</button><a class="go" href="#mask">Keep current mask →</a></div>
 </div></section>
 <section class="ms-board" data-pages="mask morphology" aria-labelledby="draw-heading">
 <div class="ms-duo">
 <div class="ms-pane ms-dark">
 <div class="ms-row ms-spread"><h2 id="draw-heading">Paint the mask</h2><button id="reset-mask">Reset mask</button></div>
-<p class="ms-small">Each square is one pixel of your recording. Drag or use the arrow keys and Space to paint in amber. Choose Recording only to see the same greyscale image as in Acquisition.</p>
-<div class="ms-row ms-spread"><label>View <select id="mode"><option value="overlay">Overlay</option><option value="weights">Weights only</option><option value="original">Recording only</option></select></label><span id="coord"></span></div>
+<p class="ms-small">Each square is one pixel of the working image. Drag or use the arrow keys and Space to paint in amber. Choose Image only to see the image from step 02 without the overlay.</p>
+<div class="ms-row ms-spread"><label>View <select id="mode"><option value="overlay">Overlay</option><option value="weights">Weights only</option><option value="original">Image only</option></select></label><span id="coord"></span></div>
 <div id="mask-grid-size" class="ms-small"></div>
 <div class="ms-drawing">
 <canvas id="mask-recording" aria-hidden="true"></canvas>
-<div id="draw" class="ms-grid ms-draw" role="group" aria-label="Draw spatial weights on the recording" aria-describedby="mask-grid-size"></div>
+<div id="draw" class="ms-grid ms-draw" role="group" aria-label="Draw spatial weights on the working image" aria-describedby="mask-grid-size"></div>
 </div>
 <div class="ms-row ms-spread"><button id="eraser" aria-pressed="false">Eraser</button><button id="undo">Undo</button><button id="redo">Redo</button><button id="clear">Clear</button></div>
 <label class="ms-range" for="weight">Brush weight <span class="ms-value" id="weight-label"></span><input id="weight" type="range" min="0" max="1" step=".05" value="1"></label>
@@ -112,7 +142,7 @@ janas_utils map_histogram half1.mrc soft.mrc --bins 128</code></pre>
 <div class="ms-previews"><figure><figcaption>Region · M</figcaption><div id="weight-image"></div></figure><figure><figcaption>Before taper · M × I</figcaption><div id="weighted-image"></div></figure></div>
 <dl class="ms-stats" id="mask-stats" aria-live="polite"></dl>
 <p class="ms-insight" id="sample-value"></p>
-<div class="ms-live"><div class="eyebrow">Live · final mask vs recording</div>
+<div class="ms-live"><div class="eyebrow">Live · final mask vs image</div>
 <div class="ms-row"><button id="ring-live">2D · FRC</button><button id="shell-live">3D · FSC</button><output id="instant"></output></div>
 <p class="ms-small" id="instant-info"></p><a class="go" href="#curve-heading">Inspect all bins ↓</a></div>
 <p class="ms-small">Dark mask pixels reject signal, white pixels retain it and intermediate weights taper the edge. Reshape the region first. The final soft edge is applied afterwards. A later edit to this region also updates the final weights.</p>
@@ -149,13 +179,13 @@ janas_utils map_histogram half1.mrc soft.mrc --bins 128</code></pre>
 <div class="ms-profile" id="edge-profile"></div>
 <div class="ms-legend"><span style="color:#42537e"><i style="border-top-style:dashed"></i>Before taper</span><span style="color:#ad481d"><i style="border-top-style:solid"></i>Final weight</span></div>
 <dl class="ms-stats" id="edge-stats" aria-live="polite"></dl>
-<p class="ms-small">The line marks the selected row. The profile shows weights from 0 to 1. Compare their effect on the <a href="#curve-heading">correlation below</a> or choose the masked recording in <a href="#frequency">frequency masks</a>.</p>
+<p class="ms-small">The line marks the selected row. The profile shows weights from 0 to 1. Compare their effect on the <a href="#curve-heading">correlation below</a> or choose the masked image in <a href="#frequency">frequency masks</a>.</p>
 </div></section>
 <section class="ms-board ms-duo" data-pages="frequency" aria-labelledby="freq-title">
 <div class="ms-pane ms-dark">
 <h2 id="freq-title">Paint in Fourier space</h2>
 <p class="ms-small">The centre is zero frequency. Brighter cyan means a larger log amplitude. Amber crosses mark rejected coefficients. Toggle a cell and its conjugate partner outside the selected wedges.</p>
-<div class="ms-row ms-spread"><label>Input <select id="source"><option value="model">Recording I</option><option value="weighted">Masked W × I</option></select></label><span id="wave-label"></span></div>
+<div class="ms-row ms-spread"><label>Input <select id="source"><option value="model">Working image I</option><option value="weighted">Masked W × I</option></select></label><span id="wave-label"></span></div>
 <div id="freq-grid" class="ms-grid ms-draw" role="group" aria-label="Edit conjugate Fourier pairs with arrows and Space"></div>
 <div class="ms-row"><button id="pass">Pass all</button><button id="low">Low-pass</button><button id="high">High-pass</button><button id="band">Band-pass</button></div>
 </div>
@@ -175,7 +205,7 @@ janas_utils map_histogram half1.mrc soft.mrc --bins 128</code></pre>
 <p class="ms-small">Output uses cyan for positive and orange for negative values, with zero in black. The output display saturates at ±1. The measurements retain the full numerical range.</p>
 <dl class="ms-stats" id="freq-stats" aria-live="polite"></dl>
 <p class="ms-insight">Choose Try cryo-ET, then swap the axes. Which edges lose contrast? The preset removes 60° about X, or about Y if the acquisition already has an X gap. Pass all clears the filters on this page. Frequencies already missing from the acquisition remain missing in the original recording.</p>
-<p>The filters act on this preview. A spatial mask can mix frequencies and put power inside a gap. Such power cannot replace the original observations.</p>
+<p>The filters act on this preview. A median filter or spatial mask can mix frequencies and put power inside a gap. Such power cannot replace the original observations.</p>
 </div>
 </section>
 <section class="ms-board ms-duo" data-pages="frequency" aria-labelledby="dual-title">
@@ -199,16 +229,16 @@ janas_utils map_histogram half1.mrc soft.mrc --bins 128</code></pre>
 <div class="ms-row ms-spread"><h2 id="curve-heading">Compare by spatial frequency</h2><a href="#mask" data-pages="correlation" class="go">Edit this mask →</a></div>
 <div class="ms-row">
 <label>Calculation <select id="dimension"><option value="2">2D · FRC</option><option value="3">3D · FSC</option></select></label>
-<label>Compare <select id="comparison"><option value="shape">Mask and recording</option><option value="repeat">Repeat acquisition</option><option value="halves">Low-pass control</option><option value="noise">Noise only</option></select></label>
+<label>Compare <select id="comparison"><option value="shape">Mask and image</option><option value="repeat">Repeat acquisition</option><option value="halves">Low-pass control</option><option value="noise">Noise only</option></select></label>
 <button id="published" title="Replace the acquisition and mask with the original binary control">Reset to 16³ control</button></div>
 <p id="control-state" class="ms-small"></p>
-<div class="ms-row" id="depth-row"><label class="ms-range" for="depth">Mask depth <span class="ms-value" id="depth-label"></span><input type="range" id="depth" min="2" max="16" step="2" value="6"></label><p class="ms-small">The recording fills the central 3/8 of the volume. Mask weights repeat across the selected central slices and vanish elsewhere. Voxels are isotropic.</p></div>
+<div class="ms-row" id="depth-row"><label class="ms-range" for="depth">Mask depth <span class="ms-value" id="depth-label"></span><input type="range" id="depth" min="2" max="16" step="2" value="6"></label><p class="ms-small">The working image fills the central 3/8 of the volume. Mask weights repeat across the selected central slices and vanish elsewhere. Voxels are isotropic.</p></div>
 <div class="ms-row" id="noise-row"><label class="ms-range" for="noise">Control noise σ <span class="ms-value" id="noise-label"></span><input type="range" id="noise" min="0" max=".30" step=".01" value=".08"></label><button id="resample">New noise</button><span id="seed"></span></div>
 <div class="ms-chart-pair">
 <figure><figcaption id="axis-title"></figcaption><div id="plot"></div><div id="legend" class="ms-legend"></div>
 <label class="ms-range" for="bin">Inspect ring or shell <span class="ms-value" id="bin-label"></span><input type="range" id="bin" min="1" max="7" step="1" value="6"></label>
 <dl id="curve-stats" class="ms-stats" aria-live="polite"></dl></figure>
-<div><div class="ms-row ms-spread"><figure class="ms-mini"><figcaption>Recording</figcaption><div id="curve-model"></div></figure><figure class="ms-mini"><figcaption>Mask</figcaption><div id="curve-mask"></div></figure><figure class="ms-mini"><figcaption id="section-label">Weighted</figcaption><div id="curve-cut"></div></figure></div>
+<div><div class="ms-row ms-spread"><figure class="ms-mini"><figcaption>Working image</figcaption><div id="curve-model"></div></figure><figure class="ms-mini"><figcaption>Mask</figcaption><div id="curve-mask"></div></figure><figure class="ms-mini"><figcaption id="section-label">Weighted</figcaption><div id="curve-cut"></div></figure></div>
 <h3 id="interpret-title"></h3><p id="interpret"></p>
 <p class="ms-insight" id="bin-message"></p></div>
 </div>
@@ -216,8 +246,8 @@ janas_utils map_histogram half1.mrc soft.mrc --bins 128</code></pre>
 <details><summary>How the calculation works</summary>
 <p>Fourier ring correlation (FRC) groups coefficients on a 2D grid. Fourier shell correlation (FSC) groups them by 3D radius on an N × N × N volume. Each bin uses the real part of the summed cross product with one input conjugated, normalised by the geometric mean of the two summed powers.</p>
 <p class="ms-math">C(k) = Re Σ A(q) B(q)* / √(Σ |A(q)|² × Σ |B(q)|²)</p>
-<p>Each sum covers k − 0.5 ≤ |q| &lt; k + 0.5. We report bins 1 to N/2 − 1, omitting DC and the outermost frequencies. Inputs have no mean subtraction. Frequency is k / (Np) with pixel pitch p. The recording-to-mask comparison describes shared shape. It provides no independent test of resolution.</p>
-<p>The low-pass control shares only signal at |q| ≤ 2. Each control receives a separate draw of pseudo-random Gaussian noise. Repeat acquisition uses the recorded plane and a second noise draw at the same acquisition settings. In 3D these are extruded planes. They illustrate the calculation and have no independent information along z. The extra smoothing control applies a Gaussian of σ = 1 sample in all active dimensions to the final weights, including any taper already chosen. Noise only removes the shared signal. An individual noisy curve can fluctuate substantially on this small grid.</p></details>
+<p>Each sum covers k − 0.5 ≤ |q| &lt; k + 0.5. We report bins 1 to N/2 − 1, omitting DC and the outermost frequencies. Inputs have no mean subtraction. Frequency is k / (Np) with pixel pitch p. The image-to-mask comparison describes shared shape. It provides no independent test of resolution.</p>
+<p>The low-pass control shares only signal at |q| ≤ 2. Each control receives a separate draw of pseudo-random Gaussian noise. Repeat acquisition uses independent noise draws with identical imaging and processing settings. In 3D these are extruded planes. They illustrate the calculation and have no independent information along z. The extra smoothing control applies a Gaussian of σ = 1 sample in all active dimensions to the final weights, including any taper already chosen. Noise only removes the shared signal. An individual noisy curve can fluctuate substantially on this small grid.</p></details>
 </div>
 </section>
 <section class="ms-board ms-duo" data-pages="correlation" aria-labelledby="selection-title">
@@ -244,6 +274,6 @@ janas_utils map_histogram half1.mrc soft.mrc --bins 128</code></pre>
 <p>All calculations run locally in JavaScript. The scale and blur are illustrative. The test pattern adapts a pixel alien from the supplied <cite>Space Invaders</cite> reference. The motif is third-party artwork. Its 3D extrusion is an artificial volume. The exercises use synthetic images. The companion essay analyses deposited apoferritin maps.</p>
 <p>Opening applies erosion followed by dilation. Closing reverses that order. The minimum and maximum use the selected flat neighbourhood clipped to the field. Intermediate mask weights are retained. The soft edge uses a Gaussian with a radius of ⌈3σ⌉ pixels. At the image boundary the kernel is clipped and renormalised. The Fourier filter uses a periodic grid with paired, conjugate-symmetric edits.</p>
 <p>Read <a href="https://doi.org/10.1038/s41592-021-01327-9">Hammer et al. on metadata</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/32464426/">the brightness contrast study</a>, <a href="https://scikit-image.org/docs/stable/api/skimage.morphology.html">the morphology guide</a>, <a href="https://doi.org/10.1038/nmeth.2448">Nieuwenhuizen et al. on FRC</a> and <a href="https://doi.org/10.1016/j.ultramic.2013.06.004">Chen et al. on masking and FSC</a>.</p>
-<p>Mauro Maiorca (curator) · BML-002 v1.2.1 · Bioimago Methods Lab. AI assisted with drafting, coding and testing. Bioimago’s original text and synthetic numerical examples use <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Original code uses the <a href="LICENSE-MIT.txt">MIT licence</a>. These licences exclude third-party designs and publications.</p>
+<p>Mauro Maiorca (curator) · BML-002 v1.3.0 · Bioimago Methods Lab. AI assisted with drafting, coding and testing. Bioimago’s original text and synthetic numerical examples use <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Original code uses the <a href="LICENSE-MIT.txt">MIT licence</a>. These licences exclude third-party designs and publications.</p>
 @KIT@</div></section>
 </main>
