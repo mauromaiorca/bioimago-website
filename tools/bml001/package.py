@@ -30,10 +30,12 @@ def offline(out):
 @media(prefers-reduced-motion:reduce) {html {scroll-behavior:auto}}
 """
     (out/"base.css").write_text(base,encoding="utf-8")
-    page = (WEB/"index.html").read_text(encoding="utf-8")
+    page = (WEB/"equal-dice/index.html").read_text(encoding="utf-8")
     lesson = page[page.index('<main '):page.index('</main>')]
     lesson = re.sub(r'<div class="breadcrumb">.*?</div>',
                    '<div class="breadcrumb">Bioimago Methods Lab / BML-001 / Offline edition</div>',lesson)
+    # Paths in the original article now start one level deeper than the v1 assets.
+    lesson = re.sub(r'((?:href|src)=")\.\./',r'\1',lesson)
     lesson = lesson.replace('../../assets/mask-example.png','assets/mask-example.png')
     lesson = lesson.replace('href="../../assets/equal_dice_example.py"', 'href="equal_dice_example.py"')
     lesson = lesson.replace('href="python/"', 'href="https://bioimago.eu/methods-lab/bml-001/python/"')
