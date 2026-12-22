@@ -170,3 +170,26 @@ for(const n of [16,32,64]){
   assert.deepEqual(image,original);
 }
 console.log('Median filtering, reflected edges, signed and unsigned inversion and input preservation verified.');
+for(const n of [16,32,64]){
+  const g=m.create(n),v=acq.readingMask(g,'vase'),faces=acq.readingMask(g,'vase',true);
+  near(sum(v)+sum(faces),n*n*168/256);
+  assert(v.every((w,i)=>w>=0&&w+faces[i]<=1+1e-12));
+  assert(v[0]===0&&faces[0]===0);
+  assert(v[n*n/2+n/2]>.5&&faces[n*n/2]===1);
+  const bill=acq.readingMask(g,'duck'),ears=acq.readingMask(g,'duck',true);
+  equal(bill,ears);near(sum(bill),n*n*112*80/(256*256));
+  for(const target of ['duck','vase']){
+    const fine=acq.references[target],grid=acq.imageFormation(g,{target});
+    assert.equal(fine.length,256*256);
+    assert(fine.every(v=>Number.isFinite(v)&&v>=0&&v<=1));
+    equal(grid.clean,acq.regrid(fine,n));
+    near(sum(grid.clean)/g.size,sum(fine)/fine.length);
+    assert.notDeepEqual(grid.clean,g.model);
+    assert.notDeepEqual(acq.example(g,target,'trace'),g.model);
+    assert.notDeepEqual(acq.example(g,target,'defects'),g.preset('defects'));
+    const optical=acq.imageFormation(g,{target,sigma:1.75,defocus:.5,wedgeX:60});
+    near(sum(optical.clean),-.07*sum(grid.clean),1e-8);
+    assert(optical.clean.every(Number.isFinite));
+  }
+}
+console.log('Reference sampling, ambiguous figures, coverage and shared regions verified.');

@@ -185,3 +185,26 @@
   .ms-detection figure {max-width:200px}
   .ms-footer #next-panel {white-space:normal}
 }
+/* Reference chooser and figure-ground exercises */
+.ms-chooser {margin:24px 0 22px}
+.ms-chooser h2 {margin:0;font-size:clamp(1.38rem,2.1vw,1.8rem)}
+.ms-choice-list {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.mask-lab .ms-choice-list button {display:flex;align-items:center;gap:12px;padding:10px;text-align:left;color:var(--ink);font-size:.92rem}
+.mask-lab .ms-choice-list button[aria-pressed=true] {border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.ms-choice-list canvas {flex:none;width:clamp(52px,5.6vw,78px);border:1px solid #bbc9c5}
+.ms-choice-list small {display:block;margin-top:3px;color:var(--muted);font-size:.78rem;font-weight:500}
+#two-readings figure {width:min(90%,310px)}
+#two-readings canvas {border:1px solid var(--rule)}
+.ms-semantics {padding:16px 18px;background:#e8f0ea;border-radius:4px}
+.ms-semantics h3 {margin:8px 0 0}
+.ms-semantics .ms-row {margin-bottom:0}
+#semantic-result:empty {display:none}
+@media(max-width:980px){
+  .ms-choice-list {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:540px){
+  .ms-choice-list {gap:8px}
+  .mask-lab .ms-choice-list button {flex-direction:column;justify-content:center;text-align:center;gap:7px;padding:10px 6px;font-size:.84rem}
+  .ms-choice-list canvas {width:72px}
+  .ms-choice-list small {font-size:.72rem}
+}

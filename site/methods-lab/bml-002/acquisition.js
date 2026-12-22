@@ -2,6 +2,7 @@
 ((host)=>{
   'use strict';
   const base=typeof module==='object'?require('./math.js'):host.BML2;
+  const fields=typeof module==='object'?require('./reference-fields.js'):host.BMLReferenceFields;
   const field=128, side=256, fine=base.create(side);
   // A deterministic reference with known edges, stripe periods and point features.
   const truth=fine.plane((x,y,i)=>{
@@ -15,7 +16,16 @@
     if(d>3.7&&v>8.5)return .78+.21*Math.cos(2*Math.PI*2*v);
     return .82;
   });
-  const binary=fine.model, spectra={detail:fine.dft(truth),binary:fine.dft(binary)};
+  const binary=fine.model;
+  const references={detail:truth,binary,vase:fields.vase,duck:fields.duck};
+  const names={detail:'Pixel alien · fine structure',binary:'Pixel alien · binary',vase:'Figure and ground',duck:'Animal sketch'};
+  const sources={
+    vase:{title:"Rubin’s vase",creator:'Ian Remsen',year:2023,rights:'CC0 1.0',
+      url:'https://commons.wikimedia.org/wiki/File:Two_silhouette_profile_or_a_white_vase.svg',file:'rubin-vase.svg',sourceRegionXYWH:[0,0,640,480]},
+    duck:{title:'Kaninchen und Ente',creator:'Anonymous, Fliegende Blätter',year:1892,rights:'Public domain',
+      url:'https://commons.wikimedia.org/wiki/File:Kaninchen_und_Ente.png',file:'duck-rabbit.png',sourceRegionXYWH:[0,250,1120,840]}
+  };
+  const spectra=new Map();
   // 300 kV, 2.7 mm spherical aberration, 7% amplitude contrast. Positive underfocus.
   const wavelength=.019687,cs=2.7e7,amplitude=.07;
   function ctf(q,defocus){
@@ -35,6 +45,29 @@
       for(let i=0;i<a.length;i++)out[Math.floor(i%from/k)+n*Math.floor(i/(from*k))]+=a[i]/(k*k);
     }
     return out;
+  }
+  // Teaching regions are fixed in the fine reference frame, independent of noise.
+  // The grey frame above and below the profile drawing belongs to neither region.
+  const regions={
+    vase:fine.plane((x,y,i)=>y>=44&&y<212?fields.vase[i]:0),
+    faces:fine.plane((x,y,i)=>y>=44&&y<212?1-fields.vase[i]:0),
+    ink:fields.duck.map(v=>1-v),
+    shared:fine.plane((x,y)=>Number(x>=8&&x<120&&y>=36&&y<116))
+  };
+  function readingMask(m,target,second=false){
+    if(target==='vase')return regrid(second?regions.faces:regions.vase,m.n);
+    if(target==='duck')return regrid(regions.shared,m.n);
+    throw RangeError('Select a two-reading image');
+  }
+  function example(m,target,name){
+    if(!sources[target]||!['trace','defects'].includes(name))return m.preset(name);
+    const region=target==='vase'?readingMask(m,target):regrid(regions.ink,m.n);
+    if(name==='defects'){
+      const centre=target==='vase'?m.n/2:Math.round(.7*m.n);
+      region[centre+(m.n/2)*m.n]=0;
+      region[m.n+1]=region[m.size-m.n-2]=1;
+    }
+    return region;
   }
   // W is the full opening, measured about the indicated Fourier direction
   // in a central section. Both signs are removed. Keep DC and boundary rays.
@@ -70,7 +103,10 @@
     // Sum the PSF within a detector element. Intensities use the area average.
     const impulse=fine.plane((x,y)=>Math.abs(x+.5-(side+step)/2)<1&&Math.abs(y+.5-(side+step)/2)<1?.25:0);
     const psf=apply(fine.dft(impulse)).map(v=>v*step**2);
-    const clean=sigma||defocus?apply(spectra[target]):regrid(target==="binary"?binary:truth,n);
+    const source=references[target];
+    if(!Array.isArray(source))throw RangeError('Unknown reference image');
+    if((sigma||defocus)&&!spectra.has(target))spectra.set(target,fine.dft(source));
+    const clean=sigma||defocus?apply(spectra.get(target)):regrid(source,n);
     // Dense model of |CTF|², evaluated inside the current detector Nyquist disc.
     const rings=fine.plane((x,y)=>{
       const r=Math.hypot(x-side/2,y-side/2)/(side/2);
@@ -127,7 +163,7 @@
     const sd=length?Math.sqrt(base.sum(selected.map(v=>(v-mean)**2))/length):null;
     return {low,high,width,all,inside,length,mean,sd};
   }
-  const api={angularMask,dualSlice,ctf,side,field,truth,binary,regrid,detector,limitAngle,imageFormation,record,processImage,histogram};
+  const api={references,names,sources,readingMask,example,angularMask,dualSlice,ctf,side,field,truth,binary,regrid,detector,limitAngle,imageFormation,record,processImage,histogram};
   if(typeof module==='object')module.exports=api;
   else host.BMLAcquisition=api;
 })(globalThis);

@@ -88,7 +88,7 @@
     let value;
     try{value=JSON.parse(window.localStorage.getItem(storageKey));}
     catch(e){canRemember=e.name==='SyntaxError';return defaults;}
-    if(!value||![16,32,64].includes(value.n)||!['detail','binary'].includes(value.target)||
+    if(!value||![16,32,64].includes(value.n)||!Object.hasOwn(optics.references,value.target)||
       !Number.isSafeInteger(value.seed)||value.seed<42)return defaults;
     for(const [key,id] of Object.entries(sliders)){
       const el=$(id),v=value[key],steps=v/Number(el.step);
@@ -158,8 +158,82 @@
   watch('median',()=>editProcessing(inverted));
   on('invert',()=>editProcessing(!inverted));
   on('reset-processing',()=>{set('median',0);editProcessing(false);});
+  // Alien variants share a shape. Keep independent hand-drawn regions for the two drawings.
+  const masksBySubject=new Map();
+  let activeTarget,reading=null;
+  function showReading(){
+    if(reading&&(!reading.weights.every((v,i)=>support[i]===v)||support.length!==reading.weights.length))reading=null;
+    for(const id of ['meaning-one','meaning-two'])pressed(id,reading?.id===id);
+    text('semantic-result',reading?reading.message:'');
+  }
+  const subject=key=>optics.sources[key]?key:'alien';
+  const example=name=>optics.example(m,val('target'),name);
+  function chooseReference(target){
+    if(target===activeTarget)return;
+    const source=optics.sources[target],vase=target==='vase';
+    if(activeTarget&&subject(activeTarget)!==subject(target)){
+      masksBySubject.set(subject(activeTarget),{support:support.slice(),reading});
+      const previous=masksBySubject.get(subject(target));
+      support=previous?optics.regrid(previous.support,n):m.preset('loose');
+      reading=previous?.reading||null;
+      undo.length=redo.length=0;
+      finishMask();
+    }
+    activeTarget=target;
+    for(const key of Object.keys(optics.references))pressed('choose-'+key,target===key);
+    $('disc-demo').hidden=!!source;
+    $('two-readings').hidden=!source;
+    $('semantic-masks').hidden=!source;
+    $('reading-reveal').removeAttribute('open');
+    showReading();
+    text('trace-label',vase?'Vase coverage':source?'Printed ink coverage':'Reference silhouette');
+    $('reference').setAttribute('aria-label',optics.names[target]+' before image formation');
+    text('processing-task',vase?
+      'Try a 3 × 3 median, then a 7 × 7 median. Does the narrow stem stay connected? Invert contrast and check which side of the contour the threshold selects.':
+      source?'Look at the eye and the fine strokes on the left. What disappears when you apply a 5 × 5 median? Try inverting contrast to select dark ink with a high threshold.':
+      'At 32 × 32, add a little noise in Acquisition. Compare the antennae after 3 × 3 and 5 × 5 median filtering. Which details disappear along with the noise?');
+    if(!source)return;
+    pixels('reading-image',optics.references[target],mono);
+    $('reading-image').setAttribute('aria-label',vase?'Two dark silhouettes framing a white shape with a narrow stem':'A hatched animal head with a single eye and two projections towards the left');
+    text('look-again',vase?
+      'Look at the white centre. Now follow the black outline on either side. Which region comes forwards?':
+      'Start at the eye and look to the left. Then look from the same eye to the right. Which way is the animal facing?');
+    text('reading-solution',vase?
+      'The white vase and the two black faces share a boundary. A segmentation must say which side counts as foreground. The same contour can support either choice.':
+      'A duck faces left. A rabbit faces right. The duck’s bill and the rabbit’s ears occupy the same part of the drawing. Even perfect agreement on a region cannot tell us which label the observer intended.');
+    const link=document.createElement('a');
+    link.href=source.url;link.textContent=source.creator+' · '+source.year;
+    $('reading-credit').replaceChildren(link,document.createTextNode(' · '+source.rights));
+    text('semantic-question',vase?'Which side of the boundary counts?':'Can a mask distinguish a bill from ears?');
+    text('semantic-exercise',vase?
+      'Compare the two regions. Each weight is the fraction of a detector pixel covered by the chosen shape in the reference. The grey frame is excluded.':
+      'Try both labels. They mark the same rectangular region in the drawing. The box locates a feature and makes no claim about its exact boundary.');
+    text('meaning-one',vase?'Mask the vase':'Duck’s bill');
+    text('meaning-two',vase?'Mask both faces':'Rabbit’s ears');
+  }
+  for(const [key,grid] of Object.entries(optics.references)){
+    pixels('thumb-'+key,grid,mono);
+    on('choose-'+key,()=>{
+      if(val('target')!==key){set('target',key);acquire();}
+    });
+  }
+  for(const id of ['meaning-one','meaning-two']){
+    on(id,()=>{
+      const nextMask=optics.readingMask(m,val('target'),id==='meaning-two');
+      set('mode','overlay');erasing=false;
+      if(nextMask.some((v,i)=>v!==support[i]))replace(nextMask);
+      else renderEditor();
+      const vase=val('target')==='vase';
+      const label=vase?(id==='meaning-one'?'Vase':'Faces'):$(id).textContent;
+      const message=label+' · '+fmt(sum(nextMask),1)+' equivalent pixels before tapering. '+
+        (vase?'Compare the weighted area and correlation below.':'Both labels give identical weights and therefore identical correlation curves.');
+      reading={id,label,message,weights:nextMask.slice()};
+      showReading();
+    });
+  }
   function acquire(save=true){
     const options=config(),key=[n,options.target,options.sigma,options.defocus].join('/');
+    chooseReference(options.target);
     // Dragging a wedge only changes the sampled Fourier plane.
     if(detector?.key!==key)detector={...optics.detector(m,options),key};
     frame=optics.limitAngle(m,detector,options.wedgeX);
@@ -169,13 +243,13 @@
     const label=(options.wedgeX?'Reconstruction':'Recorded intensity')+' · '+n+' × '+n+' · '+pitch()+' Å/px';
     text('recorded-label',label);text('inspect-label',label);
     showWorkingImage(save);
-    text('session',n+' × '+n+'  ·  '+pitch()+' Å/px  ·  blur '+options.sigma+' Å  ·  noise '+fmt(options.sd,3)+'  ·  '+(options.defocus?'Δf '+fmt(options.defocus)+' µm':'EM off')+'  ·  wedge X '+options.wedgeX+'°  ·  seed '+acqSeed);
+    text('session',optics.names[options.target]+'  ·  '+n+' × '+n+'  ·  '+pitch()+' Å/px  ·  blur '+options.sigma+' Å  ·  noise '+fmt(options.sd,3)+'  ·  '+(options.defocus?'Δf '+fmt(options.defocus)+' µm':'EM off')+'  ·  wedge X '+options.wedgeX+'°  ·  seed '+acqSeed);
     if(page==='context')calibration();
   }
   function calibration(){
     const {sigma,sd,defocus,target,wedgeX}=config();
     if(drawnDetector!==detector){
-      pixels('reference',target==='binary'?optics.binary:optics.truth,mono);
+      pixels('reference',optics.references[target],mono);
       pixels('rings',frame.rings,v=>v==null?black:mono(v));
       drawnDetector=detector;
     }
@@ -205,7 +279,10 @@
       pixels('recon-view',recorded,defocus?v=>mono(.5+v):mono);
       text('recon-label','2D reconstruction · '+wedgeX+'° missing wedge');
     }
-    text('sampling-tip',wedgeX?'Follow the vertical edges and the horizontal spread of the point response. Compare the same noise draw with Missing wedge X set to 0°.':target==='binary'?'The binary silhouette is the original overlap control. Choose Fine structure to explore aliasing.':
+    text('sampling-tip',wedgeX?'Follow the vertical edges and the horizontal spread of the point response. Compare the same noise draw with Missing wedge X set to 0°.':
+      target==='vase'?'Follow the outline of the central shape at 16, 32 and 64 pixels per side. Which indentations are still distinct?':
+      target==='duck'?'Look at the eye and the gap between the two projections. Does the direction you perceive change with sampling?':
+      target==='binary'?'The binary silhouette is the original overlap control. Choose Fine structure to explore aliasing.':
       'The central stripe pattern repeats every 6.4 Å. '+(n===64?'At this sampling it spans 3.2 pixels per period. Try increasing blur.':
       'Its frequency exceeds the Nyquist limit. It can appear as a coarser pattern. Try 64 pixels per side.'));
     text('optics-tip',(defocus?'Underfocus · '+fmt(defocus)+' µm. Greyscale spans −0.5 to +0.5. ':'CTF bypassed. Greyscale stays at 0 to 1 for every wedge angle. ')+
@@ -367,7 +444,7 @@
   }
   watch('mode alpha',renderEditor);
   watch('weight',()=>{erasing=false;pressed('eraser',false);text('weight-label',fmt(num('weight')));});
-  watch('preset',()=>{if(val('preset'))replace(m.preset(val('preset')));set('preset','');});
+  watch('preset',()=>{if(val('preset'))replace(example(val('preset')));set('preset','');});
   on('eraser',()=>{erasing=!erasing;pressed('eraser',erasing);});
   on('undo',()=>{if(undo.length){redo.push(support);support=undo.pop();renderEditor();}});
   on('redo',()=>{if(redo.length){undo.push(support);support=redo.pop();renderEditor();}});
@@ -375,6 +452,7 @@
   on('reset-mask',()=>{erasing=false;set('mode','overlay');set('alpha',.6);set('weight',1);replace(m.preset('loose'));});
   // Edits and morphology operate on support. Only the final weights are tapered.
   function finishMask(){
+    showReading();
     mask=m.blur(support,num('edge-width'));
     text('edge-status',num('edge-width')?'Final edge σ = '+fmt(num('edge-width'))+' px.':'Final edge off.');
   }
@@ -436,7 +514,7 @@
     const op=val('operation');replace(preview);
     text('morph-state','Applied '+op+'. Preview now shows the effect of repeating it. Undo restores the previous shape.');
   });
-  on('defects',()=>replace(m.preset('defects')));
+  on('defects',()=>replace(example('defects')));
   // X and Y here denote missing directions in a single displayed plane.
   // Angular exclusions take precedence over manual and radial controls.
   const openings=()=>[num('wedge-x'),num('wedge-y')];
@@ -583,7 +661,7 @@
       pressed('ring-live',!d3);pressed('shell-live',d3);
       text('instant',unit+' '+k+'   ·   '+fmt(a.shape[k-1].value,3));
       const info=d3?'3D extrusion with '+val('depth')+' mask slices and '+(6*n/16)+' image slices. ':'2D weights and the working image. ';
-      text('instant-info',info+(a.shape[k-1].value==null?'No measurable power in at least one input.':'This measures shared geometry. Try changing one antenna.'));
+      text('instant-info',info+(a.shape[k-1].value==null?'No measurable power in at least one input.':'This measures shared geometry. Try moving the boundary by one pixel.'));
     }
     text('axis-title',method+' by spatial frequency · cycles per field');
     $('depth-row').hidden=!d3;$('noise-row').hidden=shape||mode==='repeat';
@@ -602,7 +680,7 @@
     raster('curve-cut',d3?plane((x,z)=>Math.abs(z-(n-1)/2)<num('depth')/2?mask[x+n*n/2]:0):times(model,mask),d3?grey:signal);
     const v=j=>a[j][k-1].value;
     text('interpret-title',shape?'How much shape do they share?':mode==='repeat'?'Which features survive a repeat?':mode==='noise'?'Can a mask align independent noise?':'Where did the detail come from?');
-    text('interpret',shape?'The '+method+' compares the mask with the working image. Try the reference silhouette, then soften or shift its edge. Matching structure can be intentional. This comparison alone cannot establish overfitting.':
+    text('interpret',shape?'The '+method+' compares the mask with the working image. Try a reference region, then soften or shift its edge. Matching structure can be intentional. This comparison alone cannot establish overfitting.':
       mode==='repeat'?'Acquisition settings fix the transfer function. Repeatable features can include the effects of blur, defocus and sampling. Compare the power spectrum with the original reference.':mode==='noise'?'Two noise fields have no common signal. A fixed mask can leave very few independent samples. Large positive or negative values can occur by chance. Resample to check.':
       'Both observations contain the same low frequencies and independent noise. A shared mask can spread the common signal into higher frequencies. Compare the current mask with a version smoothed by σ = 1 pixel.');
     let msg=shape?'Each value describes similarity at a particular scale. There is no universal safe cutoff.':
@@ -641,9 +719,9 @@
   on('save',()=>{
     const f=output(),morphology={operation:val('operation'),shape:val('shape'),radius:num('radius')};
     download('experiment.json',JSON.stringify({
-      version:'1.3.0',grid:n,fieldAngstrom:optics.field,pixelSizeAngstrom:pitch(),order:'row-major, x fastest, zero based',
-      model,support,edge:{sigmaPixels:num('edge-width'),sigmaAngstrom:num('edge-width')*pitch()},mask,weighted:times(model,mask),
-      acquisition:{...config(),blurUnit:'angstrom',defocusUnit:'micrometre',wedgeUnit:'degrees, full opening about Fourier X',coverage:frame.coverage,psf:frame.psf,clean:frame.clean,recorded},
+      version:'1.4.0',grid:n,fieldAngstrom:optics.field,pixelSizeAngstrom:pitch(),order:'row-major, x fastest, zero based',
+      model,support,regionLabel:reading?.label||null,edge:{sigmaPixels:num('edge-width'),sigmaAngstrom:num('edge-width')*pitch()},mask,weighted:times(model,mask),
+      acquisition:{...config(),reference:optics.sources[val('target')]||{title:optics.names[val('target')]},blurUnit:'angstrom',defocusUnit:'micrometre',wedgeUnit:'degrees, full opening about Fourier X',coverage:frame.coverage,psf:frame.psf,clean:frame.clean,recorded},
       processing:{...processing(),boundary:'reflect',order:'median then invert',output:'model'},
       inspection:{threshold:num('level'),binary:threshold(),region:val('region'),histogram:optics.histogram(model,num('bins'),val('region')==='mask'?mask:null)},
       morphology:{...morphology,preview:m.morphology(support,morphology.operation,morphology.shape,morphology.radius)},
@@ -661,7 +739,14 @@
   });
   const next=()=>pages[(pages.indexOf(page)+1)%pages.length];
   function route(){
-    const hash=location.hash.slice(1);
+    let hash=location.hash.slice(1);
+    // A link to a thumbnail selects its source once, preserving the acquisition.
+    if(hash==='choose-vase'||hash==='choose-duck'){
+      const key=hash.slice(7);
+      if(val('target')!==key){set('target',key);acquire();}
+      hash='context';
+      if(location.protocol==='https:'&&window.history?.replaceState)window.history.replaceState(window.history.state,'','#context');
+    }
     if(!pages.includes(hash)&&page&&hash)return;
     page=pages.includes(hash)?hash:(hash==='curve-heading'?'mask':'context');
     for(const id of pages){

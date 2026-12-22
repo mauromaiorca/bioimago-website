@@ -15,7 +15,7 @@ BML = LAB / 'bml-002'
 ESSAY = SITE / 'perspectives/masking-and-fourier-correlation.html'
 LESSON = BASE + 'methods-lab/bml-002/'
 ARTICLE = BASE + ESSAY.relative_to(SITE).as_posix()
-VERSION = '1.3.0'
+VERSION = '1.4.0'
 ARCHIVE = 'BML-002-v' + VERSION + '.zip'
 CHART = 'masking-fsc.png'
 ALT = 'Simulated FSC under three masking conditions. At shell 6, FSC rises from −0.015 unmasked to 0.967 with a hard mask and falls to 0.303 with a soft mask.'
@@ -23,6 +23,7 @@ COVER = 'emd41230-sections.png'
 COVER_ALT = 'Central sections from apoferritin half-map 1, EMD-41230, with a spherical mask. Bioimago analysis of data from Aiyer et al.'
 SCRIPTS = '''<link rel="stylesheet" href="masking.css">
 <script defer src="math.js"></script>
+<script defer src="reference-fields.js"></script>
 <script defer src="acquisition.js"></script>
 <script defer src="lab.js"></script>'''
 
@@ -99,7 +100,7 @@ def render(main, is_lab, offline):
                  'citation':list(dict.fromkeys(re.findall(r'href="(https://(?:doi.org|pubmed.ncbi.nlm.nih.gov|pmc.ncbi.nlm.nih.gov|scikit-image.org)/[^"]+)"', main)))})
     if is_lab:
         meta['hasPart'].update(url=LESSON+ARCHIVE, license=LESSON+'LICENSE-MIT.txt', version=VERSION)
-        meta.update(version=VERSION, teaches=['Sampling and image formation','Limited-angle reconstruction','Intensity histograms','Median filtering','Contrast inversion','Spatial calibration','Masking','Mathematical morphology','Mask edge tapering','Missing wedge in electron tomography','Fourier correlation'])
+        meta.update(version=VERSION, teaches=['Sampling and image formation','Figure and ground','Ambiguous figures','Limited-angle reconstruction','Intensity histograms','Median filtering','Contrast inversion','Spatial calibration','Masking','Mathematical morphology','Mask edge tapering','Missing wedge in electron tomography','Fourier correlation'])
     else:
         meta.update(headline=title, mainEntityOfPage=url)
         meta['citation'].extend(['https://www.ebi.ac.uk/emdb/EMD-41230', 'https://zenodo.org/records/21294706'])
@@ -120,7 +121,8 @@ def archive(values, licence):
              'LICENSE-MIT.txt':licence, 'verify.cjs':(HERE/'verify.cjs').read_bytes(),
              'README.txt':(HERE/'README.txt').read_bytes()}
     files['maps.py'] = (HERE/'maps.py').read_bytes()
-    for name in ['math.js','acquisition.js','lab.js','masking.css','article.css','apply_mask.py',CHART,
+    files['sample-references.cjs'] = (HERE/'sample-references.cjs').read_bytes()
+    for name in ['math.js','reference-fields.js','rubin-vase.svg','duck-rabbit.png','acquisition.js','lab.js','masking.css','article.css','apply_mask.py',CHART,
                  COVER,'emd41230-profile.png','emd41230-histogram.png','emd41230-fsc.png',
                  'emd41230-histogram.csv','emd41230-fsc.csv','emd41230-radii.csv']:
         files[name] = (BML/name).read_bytes()

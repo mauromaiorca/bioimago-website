@@ -19,6 +19,13 @@ affiliation is implied. The original source pages contain further attribution
 and reuse conditions. No scientific colour or intensity transformations are
 applied to the source files.
 
+## BML-002 · Ambiguous figures
+
+The [interactive lesson](https://bioimago.eu/methods-lab/bml-002/#image-sources) and the downloadable kit include both source files unchanged. Sampled intensities are used for the simulation. Each drawing retains its original rights status.
+
+- [Figure and ground](https://bioimago.eu/methods-lab/bml-002/rubin-vase.svg) uses [Ian Remsen’s Rubin vase](https://commons.wikimedia.org/wiki/File:Two_silhouette_profile_or_a_white_vase.svg), 2023, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The full drawing is sampled on white.
+- [Animal sketch](https://bioimago.eu/methods-lab/bml-002/duck-rabbit.png) uses [Kaninchen und Ente](https://commons.wikimedia.org/wiki/File:Kaninchen_und_Ente.png), published anonymously in *Fliegende Blätter*, 23 October 1892. The scan is in the public domain. The exercise samples the drawing between the printed captions.
+
 ## Local typography
 
 Manrope and Source Serif 4 from the Google Fonts repository, distributed under

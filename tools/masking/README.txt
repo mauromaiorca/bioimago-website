@@ -1,5 +1,5 @@
 Bioimago Methods Lab · BML-002 · What does a mask add?
-Version 1.3.0 · 22 December 2026 · Mauro Maiorca (curator)
+Version 1.4.0 · 22 December 2026 · Mauro Maiorca (curator)
 https://bioimago.eu/methods-lab/bml-002/
 
 Extract the full folder. Open index.html in a modern browser with JavaScript.
@@ -9,6 +9,37 @@ Use arrow keys and Space to paint a cell. Pointer dragging paints a stroke.
 With browser storage enabled, acquisition settings, noise seed and processing
 choices persist across visits. Acquisition and processing have separate resets.
 Mask edits last for the current page. Export before reloading or closing.
+
+Choose a reference in step 01. The two alien variants share one spatial
+mask. Figure and ground and Animal sketch each have their own editable mask
+for this page session. The last selected image is saved with the acquisition.
+Open Reveal both readings, then try the two mask choices in step 03.
+The JSON field regionLabel records your chosen reading while the example
+mask is intact. Changing the hand-drawn region clears that label.
+
+Reference sources and sampling
+------------------------------
+Figure and ground · rubin-vase.svg · Ian Remsen, 2023
+https://commons.wikimedia.org/wiki/File:Two_silhouette_profile_or_a_white_vase.svg
+CC0 1.0 · https://creativecommons.org/publicdomain/zero/1.0/
+The complete 640 × 480 drawing is sampled against white. Grey padding
+matches the frame. The two masks measure area coverage of the central
+vase and the profiles. The grey frame belongs to neither region.
+
+Animal sketch · duck-rabbit.png · anonymous, Fliegende Blätter, 23 October 1892
+https://commons.wikimedia.org/wiki/File:Kaninchen_und_Ente.png
+Public domain. The full scan is included. The sampled field starts at
+(x, y) = (0, 250) and spans 1120 × 840 source pixels, excluding the printed
+captions. The bill and ears use one teaching rectangle on the fine grid
+with 8 ≤ x < 120 and 36 ≤ y < 116. The rectangle locates the shared
+feature. The exact anatomical boundary is left open.
+
+The two original files are unmodified. Square-pixel area integration
+gives 256 × 192 intensity samples centred on a 256 × 256 field. These
+are teaching images. Their simulated pixel scale has no physical meaning.
+The data in reference-fields.js are included for offline use. To repeat
+the numerical sampling, run node sample-references.cjs --check with
+sharp 0.34.5 installed for decoding. The lab itself needs no packages.
 
 Sampling controls pixel pitch over a fixed 128 Å field. The initial setting
 is 32 × 32 with no optical blur, added noise or electron transfer. The

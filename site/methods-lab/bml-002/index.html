@@ -54,17 +54,19 @@
   ],
   "hasPart": {
     "@type": "SoftwareSourceCode",
-    "url": "https://bioimago.eu/methods-lab/bml-002/BML-002-v1.3.0.zip",
+    "url": "https://bioimago.eu/methods-lab/bml-002/BML-002-v1.4.0.zip",
     "programmingLanguage": "JavaScript",
     "license": "https://bioimago.eu/methods-lab/bml-002/LICENSE-MIT.txt",
-    "version": "1.3.0"
+    "version": "1.4.0"
   },
   "datePublished": "2026-12-22",
   "dateModified": "2026-12-22",
   "license": "https://creativecommons.org/licenses/by/4.0/",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "teaches": [
     "Sampling and image formation",
+    "Figure and ground",
+    "Ambiguous figures",
     "Limited-angle reconstruction",
     "Intensity histograms",
     "Median filtering",
@@ -104,10 +106,11 @@
 <link rel="icon" type="image/png" href="../../assets/favicon.png">
 <link rel="stylesheet" href="../../styles.css">
 <link rel="stylesheet" href="../../journal.css">
-<link rel="stylesheet" href="masking.css?v=1.3.0">
-<script defer src="math.js?v=1.3.0"></script>
-<script defer src="acquisition.js?v=1.3.0"></script>
-<script defer src="lab.js?v=1.3.0"></script>
+<link rel="stylesheet" href="masking.css?v=1.4.0">
+<script defer src="math.js?v=1.4.0"></script>
+<script defer src="reference-fields.js?v=1.4.0"></script>
+<script defer src="acquisition.js?v=1.4.0"></script>
+<script defer src="lab.js?v=1.4.0"></script>
 </head>
 <body class="edition">
 <a href="#main" class="skip">Skip to content</a>
@@ -129,7 +132,7 @@
 <div class="eyebrow"><a href="../">Bioimago Lab</a> &nbsp; / &nbsp; BML-002 &nbsp; · &nbsp; Image context and masking</div>
 <h1>What does a mask add?</h1>
 <p>Which details came from the specimen, the instrument or the way you selected the data? Follow one image through image formation, processing, masking and Fourier correlation.</p>
-<div class="ms-links"><a href="../../perspectives/masking-and-fourier-correlation.html">Read the In Depth essay →</a><a href="#notes">Methods and sources ↓</a><a download href="BML-002-v1.3.0.zip">Lab and source · ZIP ↓</a></div>
+<div class="ms-links"><a href="../../perspectives/masking-and-fourier-correlation.html">Read the In Depth essay →</a><a href="#notes">Methods and sources ↓</a><a download href="BML-002-v1.4.0.zip">Lab and source · ZIP ↓</a></div>
 </header>
 <nav class="ms-nav" aria-label="Masking experiments">
 <a id="context" href="#context"><b>01</b> Image formation: context, acquisition, reconstruction</a>
@@ -142,8 +145,30 @@
 </nav>
 <noscript><p>Enable JavaScript to draw and calculate locally. The worked example and methods below can be read without scripts.</p></noscript>
 <div id="ms-interactive" hidden>
-<div class="ms-session" data-pages="inspection mask morphology soft-edge frequency correlation"><span id="session"></span><a id="processing-status" href="#inspection" data-pages="mask morphology soft-edge frequency correlation">Processing off</a><a href="#soft-edge" id="edge-status">Final edge off.</a><a href="#context">Change acquisition ↑</a></div>
-<section class="ms-board ms-perception" data-pages="context" aria-labelledby="ms-see">
+<div class="ms-session" data-pages="inspection mask morphology soft-edge frequency correlation"><span id="session"></span><a id="processing-status" href="#inspection" data-pages="mask morphology soft-edge frequency correlation">Processing off</a><a href="#soft-edge" id="edge-status">Final edge off.</a><a href="#context">Change image or acquisition ↑</a></div>
+<div data-pages="context">
+<div class="ms-chooser" role="group" aria-labelledby="image-choice">
+<div class="ms-row ms-spread"><h2 id="image-choice">Choose a reference image</h2><span class="ms-small">Sampling and imaging settings stay fixed when you switch.</span></div>
+<div class="ms-choice-list">
+<button id="choose-detail" aria-pressed="true"><canvas id="thumb-detail" aria-hidden="true"></canvas><span>Pixel alien<small>Fine structure</small></span></button>
+<button id="choose-binary" aria-pressed="false"><canvas id="thumb-binary" aria-hidden="true"></canvas><span>Pixel alien<small>Binary silhouette</small></span></button>
+<button id="choose-vase" aria-pressed="false"><canvas id="thumb-vase" aria-hidden="true"></canvas><span>Figure and ground<small>Two readings</small></span></button>
+<button id="choose-duck" aria-pressed="false"><canvas id="thumb-duck" aria-hidden="true"></canvas><span>Animal sketch<small>Two readings</small></span></button>
+</div></div>
+<section class="ms-board ms-perception" id="two-readings" hidden aria-labelledby="reading-title">
+<div class="ms-pane">
+<div class="eyebrow">01 · Context and perception</div>
+<h2 id="reading-title">What did you see first?</h2>
+<p id="look-again"></p>
+<details id="reading-reveal"><summary>Reveal both readings</summary>
+<p id="reading-solution"></p>
+<a class="go" href="#mask">Try both interpretations in Spatial masking →</a>
+</details>
+<p class="ms-small" id="reading-credit"></p>
+</div>
+<figure><canvas id="reading-image" width="256" height="256" role="img"></canvas><figcaption>Reference before acquisition · 256 × 256 samples</figcaption></figure>
+</section>
+<section class="ms-board ms-perception" id="disc-demo" aria-labelledby="ms-see">
 <div class="ms-pane">
 <div class="eyebrow">01 · Context and perception</div><h2 id="ms-see">Which disc looks different?</h2>
 <p>Compare the central discs. What changes if you take away the surround?</p>
@@ -152,11 +177,12 @@
 <p class="ms-small" id="ill-answer" role="status"></p></div>
 <figure><div id="ill-scene"></div><figcaption>Bioimago · synthetic visual demonstration</figcaption></figure>
 </section>
+</div>
 <section class="ms-board ms-acquire" data-pages="context" aria-labelledby="acquire-heading">
 <div class="ms-pane ms-dark">
 <div class="eyebrow">02 · Acquisition</div><h2 id="acquire-heading">Which details reach the detector?</h2>
-<p>The field stays 128 Å wide. Change the number of detector samples along each axis and watch the fine stripes across the centre.</p>
-<label class="ms-target">Reference <select id="target"><option value="detail">Fine structure</option><option value="binary">Binary silhouette</option></select></label>
+<p>The simulated field stays 128 Å wide. Change the number of samples along each axis. Which features can you still identify?</p>
+<label class="ms-target">Reference <select id="target" autocomplete="off"><option value="detail">Pixel alien · fine structure</option><option value="binary">Pixel alien · binary</option><option value="vase">Figure and ground</option><option value="duck">Animal sketch</option></select></label>
 <fieldset id="sampling"><legend>Sampling · pixels per side</legend>
 <label><input name="samples" type="radio" autocomplete="off" value="16" id="coarse">16</label>
 <label><input name="samples" type="radio" autocomplete="off" value="32" id="standard" checked>32</label>
@@ -172,7 +198,7 @@
 <p class="ms-small" id="acq-seed"></p>
 </div>
 <div class="ms-pane">
-<div class="ms-previews ms-pair"><figure><figcaption>Ground truth · 256 × 256</figcaption><canvas width="256" height="256" id="reference" aria-label="Fixed high-resolution reference with fine and coarse stripes"></canvas></figure>
+<div class="ms-previews ms-pair"><figure><figcaption>Reference · 256 × 256</figcaption><canvas width="256" height="256" id="reference" aria-label="Selected field before acquisition"></canvas></figure>
 <figure><figcaption id="recorded-label">Recorded intensity</figcaption><canvas id="focus-image" aria-label="Recorded intensities after optical transfer, pixel integration, noise and angular filtering"></canvas></figure></div>
 <p id="sampling-tip" class="ms-insight"></p>
 <div class="ms-previews ms-optics ms-four">
@@ -199,7 +225,7 @@
 <details class="ms-theory" data-pages="context"><summary>How are the missing wedge, sampling, PSF and electron defocus simulated?</summary>
 <p>In <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5287356/">electron tomography</a>, a limited tilt range leaves a wedge of unsampled frequencies. Here X marks the horizontal direction of missing information in a 2D section across that wedge. The slider gives the full opening of each of the two opposite sectors. A symmetric tilt limit of ±θ gives an opening of 180° − 2θ. We retain DC and the two boundary rays.</p>
 <p>The cryo-ET preset keeps the selected sampling and uses ±60° tilts and additive Gaussian noise with σ = 0.025 before angular filtering. It switches off defocus and blur. Set the opening to zero to compare the same noise draw with full angular coverage. We simulate an ideal Fourier section with zero filling. Real reconstructions also depend on tilt increments, dose, alignment and the reconstruction method. Explore <a href="#frequency">X and Y filters and dual-axis coverage</a>.</p>
-<p>The reference is a deterministic 256 × 256 test pattern. The field width L is fixed, so the detector pitch is L/N. A square pixel integrates the fine samples within its area. The Nyquist period is twice the pitch. Optical blur can make the useful resolution coarser. Sampling more finely cannot recover contrast already lost in the optics.</p>
+<p>Each reference is sampled on a 256 × 256 grid. The field width L is fixed, so the detector pitch is L/N. A square pixel integrates the fine samples within its area. The Nyquist period is twice the pitch. Optical blur can make the useful resolution coarser. Sampling more finely cannot recover contrast already lost in the optics.</p>
 <p>The transfer function includes a Gaussian factor exp(−2π²σ²q²) for spatial frequency q in Å⁻¹. A nonzero underfocus activates the <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6692911/">weak-phase CTF</a> at 300 kV, λ = 0.019687 Å, Cₛ = 2.7 mm and amplitude contrast A = 0.07. With positive underfocus Δf in Å, χ = πλΔf q² − πCₛλ³q⁴/2 and CTF = −sin(χ + arcsin A). Zero bypasses the electron model entirely. The disc shows CTF² up to the detector Nyquist frequency, before blur and pixel integration.</p>
 <p>We pass a unit point through the same linear system and integrate its response over each detector pixel to obtain the PSF. We add centred Gaussian noise after detection in reference intensity units. We then apply the same angular support to the signal, the noise and the PSF. Noise changes the image while the PSF stays fixed. The model uses periodic boundaries, isotropic defocus and no astigmatism, dose envelope or detector noise correlations. <a href="https://cryoem101.org/chapter-5/">Read about Thon rings and contrast transfer.</a></p>
 </details>
@@ -217,7 +243,7 @@
 <button id="reset-processing">Reset processing</button>
 </div>
 <p class="ms-small" id="process-read" role="status"></p>
-<p class="ms-insight">At 32 × 32, add a little noise in <a href="#context">Acquisition</a>. Compare the antennae after 3 × 3 and 5 × 5 median filtering. Which details disappear along with the noise? Invert contrast and watch which pixels cross the threshold.</p>
+<p id="processing-task" class="ms-insight"></p>
 <details><summary>What happens to the pixel values?</summary>
 <p>The filter replaces a pixel with the middle intensity in its sorted neighbourhood. In a 3 × 3 window, that is the fifth of nine values. An isolated bright pixel can disappear, even if it represents a real feature. At each image edge we reflect the neighbourhood, repeating the edge pixel.</p>
 <p>Inversion follows the median. On the 0 to 1 scale it computes 1 − I. For signed phase contrast it computes −I. The threshold reverses with the contrast. Both operations use numerical values before display clipping. Reversing the contrast cannot correct a frequency-dependent contrast transfer function.</p>
@@ -261,7 +287,14 @@ janas_utils map_histogram half1.mrc soft.mrc --bins 128</code></pre>
 <label class="ms-range" for="alpha">Overlay opacity · display only <span class="ms-value" id="alpha-label"></span><input id="alpha" type="range" min="0" max="1" step=".05" value=".60"></label>
 </div>
 <div class="ms-pane ms-work">
-<div class="ms-row"><label>Load mask <select id="preset"><option value="">Choose an example…</option><option value="blank">Empty mask</option><option value="full">All pixels</option><option value="loose">Loose ellipse</option><option value="trace">Reference silhouette</option><option value="defects">Gaps &amp; specks</option></select></label></div>
+<div class="ms-semantics" id="semantic-masks" hidden>
+<div class="eyebrow">Two readings · one image</div>
+<h3 id="semantic-question"></h3>
+<p id="semantic-exercise" class="ms-small"></p>
+<div class="ms-row"><button id="meaning-one">First reading</button><button id="meaning-two">Second reading</button></div>
+<p class="ms-small" id="semantic-result" role="status"></p>
+</div>
+<div class="ms-row"><label>Load mask <select id="preset"><option value="">Choose an example…</option><option value="blank">Empty mask</option><option value="full">All pixels</option><option value="loose">Loose ellipse</option><option id="trace-label" value="trace">Reference silhouette</option><option value="defects">Gaps &amp; specks</option></select></label></div>
 <div data-pages="mask">
 <div class="eyebrow">01 · Define the region</div><h2>A weight at every pixel</h2>
 <p>Start with the brush at 1 and mark the region you need. Erase any background you included. To explore fractional weights, paint a bright pixel with 0.50 and vary the overlay opacity.</p>
@@ -285,7 +318,7 @@ janas_utils map_histogram half1.mrc soft.mrc --bins 128</code></pre>
 <div class="ms-row"><button id="apply" class="ms-primary">Apply to mask</button><button id="defects">Load gaps &amp; specks</button></div>
 <p class="ms-small">Apply updates the underlying region before the edge taper. We count regions at M ≥ 0.5 using four neighbours.</p>
 <a class="go" href="#soft-edge">Finish with a soft edge →</a><p class="ms-small" id="morph-state" role="status"></p>
-<details><summary>Try removing a speck without losing an antenna</summary><p>Load gaps &amp; specks. Preview opening with a one-pixel cross. Both a speck and a narrow antenna may disappear. Undo after applying and compare closing. A footprint encodes a decision about which features matter.</p></details>
+<details><summary>Can you remove a speck without losing a feature?</summary><p>Load gaps &amp; specks. Preview opening with a one-pixel cross. Both a speck and a narrow feature may disappear. Undo after applying and compare closing. A footprint encodes a decision about which features matter.</p></details>
 </div>
 </div></div></section>
 <section class="ms-board ms-duo" data-pages="soft-edge" aria-labelledby="edge-title">
@@ -397,11 +430,16 @@ janas_utils map_histogram half1.mrc soft.mrc --bins 128</code></pre>
 <p>In the <a href="#correlation">correlation experiment</a>, select “Reset to 16³ control”. This replaces the acquisition and mask with the original binary pattern. With the exact mask, a six-slice model, noise σ = 0.08 and seed 42, shell 6 has no shared ground-truth signal. Compare the curves before masking, after masking and after smoothing the mask. Read <a href="../../perspectives/masking-and-fourier-correlation.html">why a shared boundary can produce agreement</a>.</p>
 <p><a href="../bml-001/metrics/#dice">BML-001 · Compare validation metrics →</a> &nbsp; <a href="../fourier-analysis/">Fourier analysis →</a></p></div>
 <div><div class="eyebrow">Methods and attribution</div><h2>Reproduce the experiment</h2>
-<p>All calculations run locally in JavaScript. The scale and blur are illustrative. The test pattern adapts a pixel alien from the supplied <cite>Space Invaders</cite> reference. The motif is third-party artwork. Its 3D extrusion is an artificial volume. The exercises use synthetic images. The companion essay analyses deposited apoferritin maps.</p>
+<p>All calculations run locally in JavaScript. The scale and blur are illustrative. The alien test pattern adapts a pixel alien from the supplied <cite>Space Invaders</cite> reference. The motif is third-party artwork. Its 3D extrusion is an artificial volume. The companion essay analyses deposited apoferritin maps.</p>
+<h3 id="image-sources">Reference images and reuse</h3>
+<p><strong>Figure and ground.</strong> Ian Remsen, <a href="https://commons.wikimedia.org/wiki/File:Two_silhouette_profile_or_a_white_vase.svg">Rubin’s vase</a> (2023), <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>. <a href="rubin-vase.svg" download>Original SVG ↓</a></p>
+<p><strong>Animal sketch.</strong> Anonymous, <a href="https://commons.wikimedia.org/wiki/File:Kaninchen_und_Ente.png"><i>Kaninchen und Ente</i></a>, <i>Fliegende Blätter</i>, 23 October 1892. Public-domain scan. We sample the drawing between the printed captions. <a href="duck-rabbit.png" download>Original scan ↓</a></p>
+<p>Both files come from Wikimedia Commons. The exercise preserves their aspect ratios. The 128 Å field is a simulation setting. Neither drawing has a physical pixel size or a unique segmentation.</p>
+
 <p>Opening applies erosion followed by dilation. Closing reverses that order. The minimum and maximum use the selected flat neighbourhood clipped to the field. Intermediate mask weights are retained. The soft edge uses a Gaussian with a radius of ⌈3σ⌉ pixels. At the image boundary the kernel is clipped and renormalised. The Fourier filter uses a periodic grid with paired, conjugate-symmetric edits.</p>
 <p>Read <a href="https://doi.org/10.1038/s41592-021-01327-9">Hammer et al. on metadata</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/32464426/">the brightness contrast study</a>, <a href="https://scikit-image.org/docs/stable/api/skimage.morphology.html">the morphology guide</a>, <a href="https://doi.org/10.1038/nmeth.2448">Nieuwenhuizen et al. on FRC</a> and <a href="https://doi.org/10.1016/j.ultramic.2013.06.004">Chen et al. on masking and FSC</a>.</p>
-<p>Mauro Maiorca (curator) · BML-002 v1.3.0 · Bioimago Methods Lab. AI assisted with drafting, coding and testing. Bioimago’s original text and synthetic numerical examples use <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Original code uses the <a href="LICENSE-MIT.txt">MIT licence</a>. These licences exclude third-party designs and publications.</p>
-<a download href="BML-002-v1.3.0.zip">Lab and source · ZIP ↓</a></div></section>
+<p>Mauro Maiorca (curator) · BML-002 v1.4.0 · Bioimago Methods Lab. AI assisted with drafting, coding and testing. Bioimago’s original text and synthetic numerical examples use <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Original code uses the <a href="LICENSE-MIT.txt">MIT licence</a>. These licences exclude third-party designs and publications.</p>
+<a download href="BML-002-v1.4.0.zip">Lab and source · ZIP ↓</a></div></section>
 </main>
 <footer class="journal-foot shell">
   <div><a href="../../">Bioimago</a> <span>Independent writing on biological imaging</span></div>
