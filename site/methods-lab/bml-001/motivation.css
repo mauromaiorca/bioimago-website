@@ -3,10 +3,11 @@
 .mx>.bml-why {margin:-5px 0 10px}
 .val-feature:has(>.bml-why) {row-gap:19px;padding-bottom:clamp(16px,2vw,25px)}
 .val-feature>.bml-why {--why-link:var(--cyan);--why-text:var(--paper);grid-column:1/-1;grid-row:2;border-top:1px solid #536775;padding-top:10px}
-.bml-why>summary {display:flex;align-items:baseline;gap:3px 14px;flex-wrap:wrap;width:fit-content;max-width:100%;list-style:none;padding:7px 0;cursor:pointer;color:var(--why-text);font:490 clamp(1.05rem,1.52vw,1.22rem)/1.44 var(--serif)}
+.bml-why>summary {display:block;text-wrap:pretty;width:fit-content;max-width:100%;list-style:none;padding:7px 0;cursor:pointer;color:var(--why-text);font:490 clamp(1.05rem,1.52vw,1.22rem)/1.44 var(--serif)}
 .bml-why>summary::-webkit-details-marker {display:none}
 .bml-why>summary strong,.bml-why .why-more,.bml-why .why-less {color:var(--why-link);font:740 .88rem/1.5 var(--sans)}
 .bml-why>summary strong {margin-right:5px}
+.bml-why>summary :is(.why-more,.why-less) {white-space:nowrap;margin-left:.45em}
 .bml-why>summary:hover {text-decoration:none}
 .bml-why>summary:is(:hover,:focus-visible) :is(.why-more,.why-less) {text-decoration:underline;text-underline-offset:.2em}
 .bml-why[open] .why-more,.bml-why:not([open]) .why-less {display:none}

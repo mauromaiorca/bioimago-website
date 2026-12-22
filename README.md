@@ -47,7 +47,7 @@ python3 tools/discovery.py
 python3 tools/discovery.py --check
 ~~~
 
-Exploration is the default. Each metric retains separate working states for exploration and its optional challenge while the page is open. The online casebook retains the established BML-001 URL. In the 2.2.0 archive, index.html opens the interactive metrics and cases/index.html opens the casebook. The 2.0.0 and 2.1.0 releases and citations remain at their original URLs.
+Exploration is the default. Each metric retains separate working states for exploration and its optional challenge while the page is open. The online casebook retains the established BML-001 URL. In the 2.2 series, index.html opens the interactive metrics and cases/index.html opens the casebook. Earlier releases and citations remain at their original URLs.
 
 Edit the shared Motivation text in `tools/validation/motivation.html`. The build inserts the disclosure into the Lab overview and each BML-001 page, including the offline edition. Leave the marker comments in `site/methods-lab/index.html` in place. The overview keeps its other hand-edited content.
 
