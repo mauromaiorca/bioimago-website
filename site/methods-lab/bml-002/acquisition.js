@@ -17,11 +17,19 @@
     return .82;
   });
   const binary=fine.model;
-  const references={detail:truth,binary,vase:fields.vase,duck:fields.duck};
-  const names={detail:'Pixel alien · fine structure',binary:'Pixel alien · binary',vase:'Figure and ground',duck:'Animal sketch'};
+  const references={detail:truth,binary,vase:fields.vase,duck:fields.duck,hybrid:fields.hybrid};
+  const names={detail:'Pixel alien · fine structure',binary:'Pixel alien · binary',vase:'Rubin’s vase',duck:'Animal sketch',hybrid:'Hybrid portrait'};
   const sources={
-    vase:{title:"Rubin’s vase",creator:'Ian Remsen',year:2023,rights:'CC0 1.0',
-      url:'https://commons.wikimedia.org/wiki/File:Two_silhouette_profile_or_a_white_vase.svg',file:'rubin-vase.svg',sourceRegionXYWH:[0,0,640,480]},
+    vase:{title:'Rubin’s vase',creator:'Bioimago',year:2026,rights:'CC BY 4.0',
+      url:'rubin-vase-field.svg',file:'rubin-vase-field.svg',sourceRegionXYWH:[0,0,1024,1024]},
+    hybrid:{title:'Hybrid portrait',creator:'Bioimago',year:2026,method:'https://doi.org/10.1145/1141911.1141919',
+      transform:'Registered greyscale samples, local contrast adjustment and Fourier filtering, summed and quantised to 8 bits',
+      components:[
+        {title:'Albert Einstein',creator:'Harris & Ewing Studio, National Portrait Gallery, Smithsonian Institution',year:1921,
+          url:'https://www.si.edu/object/albert-einstein%3Anpg_S_NPG.84.288',rights:'CC0 1.0',file:'einstein-1921.png',band:'High pass, 16–22 cycles per field transition'},
+        {title:'Marilyn Monroe, Korea, 1954',creator:'USMC Archives, Robert H. McKinley Collection',year:1954,
+          url:'https://commons.wikimedia.org/wiki/File:Marilyn_Monroe,_Korea,_1954.jpg',rights:'CC BY 2.0',licence:'https://creativecommons.org/licenses/by/2.0/',file:'monroe-1954.png',band:'Low pass, 10–16 cycles per field transition'}
+      ]},
     duck:{title:'Kaninchen und Ente',creator:'Anonymous, Fliegende Blätter',year:1892,rights:'Public domain',
       url:'https://commons.wikimedia.org/wiki/File:Kaninchen_und_Ente.png',file:'duck-rabbit.png',sourceRegionXYWH:[0,250,1120,840]}
   };
@@ -47,23 +55,26 @@
     return out;
   }
   // Teaching regions are fixed in the fine reference frame, independent of noise.
-  // The grey frame above and below the profile drawing belongs to neither region.
+  // White is a measured region. Its complement is the black vase, including
+  // fractional coverage along the shared contour at every detector pitch.
   const regions={
-    vase:fine.plane((x,y,i)=>y>=44&&y<212?fields.vase[i]:0),
-    faces:fine.plane((x,y,i)=>y>=44&&y<212?1-fields.vase[i]:0),
+    portrait:fine.plane((x,y)=>Number(((x+.5-128)/84)**2+((y+.5-135)/110)**2<=1)),
     ink:fields.duck.map(v=>1-v),
     shared:fine.plane((x,y)=>Number(x>=8&&x<120&&y>=36&&y<116))
   };
   function readingMask(m,target,second=false){
-    if(target==='vase')return regrid(second?regions.faces:regions.vase,m.n);
+    if(target==='vase'){
+      const white=regrid(fields.vase,m.n);
+      return second?white:white.map(v=>1-v);
+    }
     if(target==='duck')return regrid(regions.shared,m.n);
     throw RangeError('Select a two-reading image');
   }
   function example(m,target,name){
     if(!sources[target]||!['trace','defects'].includes(name))return m.preset(name);
-    const region=target==='vase'?readingMask(m,target):regrid(regions.ink,m.n);
+    const region=target==='vase'?readingMask(m,target):regrid(target==='hybrid'?regions.portrait:regions.ink,m.n);
     if(name==='defects'){
-      const centre=target==='vase'?m.n/2:Math.round(.7*m.n);
+      const centre=target==='duck'?Math.round(.7*m.n):m.n/2;
       region[centre+(m.n/2)*m.n]=0;
       region[m.n+1]=region[m.size-m.n-2]=1;
     }

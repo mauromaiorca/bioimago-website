@@ -158,58 +158,76 @@
   watch('median',()=>editProcessing(inverted));
   on('invert',()=>editProcessing(!inverted));
   on('reset-processing',()=>{set('median',0);editProcessing(false);});
-  // Alien variants share a shape. Keep independent hand-drawn regions for the two drawings.
+  // Only the two alien variants share a hand-drawn region.
   const masksBySubject=new Map();
   let activeTarget,reading=null;
+  function fitMask(target,previous,selection){
+    // Reintegrate unedited teaching regions from the fine field at the new
+    // pitch. Resample hand edits from their own grid to preserve the strokes.
+    if(selection){
+      support=optics.readingMask(m,target,selection.id==='meaning-two');
+      reading={...selection,weights:support.slice()};
+    }else{
+      support=previous?optics.regrid(previous,n):m.preset('loose');
+      reading=null;
+    }
+  }
   function showReading(){
     if(reading&&(!reading.weights.every((v,i)=>support[i]===v)||support.length!==reading.weights.length))reading=null;
     for(const id of ['meaning-one','meaning-two'])pressed(id,reading?.id===id);
-    text('semantic-result',reading?reading.message:'');
+    const message=reading?reading.label+' · '+fmt(sum(support),1)+' equivalent pixels before tapering. '+
+      (reading.target==='vase'?'The two masks cover all '+size+' pixels. Check the weights directly. Black has zero intensity in the reference, so a selected pixel can still look black in W × I.':'Both labels give identical weights and therefore identical correlation curves.'):'';
+    text('semantic-result',message);
   }
   const subject=key=>optics.sources[key]?key:'alien';
   const example=name=>optics.example(m,val('target'),name);
   function chooseReference(target){
     if(target===activeTarget)return;
-    const source=optics.sources[target],vase=target==='vase';
+    const source=optics.sources[target],vase=target==='vase',hybrid=target==='hybrid';
+    const ambiguous=vase||target==='duck';
     if(activeTarget&&subject(activeTarget)!==subject(target)){
       masksBySubject.set(subject(activeTarget),{support:support.slice(),reading});
       const previous=masksBySubject.get(subject(target));
-      support=previous?optics.regrid(previous.support,n):m.preset('loose');
-      reading=previous?.reading||null;
+      fitMask(target,previous?.support,previous?.reading);
       undo.length=redo.length=0;
       finishMask();
     }
     activeTarget=target;
     for(const key of Object.keys(optics.references))pressed('choose-'+key,target===key);
     $('disc-demo').hidden=!!source;
-    $('two-readings').hidden=!source;
-    $('semantic-masks').hidden=!source;
+    $('two-readings').hidden=!ambiguous;
+    $('semantic-masks').hidden=!ambiguous;
+    $('hybrid-demo').hidden=!hybrid;
+    $('portrait-bands').hidden=!hybrid;
+    $('hybrid-reveal').removeAttribute('open');
     $('reading-reveal').removeAttribute('open');
     showReading();
-    text('trace-label',vase?'Vase coverage':source?'Printed ink coverage':'Reference silhouette');
+    text('trace-label',vase?'Vase coverage':hybrid?'Central portrait ellipse':source?'Printed ink coverage':'Reference silhouette');
     $('reference').setAttribute('aria-label',optics.names[target]+' before image formation');
     text('processing-task',vase?
       'Try a 3 × 3 median, then a 7 × 7 median. Does the narrow stem stay connected? Invert contrast and check which side of the contour the threshold selects.':
+      hybrid?'Start with the sharp 64-pixel portrait and try a 3 × 3 median. Does the expression change? Compare with Gaussian blur during acquisition. A median acts on the recorded samples.':
       source?'Look at the eye and the fine strokes on the left. What disappears when you apply a 5 × 5 median? Try inverting contrast to select dark ink with a high threshold.':
       'At 32 × 32, add a little noise in Acquisition. Compare the antennae after 3 × 3 and 5 × 5 median filtering. Which details disappear along with the noise?');
-    if(!source)return;
+    if(hybrid)pixels('hybrid-original',optics.references.hybrid,mono);
+    if(!ambiguous)return;
     pixels('reading-image',optics.references[target],mono);
-    $('reading-image').setAttribute('aria-label',vase?'Two dark silhouettes framing a white shape with a narrow stem':'A hatched animal head with a single eye and two projections towards the left');
+    $('reading-image').setAttribute('aria-label',vase?'A black vase with a broad rim and foot between two white profiles facing each other':'A hatched animal head with a single eye and two projections towards the left');
     text('look-again',vase?
-      'Look at the white centre. Now follow the black outline on either side. Which region comes forwards?':
+      'Look at the black centre. Now follow the white region from either side towards the narrow stem. What do the curves suggest?':
       'Start at the eye and look to the left. Then look from the same eye to the right. Which way is the animal facing?');
     text('reading-solution',vase?
-      'The white vase and the two black faces share a boundary. A segmentation must say which side counts as foreground. The same contour can support either choice.':
+      'The black vase and the two white faces share a contour. The same curve can mark the stem of the vase or the tip of a nose. Which side belongs in your measurement?':
       'A duck faces left. A rabbit faces right. The duck’s bill and the rabbit’s ears occupy the same part of the drawing. Even perfect agreement on a region cannot tell us which label the observer intended.');
     const link=document.createElement('a');
     link.href=source.url;link.textContent=source.creator+' · '+source.year;
     $('reading-credit').replaceChildren(link,document.createTextNode(' · '+source.rights));
     text('semantic-question',vase?'Which side of the boundary counts?':'Can a mask distinguish a bill from ears?');
     text('semantic-exercise',vase?
-      'Compare the two regions. Each weight is the fraction of a detector pixel covered by the chosen shape in the reference. The grey frame is excluded.':
+      'The black vase and the entire white field, including the two profiles, fill the image. At a shared edge each pixel is split by area. The two weights add to one before any edits or tapering.':
       'Try both labels. They mark the same rectangular region in the drawing. The box locates a feature and makes no claim about its exact boundary.');
-    text('meaning-one',vase?'Mask the vase':'Duck’s bill');
-    text('meaning-two',vase?'Mask both faces':'Rabbit’s ears');
+    text('meaning-one',vase?'Black vase':'Duck’s bill');
+    text('meaning-two',vase?'White ground · both faces':'Rabbit’s ears');
   }
   for(const [key,grid] of Object.entries(optics.references)){
     pixels('thumb-'+key,grid,mono);
@@ -225,9 +243,7 @@
       else renderEditor();
       const vase=val('target')==='vase';
       const label=vase?(id==='meaning-one'?'Vase':'Faces'):$(id).textContent;
-      const message=label+' · '+fmt(sum(nextMask),1)+' equivalent pixels before tapering. '+
-        (vase?'Compare the weighted area and correlation below.':'Both labels give identical weights and therefore identical correlation curves.');
-      reading={id,label,message,weights:nextMask.slice()};
+      reading={id,label,target:val('target'),weights:nextMask.slice()};
       showReading();
     });
   }
@@ -240,6 +256,15 @@
     recorded=optics.record(m,frame.clean,options.sd,acqSeed,frame.coverage);
     const bitmap=pixels('focus-image',recorded,options.defocus?v=>mono(.5+v):mono);
     showCopy('inspect-image',bitmap);
+    if(options.target==='hybrid'){
+      showCopy('hybrid-record',bitmap);
+      set('hybrid-blur',options.sigma);
+      text('hybrid-sigma','σ '+fmt(options.sigma)+' Å');
+      text('hybrid-label',(options.wedgeX?'Reconstruction':'Recorded')+' · '+n+' × '+n);
+      for(const [id,[count,sigma]] of Object.entries(portraitPresets)){
+        pressed(id,n===count&&options.sigma===sigma&&!options.sd&&!options.defocus&&!options.wedgeX);
+      }
+    }
     const label=(options.wedgeX?'Reconstruction':'Recorded intensity')+' · '+n+' × '+n+' · '+pitch()+' Å/px';
     text('recorded-label',label);text('inspect-label',label);
     showWorkingImage(save);
@@ -282,6 +307,7 @@
     text('sampling-tip',wedgeX?'Follow the vertical edges and the horizontal spread of the point response. Compare the same noise draw with Missing wedge X set to 0°.':
       target==='vase'?'Follow the outline of the central shape at 16, 32 and 64 pixels per side. Which indentations are still distinct?':
       target==='duck'?'Look at the eye and the gap between the two projections. Does the direction you perceive change with sampling?':
+      target==='hybrid'?'Watch the mouth at 64 pixels as you increase blur from 0 to 1.75 Å. Then return to zero blur and halve the sampling. The preview above smooths the display. Here you can see individual detector pixels.':
       target==='binary'?'The binary silhouette is the original overlap control. Choose Fine structure to explore aliasing.':
       'The central stripe pattern repeats every 6.4 Å. '+(n===64?'At this sampling it spans 3.2 pixels per period. Try increasing blur.':
       'Its frequency exceeds the Nyquist limit. It can appear as a coarser pattern. Try 64 pixels per side.'));
@@ -293,7 +319,8 @@
     if(frame&&n===side)return;
     const old=n,oldDepth=num('depth'),upper=num('hi')===maxRadius();
     n=side;m=base.create(n);size=m.size;plane=m.plane;
-    support=frame?optics.regrid(support,n):m.preset('loose');undo.length=redo.length=0;
+    fitMask(activeTarget,frame?support:null,reading);
+    undo.length=redo.length=0;
     $('edge-row').max=n-1;set('edge-row',n/2);finishMask();
     idx=fi=n*n/2+n/2;gate=plane(()=>null);
     $('depth').max=n;set('depth',Math.max(2,2*Math.round(oldDepth*n/old/2)));
@@ -315,6 +342,12 @@
   on('swap',()=>{swapped=!swapped;illusion();});
   watch('illusion',()=>{neutral=false;illusion();});
   watch('target blur add-noise defocus acq-wedge-x',()=>acquire());
+  // Both panels operate on the same acquisition. Never swap images at a cutoff.
+  const portraitPresets={'portrait-sharp':[64,0],'portrait-blur':[64,1.75],'portrait-coarse':[32,0]};
+  for(const [id,[count,sigma]] of Object.entries(portraitPresets)){
+    on(id,()=>applyCapture({...config(),n:count,sigma,sd:0,defocus:0,wedgeX:0}));
+  }
+  watch('hybrid-blur',()=>{set('blur',val('hybrid-blur'));acquire();});
   on('compare-wedge',()=>{set('acq-wedge-x',num('acq-wedge-x')?0:60);acquire();});
   on('new-noise',()=>{acqSeed++;acquire();});
   function presetAcquisition(defocus,width){
@@ -542,6 +575,13 @@
   }
   function spectrum(){
     if(!waves)waves=frequencies();
+    if(val('target')==='hybrid'){
+      const sparse=n!==64;
+      $('portrait-low').disabled=$('portrait-high').disabled=sparse;
+      text('portrait-band-tip',sparse?
+        'Use 64 px · sharp in Image formation to compare the two bands. At '+n+' pixels the per-axis Nyquist limit is '+n/2+' cycles per field.':
+        'Compare broad shapes and fine contours in the current input. For the clearest separation, start with 64 px · sharp, processing off and the unmasked working image. Filtering cannot undo aliasing.');
+    }
     const f=output(),peak=Math.max(...f.amplitude)||1;
     waves.forEach((cell,i)=>{
       const j=m.centred(i),on=!!f.weights[j],brightness=f.amplitude[j]/peak,blocked=!f.allowed[j];
@@ -569,6 +609,14 @@
   }
   function setWedges(x,y){set('wedge-x',x);set('wedge-y',y);}
   function fullBand(){set('lo',0);set('hi',maxRadius());gate.fill(null);}
+  for(const id of ['portrait-low','portrait-high'])on(id,()=>{
+    const low=id==='portrait-low';
+    fullBand();
+    set(low?'hi':'lo',16);
+    // Both radius sliders are inclusive. Assign the shared circle only to the high band.
+    if(low)for(let i=0;i<size;i++)if(m.radial[i]===16)gate[i]=0;
+    spectrum();
+  });
   on('et-filter',()=>{
     fullBand();
     // Try the orthogonal direction when X is already absent in the recording.
@@ -719,7 +767,7 @@
   on('save',()=>{
     const f=output(),morphology={operation:val('operation'),shape:val('shape'),radius:num('radius')};
     download('experiment.json',JSON.stringify({
-      version:'1.4.0',grid:n,fieldAngstrom:optics.field,pixelSizeAngstrom:pitch(),order:'row-major, x fastest, zero based',
+      version:'1.5.0',grid:n,fieldAngstrom:optics.field,pixelSizeAngstrom:pitch(),order:'row-major, x fastest, zero based',
       model,support,regionLabel:reading?.label||null,edge:{sigmaPixels:num('edge-width'),sigmaAngstrom:num('edge-width')*pitch()},mask,weighted:times(model,mask),
       acquisition:{...config(),reference:optics.sources[val('target')]||{title:optics.names[val('target')]},blurUnit:'angstrom',defocusUnit:'micrometre',wedgeUnit:'degrees, full opening about Fourier X',coverage:frame.coverage,psf:frame.psf,clean:frame.clean,recorded},
       processing:{...processing(),boundary:'reflect',order:'median then invert',output:'model'},
@@ -741,7 +789,7 @@
   function route(){
     let hash=location.hash.slice(1);
     // A link to a thumbnail selects its source once, preserving the acquisition.
-    if(hash==='choose-vase'||hash==='choose-duck'){
+    if(hash.startsWith('choose-')&&Object.hasOwn(optics.references,hash.slice(7))){
       const key=hash.slice(7);
       if(val('target')!==key){set('target',key);acquire();}
       hash='context';

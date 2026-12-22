@@ -172,13 +172,20 @@ for(const n of [16,32,64]){
 console.log('Median filtering, reflected edges, signed and unsigned inversion and input preservation verified.');
 for(const n of [16,32,64]){
   const g=m.create(n),v=acq.readingMask(g,'vase'),faces=acq.readingMask(g,'vase',true);
-  near(sum(v)+sum(faces),n*n*168/256);
-  assert(v.every((w,i)=>w>=0&&w+faces[i]<=1+1e-12));
-  assert(v[0]===0&&faces[0]===0);
+  near(sum(v)+sum(faces),n*n);
+  const white=acq.imageFormation(g,{target:'vase'}).clean;
+  equal(faces,white);
+  assert(v.some(w=>w>0&&w<1));
+  v.forEach((value,i)=>{
+    assert(value>=0&&value<=1);
+    assert.equal(value+faces[i],1);
+    near(value,v[i^(n-1)]);
+    if(i<n||i>=n*(n-1)||i%n===0||i%n===n-1)assert.equal(white[i],1);
+  });
   assert(v[n*n/2+n/2]>.5&&faces[n*n/2]===1);
   const bill=acq.readingMask(g,'duck'),ears=acq.readingMask(g,'duck',true);
   equal(bill,ears);near(sum(bill),n*n*112*80/(256*256));
-  for(const target of ['duck','vase']){
+  for(const target of ['duck','vase','hybrid']){
     const fine=acq.references[target],grid=acq.imageFormation(g,{target});
     assert.equal(fine.length,256*256);
     assert(fine.every(v=>Number.isFinite(v)&&v>=0&&v<=1));
@@ -193,3 +200,21 @@ for(const n of [16,32,64]){
   }
 }
 console.log('Reference sampling, ambiguous figures, coverage and shared regions verified.');
+// The two views come from one field. Test independent Fourier projections of
+// the recorded data, including the samples precisely on the 16-cycle radius.
+{
+  const g=m.create(64),signal=sigma=>acq.imageFormation(g,{target:'hybrid',sigma}).clean;
+  const split=a=>{
+    const pass=high=>g.frequency(a,0,g.n,g.plane((x,y,i)=>Number((g.radial[i]>=16)===high))).out;
+    const low=pass(false),high=pass(true);
+    equal(a,low.map((v,i)=>v+high[i]));
+    const mean=sum(low)/low.length,centred=low.map(v=>v-mean);
+    return {low:sq(centred),high:sq(high)};
+  };
+  const sharp=split(signal(0)),blurred=split(signal(1.75));
+  assert(sharp.high>sharp.low*.2);
+  assert(blurred.high<sharp.high*.1);
+  assert(blurred.low>sharp.low*.5);
+  console.log('Hybrid bands recombine exactly within numerical tolerance. Contrast power retained',
+    {low:blurred.low/sharp.low,high:blurred.high/sharp.high});
+}

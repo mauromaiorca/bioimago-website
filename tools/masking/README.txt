@@ -1,5 +1,5 @@
 Bioimago Methods Lab · BML-002 · What does a mask add?
-Version 1.4.0 · 22 December 2026 · Mauro Maiorca (curator)
+Version 1.5.0 · 22 December 2026 · Mauro Maiorca (curator)
 https://bioimago.eu/methods-lab/bml-002/
 
 Extract the full folder. Open index.html in a modern browser with JavaScript.
@@ -11,20 +11,21 @@ choices persist across visits. Acquisition and processing have separate resets.
 Mask edits last for the current page. Export before reloading or closing.
 
 Choose a reference in step 01. The two alien variants share one spatial
-mask. Figure and ground and Animal sketch each have their own editable mask
+mask. Rubin’s vase, Animal sketch and Hybrid portrait have separate masks
 for this page session. The last selected image is saved with the acquisition.
-Open Reveal both readings, then try the two mask choices in step 03.
+For the drawings, open Reveal both readings and try both masks in step 03.
 The JSON field regionLabel records your chosen reading while the example
 mask is intact. Changing the hand-drawn region clears that label.
 
 Reference sources and sampling
 ------------------------------
-Figure and ground · rubin-vase.svg · Ian Remsen, 2023
-https://commons.wikimedia.org/wiki/File:Two_silhouette_profile_or_a_white_vase.svg
-CC0 1.0 · https://creativecommons.org/publicdomain/zero/1.0/
-The complete 640 × 480 drawing is sampled against white. Grey padding
-matches the frame. The two masks measure area coverage of the central
-vase and the profiles. The grey frame belongs to neither region.
+Rubin’s vase · rubin-vase-field.svg · Bioimago, 2026 · CC BY 4.0
+https://carlsbergfondet.dk/en/anniversary-stories/the-psychologist-behind-the-vase/
+A reflected geometric curve defines the black vase and the white profiles.
+Sample the entire 1024 × 1024 field. The recorded white area fraction in
+the ideal image is W(white). The vase has weight 1 − W(white). These two
+regions exhaust the field, including the corners. The weights come from
+the reference and stay independent of subsequent blur and noise.
 
 Animal sketch · duck-rabbit.png · anonymous, Fliegende Blätter, 23 October 1892
 https://commons.wikimedia.org/wiki/File:Kaninchen_und_Ente.png
@@ -34,12 +35,52 @@ captions. The bill and ears use one teaching rectangle on the fine grid
 with 8 ≤ x < 120 and 36 ≤ y < 116. The rectangle locates the shared
 feature. The exact anatomical boundary is left open.
 
-The two original files are unmodified. Square-pixel area integration
-gives 256 × 192 intensity samples centred on a 256 × 256 field. These
-are teaching images. Their simulated pixel scale has no physical meaning.
+The animal sketch alone uses a 256 × 192 region centred in a 256 × 256
+white field. The simulated pixel scale has no physical meaning for any
+of these teaching images.
+
+Hybrid portrait · numerical demonstration by Bioimago, 2026
+Method after A. Oliva, A. Torralba and P. G. Schyns, Hybrid images,
+ACM Transactions on Graphics 25 (3), 527–532, 2006.
+https://doi.org/10.1145/1141911.1141919
+
+Fine detail · einstein-1921.png
+Albert Einstein, Harris & Ewing Studio, 1921. National Portrait Gallery,
+Smithsonian Institution, gift of Aileen Conkey.
+https://www.si.edu/object/albert-einstein%3Anpg_S_NPG.84.288
+https://commons.wikimedia.org/wiki/File:Albert_Einstein_1921.jpg
+CC0 1.0 · https://creativecommons.org/publicdomain/zero/1.0/
+
+Broad shapes · monroe-1954.png
+Marilyn Monroe, Korea, 1954. USMC Archives, Robert H. McKinley Collection
+(COLL/4802), Marine Corps Archives and Special Collections.
+https://www.flickr.com/photos/usmcarchives/6780274176/
+https://commons.wikimedia.org/wiki/File:Marilyn_Monroe,_Korea,_1954.jpg
+CC BY 2.0 · https://creativecommons.org/licenses/by/2.0/
+Retain this credit, the licence link and an indication of changes on reuse.
+
+The two PNGs are greyscale teaching grids sampled from the photographs.
+We cropped, rotated and rescaled the faces to align the eyes approximately.
+The registration includes a vertical scale adjustment on Monroe. The
+script adjusts local contrast, then uses radial cosine transitions. The
+Monroe weight falls from 1 to 0 over 10–16 cycles per field. The Einstein
+weight rises from 0 to 1 over 16–22. The two bands are standardised to
+zero mean and unit standard deviation, then combined once as
+0.5 + 0.156 × low + 0.148 × high, clipped to [0,1] and quantised to 8 bits.
+
+Compare 64 px at zero blur and Gaussian sigma 1.75 Å, then 32 px at
+zero blur. Both sampling and blur affect fine structure. Only lowering
+sampling changes the Nyquist limit. In step 06 the two masks partition
+the current Fourier grid at 16 cycles per field. Sampling, quantisation,
+noise and processing can mix contributions. The central ellipse in step
+03 is a teaching region shared by both portraits.
+
 The data in reference-fields.js are included for offline use. To repeat
 the numerical sampling, run node sample-references.cjs --check with
 sharp 0.34.5 installed for decoding. The lab itself needs no packages.
+To repeat the initial registration too, place the two original files
+Albert_Einstein_1921.jpg and Marilyn_Monroe,_Korea,_1954.jpg from the
+Commons links in a folder and pass --originals /path/to/folder --check.
 
 Sampling controls pixel pitch over a fixed 128 Å field. The initial setting
 is 32 × 32 with no optical blur, added noise or electron transfer. The
@@ -104,4 +145,4 @@ numerical examples are licensed under CC BY 4.0.
 https://creativecommons.org/licenses/by/4.0/
 Original code is covered by LICENSE-MIT.txt. The pixel silhouette is based on
 the supplied Space Invaders reference. These licences do not cover third-party
-designs, software, trademarks or publications.
+designs, photographs, software, trademarks or publications.

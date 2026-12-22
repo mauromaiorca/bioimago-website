@@ -19,12 +19,17 @@ affiliation is implied. The original source pages contain further attribution
 and reuse conditions. No scientific colour or intensity transformations are
 applied to the source files.
 
-## BML-002 · Ambiguous figures
+## BML-002 · Visual perception and spatial scale
 
-The [interactive lesson](https://bioimago.eu/methods-lab/bml-002/#image-sources) and the downloadable kit include both source files unchanged. Sampled intensities are used for the simulation. Each drawing retains its original rights status.
+The [interactive lesson](https://bioimago.eu/methods-lab/bml-002/#image-sources) and the downloadable kit use the same numerical references. The photographs retain their own licences.
 
-- [Figure and ground](https://bioimago.eu/methods-lab/bml-002/rubin-vase.svg) uses [Ian Remsen’s Rubin vase](https://commons.wikimedia.org/wiki/File:Two_silhouette_profile_or_a_white_vase.svg), 2023, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The full drawing is sampled on white.
+- [Rubin’s vase](https://bioimago.eu/methods-lab/bml-002/rubin-vase-field.svg), a geometric illustration by Bioimago (2026, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). The black vase and white profiles share a contour. The full white field is sampled. The archived 1.4.0 kit used [Ian Remsen’s earlier illustration](https://commons.wikimedia.org/wiki/File:Two_silhouette_profile_or_a_white_vase.svg), 2023, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
 - [Animal sketch](https://bioimago.eu/methods-lab/bml-002/duck-rabbit.png) uses [Kaninchen und Ente](https://commons.wikimedia.org/wiki/File:Kaninchen_und_Ente.png), published anonymously in *Fliegende Blätter*, 23 October 1892. The scan is in the public domain. The exercise samples the drawing between the printed captions.
+
+For the [hybrid portrait](https://bioimago.eu/methods-lab/bml-002/#choose-hybrid) we cropped, registered and sampled two photographs in greyscale. We adjusted local contrast, filtered the photographs in Fourier space and summed the bands. The recipe is included in the offline kit. The method follows [Oliva, Torralba & Schyns (2006)](https://doi.org/10.1145/1141911.1141919).
+
+- Fine detail comes from [Albert Einstein](https://www.si.edu/object/albert-einstein%3Anpg_S_NPG.84.288), Harris & Ewing Studio (1921), National Portrait Gallery, Smithsonian Institution, gift of Aileen Conkey. [Source photograph](https://commons.wikimedia.org/wiki/File:Albert_Einstein_1921.jpg) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+- Broad shapes come from [Marilyn Monroe, Korea, 1954](https://www.flickr.com/photos/usmcarchives/6780274176/), USMC Archives, Robert H. McKinley Collection (COLL/4802), Marine Corps Archives and Special Collections. [Source photograph](https://commons.wikimedia.org/wiki/File:Marilyn_Monroe,_Korea,_1954.jpg) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/).
 
 ## Local typography
 

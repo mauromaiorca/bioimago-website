@@ -60,6 +60,12 @@
   <url>
     <loc>https://bioimago.eu/methods-lab/bml-002/</loc>
     <lastmod>2026-12-22</lastmod>
+    <image:image>
+      <image:loc>https://bioimago.eu/methods-lab/bml-002/einstein-1921.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bioimago.eu/methods-lab/bml-002/monroe-1954.png</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://bioimago.eu/methods-lab/fourier-analysis/</loc>

@@ -43,6 +43,7 @@
   "educationalUse": "Practice",
   "isAccessibleForFree": true,
   "citation": [
+    "https://doi.org/10.1145/1141911.1141919",
     "https://pmc.ncbi.nlm.nih.gov/articles/PMC5287356/",
     "https://pmc.ncbi.nlm.nih.gov/articles/PMC6692911/",
     "https://pmc.ncbi.nlm.nih.gov/articles/PMC4098971/",
@@ -54,19 +55,20 @@
   ],
   "hasPart": {
     "@type": "SoftwareSourceCode",
-    "url": "https://bioimago.eu/methods-lab/bml-002/BML-002-v1.4.0.zip",
+    "url": "https://bioimago.eu/methods-lab/bml-002/BML-002-v1.5.0.zip",
     "programmingLanguage": "JavaScript",
     "license": "https://bioimago.eu/methods-lab/bml-002/LICENSE-MIT.txt",
-    "version": "1.4.0"
+    "version": "1.5.0"
   },
   "datePublished": "2026-12-22",
   "dateModified": "2026-12-22",
   "license": "https://creativecommons.org/licenses/by/4.0/",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "teaches": [
     "Sampling and image formation",
     "Figure and ground",
     "Ambiguous figures",
+    "Hybrid images and spatial frequencies",
     "Limited-angle reconstruction",
     "Intensity histograms",
     "Median filtering",
@@ -106,11 +108,11 @@
 <link rel="icon" type="image/png" href="../../assets/favicon.png">
 <link rel="stylesheet" href="../../styles.css">
 <link rel="stylesheet" href="../../journal.css">
-<link rel="stylesheet" href="masking.css?v=1.4.0">
-<script defer src="math.js?v=1.4.0"></script>
-<script defer src="reference-fields.js?v=1.4.0"></script>
-<script defer src="acquisition.js?v=1.4.0"></script>
-<script defer src="lab.js?v=1.4.0"></script>
+<link rel="stylesheet" href="masking.css?v=1.5.0">
+<script defer src="math.js?v=1.5.0"></script>
+<script defer src="reference-fields.js?v=1.5.0"></script>
+<script defer src="acquisition.js?v=1.5.0"></script>
+<script defer src="lab.js?v=1.5.0"></script>
 </head>
 <body class="edition">
 <a href="#main" class="skip">Skip to content</a>
@@ -132,7 +134,7 @@
 <div class="eyebrow"><a href="../">Bioimago Lab</a> &nbsp; / &nbsp; BML-002 &nbsp; · &nbsp; Image context and masking</div>
 <h1>What does a mask add?</h1>
 <p>Which details came from the specimen, the instrument or the way you selected the data? Follow one image through image formation, processing, masking and Fourier correlation.</p>
-<div class="ms-links"><a href="../../perspectives/masking-and-fourier-correlation.html">Read the In Depth essay →</a><a href="#notes">Methods and sources ↓</a><a download href="BML-002-v1.4.0.zip">Lab and source · ZIP ↓</a></div>
+<div class="ms-links"><a href="../../perspectives/masking-and-fourier-correlation.html">Read the In Depth essay →</a><a href="#notes">Methods and sources ↓</a><a download href="BML-002-v1.5.0.zip">Lab and source · ZIP ↓</a></div>
 </header>
 <nav class="ms-nav" aria-label="Masking experiments">
 <a id="context" href="#context"><b>01</b> Image formation: context, acquisition, reconstruction</a>
@@ -152,8 +154,9 @@
 <div class="ms-choice-list">
 <button id="choose-detail" aria-pressed="true"><canvas id="thumb-detail" aria-hidden="true"></canvas><span>Pixel alien<small>Fine structure</small></span></button>
 <button id="choose-binary" aria-pressed="false"><canvas id="thumb-binary" aria-hidden="true"></canvas><span>Pixel alien<small>Binary silhouette</small></span></button>
-<button id="choose-vase" aria-pressed="false"><canvas id="thumb-vase" aria-hidden="true"></canvas><span>Figure and ground<small>Two readings</small></span></button>
+<button id="choose-vase" aria-pressed="false"><canvas id="thumb-vase" aria-hidden="true"></canvas><span>Rubin’s vase<small>Figure and ground</small></span></button>
 <button id="choose-duck" aria-pressed="false"><canvas id="thumb-duck" aria-hidden="true"></canvas><span>Animal sketch<small>Two readings</small></span></button>
+<button id="choose-hybrid" aria-pressed="false"><canvas id="thumb-hybrid" aria-hidden="true"></canvas><span>Hybrid portrait<small>Two scales</small></span></button>
 </div></div>
 <section class="ms-board ms-perception" id="two-readings" hidden aria-labelledby="reading-title">
 <div class="ms-pane">
@@ -167,6 +170,35 @@
 <p class="ms-small" id="reading-credit"></p>
 </div>
 <figure><canvas id="reading-image" width="256" height="256" role="img"></canvas><figcaption>Reference before acquisition · 256 × 256 samples</figcaption></figure>
+</section>
+<section class="ms-board" id="hybrid-demo" hidden aria-labelledby="hybrid-title">
+<div class="ms-hybrid">
+<div class="ms-pane">
+<div class="eyebrow">01 · Context and spatial scale</div>
+<h2 id="hybrid-title">When does the expression change?</h2>
+<p>Start with 64 pixels and no blur. Watch the mouth and hair as you increase the blur. Now try 32 pixels without blur. Which features tell you who you see?</p>
+<div class="ms-row" role="group" aria-label="Hybrid acquisition presets"><button id="portrait-sharp">64 px · sharp</button><button id="portrait-blur">64 px · blurred</button><button id="portrait-coarse">32 px · sharp</button></div>
+<label class="ms-range" for="hybrid-blur">Focus Gaussian Blur <span class="ms-value" id="hybrid-sigma"></span><input id="hybrid-blur" type="range" min="0" max="8" step=".25" value="0"></label>
+<p class="ms-small">These controls update Acquisition below. The three presets turn off noise, electron defocus and the missing wedge.</p>
+</div>
+<div class="ms-previews ms-portraits">
+<figure><canvas id="hybrid-original" width="256" height="256" role="img" aria-label="A portrait made from two photographs at different spatial scales"></canvas><figcaption>Reference · 256 × 256</figcaption></figure>
+<figure><canvas id="hybrid-record" role="img" aria-label="The same portrait after the current acquisition"></canvas><figcaption id="hybrid-label" aria-live="polite"></figcaption></figure>
+</div>
+</div>
+<details id="hybrid-reveal"><summary>Reveal the two portraits and how they combine</summary>
+<div class="ms-hybrid">
+<div>
+<p>Albert Einstein supplies the fine contours of the hair, eyes and moustache. Marilyn Monroe supplies the broad shapes of the cheeks and smile. We aligned the two photographs, separated their Fourier bands and added them once.</p>
+<p>Blur attenuates fine structure before sampling. Larger detector pixels also average the signal, but frequencies above the new Nyquist limit can alias. Both faces occupy the same region. A spatial mask around the mouth keeps contributions from both.</p>
+<p>Try <strong>64 px · sharp</strong>, then compare the two bands in <a href="#frequency">Frequency masks</a>. See <a href="https://doi.org/10.1145/1141911.1141919">Oliva, Torralba &amp; Schyns, <i>Hybrid Images</i> (2006)</a> and the <a href="#image-sources">photograph credits</a>.</p>
+</div>
+<div class="ms-previews ms-portraits">
+<figure><img src="einstein-1921.png" width="256" height="256" loading="lazy" alt="Registered greyscale portrait of Albert Einstein with a moustache"><figcaption>Einstein · fine detail<br>Harris &amp; Ewing · CC0</figcaption></figure>
+<figure><img src="monroe-1954.png" width="256" height="256" loading="lazy" alt="Registered greyscale portrait of Marilyn Monroe smiling"><figcaption>Monroe · broad shapes<br>USMC Archives · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></figcaption></figure>
+</div>
+</div>
+</details>
 </section>
 <section class="ms-board ms-perception" id="disc-demo" aria-labelledby="ms-see">
 <div class="ms-pane">
@@ -182,7 +214,7 @@
 <div class="ms-pane ms-dark">
 <div class="eyebrow">02 · Acquisition</div><h2 id="acquire-heading">Which details reach the detector?</h2>
 <p>The simulated field stays 128 Å wide. Change the number of samples along each axis. Which features can you still identify?</p>
-<label class="ms-target">Reference <select id="target" autocomplete="off"><option value="detail">Pixel alien · fine structure</option><option value="binary">Pixel alien · binary</option><option value="vase">Figure and ground</option><option value="duck">Animal sketch</option></select></label>
+<label class="ms-target">Reference <select id="target" autocomplete="off"><option value="detail">Pixel alien · fine structure</option><option value="binary">Pixel alien · binary</option><option value="vase">Rubin’s vase</option><option value="duck">Animal sketch</option><option value="hybrid">Hybrid portrait</option></select></label>
 <fieldset id="sampling"><legend>Sampling · pixels per side</legend>
 <label><input name="samples" type="radio" autocomplete="off" value="16" id="coarse">16</label>
 <label><input name="samples" type="radio" autocomplete="off" value="32" id="standard" checked>32</label>
@@ -347,6 +379,10 @@ janas_utils map_histogram half1.mrc soft.mrc --bins 128</code></pre>
 <div class="ms-row ms-spread"><label>Input <select id="source"><option value="model">Working image I</option><option value="weighted">Masked W × I</option></select></label><span id="wave-label"></span></div>
 <div id="freq-grid" class="ms-grid ms-draw" role="group" aria-label="Edit conjugate Fourier pairs with arrows and Space"></div>
 <div class="ms-row"><button id="pass">Pass all</button><button id="low">Low-pass</button><button id="high">High-pass</button><button id="band">Band-pass</button></div>
+<div id="portrait-bands" hidden>
+<p class="ms-small" id="portrait-band-tip"></p>
+<div class="ms-row"><button id="portrait-low">Below 16 cycles</button><button id="portrait-high">16 cycles and above</button></div>
+</div>
 </div>
 <div class="ms-pane">
 <h2>Which directions survive?</h2><div class="ms-wedges">
@@ -432,14 +468,17 @@ janas_utils map_histogram half1.mrc soft.mrc --bins 128</code></pre>
 <div><div class="eyebrow">Methods and attribution</div><h2>Reproduce the experiment</h2>
 <p>All calculations run locally in JavaScript. The scale and blur are illustrative. The alien test pattern adapts a pixel alien from the supplied <cite>Space Invaders</cite> reference. The motif is third-party artwork. Its 3D extrusion is an artificial volume. The companion essay analyses deposited apoferritin maps.</p>
 <h3 id="image-sources">Reference images and reuse</h3>
-<p><strong>Figure and ground.</strong> Ian Remsen, <a href="https://commons.wikimedia.org/wiki/File:Two_silhouette_profile_or_a_white_vase.svg">Rubin’s vase</a> (2023), <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>. <a href="rubin-vase.svg" download>Original SVG ↓</a></p>
+<p><strong>Rubin’s vase.</strong> Bioimago’s geometric illustration of <a href="https://carlsbergfondet.dk/en/anniversary-stories/the-psychologist-behind-the-vase/">Edgar Rubin’s figure–ground example</a>. One reflected curve defines the profiles and the vase. The white field extends to all four edges. <a href="rubin-vase-field.svg" download>Bioimago SVG · CC BY 4.0 ↓</a></p>
 <p><strong>Animal sketch.</strong> Anonymous, <a href="https://commons.wikimedia.org/wiki/File:Kaninchen_und_Ente.png"><i>Kaninchen und Ente</i></a>, <i>Fliegende Blätter</i>, 23 October 1892. Public-domain scan. We sample the drawing between the printed captions. <a href="duck-rabbit.png" download>Original scan ↓</a></p>
-<p>Both files come from Wikimedia Commons. The exercise preserves their aspect ratios. The 128 Å field is a simulation setting. Neither drawing has a physical pixel size or a unique segmentation.</p>
+<p><strong>Hybrid portrait.</strong> We registered, cropped and sampled two photographs in greyscale. We adjusted local contrast and combined complementary spatial frequency bands in a single 256 × 256 field. The short transitions span 10–16 cycles per field for the low pass and 16–22 for the high pass. Quantisation, pixel integration and aliasing can leave traces of either face in a filtered view.</p>
+<p><strong>Fine detail.</strong> Harris &amp; Ewing Studio, <a href="https://www.si.edu/object/albert-einstein%3Anpg_S_NPG.84.288"><i>Albert Einstein</i></a> (1921). National Portrait Gallery, Smithsonian Institution, gift of Aileen Conkey. <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>. <a href="einstein-1921.png" download>Registered samples ↓</a></p>
+<p><strong>Broad shapes.</strong> USMC Archives, <a href="https://www.flickr.com/photos/usmcarchives/6780274176/"><i>Marilyn Monroe, Korea, 1954</i></a>. Robert H. McKinley Collection, Marine Corps Archives and Special Collections. <a href="https://commons.wikimedia.org/wiki/File:Marilyn_Monroe,_Korea,_1954.jpg">Source and attribution</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>. <a href="monroe-1954.png" download>Registered samples ↓</a></p>
+<p>The simulated field width of 128 Å has no physical meaning for the drawings or portraits. The offline kit includes the registered images and the code for reproducing the hybrid.</p>
 
 <p>Opening applies erosion followed by dilation. Closing reverses that order. The minimum and maximum use the selected flat neighbourhood clipped to the field. Intermediate mask weights are retained. The soft edge uses a Gaussian with a radius of ⌈3σ⌉ pixels. At the image boundary the kernel is clipped and renormalised. The Fourier filter uses a periodic grid with paired, conjugate-symmetric edits.</p>
 <p>Read <a href="https://doi.org/10.1038/s41592-021-01327-9">Hammer et al. on metadata</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/32464426/">the brightness contrast study</a>, <a href="https://scikit-image.org/docs/stable/api/skimage.morphology.html">the morphology guide</a>, <a href="https://doi.org/10.1038/nmeth.2448">Nieuwenhuizen et al. on FRC</a> and <a href="https://doi.org/10.1016/j.ultramic.2013.06.004">Chen et al. on masking and FSC</a>.</p>
-<p>Mauro Maiorca (curator) · BML-002 v1.4.0 · Bioimago Methods Lab. AI assisted with drafting, coding and testing. Bioimago’s original text and synthetic numerical examples use <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Original code uses the <a href="LICENSE-MIT.txt">MIT licence</a>. These licences exclude third-party designs and publications.</p>
-<a download href="BML-002-v1.4.0.zip">Lab and source · ZIP ↓</a></div></section>
+<p>Mauro Maiorca (curator) · BML-002 v1.5.0 · Bioimago Methods Lab. AI assisted with drafting, coding and testing. Bioimago’s original text and synthetic numerical examples use <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Original code uses the <a href="LICENSE-MIT.txt">MIT licence</a>. These licences exclude third-party designs, photographs and publications.</p>
+<a download href="BML-002-v1.5.0.zip">Lab and source · ZIP ↓</a></div></section>
 </main>
 <footer class="journal-foot shell">
   <div><a href="../../">Bioimago</a> <span>Independent writing on biological imaging</span></div>

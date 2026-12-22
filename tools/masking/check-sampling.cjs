@@ -29,6 +29,7 @@ function openLab(storage,hash='#context'){
   }
   const go=name=>{context.location.hash='#'+name;events.hashchange();};
   const choose=id=>$(id).dispatchEvent(new window.Event('change'));
+  const slide=(id,v)=>{$(id).value=String(v);$(id).dispatchEvent(new window.Event('input'));};
   function verify(n,expected){
     assert.equal($('mask').getAttribute('aria-current'),'step');
     assert.equal($('draw').childElementCount,n*n);
@@ -41,7 +42,7 @@ function openLab(storage,hash='#context'){
     assert.equal($('weighted-image-pixels').width,n);
     assert.equal($('weight-image-pixels').width,n);
   }
-  return {$,go,choose,verify};
+  return {$,go,choose,slide,verify};
 }
 
 const saved=new Map(),storage={
@@ -101,12 +102,20 @@ assert.equal(figure.$('choose-vase').getAttribute('aria-pressed'),'true');
 assert(!figure.$('two-readings').hidden&&figure.$('disc-demo').hidden);
 assert(!figure.$('reading-reveal').hasAttribute('open'));
 const vase=figure.$('focus-image').bitmap.slice();
+for(const id of ['thumb-vase','reading-image','reference','focus-image']){
+  const canvas=figure.$(id),n=canvas.width;
+  for(let i=0;i<n;i++)for(const p of [i,n*n-1-i,i*n,i*n+n-1]){
+    assert(canvas.bitmap.slice(p*4,p*4+4).every(v=>v===255));
+  }
+}
 figure.go('mask');figure.verify(32,vase);
 figure.$('meaning-one').click();
 const shape=figure.$('weight-image-pixels').bitmap.slice();
 figure.$('meaning-two').click();
 const faces=figure.$('weight-image-pixels').bitmap.slice();
 assert.notDeepEqual(shape,faces);
+assert.deepEqual(faces,vase);
+shape.forEach((v,i)=>{if(i%4!==3)assert(Math.abs(v+faces[i]-255)<=1);});
 figure.go('context');figure.$('choose-duck').click();
 const sketch=figure.$('focus-image').bitmap.slice();
 assert.notDeepEqual(sketch,vase);assert.equal(figure.$('target').value,'duck');
@@ -127,3 +136,58 @@ const direct=openLab(storage,'#choose-duck');
 assert.equal(direct.$('target').value,'duck');
 assert.deepEqual(direct.$('focus-image').bitmap,sketch);
 console.log('Direct links, figure choices, separate masks, shared box and restoration verified.');
+const portrait=openLab(storage,'#choose-hybrid');
+const {$,go,slide}=portrait;
+assert.equal($('target').value,'hybrid');
+assert(!$('hybrid-demo').hidden&&$('two-readings').hidden&&$('disc-demo').hidden);
+assert.equal($('focus-image').width,32);
+const originalPortrait=$('hybrid-original').bitmap.slice();
+assert.deepEqual(originalPortrait,$('reference').bitmap);
+$('et-example').click();
+$('portrait-sharp').click();
+assert.equal($('focus-image').width,64);
+assert.equal($('blur').value,'0');
+assert.equal($('acq-wedge-x').value,'0');
+const sharp=$('hybrid-record').bitmap.slice();
+assert.deepEqual(sharp,$('focus-image').bitmap);
+$('portrait-blur').click();
+const blurred=$('hybrid-record').bitmap.slice();
+assert.notDeepEqual(blurred,sharp);
+assert.equal($('blur').value,'1.75');
+assert.deepEqual(originalPortrait,$('hybrid-original').bitmap);
+go('mask');portrait.verify(64,blurred);
+assert($('semantic-masks').hidden);
+go('context');slide('hybrid-blur',0);
+assert.deepEqual(sharp,$('focus-image').bitmap);
+slide('blur',1.75);assert.equal($('hybrid-blur').value,'1.75');
+assert.deepEqual(blurred,$('hybrid-record').bitmap);
+openLab(storage,'#mask').verify(64,blurred);
+go('context');$('portrait-sharp').click();go('frequency');
+assert(!$('portrait-bands').hidden&&!$('portrait-low').disabled);
+$('portrait-low').click();
+const passed=()=>[...$('freq-grid').children].map(el=>el.getAttribute('aria-pressed')==='true');
+const low=passed();
+$('portrait-high').click();
+assert(passed().every((v,i)=>v!==low[i]));
+assert(low[32*64+32]&&!low[32*64+48]);
+go('context');$('portrait-coarse').click();
+assert.equal($('focus-image').width,32);
+assert.equal($('blur').value,'0');
+go('frequency');assert($('portrait-low').disabled&&$('portrait-high').disabled);
+go('context');$('choose-vase').click();
+assert($('hybrid-demo').hidden&&!$('two-readings').hidden);
+assert.deepEqual($('focus-image').bitmap,vase);
+console.log('Full white field, hybrid controls, synchronized recording, reload and complementary frequency bands verified.');
+go('mask');$('meaning-two').click();
+go('context');portrait.choose('coarse');$('choose-hybrid').click();
+$('portrait-sharp').click();$('choose-vase').click();go('mask');
+assert.equal($('meaning-two').getAttribute('aria-pressed'),'true');
+assert($('semantic-result').textContent.includes('4096'));
+assert.deepEqual($('weight-image-pixels').bitmap,$('focus-image').bitmap);
+go('context');portrait.choose('coarse');go('mask');
+$('clear').click();$('draw').firstElementChild.click();
+assert.equal($('meaning-two').getAttribute('aria-pressed'),'false');
+go('context');portrait.choose('fine');go('mask');
+const edited=$('weight-image-pixels').bitmap;
+assert(edited[0]>0&&edited[4*3]>0&&edited[4*4]===0&&edited[4*64*4]===0);
+console.log('Changing pitch reintegrates a preset from the fine field and keeps a manual edit intact.');
