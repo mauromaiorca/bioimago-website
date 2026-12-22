@@ -446,7 +446,9 @@
       mask('Reference · 4 objects',ref,ref,14);
       for(const [name,pred] of [['A · large only',a],['B · all centres',b]]) {
         const s=M.evaluate(ref,pred,14);
-        pair(mask(name,ref,pred,14),'Dice '+fmt(s.dice)+' · Object F1 '+fmt(s.detect));
+        const fig=mask(name,ref,pred,14);
+        pair(fig,'Dice '+fmt(s.dice)+' · Object F1 '+fmt(s.detect));
+        pair(fig,'Pixel recall '+(100*s.sensitivity).toFixed(1)+'% · Object recall '+(100*s.hits/s.referenceCount)+'%');
       }
       correct=goal===0?1:0;
       lesson='A covers 49 of 52 reference pixels but finds one of four centres. B matches all four centres and underestimates the large region. '+(goal===0?'For localisation, B wins with object F1 = 1.':'For foreground Dice, A wins with 98/101 ≈ 0.970.')+' Change the endpoint and try again.';

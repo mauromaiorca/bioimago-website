@@ -20,11 +20,12 @@
 <meta property="og:image:height" content="675">
 <meta property="og:image:alt" content="Synthetic segmentations with identical Dice scores and different object counts.">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://bioimago.eu/methods-lab/bml-001/#lesson","url":"https://bioimago.eu/methods-lab/bml-001/","name":"Choosing image analysis validation metrics","description":"Choose a task, output and validation metric for classification, detection or segmentation in ten interactive cases spanning microscopy, MRI, CT and OCT.","inLanguage":"en-GB","editor":{"@type":"Person","@id":"https://bioimago.eu/about/#mauro-maiorca","name":"Mauro Maiorca","url":"https://bioimago.eu/about/#mauro-maiorca","sameAs":"https://orcid.org/0000-0001-8329-6967"},"isPartOf":{"@id":"https://bioimago.eu/methods-lab/#collection"},"image":"https://bioimago.eu/assets/mask-example.png","citation":["https://doi.org/10.1038/s41592-023-02151-z","https://doi.org/10.1038/s41592-023-02150-0"],"license":"https://creativecommons.org/licenses/by/4.0/","hasPart":{"@type":"SoftwareSourceCode","name":"BML-001 exercise code","programmingLanguage":["JavaScript","Python"],"url":"https://bioimago.eu/methods-lab/bml-001/BML-001-v2.1.0.zip","license":"https://opensource.org/license/mit"},"identifier":"BML-001","version":"2.1.0","isAccessibleForFree":true,"datePublished":"2026-12-21","learningResourceType":"Interactive exercise","dateModified":"2026-12-22","teaches":"Which metric fits the question? Choose what to predict, how to produce it and how to measure success across four image analysis tasks."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://bioimago.eu/methods-lab/bml-001/#lesson","url":"https://bioimago.eu/methods-lab/bml-001/","name":"Choosing image analysis validation metrics","description":"Choose a task, output and validation metric for classification, detection or segmentation in ten interactive cases spanning microscopy, MRI, CT and OCT.","inLanguage":"en-GB","editor":{"@type":"Person","@id":"https://bioimago.eu/about/#mauro-maiorca","name":"Mauro Maiorca","url":"https://bioimago.eu/about/#mauro-maiorca","sameAs":"https://orcid.org/0000-0001-8329-6967"},"isPartOf":{"@id":"https://bioimago.eu/methods-lab/#collection"},"image":"https://bioimago.eu/assets/mask-example.png","citation":["https://doi.org/10.1038/s41592-023-02151-z","https://doi.org/10.1038/s41592-023-02150-0","https://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.1002683","https://aclanthology.org/2023.emnlp-main.741/","https://proceedings.iclr.cc/paper_files/paper/2024/hash/6c0e99d736da621403018ca7b32b1a4d-Abstract-Conference.html"],"license":"https://creativecommons.org/licenses/by/4.0/","hasPart":{"@type":"SoftwareSourceCode","name":"BML-001 exercise code","programmingLanguage":["JavaScript","Python"],"url":"https://bioimago.eu/methods-lab/bml-001/BML-001-v2.2.0.zip","license":"https://opensource.org/license/mit"},"identifier":"BML-001","version":"2.2.0","isAccessibleForFree":true,"datePublished":"2026-12-21","learningResourceType":"Interactive exercise","dateModified":"2026-12-22","teaches":"Which metric fits the question? Choose what to predict, how to produce it and how to measure success across four image analysis tasks."}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://bioimago.eu/"},{"@type":"ListItem","position":2,"name":"Bioimago Lab","item":"https://bioimago.eu/methods-lab/"},{"@type":"ListItem","position":3,"name":"Choosing validation metrics","item":"https://bioimago.eu/methods-lab/bml-001/"}]}</script>
 <link rel="icon" type="image/png" href="../../assets/favicon.png">
 <link rel="stylesheet" href="../../styles.css"><link rel="stylesheet" href="../../journal.css">
 <link rel="stylesheet" href="validation.css">
+<link rel="stylesheet" href="motivation.css">
 <script defer src="measure.js"></script><script defer src="play.js"></script>
 </head>
 <body class="edition"><a href="#main" class="skip">Skip to content</a>
@@ -44,6 +45,38 @@
 <main id="main" class="shell mx">
 <header class="mx-head"><div class="eyebrow"><a href="../">Bioimago Lab</a> &nbsp; / &nbsp; BML-001 &nbsp; · &nbsp; Image analysis validation</div>
 <h1>Ten research cases</h1><p>Which metric fits the question? Choose what to predict, how to produce it and how to measure success across four image analysis tasks.</p></header>
+<details class="bml-why" id="motivation">
+<summary><span><strong>Motivation:</strong> A high score can answer the wrong question.</span> <span class="why-more">&gt;&gt;more</span><span class="why-less">&lt;&lt;less</span></summary>
+<div class="why-note">
+<div class="eyebrow">Bioimago Methods Lab · Why validation matters</div>
+<h2>What would count as success?</h2>
+<p class="why-lead">How well could you rank chest radiographs for pneumonia without seeing a single pixel? In a study by <a href="https://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.1002683">Zech et al. (<em>PLOS Medicine</em>, 2018)</a>, a rule based only on the hospital’s pneumonia prevalence achieved a <strong>ROC AUC of 0.861</strong> on the pooled test set from two hospital systems. The prevalence difference between sites made the ranking look useful. Within each hospital system, every pair of images tied.</p>
+<p>In machine learning, an underspecified question makes it easy to optimise a proxy for the outcome of interest. The training loss tells the model which errors to reduce. Choosing a validation metric requires a separate judgement. <strong>Which errors would undermine the scientific claim?</strong></p>
+<div class="why-columns">
+<section>
+<h3>What should the model learn?</h3>
+<p>Two labs analyse the same fluorescence images. One measures the area occupied by foci. The other needs to locate every focus. Before training, the first lab can label foreground pixels. The second needs an annotation for each focus. With equal weight per pixel, a large focus can dominate the training loss. At inference, even with fixed model weights, a threshold can join two neighbours or erase a faint focus.</p>
+<p>In <a href="pitfalls/#category">Bioimago’s synthetic field</a>, one focus covers 49 pixels and three others cover one each. Prediction A outlines the large focus perfectly and misses all three small ones.</p>
+<dl class="why-pair">
+<div><dt>Pixel recall</dt><dd><strong>94.2%</strong>49 of 52 pixels</dd></div>
+<div><dt>Object recall</dt><dd><strong>25%</strong>1 of 4 foci</dd></div>
+</dl>
+<p>Both calculations are correct. For total fluorescent area, measure the area error directly. To locate individual foci, define a one-to-one matching rule and report missed objects and false detections.</p>
+</section>
+<section>
+<h3>What should the prompt ask for?</h3>
+<p>Ask an AI assistant to “extract the imaging settings” from a paper. Suppose the paper reports ten settings needed to reproduce the experiment. The answer gives two, both correct. That yields <strong>100% precision</strong> (2/2) and <strong>20% recall</strong> (2/10). Eight settings are still missing.</p>
+<p>Define the fields, units and evidence you need. One instruction might read, <q>For each channel, give the exposure time in milliseconds and quote the source sentence. If the time is missing, write “not reported”.</q> Check each value against the paper and use an independently annotated list to identify omissions.</p>
+<p><a href="https://aclanthology.org/2023.emnlp-main.741/">Min et al. (<em>EMNLP</em>, 2023)</a> showed how to check the factual support for individual claims. Checking a list of required fields also exposes omissions. Even formatting can affect results, as <a href="https://proceedings.iclr.cc/paper_files/paper/2024/hash/6c0e99d736da621403018ca7b32b1a4d-Abstract-Conference.html">Sclar et al. (<em>ICLR</em>, 2024)</a> showed in few-shot prompting. Check whether equivalent prompts give consistent results during development.</p>
+</section>
+</div>
+<div class="why-close">
+<h3>What gets one vote in the final result?</h3>
+<p>A specimen with twelve fields carries twelve times the weight of a specimen with one field when you <a href="pitfalls/#aggregation">average over fields</a>. If the scientific question concerns the average specimen, first summarise each specimen’s fields and then give each specimen equal weight. Choose the metric and aggregation rule before testing. Fix the model, threshold or prompt on development data and assess it on independent specimens or papers representative of the intended use.</p>
+<p class="why-sources">For guidance on matching metrics to a scientific task and recognising misleading comparisons, see <a href="https://doi.org/10.1038/s41592-023-02151-z">Maier-Hein et al., <cite>Metrics Reloaded</cite></a> and <a href="https://doi.org/10.1038/s41592-023-02150-0">Reinke et al., <cite>Understanding metric-related pitfalls</cite></a>, both in <em>Nature Methods</em> (2024).</p>
+</div>
+</div>
+</details>
 <div class="mx-links"><nav class="mx-tabs" aria-label="BML-001"><a href="metrics/"><b>01</b> Learn metrics interactively</a><a href="./" aria-current="page"><b>02</b> Ten research cases</a><a href="pitfalls/"><b>03</b> Validation pitfalls</a></nav>
 <div class="mx-tools"><a href="#case-index">Case index ↓</a><a href="#downloads">Offline kit ↓</a></div></div>
 <div class="mx-anchors" aria-hidden="true"><i id="spots"></i><i id="nuclei"></i><i id="small"></i><i id="lung"></i><i id="stain"></i><i id="dermoscopy"></i><i id="quality"></i><i id="oct"></i><i id="cells"></i><i id="tracking"></i></div>
@@ -106,9 +139,9 @@
 <p><b>Instance recall at IoU &gt; 0.7, alongside unmatched predictions.</b> Use one-to-one matches. Divide matched reference cells by all reference cells and count the remaining calls. The linked activity uses centre matching to illustrate the counting logic. This case instead requires IoU matching. Group correlated frames by independent acquisition for reporting.</p>
 <a data-jump="tracking" href="#tracking">Play this case →</a></details></div></section>
 <section class="mx-notes mx-source" id="downloads"><div><div class="eyebrow">Bioimago Methods Lab · BML-001</div>
-<h2>Use the lab offline</h2><p>Explore 30 metrics, work through ten research cases and investigate five validation pitfalls in your browser. Extract the archive and open <code>index.html</code>. Progress lasts until you leave the page. A verification script and worked solutions are included.</p><a class="mx-primary" download href="BML-001-v2.1.0.zip">Download BML-001 v2.1.0 · ZIP ↓</a>
+<h2>Use the lab offline</h2><p>Explore 30 metrics, work through ten research cases and investigate five validation pitfalls in your browser. Extract the archive and open <code>index.html</code>. Progress lasts until you leave the page. A verification script and worked solutions are included.</p><a class="mx-primary" download href="BML-001-v2.2.0.zip">Download BML-001 v2.2.0 · ZIP ↓</a>
 <p><a id="original" href="equal-dice/">Original experiment · Equal Dice, different object counts →</a></p>
-<p id="cite">Mauro Maiorca (curator). <cite>Choosing image analysis validation metrics</cite>. Bioimago Methods Lab, BML-001, version 2.1.0 (2026). <a href="BML-001-v2.1.0.bib" download>BibTeX</a>.</p>
+<p id="cite">Mauro Maiorca (curator). <cite>Choosing image analysis validation metrics</cite>. Bioimago Methods Lab, BML-001, version 2.2.0 (2026). <a href="BML-001-v2.2.0.bib" download>BibTeX</a>.</p>
 <p>Bioimago text, diagrams and synthetic data are available under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The <a href="LICENSE-MIT.txt">MIT licence</a> covers the code. AI assisted with drafting, coding and testing. The cases are fictional teaching examples.</p></div>
 <div><div class="eyebrow">External literature and implementations</div><h2>Further reading</h2>
 <p>Maier-Hein L, Reinke A, Godau P et al. <a href="https://doi.org/10.1038/s41592-023-02151-z">Metrics reloaded: recommendations for image analysis validation</a>. <em>Nature Methods</em> 21, 195–212 (2024). <a href="https://www.nature.com/articles/s41592-023-02151-z/figures/1">Figure 1</a> motivates the distinction between four problem categories.</p>

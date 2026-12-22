@@ -17,7 +17,7 @@ SITE=ROOT/'site'
 WEB=SITE/'methods-lab/bml-001'
 DOMAIN='https://bioimago.eu/'
 BASE=DOMAIN+'methods-lab/bml-001/'
-VERSION='2.1.0'
+VERSION='2.2.0'
 ZIP=f'BML-001-v{VERSION}.zip'
 BIB=f'BML-001-v{VERSION}.bib'
 OFFLINE={'games':'','cases':'cases/','pitfalls':'pitfalls/'}
@@ -25,6 +25,8 @@ LEGACY='BML-001-v1.0.0.zip'
 TEMPLATE=(WEB/'equal-dice/index.html').read_text(encoding='utf-8')
 REFERENCE='https://doi.org/10.1038/s41592-023-02151-z'
 PITFALLS='https://doi.org/10.1038/s41592-023-02150-0'
+MOTIVATION=Path(__file__).with_name('motivation.html').read_text(encoding='utf-8').strip()
+CITATIONS=list(dict.fromkeys([REFERENCE,PITFALLS]+re.findall(r'href="(https://[^"]+)"',MOTIVATION)))
 PAGES={
     'games':('metrics/','Learn metrics interactively','Learn metrics interactively',
         'Learn image analysis metrics interactively',
@@ -59,7 +61,7 @@ def metadata(mode,up):
     for k in ('encoding','timeRequired','teaches'):
         meta.pop(k)
     meta.update({'@id':url+'#lesson','url':url,'name':title,'description':desc,'version':VERSION,
-                 'dateModified':'2026-12-22','datePublished':'2026-12-22','citation':[REFERENCE,PITFALLS],
+                 'dateModified':'2026-12-22','datePublished':'2026-12-22','citation':CITATIONS,
                  'learningResourceType':'Interactive exercise','teaches':intro})
     meta['hasPart']['url']=BASE+ZIP
     crumbs['itemListElement'].pop()
@@ -251,6 +253,7 @@ def page(mode,offline=False):
     return f'''{head}
 <link rel="stylesheet" href="{up}styles.css"><link rel="stylesheet" href="{up}journal.css">
 <link rel="stylesheet" href="{root}validation.css">
+<link rel="stylesheet" href="{root}motivation.css">
 <script defer src="{root}measure.js"></script><script defer src="{root}play.js"></script>
 </head>
 <body class="edition"><a href="#main" class="skip">Skip to content</a>
@@ -258,6 +261,7 @@ def page(mode,offline=False):
 <main id="main" class="shell mx">
 <header class="mx-head"><div class="eyebrow"><a href="{lab}">Bioimago Lab</a> &nbsp; / &nbsp; BML-001 &nbsp; · &nbsp; Image analysis validation</div>
 <h1>{heading}</h1><p>{intro}</p></header>
+{MOTIVATION.format(pitfalls=paths['pitfalls'])}
 <div class="mx-links"><nav class="mx-tabs" aria-label="BML-001">{tabs}</nav>
 <div class="mx-tools"><a href="#{index_link[0]}">{index_link[1]} ↓</a><a href="#downloads">Offline kit ↓</a></div></div>
 {controls(mode,items)}
@@ -269,9 +273,21 @@ def page(mode,offline=False):
 '''
 
 
+def lab_index():
+    """Only update the shared reading and the current kit link in the hand-edited Lab index."""
+    page=(WEB.parent/'index.html').read_text(encoding='utf-8')
+    start='<!-- BML-001 motivation -->'
+    end='<!-- /BML-001 motivation -->'
+    if page.count(start)!=1 or page.count(end)!=1:
+        raise ValueError('Missing BML-001 motivation markers in Lab index')
+    reading=MOTIVATION.format(pitfalls='bml-001/pitfalls/')
+    page=page[:page.index(start)+len(start)]+'\n'+reading+'\n'+page[page.index(end):]
+    return re.sub(r'href="bml-001/BML-001-v2[.][0-9]+[.][0-9]+[.]zip"',f'href="bml-001/{ZIP}"',page)
+
+
 def archive():
     files={folder+'index.html':page(k,True).encode() for k,folder in OFFLINE.items()}
-    for name in ['validation.css','play.js','measure.js',BIB,'LICENSE-MIT.txt']:
+    for name in ['validation.css','motivation.css','play.js','measure.js',BIB,'LICENSE-MIT.txt']:
         files[name]=(WEB/name).read_bytes()
     for name in ['styles.css','journal.css']:
         files[name]=re.sub(rb', url\("[^"]+\.ttf"\) format\("truetype"\)',b'',(SITE/name).read_bytes())
@@ -293,6 +309,9 @@ Bioimago Methods Lab, BML-001, version {VERSION} (2026). Curated by Mauro Maiorc
 Extract the entire folder and open index.html in a modern browser with JavaScript enabled.
 No installation, external assets or connection are needed for the exercises. Links to the literature
 and other Bioimago lessons need internet access. Progress is kept only on the current page.
+
+Open the Motivation section on any of the three pages for examples of how context shapes training,
+inference, prompt design and validation. The synthetic examples are independent of the cited studies.
 
 1. Learn metrics interactively in index.html. Edit examples and compare two metrics on the same data.
    Select Try a challenge for an optional exercise. Back to exploration restores your edits.
@@ -332,6 +351,7 @@ if __name__=='__main__':
     parser.add_argument('--check',action='store_true')
     args=parser.parse_args()
     outputs={WEB/p[0]/'index.html':page(k).encode() for k,p in PAGES.items()}
+    outputs[WEB.parent/'index.html']=lab_index().encode()
     outputs[WEB/ZIP]=archive()
     for f,contents in outputs.items():
         if args.check:

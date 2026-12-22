@@ -33,6 +33,8 @@ if(require.main===module){
   const labels=['01 Learn metrics interactively','02 Ten research cases','03 Validation pitfalls'];
   for(const [i,dir] of routes.entries()){
     const page=read(dir);
+    assert(page.includes('<details class="bml-why" id="motivation">'));
+    assert(page.includes('&gt;&gt;more')&&page.includes('motivation.css'));
     const nav=page.match(/<nav class="mx-tabs".*?<\/nav>/s)[0];
     const tabs=Array.from(nav.matchAll(/<a ([^>]+)>(.*?)<\/a>/g));
     assert.deepEqual(tabs.map(t=>t[2].replace(/<[^>]+>/g,'')),labels);
@@ -89,6 +91,9 @@ if(require.main===module){
   }
   const big=M.square(1,3,7,14),spots=[39,95,151],ref=new Set([...big,...spots]);
   const x=M.evaluate(ref,new Set(big),14),y=M.evaluate(ref,new Set([...M.square(2,4,5,14),...spots]),14);
+  approx(x.sensitivity,49/52);approx(x.hits/x.referenceCount,.25);
+  assert.equal((100*x.sensitivity).toFixed(1),'94.2');
+  approx(y.sensitivity,28/52);approx(y.hits/y.referenceCount,1);
   approx(x.dice,98/101);approx(x.detect,.4);approx(y.detect,1);assert(x.dice>y.dice);
   for(let tp=0;tp<=18;tp++)for(let fp=0;fp<=82;fp++){
     const s=M.binary(tp,82-fp,fp,18-tp);
