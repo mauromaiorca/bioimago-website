@@ -21,7 +21,7 @@ brief('spots','Fluorescence microscopy','Find every fluorescent focus',
       [('One-to-one matching and object F1 at a fixed radius','Each extra call and each missed reference contributes to the result. Inspect the two rates separately too.'),
        ('Pixel Dice of the union mask','A single large focus can supply nearly all the overlap.'),
        ('Absolute count difference alone','Two detections at one focus can compensate for a miss elsewhere.')],
-      'detect','Choose the matching radius in physical units from the localisation requirement, then freeze it before evaluation. The grid game uses one pixel.')
+      'detect','Choose the matching radius in physical units from the localisation requirement, then freeze it before evaluation. The grid example uses one pixel.')
 
 brief('nuclei','Confocal microscopy','Measure each touching nucleus',
       'You need a separate area for every nucleus in a crowded field. A merge loses a measurement. A misplaced contour changes its value. Compare delineation and recognition jointly.',
@@ -43,7 +43,7 @@ brief('small','High-resolution MRI','Outline a small structure',
       [('Surface agreement at 0.6 mm, with overlap as context','Tolerance-based agreement answers the stated fraction. A second overlap score helps explain gross errors.'),
        ('Voxel Dice alone','On a small structure the same displacement changes a larger fraction of the volume.'),
        ('Maximum Hausdorff distance alone','The worst discrepancy says little about what proportion meets a tolerance.')],
-      'nsd','The tolerance is fictional. Set study-specific tolerances independently. The linked 2D game uses one-pixel sampling for teaching.')
+      'nsd','The tolerance is fictional. Set study-specific tolerances independently. The linked 2D example uses one-pixel sampling for teaching.')
 
 brief('lung','Thoracic CT','Locate nodules with a limited review budget',
       'Compare scored 3D candidates. The study allows an average of one false candidate per scan and aims to recover as many annotated nodules as possible.',
@@ -65,7 +65,7 @@ brief('stain','Whole-slide imaging','Estimate the stained fraction',
       [('Signed error of the stained fraction per slide, plus spatial overlap','Percentage-point error captures direction. An overlap check will expose cancellations.'),
        ('Absolute difference in cell counts','Object counts have no necessary relation to total area.'),
        ('Mean absolute error of the stained fraction','Taking the absolute value discards the direction of bias needed in this study.')],
-      'area','Subtract fractions using the same tissue denominator. The linked relative-area game instead normalises by reference foreground area and shows the same cancellation risk.')
+      'area','Subtract fractions using the same tissue denominator. The linked relative-area example instead normalises by reference foreground area and shows the same cancellation risk.')
 
 brief('dermoscopy','Dermoscopy','Rank images for a limited review queue',
       'A research collection has one reference label per image and few positives. Compare how early the positive images occur across the entire ranked queue.',

@@ -226,7 +226,7 @@ game('brier','Brier score','mean of (probability − binary outcome)²',
      'Reduce the Brier score to at most 0.10 by revising two forecasts.',
      'Try 0.18 for B and 0.85 for G. The two largest probability errors dominate the starting sum of squares.')
 game('logloss','Log loss','−mean of [y ln(p) + (1 − y) ln(1 − p)]',
-     'Average the negative natural log probability assigned to the observed class. This game restricts forecasts to 0.01–0.99.',
+     'Average the negative natural log probability assigned to the observed class. This example restricts forecasts to 0.01–0.99.',
      'Evaluate a probability model when overconfident errors deserve a strong penalty. Smaller values are better.',
      'Giving probability zero to the true class produces infinite loss. Any clipping policy changes the result. AUC can remain identical while log loss changes.',
      'scores',1,{'logloss':[0,.46]},

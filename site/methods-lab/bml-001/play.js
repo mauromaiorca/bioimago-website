@@ -82,7 +82,7 @@
         [['Task',categories[current.category][0]],['Output',current.outputs[0][0]],['Validation',current.metrics[0][0]]].forEach(([term,text])=>{
           list.append(el('dt','',term),el('dd','',text));
         });
-        const link=el('a','mx-link','Try the related metric →');
+        const link=el('a','mx-link','Explore the related metric →');
         link.href=data.metricURL+'#'+current.game;
         const group=el('div','mx-actions');
         const result=record.steps.filter(s=>s.tries===1).length;
@@ -199,16 +199,49 @@
       'Shaded area equals ROC AUC. The dashed diagonal represents chance ranking.';
     box.replaceChildren(el('figcaption','',caption),chart,el('p','mx-sub',note));
   }
-  function metricGames(){
-    const games=data.games,solved=new Set();
-    let game,seed,state,ranked,candidates,undo,editing,stats,editCount,missed,focus=44;
+  function learnMetrics(){
+    const games=data.games,solved=new Set(),sessions=new Map();
+    const example=$('example'),compare=$('compare'),modeButton=$('mode-switch');
+    const examples={rare:{seed:'rare'},mixed:{tp:14,fp:4},bridge:{seed:'bridge'},
+      shift:{seed:'shift'},outliers:{tp:18,fp:2}};
+    let game,seed,state,ranked,candidates,undo,editing,stats,editCount,missed,focus=44,challenge=false;
     const cells=[],scores=[],grid=$('prediction'),control=$('test'),notice=$('notice');
     const names=Object.fromEntries(games.map(g=>[g.id,g.name]));
+    Object.assign(names,{perScan:'False positives / scan',hits:'Matched targets',fp:'False calls'});
+    const formulas=Object.fromEntries(games.map(g=>[g.id,g.formula]));
+    Object.assign(formulas,{perScan:'False calls / 4 scans',hits:'Distinct targets found out of 5',fp:'Unmatched or repeated calls'});
     const other={froc:'perScan',accuracy:'sensitivity',sensitivity:'precision',specificity:'sensitivity',precision:'sensitivity',
       npv:'sensitivity',balanced:'accuracy',youden:'balanced',fpr:'fdr',fnr:'sensitivity',fdr:'fpr',
       dice:'iou',iou:'dice',f2:'dice',mcc:'accuracy',kappa:'accuracy',lrplus:'lrminus',lrminus:'lrplus',
       area:'dice',hd:'hd95',hd95:'hd',nsd:'assd',assd:'hd',detect:'countError',countError:'detect',pq:'detect',
       auc:'ap',ap:'auc',brier:'logloss',logloss:'brier'};
+    // The learner can leave an experiment, solve a puzzle, then continue editing.
+    const sessionId=()=>game.id+(challenge?'-challenge':'-explore');
+    function remember(){
+      if(game)sessions.set(sessionId(),{state,undo,example:example.value,compare:compare.value});
+    }
+    function loadSession(){
+      const saved=sessions.get(sessionId());
+      editing=null;
+      modeButton.textContent=challenge?'Back to exploration':'Try a challenge';
+      $('metric-family').textContent=challenge?'Your challenge':game.group;
+      for(const id of ['progress','target','comparison','hint'])$(id).hidden=!challenge;
+      $('player').classList.toggle('is-challenge',challenge);
+      $('example-wrap').hidden=challenge;
+      $('live-comparison').hidden=challenge;
+      $('hint').open=false;
+      example.value=saved?.example||'suggested';
+      const compatible=candidates?['perScan','hits','fp']:games.filter(g=>
+        g.id!==game.id && g.seed!=='candidates' && (g.seed==='scores')===ranked).map(g=>g.id);
+      compare.replaceChildren(...compatible.map(key=>Object.assign(el('option','',names[key]),{value:key})));
+      compare.value=saved?.compare||other[game.id];
+      reset(saved);
+    }
+    modeButton.addEventListener('click',()=>{
+      remember();challenge=!challenge;loadSession();
+    });
+    example.addEventListener('change',()=>reset());
+    compare.addEventListener('change',refresh);
     function move(i,activate) {
       cells[focus].tabIndex=-1;focus=i;cells[i].tabIndex=0;
       if(activate)cells[i].focus();
@@ -253,7 +286,7 @@
     function refresh(){
       notice.hidden=true;
       $('next-challenge').hidden=true;
-      control.hidden=false;
+      control.hidden=!challenge;
       $('undo').disabled=undo.length===0;
       const {ref,pred}=state;
       if(candidates) {
@@ -289,7 +322,7 @@
         for(const k of ['tp','fp','tn','fn'])$('mx-'+k).textContent=stats[k];
         $('area-text').textContent=pred.size+' positive · '+stats.count+(stats.count===1?' region':' regions');
       }
-      const main=game.id,second=other[main],value=stats[main];
+      const main=game.id,second=challenge?other[main]:compare.value,value=stats[main];
       plot(main,stats);
       $('value').textContent=fmt(value);
       $('value').classList.toggle('undefined',value===null);
@@ -321,26 +354,41 @@
       };
       const msg=value===null?'A required denominator is zero or a contour is empty.':detailed[main]||(['hd','assd','hd95'].includes(main)?'Boundary distance in pixels':'Current prediction');
       $('detail').textContent=msg;
-      $('comparison').replaceChildren(stat(names[second]||'False positives / scan',fmt(stats[second])),stat('Changed',editCount+' / '+game.budget));
+      const announceValue=game.name+' '+fmt(value)+'. '+names[second]+' '+fmt(stats[second])+'. ';
+      if(!challenge){
+        $('compare-value').textContent=fmt(stats[second]);
+        $('compare-formula').textContent=formulas[second];
+        $('spoken').textContent=announceValue+msg;
+        return;
+      }
+      $('comparison').replaceChildren(stat(names[second],fmt(stats[second])),stat('Changed',editCount+' / '+game.budget));
       missed=Object.entries(game.limits).filter(([k,[lo,hi]])=>stats[k]==null ||
         (lo!=null&&stats[k]<lo-1e-10)||(hi!=null&&stats[k]>hi+1e-10)).map(([k])=>{
           const name=names[k]||({tp:'True positives',fp:'False positives',pairs:'Matched pairs',perScan:'False calls per scan'})[k];
           return name+' = '+fmt(stats[k],5);
         });
-      $('spoken').textContent=game.name+' '+fmt(value)+'. '+editCount+' changed of '+game.budget+'. '+msg;
+      $('spoken').textContent=announceValue+editCount+' changed of '+game.budget+'. '+msg;
     }
-    function reset(){
-      state=M.initial(game);undo=[];editing=null;
+    function reset(saved){
+      const start=challenge||ranked||candidates?game:(examples[example.value]||game);
+      seed=M.initial(start);state=saved?.state||M.initial(start);
+      undo=saved?.undo||[];editing=null;
       $('hint').open=false;
+      if(!ranked&&!candidates){
+        preview($('reference'),seed.ref,seed.ref);
+        $('ref-count').textContent=seed.ref.size+' positive';
+        $('reference').setAttribute('aria-label',start.seed==='rare'?'One foreground pixel at row five, column five.':'Two three-by-three squares in rows four through six, columns two through four and seven through nine.');
+      }
       refresh();
     }
-    $('reset').addEventListener('click',reset);
+    $('reset').addEventListener('click',()=>reset());
     $('undo').addEventListener('click',()=>{
       if(undo.length){Object.assign(state,undo.pop());editing=null;refresh();}
     });
     $('clear').addEventListener('click',()=>{stash();state.pred.clear();refresh();});
     $('match').addEventListener('click',()=>{stash();state.pred=new Set(state.ref);refresh();});
     control.addEventListener('click',()=>{
+      if(!challenge)return;
       const win=!missed.length && editCount<=game.budget;
       const text=editCount>game.budget?'Too many changes. Undo edits or restore some original values.':
         missed.length?'Still outside the target. '+missed.join(' · ')+'. '+game.challenge:
@@ -355,7 +403,8 @@
       }
     });
     const advance=navigate(games,(item,index)=>{
-      game=item;ranked=game.seed==='scores';candidates=game.seed==='candidates';seed=M.initial(game);
+      remember();
+      game=item;ranked=game.seed==='scores';candidates=game.seed==='candidates';
       $('metric-title').textContent=item.name;
       $('goal').textContent=item.challenge;
       $('limit').textContent=candidates?'Adjust one global threshold. Include candidates at or above it.':'Change up to '+game.budget+' '+(ranked?'score':'pixel')+(game.budget>1?'s':'')+' from the starting values.';
@@ -369,12 +418,7 @@
       $('score-game').hidden=!ranked;
       $('next-challenge').textContent=index===games.length-1?'First metric →':'Next metric →';
       $('dice-link').hidden=!['dice','iou','countError','detect','pq'].includes(game.id);
-      if(!ranked&&!candidates){
-        preview($('reference'),seed.ref,seed.ref);
-        $('ref-count').textContent=seed.ref.size+' positive';
-        $('reference').setAttribute('aria-label',game.seed==='rare'?'One foreground pixel at row five, column five.':'Two three-by-three squares in rows four through six, columns two through four and seven through nine.');
-      }
-      reset();
+      loadSession();
     });
     $('next-challenge').addEventListener('click',()=>{advance();$('activity').focus({preventScroll:true});});
   }
@@ -564,7 +608,7 @@
       }else {advance();$('activity').focus({preventScroll:true});}
     });
   }
-  ({cases:casebook,games:metricGames,pitfalls})[$('player').dataset.mode]();
+  ({cases:casebook,games:learnMetrics,pitfalls})[$('player').dataset.mode]();
   $('player').hidden=false;
   $('requires-scripts').hidden=true;
 })();

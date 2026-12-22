@@ -17,21 +17,24 @@ SITE=ROOT/'site'
 WEB=SITE/'methods-lab/bml-001'
 DOMAIN='https://bioimago.eu/'
 BASE=DOMAIN+'methods-lab/bml-001/'
-ZIP='BML-001-v2.0.0.zip'
+VERSION='2.1.0'
+ZIP=f'BML-001-v{VERSION}.zip'
+BIB=f'BML-001-v{VERSION}.bib'
+OFFLINE={'games':'','cases':'cases/','pitfalls':'pitfalls/'}
 LEGACY='BML-001-v1.0.0.zip'
 TEMPLATE=(WEB/'equal-dice/index.html').read_text(encoding='utf-8')
 REFERENCE='https://doi.org/10.1038/s41592-023-02151-z'
 PITFALLS='https://doi.org/10.1038/s41592-023-02150-0'
 PAGES={
-    'cases':('','Case challenges','Which metric fits the question?',
+    'games':('metrics/','Learn metrics interactively','Learn metrics interactively',
+        'Learn image analysis metrics interactively',
+        'Edit masks, rankings and probabilities to compare accuracy, sensitivity, specificity, precision, Dice, IoU, Hausdorff distance, panoptic quality and more.',
+        'Edit a prediction and compare two measures on the same data. Explore 30 metrics for masks, objects, rankings and probabilities.'),
+    'cases':('','Ten research cases','Ten research cases',
         'Choosing image analysis validation metrics',
         'Choose a task, output and validation metric for classification, detection or segmentation in ten interactive cases spanning microscopy, MRI, CT and OCT.',
-        'Choose what to predict, how to produce it and how to measure success. Explore ten research cases across four image analysis tasks.'),
-    'games':('metrics/','Metric games','Thirty metric games',
-        '30 interactive image analysis metrics',
-        'Edit masks, rankings and probabilities to explore accuracy, sensitivity, specificity, precision, Dice, IoU, Hausdorff distance, panoptic quality and more.',
-        'Change a prediction and watch two measures respond. Each game sets a target, an edit limit and a question about interpretation.'),
-    'pitfalls':('pitfalls/','Validation pitfalls','When does the answer change?',
+        'Which metric fits the question? Choose what to predict, how to produce it and how to measure success across four image analysis tasks.'),
+    'pitfalls':('pitfalls/','Validation pitfalls','Validation pitfalls',
         'Validation pitfalls in bioimage analysis',
         'Test five validation pitfalls around task definition, small structures, prevalence, patient-level aggregation and segmentation thresholds.',
         'Test different objectives on the same data. Changing the unit of analysis or the cost of an error can change which model you would choose.')
@@ -55,7 +58,7 @@ def metadata(mode,up):
     meta,crumbs=map(json.loads,tags)
     for k in ('encoding','timeRequired','teaches'):
         meta.pop(k)
-    meta.update({'@id':url+'#lesson','url':url,'name':title,'description':desc,'version':'2.0.0',
+    meta.update({'@id':url+'#lesson','url':url,'name':title,'description':desc,'version':VERSION,
                  'dateModified':'2026-12-22','datePublished':'2026-12-22','citation':[REFERENCE,PITFALLS],
                  'learningResourceType':'Interactive exercise','teaches':intro})
     meta['hasPart']['url']=BASE+ZIP
@@ -74,7 +77,10 @@ def controls(mode,items):
     n=sum(len(item['aims']) for item in items) if mode=='pitfalls' else len(items)
     label,unit={'cases':('Case','cases complete'),'games':('Metric','solved'),
                 'pitfalls':('Experiment','endpoints solved')}[mode]
-    progress=f'0 of {n} {unit}'
+    if mode=='games':
+        status=f'<span id="progress" role="status" hidden>0 of {n} {unit}</span><button id="mode-switch" type="button">Try a challenge</button>'
+    else:
+        status=f'<span id="progress" role="status">0 of {n} {unit}</span>'
     options=''
     for group,rows in groupby(items,key=lambda r:r.get('group')):
         if group:options+=f'<optgroup label="{e(group)}">'
@@ -84,11 +90,11 @@ def controls(mode,items):
         if group:options+='</optgroup>'
     anchors=''.join(f'<i id="{r["id"]}"></i>' for r in items)
     return f'''<div class="mx-anchors" aria-hidden="true">{anchors}</div>
-<p id="requires-scripts">Enable JavaScript for the games. The notes and worked examples below are also available without it.</p>
-<section class="mx-player" id="player" aria-label="{label} player" data-mode="{mode}" hidden>
+<p id="requires-scripts">Enable JavaScript for the interactive examples. The notes and worked examples below are also available without it.</p>
+<section class="mx-player" id="player" aria-label="{label} controls and results" data-mode="{mode}" hidden>
 <div class="mx-bar"><label for="activity">{label}</label><select id="activity">{options}</select>
 <div class="mx-page"><button id="back" aria-label="Previous {label.lower()}">←</button><span id="position"></span><button id="ahead" aria-label="Next {label.lower()}">→</button></div>
-<span id="progress" role="status">{progress}</span></div>'''
+{status}</div>'''
 
 
 def case_page(paths,lab):
@@ -123,10 +129,15 @@ def case_page(paths,lab):
 def metric_page(paths,lab):
     body=f'''<div class="mx-game"><div class="mx-work">
 <div id="mask-game">
+<div id="example-wrap" class="mx-example"><label for="example">Example</label>
+<select id="example"><option value="suggested">Suggested for this metric</option>
+<option value="rare">One rare positive</option><option value="mixed">Missed and extra pixels</option>
+<option value="bridge">Two objects joined by a bridge</option><option value="shift">One-pixel shift</option>
+<option value="outliers">Two distant outliers</option></select></div>
 <div class="mx-pair"><figure><figcaption>Reference <span id="ref-count"></span></figcaption><div id="reference" role="img" class="mx-grid"></div></figure>
 <figure><figcaption>Edit prediction <span id="area-text"></span></figcaption><div id="prediction" role="group" aria-label="Editable predicted pixels" aria-describedby="editing" class="mx-grid"></div></figure></div>
 {LEGEND}
-<p class="mx-sub" id="editing">Toggle a pixel in the prediction, or use the arrow keys and Space. The budget counts differences from the starting mask.</p>
+<p class="mx-sub" id="editing">Toggle a pixel in the prediction, or use the arrow keys and Space. The reference stays fixed as you edit.</p>
 <div class="mx-matrix"><table><caption>Pixel confusion matrix</caption><thead><tr><th scope="col">Reference</th><th scope="col">Predicted +</th><th scope="col">Predicted −</th></tr></thead>
 <tbody><tr><th scope="row">Positive</th><td class="hit">TP <b id="mx-tp"></b></td><td class="miss">FN <b id="mx-fn"></b></td></tr>
 <tr><th scope="row">Negative</th><td class="extra">FP <b id="mx-fp"></b></td><td class="none">TN <b id="mx-tn"></b></td></tr></tbody></table>
@@ -136,21 +147,24 @@ def metric_page(paths,lab):
 <div id="candidate-game" hidden><h3>Four scans, five targets</h3><p class="mx-sub">Scans 1–3 contain A and B, C and D, and E respectively. Scan 4 is negative. The first accepted candidate per target earns a hit. A dash marks an unmatched location.</p>
 <label class="mx-range"><span>Confidence threshold</span><b id="cut-value"></b><input type="range" min="0" max="100" step="1" id="cutoff"></label>
 <table><thead><tr><th>Scan</th><th>Target</th><th>Score</th><th>Decision</th></tr></thead><tbody id="calls"></tbody></table></div><figure id="plot" hidden></figure></div>
-<div class="mx-challenge"><div class="eyebrow">Your challenge</div><h2 id="metric-title"></h2><p id="goal"></p><p id="limit" class="mx-sub"></p>
-<div class="mx-numbers"><div><strong id="value"></strong><p id="detail"></p></div><dl id="comparison"></dl></div>
-<div class="mx-actions"><button class="mx-primary" id="test">Check answer</button><button class="mx-primary" id="next-challenge" hidden>Next metric →</button><button id="undo">Undo</button><button id="reset">Reset</button></div>
+<div class="mx-challenge"><div class="eyebrow" id="metric-family"></div><h2 id="metric-title"></h2>
+<p id="meaning"></p><p id="formula" class="mx-formula"></p>
+<div id="target" hidden><p id="goal"></p><p id="limit" class="mx-sub"></p></div>
+<div class="mx-numbers"><div><strong id="value"></strong><p id="detail"></p></div>
+<div id="live-comparison"><label for="compare">Compare with</label><select id="compare"></select>
+<strong id="compare-value"></strong><p id="compare-formula"></p></div><dl id="comparison" hidden></dl></div>
+<div class="mx-actions"><button class="mx-primary" id="test" hidden>Check answer</button><button class="mx-primary" id="next-challenge" hidden>Next metric →</button><button id="undo">Undo</button><button id="reset">Reset</button></div>
 <p id="notice" role="status" hidden></p><span id="spoken" class="mx-sr" aria-live="polite"></span>
-<details id="hint"><summary>Show a hint</summary><p id="tip"></p></details>
-<p id="formula" class="mx-formula"></p><p id="meaning"></p>
+<details id="hint" hidden><summary>Show a hint</summary><p id="tip"></p></details>
 <p><strong>When to use it</strong> <span id="use"></span></p><p><strong>Watch for</strong> <span id="pitfall"></span></p>
 <a id="dice-link" href="{paths['legacy']}">Equal Dice, different object counts →</a></div></div></section>
 <section class="mx-notes"><div class="eyebrow">Reading the numbers</div><h2>What enters the calculation?</h2>
-<p>Define the positive class and the unit first. The confusion matrix in the mask games counts pixels. On a field with one positive pixel out of 100, a completely blank prediction gets 99 decisions right and misses the only target. Accuracy is 0.99, sensitivity is zero and precision has no denominator.</p>
+<p>Define the positive class and the unit first. The confusion matrix counts pixels. Select a different example or change the comparison metric to investigate the same prediction from another angle. On a field with one positive pixel out of 100, a completely blank prediction gets 99 decisions right and misses the only target. Accuracy is 0.99, sensitivity is zero and precision has no denominator.</p>
 <div class="mx-four"><div><h3>TP · true positive</h3><p>A reference positive correctly identified.</p></div><div><h3>FN · false negative</h3><p>A reference positive missed by the prediction.</p></div><div><h3>FP · false positive</h3><p>A negative unit incorrectly called positive.</p></div><div><h3>TN · true negative</h3><p>A reference negative correctly rejected.</p></div></div>
 <p>Sensitivity and recall name the same rate for a given positive class. Precision asks the reverse question, starting with positive predictions. Dice is a familiar foreground overlap score in semantic segmentation, equivalent to binary F1 for the same units. The same four pixel counts can conceal a shifted boundary or a pair of merged cells.</p>
 <div class="mx-actions"><a href="{paths['pitfalls']}#category">Compare pixels with objects →</a><a href="{paths['pitfalls']}#prevalence">Change prevalence →</a><a href="{paths['legacy']}">Try the original six masks →</a></div></section>
 <section class="mx-notes" id="directory"><div class="eyebrow">Metric reference</div><h2>Which quantity matters?</h2>
-<p>This teaching selection covers hard decisions, geometry, objects, rankings and probabilities. Several entries are mathematically related. Each exercise isolates a different practical question.</p>'''
+<p>This teaching selection covers hard decisions, geometry, objects, rankings and probabilities. Several entries are mathematically related. Choose a metric to explore its formula and behaviour. For a guided exercise, select <b>Try a challenge</b>.</p>'''
     for group,rows in groupby(games,key=lambda r:r['group']):
         body+=f'<div class="mx-family"><h3>{e(group)}</h3><div class="mx-directory">'
         for g in rows:
@@ -159,7 +173,7 @@ def metric_page(paths,lab):
 {link(g['id'],'Try this metric')}</details>'''
         body+='</div></div>'
     body+='''</section><section class="mx-notes"><h2>Implementation notes</h2>
-<p><b>Grids and precision.</b> Each mask has 100 square pixels. Checks use unrounded values. A zero denominator displays as undefined, including the zero false-positive rate case for LR+ where the extended ratio can be infinite. Empty contours have no distance here. Define how you will report empty cases in a study.</p>
+<p><b>Grids and precision.</b> Each mask has 100 square pixels. Optional challenges use unrounded values and count edits relative to the starting prediction. A zero denominator displays as undefined, including the zero false-positive rate case for LR+ where the extended ratio can be infinite. Empty contours have no distance here. Define how you will report empty cases in a study.</p>
 <p><b>Surface measures.</b> Sample the midpoint of each exposed unit edge, including the outer frame. Compute the nearest Euclidean distance in pixels in both directions. HD takes the maximum. HD95 takes the larger of the two nearest-rank 95th percentiles. ASSD pools both distance lists. Surface Dice counts samples at distance ≤ 1 px across both lists. Physical voxel spacing and surface weighting matter in real volumes.</p>
 <p><b>Instances.</b> Each four-connected component supplies one label. Object F1 uses a maximum-cardinality one-to-one pairing of centroids within one pixel. Single-class panoptic quality uses strict IoU &gt; 0.5. The confusion matrix always describes pixels. For free-response detection the set of possible background locations has no natural negative count.</p>
 <p><b>Scores.</b> ROC AUC gives a tied pair half credit. Average precision groups tied scores and uses increments of recall without interpolation. Brier and natural-log loss use eight binary outcomes. A change in the ordering need not improve probability calibration.</p></section>'''
@@ -195,11 +209,11 @@ def pitfalls_page(paths,lab):
 def endmatter(paths,offline):
     file=paths['root']
     downloads=('The extracted folder includes the code, the synthetic examples and the original experiment. See README.md for verification instructions.' if offline else
-               f'<a class="mx-primary" download href="{file+ZIP}">Download BML-001 v2 · ZIP ↓</a>')
+               f'<a class="mx-primary" download href="{file+ZIP}">Download BML-001 v{VERSION} · ZIP ↓</a>')
     return f'''<section class="mx-notes mx-source" id="downloads"><div><div class="eyebrow">Bioimago Methods Lab · BML-001</div>
-<h2>Teach with these games</h2><p>All ten cases, thirty metric games and five experiments run locally in a browser. Extract the archive and open <code>index.html</code>. Progress lasts until you leave the page. A verification script and worked solutions are included.</p>{downloads}
+<h2>Use the lab offline</h2><p>Explore 30 metrics, work through ten research cases and investigate five validation pitfalls in your browser. Extract the archive and open <code>index.html</code>. Progress lasts until you leave the page. A verification script and worked solutions are included.</p>{downloads}
 <p><a id="original" href="{paths['legacy']}">Original experiment · Equal Dice, different object counts →</a></p>
-<p id="cite">Mauro Maiorca (curator). <cite>Choosing image analysis validation metrics</cite>. Bioimago Methods Lab, BML-001, version 2.0.0 (2026). <a href="{file}BML-001-v2.bib" download>BibTeX</a>.</p>
+<p id="cite">Mauro Maiorca (curator). <cite>Choosing image analysis validation metrics</cite>. Bioimago Methods Lab, BML-001, version {VERSION} (2026). <a href="{file}{BIB}" download>BibTeX</a>.</p>
 <p>Bioimago text, diagrams and synthetic data are available under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The <a href="{file}LICENSE-MIT.txt">MIT licence</a> covers the code. AI assisted with drafting, coding and testing. The cases are fictional teaching examples.</p></div>
 <div><div class="eyebrow">External literature and implementations</div><h2>Further reading</h2>
 <p>Maier-Hein L, Reinke A, Godau P et al. <a href="{REFERENCE}">Metrics reloaded: recommendations for image analysis validation</a>. <em>Nature Methods</em> 21, 195–212 (2024). <a href="https://www.nature.com/articles/s41592-023-02151-z/figures/1">Figure 1</a> motivates the distinction between four problem categories.</p>
@@ -210,11 +224,12 @@ def endmatter(paths,offline):
 
 def page(mode,offline=False):
     path,tab,heading,title,desc,intro=PAGES[mode]
+    if offline:path=OFFLINE[mode]
     root='../' if path else ''
     up=root+'../../'
     lab=DOMAIN+'methods-lab/' if offline else root+'../'
     ext='index.html' if offline else ''
-    paths={key:(root+p[0]+ext or './') for key,p in PAGES.items()}
+    paths={key:(root+(OFFLINE[key] if offline else p[0])+ext or './') for key,p in PAGES.items()}
     paths.update(root=root,legacy=root+'equal-dice/'+ext)
     if offline:
         head=f'<!doctype html>\n<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{title} | Bioimago Lab</title>'
@@ -226,11 +241,11 @@ def page(mode,offline=False):
         header=re.search(r'<header class="journal-head">.*?</header>',TEMPLATE,re.S)[0].replace('../../../',up)
         footer=re.search(r'<footer class="journal-foot shell">.*?</footer>',TEMPLATE,re.S)[0].replace('../../../',up)
     tabs=''
-    for key,p in PAGES.items():
+    for number,(key,p) in enumerate(PAGES.items(),1):
         current=' aria-current="page"' if key==mode else ''
-        tabs+=f'<a href="{paths[key]}"{current}>{p[1]}</a>'
+        tabs+=f'<a href="{paths[key]}"{current}><b>{number:02d}</b> {p[1]}</a>'
     index_link={'cases':('case-index','Case index'),'games':('directory','All formulas'),'pitfalls':('pit-index','Worked examples')}[mode]
-    tabs+=f'<a href="#{index_link[0]}">{index_link[1]} ↓</a>'
+
     items={'cases':cases,'games':games,'pitfalls':pitfalls}[mode]
     content,data={'cases':case_page,'games':metric_page,'pitfalls':pitfalls_page}[mode](paths,lab)
     return f'''{head}
@@ -243,7 +258,8 @@ def page(mode,offline=False):
 <main id="main" class="shell mx">
 <header class="mx-head"><div class="eyebrow"><a href="{lab}">Bioimago Lab</a> &nbsp; / &nbsp; BML-001 &nbsp; · &nbsp; Image analysis validation</div>
 <h1>{heading}</h1><p>{intro}</p></header>
-<nav class="mx-tabs" aria-label="BML-001 exercises">{tabs}<a href="#downloads">Offline kit ↓</a></nav>
+<div class="mx-links"><nav class="mx-tabs" aria-label="BML-001">{tabs}</nav>
+<div class="mx-tools"><a href="#{index_link[0]}">{index_link[1]} ↓</a><a href="#downloads">Offline kit ↓</a></div></div>
 {controls(mode,items)}
 {content}
 {endmatter(paths,offline)}
@@ -254,8 +270,8 @@ def page(mode,offline=False):
 
 
 def archive():
-    files={p[0]+'index.html':page(k,True).encode() for k,p in PAGES.items()}
-    for name in ['validation.css','play.js','measure.js','BML-001-v2.bib','LICENSE-MIT.txt']:
+    files={folder+'index.html':page(k,True).encode() for k,folder in OFFLINE.items()}
+    for name in ['validation.css','play.js','measure.js',BIB,'LICENSE-MIT.txt']:
         files[name]=(WEB/name).read_bytes()
     for name in ['styles.css','journal.css']:
         files[name]=re.sub(rb', url\("[^"]+\.ttf"\) format\("truetype"\)',b'',(SITE/name).read_bytes())
@@ -271,16 +287,20 @@ def archive():
                                         ensure_ascii=False,indent=2).encode()
     files['README.md']=f"""# Choosing image analysis validation metrics
 
-Bioimago Methods Lab, BML-001, version 2.0.0 (2026). Curated by Mauro Maiorca.
+Bioimago Methods Lab, BML-001, version {VERSION} (2026). Curated by Mauro Maiorca.
 {BASE}
 
 Extract the entire folder and open index.html in a modern browser with JavaScript enabled.
 No installation, external assets or connection are needed for the exercises. Links to the literature
 and other Bioimago lessons need internet access. Progress is kept only on the current page.
 
-* index.html contains ten cases. Choose the task, output and validation plan.
-* metrics/index.html contains thirty challenges and a metric reference.
-* pitfalls/index.html contains five experiments with thirteen objectives in total.
+1. Learn metrics interactively in index.html. Edit examples and compare two metrics on the same data.
+   Select Try a challenge for an optional exercise. Back to exploration restores your edits.
+2. Ten research cases in cases/index.html. Choose the task, output and validation plan.
+3. Validation pitfalls in pitfalls/index.html. Test five experiments with thirteen objectives in total.
+
+## Source and verification
+
 * equal-dice/index.html opens the original six-mask experiment with its v1 worksheet and Python scripts.
 * measure.js implements the calculations. play.js controls the exercises.
 * exercises.json contains the synthetic briefs, answers and challenge criteria.
@@ -293,7 +313,7 @@ See the linked studies at {REFERENCE} and {PITFALLS} for the scientific context.
 
 Text, original diagrams and synthetic data © 2026 Mauro Maiorca, CC BY 4.0.
 https://creativecommons.org/licenses/by/4.0/
-Credit the curator and Bioimago, link the licence and indicate changes. See BML-001-v2.bib.
+Credit the curator and Bioimago, link the licence and indicate changes. See {BIB}.
 Code is distributed under the MIT licence in LICENSE-MIT.txt. Font licences are in assets/fonts.
 The first edition includes its own notices in equal-dice/RIGHTS.md. Third-party works retain their licences.
 """.encode()
@@ -301,7 +321,7 @@ The first edition includes its own notices in equal-dice/RIGHTS.md. Third-party 
     buf=io.BytesIO()
     with zipfile.ZipFile(buf,'w') as archive:
         for k,v in sorted(files.items()):
-            info=zipfile.ZipInfo('BML-001-v2.0.0/'+k,(2026,12,22,0,0,0))
+            info=zipfile.ZipInfo(f'BML-001-v{VERSION}/'+k,(2026,12,22,0,0,0))
             info.external_attr=0o100644<<16
             archive.writestr(info,v,compress_type=zipfile.ZIP_DEFLATED)
     return buf.getvalue()
@@ -320,4 +340,4 @@ if __name__=='__main__':
         else:
             f.parent.mkdir(parents=True,exist_ok=True)
             f.write_bytes(contents)
-    print(f'{len(cases)} cases, {len(games)} metric games, {len(pitfalls)} experiments, offline kit OK')
+    print(f'{len(cases)} cases, {len(games)} interactive metrics, {len(pitfalls)} experiments, offline kit OK')

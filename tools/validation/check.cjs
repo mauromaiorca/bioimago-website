@@ -4,10 +4,12 @@ const path=require('node:path');
 const fs=require('node:fs');
 const web=fs.existsSync(path.join(__dirname,'measure.js'))?__dirname:path.resolve(__dirname,'../../site/methods-lab/bml-001');
 const M=require(path.join(web,'measure.js'));
-const data=dir=>JSON.parse(fs.readFileSync(path.join(web,dir,'index.html'),'utf8')
+const read=dir=>fs.readFileSync(path.join(web,dir,'index.html'),'utf8');
+const data=dir=>JSON.parse(read(dir)
   .match(/<script id="lab-data" type="application\/json">(.*?)<\/script>/s)[1]);
-const {games}=data('metrics');
-const {categories,cases}=data('');
+const offline=fs.existsSync(path.join(web,'cases/index.html'));
+const {games}=data(offline?'':'metrics');
+const {categories,cases}=data(offline?'cases':'');
 const pitfalls=data('pitfalls');
 const approx=(a,b)=>assert.ok(Number.isFinite(a)&&Math.abs(a-b)<1e-10,a+' != '+b);
 const plans={sensitivity:[5,0],specificity:[0,5],precision:[0,5],npv:[5,0],
@@ -27,6 +29,19 @@ function solution(g){
 }
 module.exports={solution};
 if(require.main===module){
+  const routes=offline?['','cases','pitfalls']:['metrics','','pitfalls'];
+  const labels=['01 Learn metrics interactively','02 Ten research cases','03 Validation pitfalls'];
+  for(const [i,dir] of routes.entries()){
+    const page=read(dir);
+    const nav=page.match(/<nav class="mx-tabs".*?<\/nav>/s)[0];
+    const tabs=Array.from(nav.matchAll(/<a ([^>]+)>(.*?)<\/a>/g));
+    assert.deepEqual(tabs.map(t=>t[2].replace(/<[^>]+>/g,'')),labels);
+    assert.deepEqual(tabs.map(t=>t[1].includes('aria-current="page"')),routes.map((_,j)=>j===i));
+    if(i===0){
+      assert(page.includes('id="compare"')&&page.includes('id="example"'));
+      assert(page.includes('id="target" hidden')&&page.includes('id="test" hidden'));
+    }
+  }
   assert.equal(games.length,30);
   const keys=new Set(games.map(g=>g.id));
   assert.equal(keys.size,games.length);
