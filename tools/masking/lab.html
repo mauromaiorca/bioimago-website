@@ -32,9 +32,9 @@
 <p>The field stays 128 Å wide. Change the number of detector samples along each axis and watch the fine stripes across the centre.</p>
 <label class="ms-target">Reference <select id="target"><option value="detail">Fine structure</option><option value="binary">Binary silhouette</option></select></label>
 <fieldset id="sampling"><legend>Sampling · pixels per side</legend>
-<label><input name="samples" type="radio" value="16" id="coarse">16</label>
-<label><input name="samples" type="radio" value="32" id="standard" checked>32</label>
-<label><input name="samples" type="radio" value="64" id="fine">64</label>
+<label><input name="samples" type="radio" autocomplete="off" value="16" id="coarse">16</label>
+<label><input name="samples" type="radio" autocomplete="off" value="32" id="standard" checked>32</label>
+<label><input name="samples" type="radio" autocomplete="off" value="64" id="fine">64</label>
 </fieldset>
 <dl class="ms-stats" id="scale-stats" aria-live="polite"></dl>
 <label class="ms-range" for="blur">Focus Gaussian Blur <span class="ms-value" id="blur-label"></span><input id="blur" type="range" min="0" max="8" step=".25" value="0"></label>
@@ -62,7 +62,7 @@
 </section>
 <details class="ms-theory" data-pages="context"><summary>How are the missing wedge, sampling, PSF and electron defocus simulated?</summary>
 <p>In <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5287356/">electron tomography</a>, a limited tilt range leaves a wedge of unsampled frequencies. Here X marks the horizontal direction of missing information in a 2D section across that wedge. The slider gives the full opening of each of the two opposite sectors. A symmetric tilt limit of ±θ gives an opening of 180° − 2θ. We retain DC and the two boundary rays.</p>
-<p>The cryo-ET preset uses a 64 × 64 grid, ±60° tilts and additive Gaussian noise with σ = 0.025 before angular filtering. It switches off defocus and blur. Set the opening to zero to compare the same noise draw with full angular coverage. We simulate an ideal Fourier section with zero filling. Real reconstructions also depend on tilt increments, dose, alignment and the reconstruction method. Explore <a href="#frequency">X and Y filters and dual-axis coverage</a>.</p>
+<p>The cryo-ET preset keeps the selected sampling and uses ±60° tilts and additive Gaussian noise with σ = 0.025 before angular filtering. It switches off defocus and blur. Set the opening to zero to compare the same noise draw with full angular coverage. We simulate an ideal Fourier section with zero filling. Real reconstructions also depend on tilt increments, dose, alignment and the reconstruction method. Explore <a href="#frequency">X and Y filters and dual-axis coverage</a>.</p>
 <p>The reference is a deterministic 256 × 256 test pattern. The field width L is fixed, so the detector pitch is L/N. A square pixel integrates the fine samples within its area. The Nyquist period is twice the pitch. Optical blur can make the useful resolution coarser. Sampling more finely cannot recover contrast already lost in the optics.</p>
 <p>The transfer function includes a Gaussian factor exp(−2π²σ²q²) for spatial frequency q in Å⁻¹. A nonzero underfocus activates the <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6692911/">weak-phase CTF</a> at 300 kV, λ = 0.019687 Å, Cₛ = 2.7 mm and amplitude contrast A = 0.07. With positive underfocus Δf in Å, χ = πλΔf q² − πCₛλ³q⁴/2 and CTF = −sin(χ + arcsin A). Zero bypasses the electron model entirely. The disc shows CTF² up to the detector Nyquist frequency, before blur and pixel integration.</p>
 <p>We pass a unit point through the same linear system and integrate its response over each detector pixel to obtain the PSF. We add centred Gaussian noise after detection in reference intensity units. We then apply the same angular support to the signal, the noise and the PSF. Noise changes the image while the PSF stays fixed. The model uses periodic boundaries, isotropic defocus and no astigmatism, dose envelope or detector noise correlations. <a href="https://cryoem101.org/chapter-5/">Read about Thon rings and contrast transfer.</a></p>
@@ -70,7 +70,7 @@
 <section class="ms-board ms-duo" data-pages="inspection" aria-labelledby="inspect-heading">
 <div class="ms-pane">
 <div class="eyebrow">Image inspection</div><h2 id="inspect-heading">Which intensities belong together?</h2>
-<div class="ms-previews"><figure><figcaption>Recorded intensity</figcaption><canvas id="inspect-image" aria-label="Same recording as the acquisition panel"></canvas></figure>
+<div class="ms-previews"><figure><figcaption id="inspect-label">Recorded intensity</figcaption><canvas id="inspect-image" aria-label="Same recording as the acquisition panel"></canvas></figure>
 <figure><figcaption>At or above threshold</figcaption><canvas id="focus-seg" aria-label="Pixels retained at the current threshold"></canvas></figure></div>
 <label class="ms-range" for="level">Detection threshold <span class="ms-value" id="level-label"></span><input id="level" type="range" min="0" max="1" step=".001" value=".50"></label>
 <dl class="ms-stats" id="segment-stats" aria-live="polite"></dl>
@@ -93,9 +93,13 @@ janas_utils map_histogram half1.mrc soft.mrc --bins 128</code></pre>
 <div class="ms-duo">
 <div class="ms-pane ms-dark">
 <div class="ms-row ms-spread"><h2 id="draw-heading">Paint the mask</h2><button id="reset-mask">Reset mask</button></div>
-<p class="ms-small">Drag across the grid or use the arrow keys and Space. Cyan shows positive recorded intensity, violet shows negative intensity and amber shows the weights.</p>
+<p class="ms-small">Each square is one pixel of your recording. Drag or use the arrow keys and Space to paint in amber. Choose Recording only to see the same greyscale image as in Acquisition.</p>
 <div class="ms-row ms-spread"><label>View <select id="mode"><option value="overlay">Overlay</option><option value="weights">Weights only</option><option value="original">Recording only</option></select></label><span id="coord"></span></div>
-<div id="draw" class="ms-grid ms-draw" role="group" aria-label="Draw spatial weights on the recording"></div>
+<div id="mask-grid-size" class="ms-small"></div>
+<div class="ms-drawing">
+<canvas id="mask-recording" aria-hidden="true"></canvas>
+<div id="draw" class="ms-grid ms-draw" role="group" aria-label="Draw spatial weights on the recording" aria-describedby="mask-grid-size"></div>
+</div>
 <div class="ms-row ms-spread"><button id="eraser" aria-pressed="false">Eraser</button><button id="undo">Undo</button><button id="redo">Redo</button><button id="clear">Clear</button></div>
 <label class="ms-range" for="weight">Brush weight <span class="ms-value" id="weight-label"></span><input id="weight" type="range" min="0" max="1" step=".05" value="1"></label>
 <label class="ms-range" for="alpha">Overlay opacity · display only <span class="ms-value" id="alpha-label"></span><input id="alpha" type="range" min="0" max="1" step=".05" value=".60"></label>
@@ -196,7 +200,7 @@ janas_utils map_histogram half1.mrc soft.mrc --bins 128</code></pre>
 <div class="ms-row">
 <label>Calculation <select id="dimension"><option value="2">2D · FRC</option><option value="3">3D · FSC</option></select></label>
 <label>Compare <select id="comparison"><option value="shape">Mask and recording</option><option value="repeat">Repeat acquisition</option><option value="halves">Low-pass control</option><option value="noise">Noise only</option></select></label>
-<button id="published" title="Replace the acquisition and mask with the original binary control">Load 16³ control</button></div>
+<button id="published" title="Replace the acquisition and mask with the original binary control">Reset to 16³ control</button></div>
 <p id="control-state" class="ms-small"></p>
 <div class="ms-row" id="depth-row"><label class="ms-range" for="depth">Mask depth <span class="ms-value" id="depth-label"></span><input type="range" id="depth" min="2" max="16" step="2" value="6"></label><p class="ms-small">The recording fills the central 3/8 of the volume. Mask weights repeat across the selected central slices and vanish elsewhere. Voxels are isotropic.</p></div>
 <div class="ms-row" id="noise-row"><label class="ms-range" for="noise">Control noise σ <span class="ms-value" id="noise-label"></span><input type="range" id="noise" min="0" max=".30" step=".01" value=".08"></label><button id="resample">New noise</button><span id="seed"></span></div>
@@ -234,12 +238,12 @@ janas_utils map_histogram half1.mrc soft.mrc --bins 128</code></pre>
 <p>Specify the object, the measurable feature and the population of images. Check the original metadata for lateral pixel pitch, z spacing, objective, numerical aperture, channel, binning, focal plane and any resampling. Verify calibration against a known scale and inspect focus across the field. Missing metadata limits what can be inferred.</p>
 <p>A spatial weight specifies where a measurement is made. To measure a membrane, a narrow band around an independently identified cell boundary may be appropriate. A frequency weight specifies which spatial variations reach the reconstruction. A pair of narrow peaks from periodic stripes can be suppressed in Fourier space, at the cost of losing any biological signal at the same frequencies.</p><p>Record how each mask was chosen, the boundary rule, the software version and whether evaluation data influenced the choice.</p>
 <h3>A worked control</h3>
-<p>In the <a href="#correlation">correlation experiment</a>, select “Load 16³ control”. This replaces the acquisition and mask with the original binary pattern. With the exact mask, a six-slice model, noise σ = 0.08 and seed 42, shell 6 has no shared ground-truth signal. Compare the curves before masking, after masking and after smoothing the mask. Read <a href="@ESSAY@">why a shared boundary can produce agreement</a>.</p>
+<p>In the <a href="#correlation">correlation experiment</a>, select “Reset to 16³ control”. This replaces the acquisition and mask with the original binary pattern. With the exact mask, a six-slice model, noise σ = 0.08 and seed 42, shell 6 has no shared ground-truth signal. Compare the curves before masking, after masking and after smoothing the mask. Read <a href="@ESSAY@">why a shared boundary can produce agreement</a>.</p>
 <p><a href="@LAB@bml-001/metrics/#dice">BML-001 · Compare validation metrics →</a> &nbsp; <a href="@LAB@fourier-analysis/">Fourier analysis →</a></p></div>
 <div><div class="eyebrow">Methods and attribution</div><h2>Reproduce the experiment</h2>
 <p>All calculations run locally in JavaScript. The scale and blur are illustrative. The test pattern adapts a pixel alien from the supplied <cite>Space Invaders</cite> reference. The motif is third-party artwork. Its 3D extrusion is an artificial volume. The exercises use synthetic images. The companion essay analyses deposited apoferritin maps.</p>
 <p>Opening applies erosion followed by dilation. Closing reverses that order. The minimum and maximum use the selected flat neighbourhood clipped to the field. Intermediate mask weights are retained. The soft edge uses a Gaussian with a radius of ⌈3σ⌉ pixels. At the image boundary the kernel is clipped and renormalised. The Fourier filter uses a periodic grid with paired, conjugate-symmetric edits.</p>
 <p>Read <a href="https://doi.org/10.1038/s41592-021-01327-9">Hammer et al. on metadata</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/32464426/">the brightness contrast study</a>, <a href="https://scikit-image.org/docs/stable/api/skimage.morphology.html">the morphology guide</a>, <a href="https://doi.org/10.1038/nmeth.2448">Nieuwenhuizen et al. on FRC</a> and <a href="https://doi.org/10.1016/j.ultramic.2013.06.004">Chen et al. on masking and FSC</a>.</p>
-<p>Mauro Maiorca (curator) · BML-002 v1.2.0 · Bioimago Methods Lab. AI assisted with drafting, coding and testing. Bioimago’s original text and synthetic numerical examples use <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Original code uses the <a href="LICENSE-MIT.txt">MIT licence</a>. These licences exclude third-party designs and publications.</p>
+<p>Mauro Maiorca (curator) · BML-002 v1.2.1 · Bioimago Methods Lab. AI assisted with drafting, coding and testing. Bioimago’s original text and synthetic numerical examples use <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Original code uses the <a href="LICENSE-MIT.txt">MIT licence</a>. These licences exclude third-party designs and publications.</p>
 @KIT@</div></section>
 </main>

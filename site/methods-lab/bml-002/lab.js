@@ -75,20 +75,57 @@
       img.data[4*i+3]=255;
     });
     ctx.putImageData(img,0,0);
+    return img;
   }
   const mono=v=>[v*255,v*255,v*255];
-  const display=()=>num('defocus')?v=>mono(.5+v):mono;
   let detector,drawnDetector;
+  const storageKey='bioimago.bml002.acquisition.v1';
+  const defaults={n:32,target:'detail',sigma:0,sd:0,defocus:0,wedgeX:0,seed:42};
+  const sliders={sigma:'blur',sd:'add-noise',defocus:'defocus',wedgeX:'acq-wedge-x'};
+  let canRemember=true;
+  // Only synthetic acquisition settings are saved. The seed reproduces the noise.
+  function lastAcquisition(){
+    let value;
+    try{value=JSON.parse(window.localStorage.getItem(storageKey));}
+    catch(e){canRemember=e.name==='SyntaxError';return defaults;}
+    if(!value||![16,32,64].includes(value.n)||!['detail','binary'].includes(value.target)||
+      !Number.isSafeInteger(value.seed)||value.seed<42)return defaults;
+    for(const [key,id] of Object.entries(sliders)){
+      const el=$(id),v=value[key],steps=v/Number(el.step);
+      if(!Number.isFinite(v)||v<Number(el.min)||v>Number(el.max)||Math.abs(steps-Math.round(steps))>1e-8)return defaults;
+    }
+    return value;
+  }
+  function remember(options){
+    try{
+      if(Object.keys(defaults).every(k=>defaults[k]===options[k]))window.localStorage.removeItem(storageKey);
+      else window.localStorage.setItem(storageKey,JSON.stringify(options));
+      canRemember=true;
+    }catch{canRemember=false;}
+  }
   function config(){
     return {n,target:val('target'),sigma:num('blur'),sd:num('add-noise'),defocus:num('defocus'),wedgeX:num('acq-wedge-x'),seed:acqSeed};
   }
-  function acquire(){
+  function acquire(save=true){
     const options=config(),key=[n,options.target,options.sigma,options.defocus].join('/');
     // Dragging a wedge only changes the sampled Fourier plane.
     if(detector?.key!==key)detector={...optics.detector(m,options),key};
     frame=optics.limitAngle(m,detector,options.wedgeX);
     model=optics.record(m,frame.clean,options.sd,acqSeed,frame.coverage);
     cache=null;
+    // One detector pixel per brush cell. All three views share the same greyscale bitmap.
+    const bitmap=pixels('focus-image',model,options.defocus?v=>mono(.5+v):mono);
+    for(const id of ['inspect-image','mask-recording']){
+      const canvas=$(id);
+      canvas.width=canvas.height=n;
+      canvas.getContext('2d').putImageData(bitmap,0,0);
+    }
+    const label='Recorded intensity · '+n+' × '+n+' · '+pitch()+' Å/px';
+    for(const id of ['recorded-label','inspect-label','mask-grid-size'])text(id,label);
+    if(save)remember(options);
+    text('continuity',canRemember?
+      'This browser remembers acquisition settings until you change or reset them. Export your mask before reloading.':
+      'Acquisition settings stay active while this page is open. Browser storage is unavailable.');
     const lo=Math.min(...model),hi=Math.max(...model);
     $('level').min=String(Math.floor(1000*lo)/1000);
     $('level').max=String(Math.ceil(1000*hi)/1000);
@@ -103,8 +140,6 @@
       pixels('rings',frame.rings,v=>v==null?black:mono(v));
       drawnDetector=detector;
     }
-    pixels('focus-image',model,display());
-    text('recorded-label','Recorded intensity · '+n+' × '+n);
     text('blur-label','σ '+fmt(sigma)+' Å');text('add-label','σ '+fmt(sd,3));
     text('defocus-label',defocus?fmt(defocus)+' µm':'Off · 0 µm');
     text('acq-wedge-label',wedgeX?wedgeX+'°':'Off · 0°');
@@ -113,7 +148,7 @@
     pixels('acq-coverage',m.seq(size,i=>frame.coverage[m.centred(i)]),v=>v?[155,226,200]:black);
     $('new-noise').disabled=!sd;
     text('acq-seed','Seed '+acqSeed+'. '+(sd?'Noise is fixed until you choose a new draw. ':'Noise is off. ')+
-      'Every step uses this recording. Changing the grid resamples your mask and resets undo and frequency edits.');
+      'Both presets keep your sampling. Changing the grid resamples the mask and clears undo and frequency edits.');
     stats('scale-stats',{'Field width':'128 Å','Pixel size':pitch()+' Å','Nyquist period':2*pitch()+' Å'});
     const peak=Math.max(...frame.psf.map(Math.abs))||1;
     pixels('psf',frame.psf,v=>(v<0?gold:cyan).map(c=>c*Math.sqrt(Math.abs(v)/peak)));
@@ -128,7 +163,7 @@
   }
   function resize(side){
     for(const id of ['coarse','standard','fine'])$(id).checked=num(id)===side;
-    if(n===side)return;
+    if(frame&&n===side)return;
     const old=n,oldDepth=num('depth'),upper=num('hi')===maxRadius();
     n=side;m=base.create(n);size=m.size;plane=m.plane;
     support=frame?optics.regrid(support,n):m.preset('loose');undo.length=redo.length=0;
@@ -143,30 +178,30 @@
     setWedges(0,0);
     rebuildGrids();
   }
-  function changeGrid(n){resize(n);acquire();}
-  function resetCapture(n=32,target='detail'){
-    for(const id of ['blur','add-noise','defocus','acq-wedge-x'])set(id,0);
-    set('target',target);acqSeed=42;changeGrid(n);
+  function applyCapture(options,save=true){
+    for(const [key,id] of Object.entries(sliders))set(id,options[key]);
+    set('target',options.target);acqSeed=options.seed;
+    resize(options.n);acquire(save);
   }
-  for(const id of ['coarse','standard','fine'])on(id,()=>changeGrid(num(id)),'change');
+  for(const id of ['coarse','standard','fine'])on(id,()=>{resize(num(id));acquire();},'change');
   on('reveal',()=>{neutral=!neutral;illusion();});
   on('swap',()=>{swapped=!swapped;illusion();});
   watch('illusion',()=>{neutral=false;illusion();});
-  watch('target blur add-noise defocus acq-wedge-x',acquire);
+  watch('target blur add-noise defocus acq-wedge-x',()=>acquire());
   on('new-noise',()=>{acqSeed++;acquire();});
   function presetAcquisition(defocus,width){
-    set('defocus',defocus);set('acq-wedge-x',width);set('blur',0);set('add-noise',.025);changeGrid(64);
+    applyCapture({...config(),defocus,wedgeX:width,sigma:0,sd:.025});
   }
   on('tem-example',()=>presetAcquisition(.65,0));
   on('et-example',()=>presetAcquisition(0,60));
-  on('reset-context',()=>resetCapture());
+  on('reset-context',()=>applyCapture(defaults));
 
   const threshold=()=>model.map(v=>Number(v>=num('level')));
   function inspection(){
     const t=num('level'),seg=threshold(),area=sum(seg),count=num('bins');
     const region=val('region')==='mask'?mask:null;
     const hist=optics.histogram(model,count,region);
-    pixels('inspect-image',model,display());pixels('focus-seg',seg,mono);
+    pixels('focus-seg',seg,mono);
     text('level-label',fmt(t,3));
     stats('segment-stats',{'Detected':area+' px','Area':fmt(area*pitch()**2,0)+' Å²','Area fraction':pct(area/size)});
     stats('hist-stats',{'Pixels':hist.length,'Mean':fmt(hist.mean,3),'Std. dev.':fmt(hist.sd,3)});
@@ -262,12 +297,13 @@
     finishMask();
     if(!draw)draw=drawing();
     const mode=val('mode'),alpha=num('alpha');
+    $('draw').classList.toggle('ms-recording-only',mode==='original');
     draw.forEach((cell,i)=>{
       if(cell.lastW===support[i]&&cell.lastI===model[i]&&cell.mode===mode&&cell.alpha===alpha)return;
       cell.lastW=support[i];cell.lastI=model[i];cell.mode=mode;cell.alpha=alpha;
-      const w=support[i],v=model[i],c=(v<0?[176,131,255]:cyan).map((colour,j)=>black[j]+(colour-black[j])*clamp(Math.abs(v)));
-      cell.style.background=mode==='weights'?grey(w):tint(c,gold,mode==='original'?0:alpha*w);
-      cell.setAttribute('aria-label','Pixel '+i%n+', '+Math.floor(i/n)+', model '+fmt(model[i],3)+', weight '+fmt(w));
+      const w=support[i];
+      cell.style.background=mode==='weights'?grey(w):mode==='original'?'transparent':'rgba('+gold.join(',')+','+alpha*w+')';
+      cell.setAttribute('aria-label','Pixel '+i%n+', '+Math.floor(i/n)+', recorded intensity '+fmt(model[i],3)+', weight '+fmt(w));
     });
     text('weight-label',fmt(num('weight')));text('alpha-label',pct(alpha));
     pressed('eraser',erasing);$('undo').disabled=!undo.length;$('redo').disabled=!redo.length;
@@ -529,7 +565,7 @@
       keys.map(j=>'<td>'+fmt(a[j][i].value,3)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
   }
   function repeat(){
-    resetCapture(16,'binary');record();support=m.model.slice();set('edge-width',0);finishMask();seed=trial=42;
+    applyCapture({...defaults,n:16,target:'binary'});record();support=m.model.slice();set('edge-width',0);finishMask();seed=trial=42;
     set('dimension',3);set('comparison','halves');set('depth',6);set('bin',6);set('noise',.08);set('pick','top');
     if(page==='mask')renderEditor();else if(page==='soft-edge')edge();else{curves();selection();}
   }
@@ -553,7 +589,7 @@
   on('save',()=>{
     const f=output(),morphology={operation:val('operation'),shape:val('shape'),radius:num('radius')};
     download('experiment.json',JSON.stringify({
-      version:'1.2.0',grid:n,fieldAngstrom:optics.field,pixelSizeAngstrom:pitch(),order:'row-major, x fastest, zero based',
+      version:'1.2.1',grid:n,fieldAngstrom:optics.field,pixelSizeAngstrom:pitch(),order:'row-major, x fastest, zero based',
       model,support,edge:{sigmaPixels:num('edge-width'),sigmaAngstrom:num('edge-width')*pitch()},mask,weighted:times(model,mask),
       acquisition:{...config(),blurUnit:'angstrom',defocusUnit:'micrometre',wedgeUnit:'degrees, full opening about Fourier X',coverage:frame.coverage,psf:frame.psf,clean:frame.clean,recorded:model},
       inspection:{threshold:num('level'),binary:threshold(),region:val('region'),histogram:optics.histogram(model,num('bins'),val('region')==='mask'?mask:null)},
@@ -580,7 +616,6 @@
     }
     for(const el of document.querySelectorAll('[data-pages]'))el.hidden=!el.getAttribute('data-pages').split(' ').includes(page);
     text('next-panel',(page==='correlation'?'Return to ':'Next · ')+$(next()).textContent+' →');
-    text('continuity','The recording and spatial weights carry across all seven steps. Thresholding and frequency filtering produce previews. Reloading resets the session.');
     if(page==='context'){illusion();calibration();}
     if(page==='inspection')inspection();
     if(page==='mask'||page==='morphology')renderEditor();
@@ -590,6 +625,6 @@
     $('ms-interactive').hidden=false;
   }
   on('next-panel',()=>{location.hash=next();});
-  changeGrid(32);
+  applyCapture(lastAcquisition(),false);
   window.addEventListener('hashchange',route);route();
 })();

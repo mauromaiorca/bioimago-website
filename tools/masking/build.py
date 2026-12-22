@@ -15,7 +15,7 @@ BML = LAB / 'bml-002'
 ESSAY = SITE / 'perspectives/masking-and-fourier-correlation.html'
 LESSON = BASE + 'methods-lab/bml-002/'
 ARTICLE = BASE + ESSAY.relative_to(SITE).as_posix()
-VERSION = '1.2.0'
+VERSION = '1.2.1'
 ARCHIVE = 'BML-002-v' + VERSION + '.zip'
 CHART = 'masking-fsc.png'
 ALT = 'Simulated FSC under three masking conditions. At shell 6, FSC rises from −0.015 unmasked to 0.967 with a hard mask and falls to 0.303 with a soft mask.'
@@ -77,6 +77,9 @@ def render(main, is_lab, offline):
 {main}</body>
 </html>
 '''
+    if is_lab:
+        # Keep the new editor markup and its assets in step across cached releases.
+        styles = styles.replace('.css"', f'.css?v={VERSION}"').replace('.js"', f'.js?v={VERSION}"')
     # Reuse journal navigation and author metadata for both pages.
     src = LAB / 'image-classification/index.html' if is_lab else ESSAY.with_name('cryo-em-map-quality.html')
     template = src.read_text(encoding='utf-8')
