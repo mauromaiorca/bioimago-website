@@ -7,6 +7,7 @@ Mauro Maiorca curates Bioimago, an independent publication covering biological i
 - [In Depth](https://bioimago.eu/perspectives/) for essays on specific measurement problems
 - [BioImago Methods Lab (BML)](https://bioimago.eu/methods-lab/)
 - BML-001 · [01 Learn metrics interactively](https://bioimago.eu/methods-lab/bml-001/metrics/) · [02 Ten research cases](https://bioimago.eu/methods-lab/bml-001/) · [03 Validation pitfalls](https://bioimago.eu/methods-lab/bml-001/pitfalls/)
+- BML-002 · [Image context and masking](https://bioimago.eu/methods-lab/bml-002/) · [FSC essay](https://bioimago.eu/perspectives/masking-and-fourier-correlation.html)
 - [Original Dice lesson](https://bioimago.eu/methods-lab/bml-001/equal-dice/)
 - [Validation study worksheet](https://bioimago.eu/methods-lab/validation-worksheet/)
 - [Dice coefficient and object counts in Python](https://bioimago.eu/methods-lab/bml-001/python/)
@@ -31,6 +32,18 @@ The teaching topics are under site/methods-lab. Shared calculations are in model
 node tools/lab/check.cjs
 python3 tools/lab/build.py
 python3 tools/lab/build.py --check
+python3 tools/discovery.py
+python3 tools/discovery.py --check
+~~~
+
+## Maintaining BML-002
+
+Edit the templates in `tools/masking/` and the JavaScript and CSS in `site/methods-lab/bml-002/`. The build reads the shared navigation and computes the article table with Node.js. The checked-in plot is produced by `python3 tools/masking/plot.py` with Matplotlib. Regenerate it when the data change. Keep the archived edition and the worked example in sync.
+
+~~~sh
+node tools/masking/verify.cjs
+python3 -B tools/masking/build.py
+python3 -B tools/masking/build.py --check
 python3 tools/discovery.py
 python3 tools/discovery.py --check
 ~~~

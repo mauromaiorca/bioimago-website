@@ -210,11 +210,12 @@ def pitfalls_page(paths,lab):
 
 def endmatter(paths,offline):
     file=paths['root']
+    companion = '' if offline else f'<p><a href="{file}../bml-002/#mask">BML-002 · Draw a mask and test its effect on Fourier correlation →</a></p>'
     downloads=('The extracted folder includes the code, the synthetic examples and the original experiment. See README.md for verification instructions.' if offline else
                f'<a class="mx-primary" download href="{file+ZIP}">Download BML-001 v{VERSION} · ZIP ↓</a>')
     return f'''<section class="mx-notes mx-source" id="downloads"><div><div class="eyebrow">Bioimago Methods Lab · BML-001</div>
 <h2>Use the lab offline</h2><p>Explore 30 metrics, work through ten research cases and investigate five validation pitfalls in your browser. Extract the archive and open <code>index.html</code>. Progress lasts until you leave the page. A verification script and worked solutions are included.</p>{downloads}
-<p><a id="original" href="{paths['legacy']}">Original experiment · Equal Dice, different object counts →</a></p>
+<p><a id="original" href="{paths['legacy']}">Original experiment · Equal Dice, different object counts →</a></p>{companion}
 <p id="cite">Mauro Maiorca (curator). <cite>Choosing image analysis validation metrics</cite>. Bioimago Methods Lab, BML-001, version {VERSION} (2026). <a href="{file}{BIB}" download>BibTeX</a>.</p>
 <p>Bioimago text, diagrams and synthetic data are available under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The <a href="{file}LICENSE-MIT.txt">MIT licence</a> covers the code. AI assisted with drafting, coding and testing. The cases are fictional teaching examples.</p></div>
 <div><div class="eyebrow">External literature and implementations</div><h2>Further reading</h2>

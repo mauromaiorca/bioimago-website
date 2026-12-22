@@ -1,0 +1,145 @@
+"""Build the BML-002 lesson, linked essay and standalone archive. Requires Node.js."""
+import argparse
+from io import BytesIO
+from pathlib import Path
+import json
+import re
+import subprocess
+from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
+
+HERE = Path(__file__).resolve().parent
+SITE = HERE.parents[1] / 'site'
+BASE = 'https://bioimago.eu/'
+LAB = SITE / 'methods-lab'
+BML = LAB / 'bml-002'
+ESSAY = SITE / 'perspectives/masking-and-fourier-correlation.html'
+LESSON = BASE + 'methods-lab/bml-002/'
+ARTICLE = BASE + ESSAY.relative_to(SITE).as_posix()
+VERSION = '1.0.0'
+ARCHIVE = 'BML-002-v' + VERSION + '.zip'
+CHART = 'masking-fsc.png'
+ALT = 'Simulated FSC under three masking conditions. At shell 6, FSC rises from −0.015 unmasked to 0.967 with a hard mask and falls to 0.303 with a soft mask.'
+SCRIPTS = '''<link rel="stylesheet" href="masking.css">
+<script defer src="math.js"></script>
+<script defer src="lab.js"></script>'''
+
+
+def data():
+    code = """const m=require('./math.js');
+    console.log(JSON.stringify(m.experiment(m.model,m.model,{dim:3,depth:6,sd:.08,seed:42})))"""
+    return json.loads(subprocess.check_output(['node', '-e', code], cwd=BML, text=True))
+
+
+def lesson(offline):
+    kit = ('<a href="README.txt">Offline edition · Read me</a>' if offline else
+           f'<a download href="{ARCHIVE}">Lab and source · ZIP ↓</a>')
+    return ((HERE / 'lab.html').read_text(encoding='utf-8')
+            .replace('@LAB@', BASE + 'methods-lab/' if offline else '../')
+            .replace('@ESSAY@', 'essay.html' if offline else '../../' + ESSAY.relative_to(SITE).as_posix())
+            .replace('@KIT@', kit))
+
+
+def essay(offline, values):
+    rows = []
+    for i in range(2, 7):
+        row = ''.join(f'<td>{values[k][i]["value"]:.3f}</td>' for k in ('raw', 'weighted', 'soft'))
+        rows.append(f'<tr><th scope="row">{i+1}</th>{row}</tr>')
+    page = (HERE / 'essay.html').read_text(encoding='utf-8')
+    if offline:
+        page = page.replace('href="../', 'href="' + BASE)
+    lab = 'index.html' if offline else '../methods-lab/bml-002/'
+    return (page.replace('@ROWS@', '\n'.join(rows)).replace('@RUN@', lab+'#correlation')
+            .replace('@DRAW@', lab+'#mask').replace('@ALT@', ALT)
+            .replace('@CHART@', CHART if offline else lab+CHART))
+
+
+def render(main, is_lab, offline):
+    title = re.search('<h1>(.*?)</h1>', main)[1]
+    description = ('Draw spatial and frequency masks. Explore pixel size, focus, image morphology, Fourier ring correlation (FRC) and Fourier shell correlation (FSC) in JavaScript.'
+                   if is_lab else 'How can a mask inflate Fourier shell correlation in cryo-EM? A reproducible example separates selection bias, overfitting and shared edges.')
+    styles = SCRIPTS if is_lab else ''
+    if offline:
+        return f'''<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title} | Bioimago</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="journal.css">
+{styles}
+</head>
+<body class="edition">
+<header class="shell journal-bar"><strong>Bioimago Methods Lab</strong><span>BML-002 · Offline edition</span></header>
+{main}</body>
+</html>
+'''
+    # Reuse journal navigation and author metadata for both pages.
+    src = LAB / 'image-classification/index.html' if is_lab else ESSAY.with_name('cryo-em-map-quality.html')
+    template = src.read_text(encoding='utf-8')
+    url = LESSON if is_lab else ARTICLE
+    meta, crumbs = [json.loads(v) for v in re.findall(r'<script type="application/ld\+json">(.*?)</script>', template, re.S)]
+    head = template.split('<script type="application/ld+json">')[0]
+    head = head.replace(meta['name'], title).replace(meta['url'], url).replace(meta['description'], description)
+    head = re.sub(r'<meta property="og:image".*?<meta name="twitter:card"',
+                  f'''<meta property="og:image" content="{LESSON+CHART}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta property="og:image:alt" content="{ALT}">
+<meta name="twitter:card"''', head, flags=re.S)
+    meta.update({'@id':url+('#lesson' if is_lab else '#article'), 'name':title, 'url':url,
+                 'image':LESSON+CHART, 'description':description, 'datePublished':'2026-12-22',
+                 'dateModified':'2026-12-22', 'license':'https://creativecommons.org/licenses/by/4.0/',
+                 'citation':list(dict.fromkeys(re.findall(r'href="(https://(?:doi.org|pubmed.ncbi.nlm.nih.gov|scikit-image.org)/[^"]+)"', main)))})
+    if is_lab:
+        meta['hasPart'].update(url=LESSON+ARCHIVE, license=LESSON+'LICENSE-MIT.txt', version=VERSION)
+        meta.update(version=VERSION, teaches=['Spatial calibration','Masking','Mathematical morphology','Fourier correlation'])
+    else:
+        meta.update(headline=title, mainEntityOfPage=url)
+    crumbs['itemListElement'][-1].update(item=url, name=title)
+    for obj in [meta, crumbs]:
+        head += '<script type="application/ld+json">'+json.dumps(obj, ensure_ascii=False, indent=2)+'</script>\n'
+    head += template[template.index('<link rel="icon"'):template.index('journal.css">')+len('journal.css">')]+'\n'
+    if styles:
+        head += styles+'\n'
+    return head+template[template.index('</head>'):template.index('<main ')]+main+template[template.index('<footer '):]
+
+
+def archive(values, licence):
+    css = (SITE/'styles.css').read_text(encoding='utf-8')
+    files = {'index.html':render(lesson(True), True, True).encode(),
+             'essay.html':render(essay(True, values), False, True).encode(),
+             'styles.css':css[css.index(':root {'):].encode(), 'journal.css':(SITE/'journal.css').read_bytes(),
+             'LICENSE-MIT.txt':licence, 'verify.cjs':(HERE/'verify.cjs').read_bytes(),
+             'README.txt':(HERE/'README.txt').read_bytes()}
+    for name in ['math.js','lab.js','masking.css',CHART]:
+        files[name] = (BML/name).read_bytes()
+    buf = BytesIO()
+    with ZipFile(buf, 'w') as package:
+        for name, blob in sorted(files.items()):
+            info = ZipInfo(ARCHIVE[:-4]+'/'+name, (2026,12,22,0,0,0))
+            info.external_attr = 0o100644 << 16
+            package.writestr(info, blob, compress_type=ZIP_DEFLATED, compresslevel=9)
+    return buf.getvalue()
+
+
+def build(check):
+    values = data()
+    licence = (LAB/'bml-001/LICENSE-MIT.txt').read_bytes()
+    outputs = {BML/'index.html':render(lesson(False), True, False).encode(),
+               ESSAY:render(essay(False,values),False,False).encode(),
+               BML/'LICENSE-MIT.txt':licence, BML/ARCHIVE:archive(values,licence)}
+    for dest, content in outputs.items():
+        if check:
+            if not dest.exists() or dest.read_bytes()!=content:
+                raise SystemExit('Out of date: '+str(dest))
+        else:
+            dest.write_bytes(content)
+    print('BML-002 lab, essay, licence and ZIP '+('verified' if check else 'written'))
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--check', action='store_true')
+    build(parser.parse_args().check)

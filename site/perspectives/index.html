@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>In Depth | Bioimago essays on imaging and measurement</title>
-<meta name="description" content="Bioimago essays on how segmentation scores, cryo-EM map quality and fluorescence background corrections affect biological conclusions.">
+<meta name="description" content="Bioimago essays on how masking, segmentation scores, cryo-EM map quality and fluorescence background corrections affect biological conclusions.">
 <meta name="theme-color" content="#122a30">
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://bioimago.eu/perspectives/">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_GB">
 <meta property="og:title" content="In Depth | Bioimago essays on imaging and measurement">
-<meta property="og:description" content="Bioimago essays on how segmentation scores, cryo-EM map quality and fluorescence background corrections affect biological conclusions.">
+<meta property="og:description" content="Bioimago essays on how masking, segmentation scores, cryo-EM map quality and fluorescence background corrections affect biological conclusions.">
 <meta property="og:url" content="https://bioimago.eu/perspectives/">
 <meta property="og:image" content="https://bioimago.eu/assets/brain-dapi.jpg">
 <meta property="og:image:width" content="1280">
@@ -26,7 +26,7 @@
   "@id": "https://bioimago.eu/perspectives/#collection",
   "url": "https://bioimago.eu/perspectives/",
   "name": "In Depth",
-  "description": "Bioimago essays on how segmentation scores, cryo-EM map quality and fluorescence background corrections affect biological conclusions.",
+  "description": "Bioimago essays on how masking, segmentation scores, cryo-EM map quality and fluorescence background corrections affect biological conclusions.",
   "inLanguage": "en-GB",
   "editor": {
     "@type": "Person",
@@ -40,6 +40,11 @@
   },
   "image": "https://bioimago.eu/assets/brain-dapi.jpg",
   "hasPart": [
+    {
+      "@type": "Article",
+      "url": "https://bioimago.eu/perspectives/masking-and-fourier-correlation.html",
+      "name": "Did the reconstruction improve, or did the mask change?"
+    },
     {
       "@type": "Article",
       "url": "https://bioimago.eu/perspectives/beyond-a-single-score.html",
@@ -95,7 +100,9 @@
   </div>
 </header>
 <main id="main" class="shell ">
-<header class="section-top"><div class="eyebrow">Essays by Bioimago</div><h1>In Depth</h1><p>Close readings of individual measurement problems. Each essay starts with a concrete decision, works through the evidence and asks which conclusions survive a change in assumptions.</p></header><article class="depth-row"><div><div class="eyebrow">Segmentation validation</div><div class="format">A worked comparison</div></div>
+<header class="section-top"><div class="eyebrow">Essays by Bioimago</div><h1>In Depth</h1><p>Close readings of individual measurement problems. Each essay starts with a concrete decision, works through the evidence and asks which conclusions survive a change in assumptions.</p></header><article class="depth-row"><div><div class="eyebrow">Masking and cryo-EM</div><div class="format">A reproducible simulation</div></div>
+    <div><h2><a href="masking-and-fourier-correlation.html">Did the reconstruction improve, or did the mask change?</a></h2><p>Two volumes agree at frequencies where the original signal is zero. Change the mask and follow the effect of its boundary through the Fourier shells.</p></div><a class="go" href="masking-and-fourier-correlation.html" aria-label="Read the essay. Did the reconstruction improve, or did the mask change?">Read essay →</a></article>
+<article class="depth-row"><div><div class="eyebrow">Segmentation validation</div><div class="format">A worked comparison</div></div>
     <div><h2><a href="../perspectives/beyond-a-single-score.html">When averaging Dice reverses the ranking</a></h2><p>One segmentation model wins on pooled pixels. Another wins when specimens carry equal weight. The choice depends on what the study needs to estimate.</p></div><a class="go" href="../perspectives/beyond-a-single-score.html" aria-label="Read the essay. When averaging Dice reverses the ranking">Read essay →</a></article><article class="depth-row"><div><div class="eyebrow">Single-particle cryo-EM</div><div class="format">A reconstruction thought experiment</div></div>
     <div><h2><a href="../perspectives/cryo-em-map-quality.html">Does a sharper map support the same ligand pose?</a></h2><p>A gain in global resolution can come from the rigid core. A ligand assignment depends on the evidence inside a much smaller volume.</p></div><a class="go" href="../perspectives/cryo-em-map-quality.html" aria-label="Read the essay. Does a sharper map support the same ligand pose?">Read essay →</a></article><article class="depth-row"><div><div class="eyebrow">Quantitative fluorescence</div><div class="format">A numerical example</div></div>
     <div><h2><a href="../perspectives/image-to-evidence.html">Can a background correction reverse an intensity difference?</a></h2><p>A comparison of two fluorescent samples changes sign under a local background model. Which part of the signal did the correction remove?</p></div><a class="go" href="../perspectives/image-to-evidence.html" aria-label="Read the essay. Can a background correction reverse an intensity difference?">Read essay →</a></article>

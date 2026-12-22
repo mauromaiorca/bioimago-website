@@ -1,0 +1,174 @@
+/* BML-002. Synthetic data, morphology and transforms. No network or dependencies. */
+((host)=>{
+  'use strict';
+  const n=16, size=n*n, seq=(count,f)=>Array.from({length:count},(_,i)=>f(i));
+  const plane=f=>seq(size,i=>f(i%n,Math.floor(i/n),i));
+  const sum=a=>a.reduce((s,x)=>s+x,0), times=(a,b)=>a.map((v,i)=>v*b[i]);
+  // The participant-supplied pixel reference, sampled as an 11 by 8 binary test pattern.
+  const glyph=['00100000100','00010001000','00111111100','01101110110',
+               '11111111111','10111111101','10100000101','00011011000'];
+  const model=plane((x,y)=>Number(glyph[y-4]?.[x-2]||0));
+  const wrap=i=>(i%n+n)%n, wave=i=>i<n/2?i:i-n;
+  const radius=i=>Math.hypot(wave(i%n),wave(Math.floor(i/n)%n),wave(Math.floor(i/size)));
+  const radial=seq(size*n,radius);
+  const partner=i=>wrap(-(i%n))+n*wrap(-Math.floor(i/n));
+  const centred=i=>wrap(i%n+n/2)+n*wrap(Math.floor(i/n)+n/2);
+  function footprint(shape,r){
+    const offsets=[];
+    for(let y=-r;y<=r;y++)for(let x=-r;x<=r;x++){
+      if(shape==='cross'&&x*y!==0)continue;
+      if(shape==='disc'&&x*x+y*y>r*r)continue;
+      offsets.push([x,y]);
+    }
+    return offsets;
+  }
+  function morphology(input,op,shape='cross',radius=1){
+    const offsets=footprint(shape,radius);
+    // A clipped, symmetric neighbourhood on the finite grid. No periodic wrap.
+    const sweep=(a,dilate)=>plane((x,y)=>{
+      let v=dilate?0:1;
+      for(const [dx,dy] of offsets){
+        const xx=x+dx,yy=y+dy;
+        if(xx>=0&&xx<n&&yy>=0&&yy<n)v=(dilate?Math.max:Math.min)(v,a[xx+n*yy]);
+      }
+      return v;
+    });
+    const plus=a=>sweep(a,true),minus=a=>sweep(a,false);
+    switch(op){
+      case 'dilate':return plus(input);
+      case 'erode':return minus(input);
+      case 'open':return plus(minus(input));
+      case 'close':return minus(plus(input));
+      case 'gradient':{const e=minus(input);return plus(input).map((v,i)=>v-e[i]);}
+      case 'tophat':{const o=plus(minus(input));return input.map((v,i)=>v-o[i]);}
+      default:throw Error('Unknown morphology operation');
+    }
+  }
+  function components(a){
+    const remaining=new Set(a.flatMap((v,i)=>v>=.5?[i]:[]));
+    let regions=0;
+    while(remaining.size){
+      const queue=[remaining.values().next().value];
+      remaining.delete(queue[0]);regions++;
+      for(const i of queue){
+        for(const j of [i+n,i-n,i%n?i-1:-1,i%n<n-1?i+1:-1]){
+          if(remaining.delete(j))queue.push(j);
+        }
+      }
+    }
+    return regions;
+  }
+  // Truncated Gaussian, renormalised independently at the field boundaries.
+  function blur(a,sigma){
+    if(!sigma)return a.slice();
+    const r=Math.ceil(3*sigma),weights=seq(2*r+1,k=>Math.exp(-((k-r)**2)/(2*sigma*sigma)));
+    function pass(a,stride){
+      return a.map((v,i)=>{
+        const x=Math.floor(i/stride)%n;
+        let s=0,w=0;
+        for(let j=-r;j<=r;j++)if(x+j>=0&&x+j<n){
+          s+=a[i+j*stride]*weights[j+r];w+=weights[j+r];
+        }
+        return s/w;
+      });
+    }
+    let out=a.slice();
+    for(let stride=1;stride<a.length;stride*=n)out=pass(out,stride);
+    return out;
+  }
+  function preset(name){
+    switch(name){
+      case 'blank':return plane(()=>0);
+      case 'full':return plane(()=>1);
+      case 'trace':return model.slice();
+      case 'loose':return plane((x,y)=>Number(((x-7)/7)**2+((y-7.5)/6)**2<=1));
+      case 'soft':return blur(preset('loose'),1);
+      case 'defects':return model.map((v,i)=>[17,222,239].includes(i)?1:[118,120].includes(i)?0:v);
+      default:throw Error('Unknown mask');
+    }
+  }
+  const cos=seq(size,i=>Math.cos(2*Math.PI*i/n)),sin=seq(size,i=>Math.sin(2*Math.PI*i/n));
+  // Separable complex DFT. Each line contains 16 samples. Only the inverse is scaled.
+  function dft(a,imag=null,inverse=false){
+    if(![size,size*n].includes(a.length))throw Error('Expected a 16² plane or a 16³ volume');
+    let re=Float64Array.from(a),im=imag?Float64Array.from(imag):new Float64Array(a.length);
+    for(let stride=1;stride<a.length;stride*=n){
+      const rr=new Float64Array(a.length),ii=new Float64Array(a.length);
+      for(let base=0;base<a.length;base+=n*stride)for(let l=0;l<stride;l++){
+        for(let k=0;k<n;k++){
+          let x=0,y=0;
+          for(let j=0;j<n;j++){
+            const t=k*j,idx=base+l+j*stride,c=cos[t],s=inverse?sin[t]:-sin[t];
+            x+=re[idx]*c-im[idx]*s;y+=re[idx]*s+im[idx]*c;
+          }
+          rr[base+l+k*stride]=inverse?x/n:x;
+          ii[base+l+k*stride]=inverse?y/n:y;
+        }
+      }
+      re=rr;im=ii;
+    }
+    return {re,im};
+  }
+  const invert=f=>Array.from(dft(f.re,f.im,true).re);
+  const power=(f,i)=>f.re[i]**2+f.im[i]**2;
+  const filter=(f,weights)=>({re:times(f.re,weights),im:times(f.im,weights)});
+  function frequency(a,lo,hi,gate){
+    const f=dft(a);
+    const weights=gate.map((v,i)=>radial[i]>=lo&&radial[i]<=hi?v:0);
+    const g=filter(f,weights),out=invert(g);
+    const before=sum(seq(size,i=>power(f,i))),after=sum(seq(size,i=>power(g,i)));
+    return {weights,out,energy:before>1e-16?after/before:null,
+      amplitude:seq(size,i=>Math.log1p(Math.sqrt(power(f,i))))};
+  }
+  function correlate(a,b){
+    if(a.length!==b.length)throw Error('Inputs must share a grid');
+    const f=dft(a),g=dft(b);
+    const bins=seq(7,k=>({k:k+1,count:0,aa:0,bb:0,ab:0}));
+    for(let i=0;i<a.length;i++){
+      const bin=bins[Math.floor(radial[i]+.5)-1];
+      if(!bin)continue;
+      bin.count++;
+      bin.aa+=power(f,i);bin.bb+=power(g,i);
+      bin.ab+=f.re[i]*g.re[i]+f.im[i]*g.im[i];
+    }
+    return bins.map(({k,count,aa,bb,ab})=>({k,count,value:aa<1e-18||bb<1e-18?null:
+      Math.max(-1,Math.min(1,ab/Math.sqrt(aa*bb)))}));
+  }
+  function volume(a,depth){
+    return seq(n*size,i=>Math.abs(Math.floor(i/size)-7.5)<depth/2?a[i%size]:0);
+  }
+  // Deterministic pseudo-random Gaussian draws for repeatable teaching controls.
+  function noise(length,seed){
+    let x=seed>>>0;
+    const u=()=>{
+      x=(Math.imul(x,1664525)+1013904223)>>>0;
+      return (x+.5)/4294967296;
+    };
+    return seq(length,()=>Math.sqrt(-2*Math.log(u()))*Math.cos(2*Math.PI*u()));
+  }
+  function pair(signal,seed,sd,noiseOnly){
+    // No shared frequency components in rings/shells 3–7 before multiplication.
+    const low=noiseOnly?signal.map(()=>0):invert(filter(dft(signal),signal.map((_,i)=>Number(radial[i]<=2))));
+    const a=noise(signal.length,seed),b=noise(signal.length,seed+987654321);
+    return {low,a:low.map((v,i)=>v+sd*a[i]),b:low.map((v,i)=>v+sd*b[i])};
+  }
+  function experiment(image,mask,{dim=2,depth=16,seed=42,sd=.08,noiseOnly=false}={}){
+    const s=dim===2?image:volume(image,6),m=dim===2?mask:volume(mask,depth);
+    const {a,b}=pair(s,seed,sd,noiseOnly);
+    const soft=blur(m,1);
+    return {shape:correlate(m,s),raw:correlate(a,b),
+      weighted:correlate(times(a,m),times(b,m)),soft:correlate(times(a,soft),times(b,soft))};
+  }
+  function selection(seed){
+    const a=noise(size,seed),b=noise(size,seed+987654321);
+    const order=seq(size,i=>i).sort((i,j)=>a[j]-a[i]);
+    const fixed=plane((x,y)=>Number(x>=4&&x<12&&y>=6&&y<10));
+    const top=plane((x,y,i)=>Number(order.indexOf(i)<32));
+    const stats=m=>[sum(times(a,m))/32,sum(times(b,m))/32];
+    return {a,b,top,fixed,selected:stats(top),planned:stats(fixed)};
+  }
+  const api={n,size,seq,plane,sum,times,model,footprint,morphology,components,blur,preset,
+    dft,invert,power,frequency,partner,centred,radial,correlate,volume,noise,pair,selection,experiment};
+  if(typeof module!=='undefined'&&module.exports)module.exports=api;
+  else host.BML2=api;
+})(globalThis);
