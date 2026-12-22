@@ -4,21 +4,33 @@
   const base=typeof module==='object'?require('./math.js'):host.BML2;
   const fields=typeof module==='object'?require('./reference-fields.js'):host.BMLReferenceFields;
   const field=128, side=256, fine=base.create(side);
-  // A deterministic reference with known edges, stripe periods and point features.
-  const truth=fine.plane((x,y,i)=>{
-    if(!fine.model[i])return 0;
-    const u=(x+.5)/16,v=(y+.5)/16,d=Math.abs(u-7.5);
-    if(v<6)return .94;
-    if(v>10.9)return .78;
-    if(v>8&&v<9&&d<2.8)return .57+.4*Math.cos(2*Math.PI*20*(u-7.5)/16);
-    if(v>6&&v<7&&d<2.5)return .76+.19*Math.cos(2*Math.PI*8*(u-7.5)/16);
-    if(v>7.12&&v<7.88&&d<1.38)return Math.hypot(d-.71,v-7.5)<.2?1:.48;
-    if(d>3.7&&v>8.5)return .78+.21*Math.cos(2*Math.PI*2*v);
-    return .82;
-  });
-  const binary=fine.model;
-  const references={detail:truth,binary,vase:fields.vase,duck:fields.duck,hybrid:fields.hybrid};
-  const names={detail:'Pixel alien · fine structure',binary:'Pixel alien · binary',vase:'Rubin’s vase',duck:'Animal sketch',hybrid:'Hybrid portrait'};
+  // One 16-bit reference. Each occupied 16 × 16 block has exactly the same
+  // total, including the integer rounding residual. No special 16 px image.
+  const counts=new Uint16Array(fine.size),unit=32768,block=side/16;
+  for(let j=0;j<16;j++)for(let i=0;i<16;i++){
+    if(!base.model[j*16+i])continue;
+    const cells=[];
+    for(let y=0;y<block;y++)for(let x=0;x<block;x++){
+      const u=(x+.5)/block,v=(y+.5)/block,d=Math.abs(i+u-7.5);
+      let detail=0;
+      if(j===6&&Math.abs(i-7)<=2)detail=9000*Math.cos(2*Math.PI*u);
+      if(j===7&&Math.abs(i-7)<=1)detail=Math.hypot(d-.71,v-.5)<.23?17600:0;
+      if(j===8&&Math.abs(i-7)<=2)detail=15500*Math.sin(2*Math.PI*u);
+      if(j>=9&&d>3.7)detail=11200*Math.sin(4*Math.PI*v);
+      cells.push({index:(j*block+y)*side+i*block+x,value:Math.round(detail)});
+    }
+    const total=cells.reduce((s,c)=>s+c.value,0),offset=Math.floor(total/cells.length);
+    // Distribute the remainder without introducing a visible seam.
+    cells.forEach(({index,value},k)=>{
+      counts[index]=unit+value-offset-Number(k*97%cells.length<total-offset*cells.length);
+    });
+  }
+  const truth=Array.from(counts,v=>v/unit);
+  const references={detail:truth,vase:fields.vase,duck:fields.duck,hybrid:fields.hybrid,pets:fields.pets};
+  const names={detail:'Pixel alien',vase:'Rubin’s vase',duck:'Animal sketch',hybrid:'Hybrid portrait',pets:'Hybrid animals'};
+  const isHybrid=target=>target==='hybrid'||target==='pets';
+  const whiteLevel=target=>target==='detail'?1.5:1;
+  const splitRadius=14;
   const sources={
     vase:{title:'Rubin’s vase',creator:'Bioimago',year:2026,rights:'CC BY 4.0',
       url:'rubin-vase-field.svg',file:'rubin-vase-field.svg',sourceRegionXYWH:[0,0,1024,1024]},
@@ -26,9 +38,15 @@
       transform:'Registered greyscale samples, local contrast adjustment and Fourier filtering, summed and quantised to 8 bits',
       components:[
         {title:'Albert Einstein',creator:'Harris & Ewing Studio, National Portrait Gallery, Smithsonian Institution',year:1921,
-          url:'https://www.si.edu/object/albert-einstein%3Anpg_S_NPG.84.288',rights:'CC0 1.0',file:'einstein-1921.png',band:'High pass, 16–22 cycles per field transition'},
+          url:'https://www.si.edu/object/albert-einstein%3Anpg_S_NPG.84.288',rights:'CC0 1.0',file:'einstein-1921.png',band:'High pass, 14–20 cycles per field transition'},
         {title:'Marilyn Monroe, Korea, 1954',creator:'USMC Archives, Robert H. McKinley Collection',year:1954,
-          url:'https://commons.wikimedia.org/wiki/File:Marilyn_Monroe,_Korea,_1954.jpg',rights:'CC BY 2.0',licence:'https://creativecommons.org/licenses/by/2.0/',file:'monroe-1954.png',band:'Low pass, 10–16 cycles per field transition'}
+          url:'https://commons.wikimedia.org/wiki/File:Marilyn_Monroe,_Korea,_1954.jpg',rights:'CC BY 2.0',licence:'https://creativecommons.org/licenses/by/2.0/',file:'monroe-1954.png',band:'Low pass, 10–14 cycles per field transition'}
+      ]},
+    pets:{title:'Hybrid animals',creator:'Bioimago',year:2026,method:'https://doi.org/10.1145/1141911.1141919',
+      transform:'AI-generated sources registered to eye, nose and mouth landmarks, greyscale sampling, local contrast and Fourier filtering, summed and quantised to 8 bits',
+      components:[
+        {title:'Tabby cat',source:'OpenAI image generation',file:'cat-tabby.png',band:'High pass, 14–20 cycles per field transition'},
+        {title:'Labrador puppy',source:'OpenAI image generation',file:'dog-labrador.png',band:'Low pass, 8–14 cycles per field transition'}
       ]},
     duck:{title:'Kaninchen und Ente',creator:'Anonymous, Fliegende Blätter',year:1892,rights:'Public domain',
       url:'https://commons.wikimedia.org/wiki/File:Kaninchen_und_Ente.png',file:'duck-rabbit.png',sourceRegionXYWH:[0,250,1120,840]}
@@ -72,7 +90,7 @@
   }
   function example(m,target,name){
     if(!sources[target]||!['trace','defects'].includes(name))return m.preset(name);
-    const region=target==='vase'?readingMask(m,target):regrid(target==='hybrid'?regions.portrait:regions.ink,m.n);
+    const region=target==='vase'?readingMask(m,target):regrid(isHybrid(target)?regions.portrait:regions.ink,m.n);
     if(name==='defects'){
       const centre=target==='duck'?Math.round(.7*m.n):m.n/2;
       region[centre+(m.n/2)*m.n]=0;
@@ -142,7 +160,7 @@
     return clean.map((v,i)=>v+draws[i]*noise);
   }
   // Process intensities before display clipping. Every pass reads the original input.
-  function processImage(m,image,{median=0,invert=false,signed=false}={}){
+  function processImage(m,image,{median=0,invert=false,signed=false,white=1}={}){
     if(image.length!==m.size||![0,3,5,7].includes(median))throw RangeError('Check image and median window sizes');
     let output=image;
     if(median){
@@ -157,8 +175,7 @@
         return values.sort()[values.length>>1];
       });
     }
-    // The reference scale spans [0,1] and the signed EM scale spans [-0.5,0.5].
-    return invert?output.map(v=>signed?-v:1-v):output;
+    return invert?output.map(v=>signed?-v:white-v):output;
   }
   function histogram(a,count,mask=null){
     const low=Math.min(...a),high=Math.max(...a),width=(high-low||1)/count;
@@ -174,7 +191,7 @@
     const sd=length?Math.sqrt(base.sum(selected.map(v=>(v-mean)**2))/length):null;
     return {low,high,width,all,inside,length,mean,sd};
   }
-  const api={references,names,sources,readingMask,example,angularMask,dualSlice,ctf,side,field,truth,binary,regrid,detector,limitAngle,imageFormation,record,processImage,histogram};
+  const api={references,names,sources,readingMask,example,angularMask,dualSlice,ctf,side,field,truth,counts,unit,whiteLevel,isHybrid,splitRadius,regrid,detector,limitAngle,imageFormation,record,processImage,histogram};
   if(typeof module==='object')module.exports=api;
   else host.BMLAcquisition=api;
 })(globalThis);

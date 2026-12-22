@@ -1,5 +1,5 @@
 Bioimago Methods Lab · BML-002 · What does a mask add?
-Version 1.5.0 · 22 December 2026 · Mauro Maiorca (curator)
+Version 1.6.0 · 22 December 2026 · Mauro Maiorca (curator)
 https://bioimago.eu/methods-lab/bml-002/
 
 Extract the full folder. Open index.html in a modern browser with JavaScript.
@@ -10,8 +10,8 @@ With browser storage enabled, acquisition settings, noise seed and processing
 choices persist across visits. Acquisition and processing have separate resets.
 Mask edits last for the current page. Export before reloading or closing.
 
-Choose a reference in step 01. The two alien variants share one spatial
-mask. Rubin’s vase, Animal sketch and Hybrid portrait have separate masks
+Choose a reference in step 01. Pixel alien, Rubin’s vase, Animal sketch,
+Hybrid portrait and Hybrid animals each have an independent spatial mask
 for this page session. The last selected image is saved with the acquisition.
 For the drawings, open Reveal both readings and try both masks in step 03.
 The JSON field regionLabel records your chosen reading while the example
@@ -19,6 +19,16 @@ mask is intact. Changing the hand-drawn region clears that label.
 
 Reference sources and sampling
 ------------------------------
+Pixel alien · one 256 × 256 unsigned 16-bit reference
+The intensity unit is 32,768 counts. Within each occupied 16 × 16 block,
+the sum is exactly 256 × 32,768 counts, even where individual samples
+form stripes and dots. Empty blocks contain zeros. With all effects off,
+the 16 × 16 detector therefore returns the binary silhouette without
+changing sources. Higher sampling resolves internal structure. The
+reference white level is 1.5 intensity units. The simulator retains
+floating-point values after image formation. Bit depth specifies the
+intensity codes, while grid size specifies the number of spatial samples.
+
 Rubin’s vase · rubin-vase-field.svg · Bioimago, 2026 · CC BY 4.0
 https://carlsbergfondet.dk/en/anniversary-stories/the-psychologist-behind-the-vase/
 A reflected geometric curve defines the black vase and the white profiles.
@@ -59,21 +69,34 @@ https://commons.wikimedia.org/wiki/File:Marilyn_Monroe,_Korea,_1954.jpg
 CC BY 2.0 · https://creativecommons.org/licenses/by/2.0/
 Retain this credit, the licence link and an indication of changes on reuse.
 
-The two PNGs are greyscale teaching grids sampled from the photographs.
-We cropped, rotated and rescaled the faces to align the eyes approximately.
-The registration includes a vertical scale adjustment on Monroe. The
-script adjusts local contrast, then uses radial cosine transitions. The
-Monroe weight falls from 1 to 0 over 10–16 cycles per field. The Einstein
-weight rises from 0 to 1 over 16–22. The two bands are standardised to
-zero mean and unit standard deviation, then combined once as
-0.5 + 0.156 × low + 0.148 × high, clipped to [0,1] and quantised to 8 bits.
+Hybrid animals · tabby cat and Labrador puppy
+Both sources are AI-generated illustrations for this exercise. The original
+1254 × 1254 images and the generation prompts are included in stimuli/.
+The cat guided the pose of the puppy. The registered input grids are
+cat-tabby.png and dog-labrador.png.
 
-Compare 64 px at zero blur and Gaussian sigma 1.75 Å, then 32 px at
-zero blur. Both sampling and blur affect fine structure. Only lowering
-sampling changes the Nyquist limit. In step 06 the two masks partition
-the current Fourier grid at 16 cycles per field. Sampling, quantisation,
-noise and processing can mix contributions. The central ellipse in step
-03 is a teaching region shared by both portraits.
+Registration and filtering of both hybrids
+Inspired by Evan Wallace, Hybrid Images, Brown University, 2011.
+https://cs.brown.edu/courses/cs143/2011/results/proj1/edwallac/
+The implementation uses direct Fourier filtering. Each pair is registered
+to a common 256 × 256 greyscale grid. We estimate the eye centres and
+interpolate between landmarks at the eyes, nose and mouth. The alignment
+is approximate. Move the divider in Reveal to inspect the registered
+sources. The divider has no effect on the acquired image.
+
+After local contrast adjustment, radial cosine weights rise from 0 to 1
+over 14–20 cycles per field for Einstein and the cat. The low pass falls
+from 1 to 0 over 10–14 for Monroe and 8–14 for the puppy. We standardise
+each band to zero mean and unit standard deviation. The two sums are
+0.5 + 0.152 × low + 0.147 × high for the human portraits and
+0.5 + 0.160 × low + 0.154 × high for the animals. Each is clipped to
+[0,1] and quantised to 8 bits once, before the acquisition simulation.
+
+Compare 64 px at zero blur and Gaussian sigma 2 Å, then 32 px at zero
+blur. Only the change of sampling changes the Nyquist limit. In step 06
+the two masks partition the current Fourier grid at 14 cycles per field.
+Sampling, quantisation, noise and processing can mix contributions.
+In step 03 a single central ellipse covers parts of both sources.
 
 The data in reference-fields.js are included for offline use. To repeat
 the numerical sampling, run node sample-references.cjs --check with
@@ -98,7 +121,7 @@ the same noise draw. Only the current result goes to step 02.
 
 Step 02 keeps the input intact. Median filter uses a square window of
 3, 5 or 7 pixels per side with reflected edges. Invert contrast follows
-the filter and uses 1 − I on the reference scale or −I for signed EM
+the filter and uses white − I (white = 1.5 for the alien, 1 otherwise) or −I for signed EM
 intensities. Values are clipped only for display. The threshold follows
 contrast inversion and is limited to the range of the working image.
 Reset processing restores the input without changing the spatial mask.

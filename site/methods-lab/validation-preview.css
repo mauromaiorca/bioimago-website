@@ -18,6 +18,7 @@
 .val-menu a:hover {color:var(--cyan);text-decoration:underline}
 .val-menu b {font:500 .84rem var(--mono)}
 .val-menu span {margin-left:auto}
+#bml-002 .val-menu a {font-size:.91rem;gap:10px}
 @media (max-width:790px) {
   .val-feature {grid-template-columns:1fr;gap:20px}
   .val-menu a {font-size:.92rem}

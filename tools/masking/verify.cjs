@@ -77,11 +77,23 @@ for(const fn of [v=>v.selected[1],v=>v.planned[0],v=>v.planned[1]])near(sum(mean
 console.log('BML-002 passed. Morphology, transforms, synthetic controls, article values and selection verified.');
 const acq=require(fs.existsSync(path.join(__dirname,'acquisition.js'))?'./acquisition.js':'../../site/methods-lab/bml-002/acquisition.js');
 assert.equal(acq.truth.length,256*256);
+assert(acq.counts instanceof Uint16Array);
+assert.equal(acq.counts.length,256*256);
+assert(!Object.hasOwn(acq.references,'binary'));
+assert.deepEqual(acq.regrid(acq.truth,16),m.model);
+assert.deepEqual(acq.regrid(Array.from(acq.counts),16),m.model.map(v=>v*32768));
+assert(Math.max(...acq.truth)<=acq.whiteLevel('detail'));
+assert(new Set(acq.truth).size>20);
 near(acq.ctf(.27,0),1);near(acq.ctf(0,1.4),-.07);
 for(const n of [16,32,64]){
   const g=m.create(n),field=acq.imageFormation(g);
   assert.equal(field.pitch*n,128);
-  equal(acq.imageFormation(g,{target:'binary'}).clean,g.model);
+  if(n===16)assert.deepEqual(field.clean,g.model);
+  else assert(new Set(field.clean).size>2);
+  assert(field.clean.every((v,i)=>Number(v>0)===g.model[i]));
+  equal(acq.regrid(field.clean,16),m.model);
+  const white=acq.whiteLevel('detail');
+  equal(acq.processImage(g,field.clean,{invert:true,white}),field.clean.map(x=>white-x));
   near(sum(field.psf),1);near(Math.max(...field.psf),1);
   near(sum(field.clean)/g.size,sum(acq.truth)/acq.truth.length);
   const blurred=acq.imageFormation(g,{sigma:2.5});
@@ -185,7 +197,7 @@ for(const n of [16,32,64]){
   assert(v[n*n/2+n/2]>.5&&faces[n*n/2]===1);
   const bill=acq.readingMask(g,'duck'),ears=acq.readingMask(g,'duck',true);
   equal(bill,ears);near(sum(bill),n*n*112*80/(256*256));
-  for(const target of ['duck','vase','hybrid']){
+  for(const target of ['duck','vase','hybrid','pets']){
     const fine=acq.references[target],grid=acq.imageFormation(g,{target});
     assert.equal(fine.length,256*256);
     assert(fine.every(v=>Number.isFinite(v)&&v>=0&&v<=1));
@@ -201,20 +213,20 @@ for(const n of [16,32,64]){
 }
 console.log('Reference sampling, ambiguous figures, coverage and shared regions verified.');
 // The two views come from one field. Test independent Fourier projections of
-// the recorded data, including the samples precisely on the 16-cycle radius.
-{
-  const g=m.create(64),signal=sigma=>acq.imageFormation(g,{target:'hybrid',sigma}).clean;
+// the recorded data, including the samples precisely on the split radius.
+for(const target of ['hybrid','pets']){
+  const g=m.create(64),signal=sigma=>acq.imageFormation(g,{target,sigma}).clean;
   const split=a=>{
-    const pass=high=>g.frequency(a,0,g.n,g.plane((x,y,i)=>Number((g.radial[i]>=16)===high))).out;
+    const pass=high=>g.frequency(a,0,g.n,g.plane((x,y,i)=>Number((g.radial[i]>=acq.splitRadius)===high))).out;
     const low=pass(false),high=pass(true);
     equal(a,low.map((v,i)=>v+high[i]));
     const mean=sum(low)/low.length,centred=low.map(v=>v-mean);
     return {low:sq(centred),high:sq(high)};
   };
-  const sharp=split(signal(0)),blurred=split(signal(1.75));
+  const sharp=split(signal(0)),blurred=split(signal(2));
   assert(sharp.high>sharp.low*.2);
   assert(blurred.high<sharp.high*.1);
   assert(blurred.low>sharp.low*.5);
-  console.log('Hybrid bands recombine exactly within numerical tolerance. Contrast power retained',
+  console.log(target,'bands recombine within numerical tolerance. Contrast power retained',
     {low:blurred.low/sharp.low,high:blurred.high/sharp.high});
 }

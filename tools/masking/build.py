@@ -15,7 +15,7 @@ BML = LAB / 'bml-002'
 ESSAY = SITE / 'perspectives/masking-and-fourier-correlation.html'
 LESSON = BASE + 'methods-lab/bml-002/'
 ARTICLE = BASE + ESSAY.relative_to(SITE).as_posix()
-VERSION = '1.5.0'
+VERSION = '1.6.0'
 ARCHIVE = 'BML-002-v' + VERSION + '.zip'
 CHART = 'masking-fsc.png'
 ALT = 'Simulated FSC under three masking conditions. At shell 6, FSC rises from −0.015 unmasked to 0.967 with a hard mask and falls to 0.303 with a soft mask.'
@@ -122,7 +122,9 @@ def archive(values, licence):
              'README.txt':(HERE/'README.txt').read_bytes()}
     files['maps.py'] = (HERE/'maps.py').read_bytes()
     files['sample-references.cjs'] = (HERE/'sample-references.cjs').read_bytes()
-    for name in ['math.js','reference-fields.js','rubin-vase-field.svg','duck-rabbit.png','einstein-1921.png','monroe-1954.png',
+    for name in ['cat.png','dog.png','PROMPTS.md']:
+        files['stimuli/'+name] = (HERE/'stimuli'/name).read_bytes()
+    for name in ['math.js','reference-fields.js','rubin-vase-field.svg','duck-rabbit.png','einstein-1921.png','monroe-1954.png','cat-tabby.png','dog-labrador.png',
                  'acquisition.js','lab.js','masking.css','article.css','apply_mask.py',CHART,
                  COVER,'emd41230-profile.png','emd41230-histogram.png','emd41230-fsc.png',
                  'emd41230-histogram.csv','emd41230-fsc.csv','emd41230-radii.csv']:

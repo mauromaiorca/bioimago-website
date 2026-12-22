@@ -66,6 +66,12 @@
     <image:image>
       <image:loc>https://bioimago.eu/methods-lab/bml-002/monroe-1954.png</image:loc>
     </image:image>
+    <image:image>
+      <image:loc>https://bioimago.eu/methods-lab/bml-002/cat-tabby.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bioimago.eu/methods-lab/bml-002/dog-labrador.png</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://bioimago.eu/methods-lab/fourier-analysis/</loc>

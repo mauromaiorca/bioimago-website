@@ -4,26 +4,44 @@ const fs=require('node:fs'),path=require('node:path'),sharp=require('sharp');
 const folder=fs.existsSync(path.join(__dirname,'duck-rabbit.png'))?__dirname:path.resolve(__dirname,'../../site/methods-lab/bml-002');
 const fine=require(path.join(folder,'math.js')).create(256);
 const clamp=x=>Math.max(0,Math.min(1,x));
-// Coordinates in the original photographs, expressed at a common width of
-// 480 units. The centres and interocular vectors register the eyes. See README.
+// Inverse landmark registration. Each row gives the output ordinate, source
+// ordinate and lateral correction on the centre line (top, eyes, nose, mouth,
+// bottom). Interpolate between landmarks before sampling. The photographs
+// use rotated coordinates based on the eye vector at a source width of 480.
 const portraits=[
   {file:'Albert_Einstein_1921.jpg',grid:'einstein-1921.png',width:5072,height:7874,
-    x:257.5,y:221.5,dx:59,dy:12,spacing:57.5,eyeRow:121,aspect:1},
+    x:256.5,y:221.8,dx:58,dy:12,spacing:60,
+    rows:[[0,-122,0],[120,0,0],[161,43,2],[190,73,2],[256,135,0]]},
   {file:'Marilyn_Monroe,_Korea,_1954.jpg',grid:'monroe-1954.png',width:1627,height:2420,
-    x:222.5,y:255.5,dx:32.5,dy:-2,spacing:61,eyeRow:120,aspect:.92}
+    x:222.5,y:255.5,dx:32.5,dy:-2,spacing:60,
+    rows:[[0,-111,0],[120,0,0],[161,32,-8],[190,59,-5],[256,118,0]]}
 ];
+// The two AI-generated sources are level, so use original pixel coordinates.
+const animals=[
+  {file:'cat.png',grid:'cat-tabby.png',width:1254,height:1254,x:629,dx:358,spacing:80,
+    rows:[[0,0,0],[114,578,0],[161,793,2],[184,885,3],[256,1254,3]]},
+  {file:'dog.png',grid:'dog-labrador.png',width:1254,height:1254,x:626.5,dx:385,spacing:80,
+    rows:[[0,0,0],[114,523,0],[161,783,.5],[184,937,0],[256,1254,0]]}
+];
+function sourcePoint(p,x,y){
+  const j=p.rows.findIndex(pt=>pt[0]>=y);
+  const from=p.rows[j-1],to=p.rows[j],f=(y-from[0])/(to[0]-from[0]);
+  const ordinate=from[1]+(to[1]-from[1])*f,shift=from[2]+(to[2]-from[2])*f;
+  if(p.dy===undefined)return [p.x+p.dx*(x-128)/p.spacing+shift,ordinate];
+  const u=(x-138+shift)/p.spacing,v=ordinate/p.spacing,scale=p.width/480;
+  return [(p.x+p.dx*u-p.dy*v)*scale,(p.y+p.dy*u+p.dx*v)*scale];
+}
 async function portrait(p,originals){
   const file=path.join(folder,p.grid);
   if(originals){
     const {data,info}=await sharp(path.join(originals,p.file)).greyscale().raw().toBuffer({resolveWithObject:true});
     if(info.width!==p.width||info.height!==p.height||info.channels!==1)throw Error('Check portrait '+p.file);
-    const scale=p.width/480;
     // Integrate an 8 × 8 grid of subpixel samples per reference cell.
     const grid=fine.plane((x,y)=>{
       let total=0;
       for(let j=0;j<8;j++)for(let i=0;i<8;i++){
-        const u=(x+(i+.5)/8-138)/p.spacing,v=(y+(j+.5)/8-p.eyeRow)*p.aspect/p.spacing;
-        const sx=Math.floor((p.x+u*p.dx-v*p.dy)*scale),sy=Math.floor((p.y+u*p.dy+v*p.dx)*scale);
+        const [px,py]=sourcePoint(p,x+(i+.5)/8,y+(j+.5)/8);
+        const sx=Math.floor(px),sy=Math.floor(py);
         if(sx<0||sx>=p.width||sy<0||sy>=p.height)throw Error('Outside portrait');
         total+=data[sx+p.width*sy];
       }
@@ -54,22 +72,24 @@ function band(a,weight){
   });
   return standardise(fine.invert(spectrum));
 }
-async function hybrid(){
+async function hybrid(pets){
   const index=process.argv.indexOf('--originals');
-  const folder=index<0?null:process.argv[index+1];
-  if(index>=0&&!folder)throw Error('Supply the folder with both source JPEGs');
-  const [einstein,monroe]=await Promise.all(portraits.map(p=>portrait(p,folder)));
-  // Balance local contrast before splitting the two bands in cycles per field.
-  const broad=fine.blur(monroe,.8),surround=fine.blur(monroe,9);
-  const hair=fine.blur(einstein,.6),local=fine.blur(hair,6);
-  const detail=standardise(hair.map((v,i)=>v-local[i])).map(v=>Math.tanh(.56*v));
-  const rise=x=>.5-.5*Math.cos(Math.PI*clamp(x/6));
-  const low=band(broad.map((v,i)=>v+1.3*(v-surround[i])),r=>1-rise(r-10));
-  const high=band(detail,r=>rise(r-16));
-  const bytes=Buffer.from(low.map((v,i)=>Math.round(255*clamp(.5+.156*v+.148*high[i]))));
+  const inputs=pets?path.join(__dirname,'stimuli'):index<0?null:process.argv[index+1];
+  if(index>=0&&!inputs)throw Error('Supply the folder with both source JPEGs');
+  const [near,far]=await Promise.all((pets?animals:portraits).map(p=>portrait(p,inputs)));
+  // Two real Fourier bands meet at 14 cycles per field. Local contrast
+  // balancing precedes the split, so it cannot reintroduce a removed band.
+  const broad=fine.blur(far,.8),surround=fine.blur(far,pets?9:10);
+  const smooth=fine.blur(near,pets ? .25 : .39),local=fine.blur(smooth,6);
+  const detail=standardise(smooth.map((v,i)=>(v-local[i])/(pets ? 1 : .2+local[i])))
+    .map(v=>Math.tanh((pets ? .38 : .42)*v));
+  const rise=x=>.5-.5*Math.cos(Math.PI*clamp(x));
+  const low=band(broad.map((v,i)=>v+(pets ? .65 : 1.2)*(v-surround[i])),r=>rise((14-r)/(pets ? 6 : 4)));
+  const high=band(detail,r=>rise((r-14)/6));
+  const bytes=Buffer.from(low.map((v,i)=>Math.round(255*clamp(.5+(pets ? .16 : .152)*v+(pets ? .154 : .147)*high[i]))));
   // A photographic signal has very few constant runs. Pack two hex digits per sample.
   const rows=bytes.toString('hex').match(/.{512}/g);
-  return "    hybrid:[\n      '"+rows.join("',\n      '")+"'\n    ].flatMap(row=>row.match(/../g).map(pair=>parseInt(pair,16)/255))";
+  return "    "+(pets?'pets':'hybrid')+":[\n      '"+rows.join("',\n      '")+"'\n    ].flatMap(row=>row.match(/../g).map(pair=>parseInt(pair,16)/255))";
 }
 const samples=[
   {id:'vase',file:'rubin-vase-field.svg',width:1024,height:1024,x:0,y:0,span:1024,rows:256},
@@ -115,10 +135,10 @@ async function sample(s){
     '    for(const word of words)for(let k=word>>8;k>0;k--)a.push((word&255)/255);\n'+
     "    if(a.length!==65536)throw Error('Bad reference grid');\n    return a;\n  }\n  const fields={\n";
   const footer="\n  };\n  if(typeof module==='object')module.exports=fields;\n  else host.BMLReferenceFields=fields;\n})(globalThis);\n";
-  const result=header+(await Promise.all([...samples.map(sample),hybrid()])).join(',\n')+footer;
+  const result=header+(await Promise.all([...samples.map(sample),hybrid(false),hybrid(true)])).join(',\n')+footer;
   const output=path.join(folder,'reference-fields.js');
   if(process.argv.includes('--check')){
     if(fs.readFileSync(output,'utf8')!==result)throw Error('Rebuild reference fields');
   }else fs.writeFileSync(output,result);
-  console.log('Vase, animal sketch and hybrid portrait verified at 256 × 256.');
+  console.log('Vase, animal sketch and both aligned hybrid images verified at 256 × 256.');
 })().catch(err=>{console.error(err);process.exitCode=1;});
