@@ -45,13 +45,15 @@
   "image": "https://bioimago.eu/methods-lab/bml-002/emd41230-sections.png",
   "citation": [
     "https://doi.org/10.1038/nmeth.2448",
+    "https://doi.org/10.21203/rs.3.rs-6535769/v1",
     "https://doi.org/10.1038/s41467-023-44555-7",
     "https://doi.org/10.1038/s41592-021-01327-9",
     "https://doi.org/10.1107/S2052252520011574",
     "https://doi.org/10.1016/j.ultramic.2013.06.004",
     "https://doi.org/10.1038/nmeth.2115",
     "https://doi.org/10.1038/nn.2303",
-    "https://www.ebi.ac.uk/emdb/EMD-41230"
+    "https://www.ebi.ac.uk/emdb/EMD-41230",
+    "https://zenodo.org/records/21294706"
   ],
   "datePublished": "2026-12-22",
   "license": "https://creativecommons.org/licenses/by/4.0/"
@@ -115,6 +117,12 @@
 <p>A mask assigns each pixel or voxel a weight. The choice of weights determines which parts of an image can influence the answer. In fluorescence microscopy, an average across a whole cell can hide a change confined to its membrane. In cryo-EM, reproducibility across a rigid core can hide weak evidence for a peripheral domain. A spatial frequency filter poses a further question about which scales of variation count.</p>
 <p>Suppose two processing pipelines produce different maps of the same complex. For a fair comparison, register the volumes on a common physical grid, specify the region in advance and use it for both pipelines. Then hold each pair of half-maps fixed and vary the mask. The first comparison tests the processing change. The second measures sensitivity to the region and its boundary.</p>
 <div class="callout"><strong>Keep these inputs separate.</strong> Fourier shell correlation (FSC) compares two volumes by spatial frequency. For reproducibility, use independently refined half-maps. A mask compared with a model measures geometric similarity. The latter can be high by design. For 2D image estimates, the corresponding calculation uses Fourier rings, as in <a href="https://doi.org/10.1038/nmeth.2448">Nieuwenhuizen et al. (2013)</a>.</div>
+<h2 id="janas">Would a different mask change the biological interpretation?</h2>
+<p>Consider a ligand in a receptor pocket. If most of the receptor is rigid, two reconstructions can agree across the protein while the density around one end of the ligand differs. Which part of the map would distinguish the two poses?</p>
+<p>That question arises in the <a href="https://zenodo.org/records/21294706">JANAS study by Maiorca and colleagues</a>. The authors used the Structural Cross-correlation Index to rank particles and reassign them among three-dimensional classes. For the serotonin 5-HT<sub>1B</sub> receptor bound to donitriptan, they examined the binding pocket and modelled two candidate poses. In one, the ligand approaches Ser334. In the other, the linker changes orientation.</p>
+<p>The same study examined conformational variability in the catalytic core and peripheral regions of the <em>Oceanobacillus iheyensis</em> group II intron. A mask centred on the catalytic core can help test a local rearrangement. It also excludes much of the evidence you would need to ask whether a peripheral RNA domain moves with the core.</p>
+<p>For the receptor, one way to test the interpretation would be to define a common region that includes both candidate poses and the neighbouring residues. Inspect the distinguishing density in the two half-maps of each class and check whether it persists when the boundary moves. A contour traced around just one proposed pose risks favouring that interpretation. These are suggested checks for a new analysis.</p>
+<p class="scope">The <a href="https://doi.org/10.21203/rs.3.rs-6535769/v1">original preprint</a> used the name EMPROVE. The <a href="https://zenodo.org/records/21294706">JANAS data and code release</a> documents the receptor and RNA analyses. The apoferritin comparison below is a Bioimago exercise using <a href="https://gitlab.com/topf-lab/janas">JANAS utilities</a> on an independent public dataset.</p>
 <h2 id="data">Check the data before drawing a contour</h2>
 <p>We use the untilted apoferritin reconstruction deposited by <a href="https://doi.org/10.1038/s41467-023-44555-7">Aiyer et al. (<em>Nature Communications</em>, 2024)</a>. The archive reports 1.92 Å. The estimates below are our own sensitivity analysis. They use a simple spherical mask and a specific binning convention, so they need not reproduce the authors’ validation protocol.</p>
 <p>Download <a href="https://ftp.ebi.ac.uk/pub/databases/emdb/structures/EMD-41230/other/emd_41230_half_map_1.map.gz">half-map 1</a> and <a href="https://ftp.ebi.ac.uk/pub/databases/emdb/structures/EMD-41230/other/emd_41230_half_map_2.map.gz">half-map 2</a>. In a fresh directory, decompress the files and check both headers. The commands below were run with <a href="https://www.topf-group.org/janas">JANAS</a> 2.1.7.1. Check your installation with <code>janas_utils --version</code> and each subcommand’s <code>--help</code>.</p>
@@ -195,8 +203,9 @@ done</code></pre></details>
 <p><a href="../methods-lab/bml-002/#correlation">Open the correlation experiment</a> and choose “Load 16³ control”. Switch to noise only to remove the shared low-frequency signal. For independent symmetric noise and a fixed mask, the expected correlation is zero where defined. Individual estimates can fluctuate widely.</p>
 </details>
 <p><strong>Report the comparison that supports your claim.</strong> State the voxel size, mask source, distance from the object, edge function, frequency bins, correction and half-set provenance. Publish the weights and curves. If a proposed improvement vanishes under a common mask, the evidence supports a change in measurement conditions. The claim that the reconstruction improved needs a separate test.</p>
-<p class="scope">Original Bioimago analysis · Mauro Maiorca, curator. Data from <a href="https://www.ebi.ac.uk/emdb/EMD-41230">Aiyer et al., EMD-41230</a>. <a href="https://gitlab.com/topf-lab/janas">JANAS</a> is a separate research software project co-developed by the curator. The sphere, taper and comparisons are Bioimago’s choices. AI assisted with drafting, coding and testing. Original text, plots and derived numerical examples use <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The <a href="../methods-lab/bml-002/LICENSE-MIT.txt">MIT licence</a> covers the Bioimago code.</p>
+<p class="scope">Original Bioimago analysis · Mauro Maiorca, curator. Data from <a href="https://www.ebi.ac.uk/emdb/EMD-41230">Aiyer et al., EMD-41230</a>. Mauro Maiorca co-authored the <a href="#janas">JANAS study</a> and co-developed the software used here. The sphere, taper and comparisons are Bioimago’s choices. AI assisted with drafting, coding and testing. Original text, plots and derived numerical examples use <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The <a href="../methods-lab/bml-002/LICENSE-MIT.txt">MIT licence</a> covers the Bioimago code.</p>
 </article><aside class="read-next"><h2>Work through the analysis</h2>
+<a href="#janas"><small>Biological context</small>Ligand poses and RNA conformations</a>
 <a href="#data"><small>01 · Public data</small>Download the half-maps</a>
 <a href="#weights"><small>02 · Spatial weights</small>Check the mask boundary</a>
 <a href="#histograms"><small>03 · JANAS</small>Inspect the histogram</a>

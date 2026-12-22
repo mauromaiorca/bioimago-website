@@ -36,7 +36,28 @@
     }
     return out;
   }
-  function imageFormation(m,{sigma=0,defocus=0,target='detail'}={}){
+  // W is the full opening, measured about the indicated Fourier direction
+  // in a central section. Both signs are removed. Keep DC and boundary rays.
+  // A positive width is equivalent to limits of ±(90° - W/2).
+  function sector(width){
+    if(!Number.isFinite(width)||width<0||width>180)throw RangeError('Expected an opening between 0 and 180 degrees');
+    const slope=Math.tan(width*Math.PI/360);
+    return (axial,transverse)=>Math.abs(transverse)+1e-10<Math.abs(axial)*slope;
+  }
+  function angularMask(m,x=0,y=0){
+    const missingX=sector(x),missingY=sector(y);
+    return m.plane((i,j)=>{
+      const u=Math.min(i,m.n-i),v=Math.min(j,m.n-j);
+      return Number(!missingX(u,v)&&!missingY(v,u));
+    });
+  }
+  // An orthogonal pair of tilt series combines the two sampled regions by union.
+  // For a tilt axis along X, the inaccessible sector lies in the qy,qz section.
+  function dualSlice(m,x,y,z){
+    const missX=sector(x),missY=sector(y);
+    return m.plane((i,j)=>Number(!missX(z,j-m.n/2))+2*Number(!missY(z,i-m.n/2)));
+  }
+  function detector(m,{sigma=0,defocus=0,target='detail'}={}){
     const {n}=m,step=side/n;
     const h=fine.radial.map(r=>{
       const q=r/field;
@@ -57,8 +78,20 @@
     });
     return {pitch:field/n,psf,clean,rings};
   }
-  function record(m,clean,noise,seed){
-    const draws=m.noise(m.size,seed);
+  function limitAngle(m,{pitch,psf,clean,rings},wedgeX=0){
+    // Model limited-angle reconstruction on the sampled grid. The same
+    // Fourier support acts on the clean signal, the PSF and each noise draw.
+    const coverage=angularMask(m,wedgeX);
+    const limit=a=>wedgeX?m.frequency(a,0,m.n,coverage).out:a;
+    return {pitch,psf:limit(psf),clean:limit(clean),rings,coverage};
+  }
+  function imageFormation(m,options={}){
+    return limitAngle(m,detector(m,options),options.wedgeX);
+  }
+  function record(m,clean,noise,seed,coverage){
+    if(!noise)return clean.slice();
+    const raw=m.noise(m.size,seed);
+    const draws=coverage?.includes(0)?m.frequency(raw,0,m.n,coverage).out:raw;
     return clean.map((v,i)=>v+draws[i]*noise);
   }
   function histogram(a,count,mask=null){
@@ -75,7 +108,7 @@
     const sd=length?Math.sqrt(base.sum(selected.map(v=>(v-mean)**2))/length):null;
     return {low,high,width,all,inside,length,mean,sd};
   }
-  const api={ctf,side,field,truth,binary,regrid,imageFormation,record,histogram};
+  const api={angularMask,dualSlice,ctf,side,field,truth,binary,regrid,detector,limitAngle,imageFormation,record,histogram};
   if(typeof module==='object')module.exports=api;
   else host.BMLAcquisition=api;
 })(globalThis);

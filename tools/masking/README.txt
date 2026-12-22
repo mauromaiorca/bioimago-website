@@ -1,9 +1,9 @@
 Bioimago Methods Lab · BML-002 · What does a mask add?
-Version 1.1.0 · 22 December 2026 · Mauro Maiorca (curator)
+Version 1.2.0 · 22 December 2026 · Mauro Maiorca (curator)
 https://bioimago.eu/methods-lab/bml-002/
 
 Extract the full folder. Open index.html in a modern browser with JavaScript.
-The six experiments, article and figures work offline. Literature, other
+The seven experiments, article and figures work offline. Literature, other
 lessons, the source half-maps and JANAS installation require internet access.
 Use arrow keys and Space to paint a cell. Pointer dragging paints a stroke.
 Export before closing the page. A reload starts a fresh session.
@@ -15,12 +15,25 @@ uses sigma in Å. Electron defocus is in micrometres. Zero disables the CTF.
 The recorded intensities carry across the remaining steps. Resampling
 regrids the current mask and resets drawing history and spectral edits.
 
+The missing wedge defaults to zero. Angles are full openings about a Fourier
+direction. Try cryo-ET selects 60 degrees about X (tilts of ±60 degrees).
+The acquisition removes those coefficients from the image, PSF and noise.
+The frequency controls preview further exclusions about X or Y. The preset
+uses Y if X is already limited by acquisition. Two masks
+on one plane remove both sectors. The dual-axis panel separately illustrates
+the union of two tilt series in a section through 3D Fourier space.
+
+Define the spatial region, apply morphology, then set the soft edge.
+The taper is always recomputed from the editable region. Set sigma to zero
+to remove it. In JSON, support is the region before tapering, mask contains
+the final weights and angular coverage arrays use unshifted FFT order.
+
 The JSON download records the acquisition, sampled PSF, intensities, mask,
 inspection settings, histogram, filtered image and correlation curves.
 In the CSV, pitch is in Å and frequency is in inverse Å. Empty entries
 indicate negligible power. Run node verify.cjs to test the numerical model.
 
-Open experiment 06 and choose Load 16³ control for the original example.
+Open experiment 07 and choose Load 16³ control for the original example.
 This replaces the acquisition and current mask. The artificial volume uses
 six central slices, a two-cycle radial cutoff, sigma 0.08 and seed 42.
 The soft comparison smooths the mask in 3D with sigma 1 voxel.

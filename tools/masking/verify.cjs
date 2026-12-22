@@ -108,3 +108,44 @@ const edge=acq.histogram([0,.1,.2,.3],4,[0,.1,.11,1]);
 assert.equal(edge.length,2);near(edge.mean,.25);assert.equal(edge.inside[3],1);
 assert.equal(acq.histogram([1,1],4,[0,0]).sd,null);
 console.log('Sampling, detector response, defocus, noise, histograms, masks and live 3D calculations verified.');
+for(const n of [16,32,64]){
+  const g=m.create(n),w=acq.angularMask,full=g.preset('full');
+  equal(w(g),full);
+  assert.throws(()=>w(g,-1),RangeError);
+  assert.throws(()=>w(g,0,181),RangeError);
+  for(const angle of [1,37,60,90,120,179,180]){
+    const x=w(g,angle,0),y=w(g,0,angle),both=w(g,angle,angle);
+    assert.equal(x[0],1);assert.equal(x[1],0);assert.equal(x[n],1);
+    assert.equal(x[n+1],Number(angle<=90)); // keep the boundary ray
+    g.plane((i,j,k)=>{
+      assert.equal(x[k],y[i*n+j]);
+      assert.equal(both[k],x[k]*y[k]);
+      assert.equal(x[k],x[g.partner(k)]);
+    });
+  }
+  assert.equal(sum(w(g,180)),n);
+  assert.equal(sum(w(g,180,180)),1);
+  // A dual-axis section combines observations, unlike successive filters.
+  assert(acq.dualSlice(g,60,60,0).every(v=>v===3));
+  assert(acq.dualSlice(g,0,0,n/2).every(v=>v===3));
+  const section=acq.dualSlice(g,60,60,n/2),mid=n/2*(n+1);
+  assert.equal(section[mid],0);
+  assert.equal(section[mid-n/2],2);
+  assert.equal(section[mid-n*n/2],1);
+  assert.equal(section[0],3);
+  assert(section.filter(Boolean).length>section.filter(v=>v&1).length);
+  assert(section.filter(Boolean).length>section.filter(v=>v&2).length);
+  const lens={sigma:.75,defocus:.5},original=acq.imageFormation(g,lens);
+  const cut=acq.imageFormation(g,{...lens,wedgeX:60});
+  const filter=a=>g.frequency(a,0,n,w(g,60)).out;
+  near(sum(cut.psf),-.07);
+  equal(cut.psf,filter(original.psf));
+  equal(cut.clean,filter(original.clean));
+  for(const seed of [42,43]){
+    const record=acq.record(g,cut.clean,.025,seed,cut.coverage);
+    equal(record,filter(acq.record(g,original.clean,.025,seed)));
+    const f=g.dft(record);
+    cut.coverage.forEach((v,k)=>{if(!v)near(Math.hypot(f.re[k],f.im[k]),0);});
+  }
+}
+console.log('Verified wedge openings, symmetry and boundaries, dual-axis coverage, PSF and noise transfer.');

@@ -15,7 +15,7 @@ BML = LAB / 'bml-002'
 ESSAY = SITE / 'perspectives/masking-and-fourier-correlation.html'
 LESSON = BASE + 'methods-lab/bml-002/'
 ARTICLE = BASE + ESSAY.relative_to(SITE).as_posix()
-VERSION = '1.1.0'
+VERSION = '1.2.0'
 ARCHIVE = 'BML-002-v' + VERSION + '.zip'
 CHART = 'masking-fsc.png'
 ALT = 'Simulated FSC under three masking conditions. At shell 6, FSC rises from −0.015 unmasked to 0.967 with a hard mask and falls to 0.303 with a soft mask.'
@@ -57,7 +57,7 @@ def essay(offline, values):
 
 def render(main, is_lab, offline):
     title = re.search('<h1>(.*?)</h1>', main)[1]
-    description = ('Simulate sampling, blur, noise and cryo-EM defocus. Inspect intensity histograms and test spatial masks, image morphology and Fourier correlation.'
+    description = ('Simulate sampling, cryo-EM defocus and the cryo-ET missing wedge. Inspect intensities, build and taper a mask, then test Fourier correlation.'
                    if is_lab else 'Compare cryo-EM half-maps with JANAS. Inspect apoferritin map histograms, apply hard and soft masks and assess the change in Fourier shell correlation.')
     styles = SCRIPTS if is_lab else '<link rel="stylesheet" href="'+('' if offline else '../methods-lab/bml-002/')+'article.css">'
     if offline:
@@ -93,13 +93,13 @@ def render(main, is_lab, offline):
     meta.update({'@id':url+('#lesson' if is_lab else '#article'), 'name':title, 'url':url,
                  'image':LESSON+COVER, 'description':description, 'datePublished':'2026-12-22',
                  'dateModified':'2026-12-22', 'license':'https://creativecommons.org/licenses/by/4.0/',
-                 'citation':list(dict.fromkeys(re.findall(r'href="(https://(?:doi.org|pubmed.ncbi.nlm.nih.gov|scikit-image.org)/[^"]+)"', main)))})
+                 'citation':list(dict.fromkeys(re.findall(r'href="(https://(?:doi.org|pubmed.ncbi.nlm.nih.gov|pmc.ncbi.nlm.nih.gov|scikit-image.org)/[^"]+)"', main)))})
     if is_lab:
         meta['hasPart'].update(url=LESSON+ARCHIVE, license=LESSON+'LICENSE-MIT.txt', version=VERSION)
-        meta.update(version=VERSION, teaches=['Sampling and image formation','Intensity histograms','Spatial calibration','Masking','Mathematical morphology','Fourier correlation'])
+        meta.update(version=VERSION, teaches=['Sampling and image formation','Intensity histograms','Spatial calibration','Masking','Mathematical morphology','Mask edge tapering','Missing wedge in electron tomography','Fourier correlation'])
     else:
         meta.update(headline=title, mainEntityOfPage=url)
-        meta['citation'].append('https://www.ebi.ac.uk/emdb/EMD-41230')
+        meta['citation'].extend(['https://www.ebi.ac.uk/emdb/EMD-41230', 'https://zenodo.org/records/21294706'])
     crumbs['itemListElement'][-1].update(item=url, name=title)
     for obj in [meta, crumbs]:
         head += '<script type="application/ld+json">'+json.dumps(obj, ensure_ascii=False, indent=2)+'</script>\n'

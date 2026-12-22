@@ -12,7 +12,7 @@
 .ms-links {gap:7px 24px;margin-top:16px}
 .ms-links a,.ms-notes>a {font-size:.865rem;font-weight:720;text-decoration:none}
 .ms-links a:hover,.ms-notes>a:hover {text-decoration:underline}
-.ms-nav {gap:0;align-items:stretch;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--rule);margin-bottom:20px}
+.ms-nav {gap:0;align-items:stretch;display:grid;grid-template-columns:1.35fr 1.12fr 1.08fr 1.26fr .82fr 1.13fr .87fr;border-top:1px solid var(--rule);margin-bottom:20px}
 .ms-nav a {font-size:.93rem;display:flex;align-items:center;justify-content:center;gap:9px;padding:14px 6px;border-bottom:2px solid var(--rule)}
 .ms-nav b {font:500 .83rem var(--mono);color:var(--accent)}
 .ms-nav a[aria-current],.ms-nav a:hover {color:var(--ink);background:#dcece3;border-color:var(--accent)}
@@ -102,7 +102,6 @@
 .mask-lab .ms-live button[aria-pressed=true]:hover {background:#0b4a3b}
 #axis-title {margin:0 0 15px;text-align:center}
 /* Acquisition and inspection */
-.ms-nav {grid-template-columns:repeat(6,minmax(0,1fr))}
 .ms-nav a {font-size:clamp(.79rem,1.08vw,.93rem)}
 .ms-perception,.ms-acquire {display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center}
 .ms-perception .ms-pane {padding-block:22px}
@@ -135,7 +134,7 @@
 .mask-lab code {font:500 .84rem/1.6 var(--mono);overflow-wrap:anywhere}
 .mask-lab pre {background:var(--night);color:white;overflow:auto;padding:16px;line-height:1.55;border-radius:5px}
 @media(max-width:1020px) {
-  .ms-nav {grid-template-columns:repeat(3,minmax(0,1fr))}
+  .ms-nav {grid-template-columns:repeat(4,minmax(0,1fr))}
   .ms-nav a {flex-direction:row;font-size:.885rem}
   .ms-acquire {grid-template-columns:1fr}
   .ms-acquire>.ms-pane {min-width:0}
@@ -148,4 +147,22 @@
   .ms-acquire .ms-pane {width:100%}
   .ms-optics {gap:5px}
   .ms-optics figcaption {overflow-wrap:anywhere}
+}
+/* Directional sampling, followed by a single editable spatial taper. */
+.ms-four {grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.ms-wedges {margin:20px 0;border-block:1px solid var(--rule);padding:16px 0}
+.ms-wedges .ms-small {margin-bottom:0}
+.mask-lab .ms-dark .ms-draw button[aria-disabled=true] {cursor:not-allowed}
+.ms-profile svg {display:block;width:100%;margin-bottom:9px}
+.ms-cross-section {position:relative}
+.ms-cross-section::after {position:absolute;content:"";top:var(--pos);left:0;right:0;height:2px;background:#ffb44e;transform:translateY(-1px);box-shadow:0 1px 0 #41271385;pointer-events:none}
+#edge-status {color:var(--accent)}
+.ms-session a {white-space:normal}
+.ms-acquire .ms-stats {font-variant-numeric:tabular-nums}
+@media(min-width:1021px) and (max-width:1180px){
+  .ms-nav a {text-align:center;gap:4px;flex-direction:column}
+}
+@media(max-width:680px){
+  .ms-four {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ms-nav a:last-child {grid-column:1/-1}
 }
