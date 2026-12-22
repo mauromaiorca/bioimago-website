@@ -1,0 +1,81 @@
+/* BML-002. Fixed-field image formation on a fine grid, then detector integration. */
+((host)=>{
+  'use strict';
+  const base=typeof module==='object'?require('./math.js'):host.BML2;
+  const field=128, side=256, fine=base.create(side);
+  // A deterministic reference with known edges, stripe periods and point features.
+  const truth=fine.plane((x,y,i)=>{
+    if(!fine.model[i])return 0;
+    const u=(x+.5)/16,v=(y+.5)/16,d=Math.abs(u-7.5);
+    if(v<6)return .94;
+    if(v>10.9)return .78;
+    if(v>8&&v<9&&d<2.8)return .57+.4*Math.cos(2*Math.PI*20*(u-7.5)/16);
+    if(v>6&&v<7&&d<2.5)return .76+.19*Math.cos(2*Math.PI*8*(u-7.5)/16);
+    if(v>7.12&&v<7.88&&d<1.38)return Math.hypot(d-.71,v-7.5)<.2?1:.48;
+    if(d>3.7&&v>8.5)return .78+.21*Math.cos(2*Math.PI*2*v);
+    return .82;
+  });
+  const binary=fine.model, spectra={detail:fine.dft(truth),binary:fine.dft(binary)};
+  // 300 kV, 2.7 mm spherical aberration, 7% amplitude contrast. Positive underfocus.
+  const wavelength=.019687,cs=2.7e7,amplitude=.07;
+  function ctf(q,defocus){
+    if(!defocus)return 1; // educational bypass at zero, not an in-focus TEM
+    const chi=Math.PI*wavelength*q*q*(defocus*1e4-.5*cs*wavelength**2*q*q);
+    return -Math.sin(chi+Math.asin(amplitude));
+  }
+  function regrid(a,n){
+    const from=Math.sqrt(a.length);
+    if(n===from)return a.slice();
+    const out=Array(n*n).fill(0);
+    if(n>from){
+      const f=from/n;
+      for(let y=0;y<n;y++)for(let x=0;x<n;x++)out[x+y*n]=a[Math.floor(y*f)*from+Math.floor(x*f)];
+    }else{
+      const k=from/n;
+      for(let i=0;i<a.length;i++)out[Math.floor(i%from/k)+n*Math.floor(i/(from*k))]+=a[i]/(k*k);
+    }
+    return out;
+  }
+  function imageFormation(m,{sigma=0,defocus=0,target='detail'}={}){
+    const {n}=m,step=side/n;
+    const h=fine.radial.map(r=>{
+      const q=r/field;
+      return Math.exp(-2*Math.PI**2*sigma**2*q**2)*ctf(q,defocus);
+    });
+    function apply(f){
+      return regrid(fine.invert({re:fine.times(f.re,h),im:fine.times(f.im,h)}),n);
+    }
+    // Place a unit impulse at a detector pixel centre, between four fine samples.
+    // Sum the PSF within a detector element. Intensities use the area average.
+    const impulse=fine.plane((x,y)=>Math.abs(x+.5-(side+step)/2)<1&&Math.abs(y+.5-(side+step)/2)<1?.25:0);
+    const psf=apply(fine.dft(impulse)).map(v=>v*step**2);
+    const clean=sigma||defocus?apply(spectra[target]):regrid(target==="binary"?binary:truth,n);
+    // Dense model of |CTF|², evaluated inside the current detector Nyquist disc.
+    const rings=fine.plane((x,y)=>{
+      const r=Math.hypot(x-side/2,y-side/2)/(side/2);
+      return r>1?null:ctf(r*n/(2*field),defocus)**2;
+    });
+    return {pitch:field/n,psf,clean,rings};
+  }
+  function record(m,clean,noise,seed){
+    const draws=m.noise(m.size,seed);
+    return clean.map((v,i)=>v+draws[i]*noise);
+  }
+  function histogram(a,count,mask=null){
+    const low=Math.min(...a),high=Math.max(...a),width=(high-low||1)/count;
+    const all=Array(count).fill(0),inside=all.slice();
+    const index=v=>Math.min(count-1,Math.floor((v-low)/width));
+    const selected=[];
+    a.forEach((v,i)=>{
+      const j=index(v);all[j]++;
+      if(!mask||mask[i]>.1){inside[j]++;selected.push(v);}
+    });
+    const length=selected.length;
+    const mean=length?base.sum(selected)/length:null;
+    const sd=length?Math.sqrt(base.sum(selected.map(v=>(v-mean)**2))/length):null;
+    return {low,high,width,all,inside,length,mean,sd};
+  }
+  const api={ctf,side,field,truth,binary,regrid,imageFormation,record,histogram};
+  if(typeof module==='object')module.exports=api;
+  else host.BMLAcquisition=api;
+})(globalThis);

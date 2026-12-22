@@ -1,7 +1,9 @@
 /* BML-002 · Bioimago Methods Lab. See LICENSE-MIT.txt. */
 (()=>{
   'use strict';
-  const m=window.BML2,{n,size,model,sum,times,plane}=m;
+  const base=window.BML2,optics=window.BMLAcquisition,{sum,times}=base;
+  let m=base,{n,size,model,plane}=base,acqSeed=42,frame,draw,waves;
+  const maxRadius=()=>Math.ceil(n/Math.sqrt(2));
   const $=id=>document.getElementById(id),val=id=>$(id).value,num=id=>Number(val(id));
   const set=(id,v)=>{$(id).value=String(v);},text=(id,v)=>{$(id).textContent=v;};
   const on=(id,fn,event='click')=>$(id).addEventListener(event,fn);
@@ -9,8 +11,8 @@
   const pressed=(id,b)=>$(id).setAttribute('aria-pressed',String(b));
   const fmt=(x,d=2)=>x==null?'—':(Math.abs(x)<.5*10**(-d)?0:x).toFixed(d);
   const pct=x=>x==null?'—':fmt(100*x,1)+'%',clamp=x=>Math.min(1,Math.max(0,x));
-  const pitch=()=>num('pitch'),rate=x=>fmt(x/(n*pitch()))+' cycles/µm';
-  const pages=['context','mask','morphology','frequency','correlation'];
+  const pitch=()=>optics.field/n,rate=x=>fmt(x/optics.field,4)+' Å⁻¹';
+  const pages=['context','inspection','mask','morphology','frequency','correlation'];
   let page='',mask=m.preset('soft'),preview,seed=42,trial=42,idx=8*n+7,fi=8*n+8;
   const undo=[],redo=[];
   let erasing=false,neutral=false,swapped=false,gate=plane(()=>null);
@@ -22,17 +24,24 @@
   const black=[4,15,23],cyan=[33,231,232],gold=[255,173,62];
   const signal=v=>tint(black,v<0?gold:cyan,Math.abs(v));
   function raster(id,data,palette=signal,marks=null){
-    const grid=$(id);
-    if(grid.childElementCount!==data.length){
-      grid.className='ms-grid';
-      grid.style.setProperty('--side',String(Math.sqrt(data.length)));
-      grid.innerHTML='<i></i>'.repeat(data.length);
-      grid.setAttribute('aria-hidden','true');
+    if(marks){
+      const grid=$(id);
+      if(!grid.childElementCount){
+        grid.className='ms-grid';grid.innerHTML='<i></i>'.repeat(data.length);
+        grid.setAttribute('aria-hidden','true');
+      }
+      const cells=Array.from(grid.children);
+      data.forEach((v,i)=>{
+        cells[i].style.background=palette(v);
+        cells[i].classList.toggle('picked',!!marks[i]);
+      });
+      return;
     }
-    const cells=grid.children;
-    data.forEach((v,i)=>{
-      cells[i].style.background=palette(v);
-      if(marks)cells[i].classList.toggle('picked',!!marks[i]);
+    const grid=$(id);
+    if(!grid.firstElementChild)grid.innerHTML='<canvas aria-hidden="true" id="'+id+'-pixels"></canvas>';
+    pixels(id+'-pixels',data,palette===grey?mono:v=>{
+      const c=v<0?gold:cyan;
+      return black.map((b,j)=>b+(c[j]-b)*clamp(Math.abs(v)));
     });
   }
   function illusion(){
@@ -55,28 +64,130 @@
     text('ill-answer',neutral?(light?'Both discs have the same intensity (RGB 133, 133, 133).':'Both targets have a diameter of 44 drawing units.')+' Only the surround changed.':
       light?'Which target appears brighter? Try swapping the backgrounds.':'Which target appears larger? Try swapping the surrounding circles.');
   }
-  function calibration(){
-    const img=m.blur(model,num('blur')),seg=img.map(v=>Number(v>=num('level'))),area=sum(seg);
-    text('pitch-label',fmt(pitch(),3)+' µm/px');text('blur-label',fmt(num('blur'),1)+' px');
-    text('level-label',fmt(num('level')));$('double-pitch').disabled=pitch()>.4;
-    raster('focus-image',img);raster('focus-seg',seg);
-    stats('scale-stats',{'Field width':fmt(n*pitch())+' µm','Detected':area+' px','Area':fmt(area*pitch()**2,4)+' µm²'});
+  // Pixel values remain signed floats throughout. Only the display is clipped.
+  function pixels(id,a,colour){
+    const c=$(id),side=Math.sqrt(a.length);
+    c.width=c.height=side;
+    const ctx=c.getContext('2d'),img=ctx.createImageData(side,side);
+    a.forEach((v,i)=>{
+      const rgb=colour(v);
+      for(let j=0;j<3;j++)img.data[4*i+j]=rgb[j];
+      img.data[4*i+3]=255;
+    });
+    ctx.putImageData(img,0,0);
   }
-  $('calibration').append($('pitch-wrap'));
+  const mono=v=>[v*255,v*255,v*255];
+  const display=v=>mono(num('defocus')?.5+v:v);
+  function config(){
+    return {n,target:val('target'),sigma:num('blur'),sd:num('add-noise'),defocus:num('defocus'),seed:acqSeed};
+  }
+  function acquire(){
+    const options=config(),key=[n,options.target,options.sigma,options.defocus].join('/');
+    if(frame?.key!==key)frame={...optics.imageFormation(m,options),key};
+    model=optics.record(m,frame.clean,options.sd,acqSeed);
+    cache=null;
+    const lo=Math.min(...model),hi=Math.max(...model);
+    $('level').min=String(Math.floor(1000*lo)/1000);
+    $('level').max=String(Math.ceil(1000*hi)/1000);
+    set('level',fmt(lo+.52*(hi-lo),3));
+    text('session',n+' × '+n+'  ·  '+pitch()+' Å/px  ·  blur '+options.sigma+' Å  ·  noise '+fmt(options.sd)+'  ·  '+(options.defocus?'Δf '+fmt(options.defocus)+' µm':'EM off')+'  ·  seed '+acqSeed);
+    if(page==='context')calibration();
+  }
+  function calibration(){
+    const {sigma,sd,defocus,target}=config();
+    pixels('reference',target==='binary'?optics.binary:optics.truth,mono);
+    pixels('focus-image',model,display);
+    text('recorded-label','Recorded intensity · '+n+' × '+n);
+    text('blur-label','σ '+fmt(sigma)+' Å');text('add-label','σ '+fmt(sd));
+    text('defocus-label',defocus?fmt(defocus)+' µm':'Off · 0 µm');
+    $('new-noise').disabled=!sd;
+    text('acq-seed','Seed '+acqSeed+'. '+(sd?'Noise is fixed until you choose a new draw. ':'Noise is off. ')+
+      'Every step uses this recording. Changing the grid resamples your mask and resets undo and frequency edits.');
+    stats('scale-stats',{'Field width':'128 Å','Pixel size':pitch()+' Å','Nyquist period':2*pitch()+' Å'});
+    const peak=Math.max(...frame.psf.map(Math.abs))||1;
+    pixels('psf',frame.psf,v=>(v<0?gold:cyan).map(c=>c*Math.sqrt(Math.abs(v)/peak)));
+    pixels('rings',frame.rings,v=>v==null?black:mono(v));
+    const F=m.dft(model),power=m.seq(size,i=>Math.log1p(m.power(F,m.centred(i))));
+    const max=Math.max(...power)||1;
+    pixels('power',power,v=>mono(v/max));
+    text('sampling-tip',target==='binary'?'The binary silhouette is the original overlap control. Choose Fine structure to explore aliasing.':
+      'The central stripe pattern repeats every 6.4 Å. '+(n===64?'At this sampling it spans 3.2 pixels per period. Try increasing blur.':
+      'Its frequency exceeds the Nyquist limit. It can appear as a coarser pattern. Try 64 pixels per side.'));
+    text('optics-tip',(defocus?'Underfocus · '+fmt(defocus)+' µm. Greyscale spans −0.5 to +0.5. ':'Electron transfer is off. Greyscale spans 0 to 1. ')+
+      'Only the display clips values. The predicted disc extends to '+fmt(.5/pitch(),4)+' Å⁻¹.');
+  }
+  function resize(side){
+    for(const id of ['coarse','standard','fine'])$(id).checked=num(id)===side;
+    if(n===side)return;
+    const old=n,oldDepth=num('depth'),upper=num('hi')===maxRadius();
+    n=side;m=base.create(n);size=m.size;plane=m.plane;
+    mask=optics.regrid(mask,n);undo.length=redo.length=0;
+    idx=fi=n*n/2+n/2;gate=plane(()=>null);
+    $('depth').max=n;set('depth',Math.max(2,2*Math.round(oldDepth*n/old/2)));
+    $('bin').max=n/2-1;set('bin',Math.min(num('bin'),n/2-1));
+    for(const id of ['lo','hi']){
+      $(id).max=maxRadius();set(id,Math.min(num(id),maxRadius()));
+    }
+    if(upper)set('hi',maxRadius());
+    rebuildGrids();
+  }
+  function changeGrid(n){resize(n);acquire();}
+  function resetCapture(n=32,target='detail'){
+    for(const id of ['blur','add-noise','defocus'])set(id,0);
+    set('target',target);acqSeed=42;changeGrid(n);
+  }
+  for(const id of ['coarse','standard','fine'])on(id,()=>changeGrid(num(id)),'change');
   on('reveal',()=>{neutral=!neutral;illusion();});
   on('swap',()=>{swapped=!swapped;illusion();});
   watch('illusion',()=>{neutral=false;illusion();});
-  watch('blur pitch level',calibration);
-  on('double-pitch',()=>{set('pitch',2*pitch());calibration();});
-  on('transfer',()=>{
-    record();mask=m.blur(model,num('blur')).map(v=>Number(v>=num('level')));
-    set('mode','overlay');location.hash='mask';
-  });
-  on('reset-context',()=>{set('blur',0);set('level',.5);set('pitch',.1);calibration();});
+  watch('target blur add-noise defocus',acquire);
+  on('new-noise',()=>{acqSeed++;acquire();});
+  on('tem-example',()=>{set('defocus',.65);set('blur',0);set('add-noise',.025);changeGrid(64);});
+  on('reset-context',()=>resetCapture());
 
+  const threshold=()=>model.map(v=>Number(v>=num('level')));
+  function inspection(){
+    const t=num('level'),seg=threshold(),area=sum(seg),count=num('bins');
+    const region=val('region')==='mask'?mask:null;
+    const hist=optics.histogram(model,count,region);
+    pixels('inspect-image',model,display);pixels('focus-seg',seg,mono);
+    text('level-label',fmt(t,3));
+    stats('segment-stats',{'Detected':area+' px','Area':fmt(area*pitch()**2,0)+' Å²','Area fraction':pct(area/size)});
+    stats('hist-stats',{'Pixels':hist.length,'Mean':fmt(hist.mean,3),'Std. dev.':fmt(hist.sd,3)});
+    const {low,high,width,inside,length}=hist,max=Math.max(...inside)||1;
+    const x=v=>52+432*clamp((v-low)/(high-low||1));
+    const label=(x,y,v,anchor='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" font-size="14" fill="#304e52">'+v+'</text>';
+    let svg='<svg viewBox="0 0 510 259" role="img" aria-label="Histogram of the recording with detection threshold at '+fmt(t,3)+'">';
+    for(const portion of [0,.5,1]){
+      const y=206-176*portion;
+      svg+='<path d="M52 '+y+'h432" stroke="#bfd0c7"/>'+label(46,y+5,length?fmt(portion*max*100/length,1)+'%':'—','end');
+    }
+    inside.forEach((v,i)=>{
+      const h=176*v/max;
+      svg+='<rect x="'+(52+432*i/count)+'" y="'+(206-h)+'" width="'+(432/count-.6)+'" height="'+h+'" fill="'+(low+i*width>=t?'#12614f':'#768f99')+'"><title>'+fmt(low+i*width,3)+' to '+fmt(low+(i+1)*width,3)+' · '+v+' px</title></rect>';
+    });
+    for(const k of [0,.25,.5,.75,1])svg+=label(52+432*k,228,fmt(low+(high-low)*k,2));
+    svg+='<path d="M'+x(t)+' 17V206" stroke="#a3421c" stroke-width="2.6"/>'+label(268,254,'Recorded intensity');
+    $('histogram').innerHTML=svg+'</svg>';
+    text('hist-read',length?'Range of the full recording '+fmt(low,3)+' to '+fmt(high,3)+'. '+(region?'Selection uses W > 0.1. ':'')+'Shaded bins start at or above the threshold. Pixel counts use the exact values.':'The mask selects no pixels. Switch to all pixels or paint a region.');
+    text('threshold-tip',num('defocus')?'Phase contrast can reverse sign. A bright-pixel threshold may isolate fringes or background. Compare the detected pixels with the reference.':
+      'Can one threshold preserve the fine stripes and reject the background? Try adding noise. A histogram loses the spatial arrangement of the pixels.');
+  }
+  on('histogram',e=>{
+    const rect=$('histogram').querySelector('svg').getBoundingClientRect();
+    const u=((e.clientX-rect.left)*510/rect.width-52)/432;
+    if(u<0||u>1)return;
+    const h=optics.histogram(model,num('bins'));
+    set('level',fmt(h.low+Math.min(num('bins')-1,Math.floor(u*num('bins')))*h.width,3));
+    inspection();
+  });
+  watch('level bins region',inspection);
+  on('transfer',()=>{record();mask=threshold();set('mode','overlay');location.hash='mask';});
   // One stop in the tab order per grid. Each stroke is one undo operation.
   function gridInput(id,initial,inspect,start,paint){
-    const grid=$(id);
+    const old=$(id),grid=old.cloneNode(false);
+    old.replaceWith(grid);grid.style.setProperty('--side',String(n));
+    grid.classList.toggle('ms-dense',n===64);
     let focus=initial,pointer=null,last;
     const cells=m.seq(size,i=>{
       const el=document.createElement('button');
@@ -123,20 +234,23 @@
   function replace(a){record();mask=a;renderEditor();}
   function inspect(i){
     idx=i;text('coord','x '+i%n+' · y '+Math.floor(i/n));
-    text('sample-value','Pixel ('+i%n+', '+Math.floor(i/n)+')   ·   '+fmt(mask[i])+' × '+model[i]+' = '+fmt(mask[i]*model[i])+'   (W × I)');
+    text('sample-value','Pixel ('+i%n+', '+Math.floor(i/n)+')   ·   '+fmt(mask[i])+' × '+fmt(model[i],3)+' = '+fmt(mask[i]*model[i])+'   (W × I)');
   }
-  const draw=gridInput('draw',idx,inspect,()=>{
+  const drawing=()=>gridInput('draw',idx,inspect,()=>{
     record();if(val('mode')==='original')set('mode','overlay');
   },indices=>{
     for(const i of indices)mask[i]=erasing?0:num('weight');
     renderEditor();
   });
   function renderEditor(){
+    if(!draw)draw=drawing();
     const mode=val('mode'),alpha=num('alpha');
     draw.forEach((cell,i)=>{
-      const w=mask[i],c=model[i]?cyan:[19,39,54];
+      if(cell.lastW===mask[i]&&cell.lastI===model[i]&&cell.mode===mode&&cell.alpha===alpha)return;
+      cell.lastW=mask[i];cell.lastI=model[i];cell.mode=mode;cell.alpha=alpha;
+      const w=mask[i],v=model[i],c=(v<0?[176,131,255]:cyan).map((colour,j)=>black[j]+(colour-black[j])*clamp(Math.abs(v)));
       cell.style.background=mode==='weights'?grey(w):tint(c,gold,mode==='original'?0:alpha*w);
-      cell.setAttribute('aria-label','Pixel '+i%n+', '+Math.floor(i/n)+', model '+model[i]+', weight '+fmt(w));
+      cell.setAttribute('aria-label','Pixel '+i%n+', '+Math.floor(i/n)+', model '+fmt(model[i],3)+', weight '+fmt(w));
     });
     text('weight-label',fmt(num('weight')));text('alpha-label',pct(alpha));
     pressed('eraser',erasing);$('undo').disabled=!undo.length;$('redo').disabled=!redo.length;
@@ -144,7 +258,7 @@
     if(page==='morphology'){morph();return;}
     const product=times(mask,model);
     raster('weight-image',mask,grey);raster('weighted-image',product);
-    stats('mask-stats',{'Σ W':fmt(sum(mask))+' px','Weighted area':fmt(sum(mask)*pitch()**2,3)+' µm²','Signal retained':pct(sum(product)/sum(model))});
+    stats('mask-stats',{'Σ W':fmt(sum(mask))+' px','Weighted area':fmt(sum(mask)*pitch()**2,3)+' Å²','Power retained':pct(sum(times(product,product))/sum(times(model,model)))});
     curves();
   }
   watch('mode alpha',renderEditor);
@@ -166,7 +280,7 @@
       gradient:'Subtract the erosion from the dilation. This highlights changes in weight along a boundary.',
       tophat:'Subtract the opening from the input. This isolates small bright features removed by opening.'
     };
-    text('op-text',desc[op]);text('radius-label',r+' px · '+fmt(r*pitch(),3)+' µm');
+    text('op-text',desc[op]);text('radius-label',r+' px · '+fmt(r*pitch(),3)+' Å');
     const fp=Array(side**2).fill(0);
     for(const [x,y] of m.footprint(shape,r))fp[x+r+(y+r)*side]=1;
     preview=m.morphology(mask,op,shape,r);
@@ -177,19 +291,24 @@
   watch('operation shape radius',morph);
   on('apply',()=>replace(preview));on('defects',()=>replace(m.preset('defects')));
   // Manual edits override the radial pass band. Real inputs require conjugate pairs.
-  function coord(i){return '('+(i%n-8)+', '+(Math.floor(i/n)-8)+')';}
+  function coord(i){return '('+(i%n-n/2)+', '+(Math.floor(i/n)-n/2)+')';}
   function inspectWave(i){fi=i;text('wave-label','q '+coord(i));}
   function passed(i){return gate[i]??Number(m.radial[i]>=num('lo')&&m.radial[i]<=num('hi'));}
   let brush;
-  const waves=gridInput('freq-grid',fi,inspectWave,i=>{brush=1-passed(m.centred(i));},indices=>{
+  const frequencies=()=>gridInput('freq-grid',fi,inspectWave,i=>{brush=1-passed(m.centred(i));},indices=>{
     for(const i of indices){
       const j=m.centred(i);gate[j]=gate[m.partner(j)]=brush;
     }
     spectrum();
   });
+  function rebuildGrids(){
+    draw=null;waves=null;
+    for(const id of ['draw','freq-grid'])$(id).replaceWith($(id).cloneNode(false));
+  }
   const input=()=>val('source')==='weighted'?times(mask,model):model;
-  const output=()=>m.frequency(input(),0,12,m.seq(size,passed));
+  const output=()=>m.frequency(input(),0,maxRadius(),m.seq(size,passed));
   function spectrum(){
+    if(!waves)waves=frequencies();
     const f=output(),peak=Math.max(...f.amplitude)||1;
     waves.forEach((cell,i)=>{
       const j=m.centred(i),on=!!f.weights[j],brightness=f.amplitude[j]/peak;
@@ -198,10 +317,10 @@
       cell.setAttribute('aria-pressed',String(on));cell.setAttribute('aria-label','Pass frequency '+coord(i));
     });
     text('lo-label',val('lo')+' cycles/field');text('hi-label',val('hi')+' cycles/field');
-    text('band-read','Radial band '+fmt(num('lo')/(n*pitch()))+'–'+rate(num('hi'))+
-      '. Per-axis Nyquist limit '+rate(8)+'. Diagonal radii extend further. Moving a band control clears individual edits.');
+    text('band-read','Radial band '+fmt(num('lo')/optics.field,4)+'–'+rate(num('hi'))+
+      '. Per-axis Nyquist limit '+rate(n/2)+'. Diagonal radii extend further. Moving a band control clears individual edits.');
     inspectWave(fi);raster('freq-input',input());raster('freq-output',f.out);
-    stats('freq-stats',{'Passed':sum(f.weights)+' / 256','Power kept':pct(f.energy),'Mean output':fmt(sum(f.out)/size,3)});
+    stats('freq-stats',{'Passed':sum(f.weights)+' / '+size,'Power kept':pct(f.energy),'Mean output':fmt(sum(f.out)/size,3)});
   }
   watch('source',spectrum);
   watch('lo hi',e=>{
@@ -209,25 +328,25 @@
     gate.fill(null);spectrum();
   });
   for(const [id,[lo,hi]] of Object.entries({pass:[0,12],low:[0,3],high:[4,12],band:[2,5]})){
-    on(id,()=>{set('lo',lo);set('hi',hi);gate.fill(null);spectrum();});
+    on(id,()=>{set('lo',lo);set('hi',id==='pass'?maxRadius():hi);gate.fill(null);spectrum();});
   }
 
   const curvesInfo={
-    shape:['Mask vs model','#176553',''],
+    shape:['Mask vs recording','#176553',''],
     raw:['Unmasked','#42537e','6 4'],
     weighted:['Current mask','#ad481d',''],
     soft:['Softened mask','#006d61','3 3']
   };
   function plot(data,keys,bin,method){
-    const x=k=>54+(k-1)*77,y=v=>144-112*v;
+    const bins=n/2-1,x=k=>54+(k-1)*462/(bins-1),y=v=>144-112*v;
     const label=(a,b,s)=>'<text x="'+a+'" y="'+b+'" text-anchor="middle" fill="#435561" font-size="14">'+s+'</text>';
     let svg='<svg viewBox="0 0 560 302" role="img" aria-label="'+method+' by spatial frequency. See the table below for values.">';
-    if(val('comparison')==='halves')svg+='<rect x="169.5" y="24" width="382" height="240" fill="#f3efe3"/>'+label(359,16,'No shared signal in the input');
+    if(val('comparison')==='halves')svg+='<rect x="'+x(2.5)+'" y="24" width="'+(551-x(2.5))+'" height="240" fill="#f3efe3"/>'+label(359,16,'No shared signal in the input');
     for(const v of [-1,-.5,0,.5,1]){
       svg+='<path d="M45 '+y(v)+'H551" stroke="'+(v?'#cdd7d1':'#798e93')+'"/>'+label(21,y(v)+5,v);
     }
     svg+='<path d="M'+x(bin)+' 24V264" stroke="#718589" stroke-dasharray="3 3"/>';
-    for(let k=1;k<=7;k++)svg+=label(x(k),284,k);
+    for(let k=1;k<=bins;k++)if(k===1||k===bins||k%Math.floor(n/16)===0)svg+=label(x(k),284,k);
     let valid=false;
     for(const key of keys){
       const [,color,dash]=curvesInfo[key];let d='',circles='',move=true;
@@ -246,56 +365,64 @@
     }).join('');
   }
   function options(){
-    return {dim:num('dimension'),depth:num('depth'),seed,sd:num('noise'),noiseOnly:val('comparison')==='noise'};
+    const repeated=val('comparison')==='repeat';
+    return {dim:num('dimension'),depth:num('depth'),seed:repeated?acqSeed:seed,sd:repeated?num('add-noise'):num('noise'),noiseOnly:val('comparison')==='noise',repeated};
   }
   let cache=null;
   function results(){
     const params=options(),signature=JSON.stringify([params,mask]);
-    if(cache?.signature!==signature)cache={signature,data:m.experiment(model,mask,params)};
+    if(cache?.signature!==signature){
+      const repeat=params.repeated?optics.record(m,frame.clean,num('add-noise'),acqSeed+987654321):null;
+      cache={signature,data:m.experiment(model,mask,{...params,clean:frame.clean,repeat})};
+    }
     return cache.data;
   }
   for(const [id,dim] of [['ring-live',2],['shell-live',3]]){
     on(id,()=>{set('dimension',dim);set('comparison','shape');curves();});
   }
   function curves(){
-    const a=results(),k=num('bin'),mode=val('comparison'),shape=mode==='shape',d3=num('dimension')===3;
+    const k=num('bin'),mode=val('comparison'),shape=mode==='shape',d3=num('dimension')===3;
+    const a=shape?{shape:m.compareRecording(model,mask,d3,num('depth'))}:results();
     const method=d3?'FSC':'FRC',unit=d3?'Shell':'Ring',keys=shape?['shape']:['raw','weighted','soft'];
     if(page==='mask'){
       pressed('ring-live',!d3);pressed('shell-live',d3);
       text('instant',unit+' '+k+'   ·   '+fmt(a.shape[k-1].value,3));
-      const info=d3?'3D extrusion with '+val('depth')+' mask slices and six model slices. ':'2D weights and the sharp silhouette. ';
+      const info=d3?'3D extrusion with '+val('depth')+' mask slices and '+(6*n/16)+' recorded slices. ':'2D weights and the recording. ';
       text('instant-info',info+(a.shape[k-1].value==null?'No measurable power in at least one input.':'This measures shared geometry. Try changing one antenna.'));
     }
     text('axis-title',method+' by spatial frequency · cycles per field');
-    $('depth-row').hidden=!d3;$('noise-row').hidden=shape;
-    text('depth-label',val('depth')+' slices · '+fmt(num('depth')*pitch(),3)+' µm');
+    $('depth-row').hidden=!d3;$('noise-row').hidden=shape||mode==='repeat';
+    text('control-state',shape?'The recording and weights come directly from the editor.':mode==='repeat'?
+      'Same acquisition with two independent draws of additive noise. '+(num('add-noise')?'':'Noise is off, so the two images are identical. ')+(d3?'Each plane is repeated in depth.':''):
+      'Separate synthetic control. '+(mode==='noise'?'There is no object signal.':'The pre-noise image is low-pass filtered at two cycles per field.')+' The control noise setting affects only this comparison.');
+    text('depth-label',val('depth')+' slices · '+fmt(num('depth')*pitch(),3)+' Å');
     text('noise-label',fmt(num('noise')));text('seed','Seed '+seed);
     text('bin-label',unit+' '+k+' · '+rate(k));
     plot(a,keys,k,method);
     const values=Object.fromEntries(keys.map(j=>[curvesInfo[j][0],fmt(a[j][k-1].value,3)]));
-    if(shape){values[unit+' samples']=a.shape[k-1].count;values['Grid']=d3?'16³':'16²';}
+    if(shape){values[unit+' samples']=a.shape[k-1].count;values['Grid']=n+(d3?'³':'²');}
     stats('curve-stats',values);
     raster('curve-model',model);raster('curve-mask',mask,grey);
-    text('section-label',d3?'W · xz at y=8':'W × I');
-    raster('curve-cut',d3?plane((x,z)=>Math.abs(z-7.5)<num('depth')/2?mask[x+8*n]:0):times(model,mask),d3?grey:signal);
+    text('section-label',d3?'W · xz, y='+n/2:'W × I');
+    raster('curve-cut',d3?plane((x,z)=>Math.abs(z-(n-1)/2)<num('depth')/2?mask[x+n*n/2]:0):times(model,mask),d3?grey:signal);
     const v=j=>a[j][k-1].value;
-    text('interpret-title',shape?'How much shape do they share?':mode==='noise'?'Can a mask align independent noise?':'Where did the detail come from?');
-    text('interpret',shape?'The '+method+' compares the mask with the original model. Try the exact silhouette, then soften or shift its edge. Matching structure can be intentional. This comparison alone cannot establish overfitting.':
-      mode==='noise'?'Two noise fields have no common signal. A fixed mask can leave very few independent samples. Large positive or negative values can occur by chance. Resample to check.':
+    text('interpret-title',shape?'How much shape do they share?':mode==='repeat'?'Which features survive a repeat?':mode==='noise'?'Can a mask align independent noise?':'Where did the detail come from?');
+    text('interpret',shape?'The '+method+' compares the mask with the recording. Try the reference silhouette, then soften or shift its edge. Matching structure can be intentional. This comparison alone cannot establish overfitting.':
+      mode==='repeat'?'Acquisition settings fix the transfer function. Repeatable features can include the effects of blur, defocus and sampling. Compare the power spectrum with the original reference.':mode==='noise'?'Two noise fields have no common signal. A fixed mask can leave very few independent samples. Large positive or negative values can occur by chance. Resample to check.':
       'Both observations contain the same low frequencies and independent noise. A shared mask can spread the common signal into higher frequencies. Compare the current mask with a version smoothed by σ = 1 pixel.');
     let msg=shape?'Each value describes similarity at a particular scale. There is no universal safe cutoff.':
-      mode==='noise'?'Under this symmetric noise model the expected correlation is zero where defined.':
+      mode==='repeat'?'Reproducibility does not establish that the object contains the pattern.':mode==='noise'?'Under this symmetric noise model the expected correlation is zero where defined.':
       k<3?'This bin includes shared low frequencies. Inspect bin 6 to look beyond the signal cutoff.':
       'The original signal is zero here. Agreement after masking cannot establish new detail.';
     if(keys.some(j=>v(j)==null))msg='A dash means at least one input has negligible power in this bin. '+msg;
     text('bin-message',method+' · '+unit.toLowerCase()+' '+k+'. '+msg);
-    $('curve-table').innerHTML='<table><caption>'+method+' · '+(d3?'3D':'2D')+'</caption><thead><tr><th>'+unit+'</th><th>Cycles/µm</th><th>Samples</th>'+
+    $('curve-table').innerHTML='<table><caption>'+method+' · '+(d3?'3D':'2D')+'</caption><thead><tr><th>'+unit+'</th><th>Å⁻¹</th><th>Samples</th>'+
       keys.map(j=>'<th>'+curvesInfo[j][0]+'</th>').join('')+'</tr></thead><tbody>'+
       a.shape.map(({k,count},i)=>'<tr><th scope="row">'+k+'</th><td>'+fmt(k/(n*pitch()),3)+'</td><td>'+count+'</td>'+
       keys.map(j=>'<td>'+fmt(a[j][i].value,3)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
   }
   function repeat(){
-    record();mask=model.slice();seed=trial=42;
+    resetCapture(16,'binary');record();mask=m.model.slice();seed=trial=42;
     set('dimension',3);set('comparison','halves');set('depth',6);set('bin',6);set('noise',.08);set('pick','top');
     if(page==='mask')renderEditor();else{curves();selection();}
   }
@@ -303,7 +430,7 @@
   on('resample',()=>{seed++;curves();});
   watch('dimension comparison depth noise bin',curves);
   function selection(){
-    const data=m.selection(trial),top=val('pick')==='top',[a,b]=top?data.selected:data.planned;
+    const data=base.selection(trial),top=val('pick')==='top',[a,b]=top?data.selected:data.planned;
     const palette=v=>grey(.5+v/6);
     for(const k of ['a','b'])raster('noise-'+k,data[k],palette,data[val('pick')]);
     stats('selection-stats',{'Mean A':fmt(a,3),'Mean B':fmt(b,3),'Seed':trial});
@@ -317,26 +444,27 @@
     setTimeout(()=>URL.revokeObjectURL(url),2000);
   }
   on('save',()=>{
-    const f=output(),image=m.blur(model,num('blur')),morphology={operation:val('operation'),shape:val('shape'),radius:num('radius')};
+    const f=output(),morphology={operation:val('operation'),shape:val('shape'),radius:num('radius')};
     download('experiment.json',JSON.stringify({
-      version:'1.0.0',grid:n,pixelSizeMicrometres:pitch(),order:'row-major, x fastest, zero based',
+      version:'1.1.0',grid:n,fieldAngstrom:optics.field,pixelSizeAngstrom:pitch(),order:'row-major, x fastest, zero based',
       model,mask,weighted:times(model,mask),
-      focus:{sigma:num('blur'),threshold:num('level'),image,binary:image.map(v=>Number(v>=num('level')))},
+      acquisition:{...config(),blurUnit:'angstrom',defocusUnit:'micrometre',psf:frame.psf,clean:frame.clean,recorded:model},
+      inspection:{threshold:num('level'),binary:threshold(),region:val('region'),histogram:optics.histogram(model,num('bins'),val('region')==='mask'?mask:null)},
       morphology:{...morphology,preview:m.morphology(mask,morphology.operation,morphology.shape,morphology.radius)},
       fourier:{source:val('source'),lo:num('lo'),hi:num('hi'),order:'DC at index 0',weights:f.weights,output:f.out,retainedPowerFraction:f.energy},
       correlation:{...options(),mode:val('comparison'),bin:num('bin'),curves:results()},
-      selection:{seed:trial,mode:val('pick'),...m.selection(trial)}
+      selection:{seed:trial,mode:val('pick'),...base.selection(trial)}
     },null,2),'application/json');
   });
   on('save-csv',()=>{
     const a=results(),o=options(),method=o.dim===3?'FSC':'FRC';
-    const rows=a.shape.map(({k,count},i)=>[method,pitch(),o.dim===3?o.depth:'',o.seed,o.sd,Number(o.noiseOnly),
+    const rows=a.shape.map(({k,count},i)=>[method,pitch(),o.dim===3?o.depth:'',o.seed,o.sd,Number(o.noiseOnly),Number(o.repeated),
       k,k/(n*pitch()),count,...['shape','raw','weighted','soft'].map(j=>a[j][i].value)].join(','));
-    download(method+'.csv',['method,pitch_um,mask_depth,seed,noise_sd,noise_only,bin,cycles_per_um,samples,mask_model,raw,masked,smoothed_mask',...rows].join('\r\n')+'\r\n','text/csv');
+    download(method+'.csv',['method,pitch_A,mask_depth,seed,noise_sd,noise_only,repeat_acquisition,bin,cycles_per_A,samples,mask_recording,raw,masked,smoothed_mask',...rows].join('\r\n')+'\r\n','text/csv');
   });
   const next=()=>pages[(pages.indexOf(page)+1)%pages.length];
   function route(){
-    const hash=location.hash.slice(1),first=!page;
+    const hash=location.hash.slice(1);
     if(!pages.includes(hash)&&page&&hash)return;
     page=pages.includes(hash)?hash:(hash==='curve-heading'?'mask':'context');
     for(const id of pages){
@@ -344,19 +472,15 @@
     }
     for(const el of document.querySelectorAll('[data-pages]'))el.hidden=!el.getAttribute('data-pages').split(' ').includes(page);
     text('next-panel',(page==='correlation'?'Return to ':'Next · ')+$(next()).textContent+' →');
-    text('continuity','The spatial mask and pixel size carry across experiments in this tab. Focus and threshold stay in the first exercise until you copy the detection into the editor. The frequency filter has its own output. Reloading resets the session.');
+    text('continuity','The recording and spatial weights carry across all six steps. Thresholding and frequency filtering produce previews. Reloading resets the session.');
     if(page==='context'){illusion();calibration();}
+    if(page==='inspection')inspection();
     if(page==='mask'||page==='morphology')renderEditor();
     if(page==='frequency')spectrum();
-    if(page==='correlation'){
-      if(first)repeat();
-      else{
-        if(val('comparison')==='shape')set('comparison','halves');
-        curves();selection();
-      }
-    }
+    if(page==='correlation'){curves();selection();}
     $('ms-interactive').hidden=false;
   }
   on('next-panel',()=>{location.hash=next();});
+  changeGrid(32);
   window.addEventListener('hashchange',route);route();
 })();

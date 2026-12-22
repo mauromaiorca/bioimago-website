@@ -1,0 +1,18 @@
+.map-study figure:not(.evidence-table) {margin:28px 0 34px;border:1px solid var(--rule);border-radius:5px;background:var(--paper);overflow:hidden}
+.map-study figure img,.map-control img {width:100%;height:auto}
+.map-study figure a:has(img) {display:block;cursor:zoom-in}
+.map-study figure figcaption {font:510 .91rem/1.6 var(--sans);color:var(--muted)}
+.map-study figure:not(.evidence-table) figcaption {padding:16px 21px;border-top:1px solid var(--rule)}
+.map-study figcaption strong {color:var(--ink);font-weight:770}
+.map-study code {font:500 .9rem/1.65 var(--mono);overflow-wrap:anywhere}
+.map-study pre {max-width:100%;overflow:auto;padding:17px 20px;margin:17px 0 22px;background:#112331;color:#dcf7ed;border-radius:4px;line-height:1.55;white-space:pre}
+.map-study pre code {font-size:.865rem}
+.map-study .map-control {margin:25px 0;border-block:1px solid var(--rule);padding:17px 0}
+.map-control summary {font:720 1rem/1.52 var(--sans);color:var(--accent);cursor:pointer}
+.map-control[open] summary {margin-bottom:20px}
+.map-control img {margin:0 0 18px}
+@media (max-width:600px){
+  .map-study pre {padding:13px}
+  .map-study pre code {font-size:.79rem}
+  .map-study figure:not(.evidence-table) figcaption {padding:12px}
+}

@@ -22,12 +22,3 @@
   .val-feature {grid-template-columns:1fr;gap:20px}
   .val-menu a {font-size:.92rem}
 }
-.val-feature.mask-feature {background:#123339;--cyan:#a2e8d1}
-.mask-feature .mask-sample {display:flex;align-items:center;gap:clamp(15px,2.1vw,26px);margin:18px 0}
-.mask-sample a {width:clamp(96px,10.5vw,142px);flex:none}
-.mask-sample svg {width:100%;display:block;border-radius:4px}
-.mask-feature .mask-essay {font:680 .89rem/1.5 var(--sans);color:var(--cyan);text-decoration:none}
-.mask-essay:hover {text-decoration:underline}
-@media(max-width:480px) {
-  .mask-feature .mask-sample {align-items:start;flex-direction:column}
-}

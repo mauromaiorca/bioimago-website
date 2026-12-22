@@ -101,3 +101,51 @@
 .mask-lab .ms-live button[aria-pressed=true] {background:var(--accent);color:white}
 .mask-lab .ms-live button[aria-pressed=true]:hover {background:#0b4a3b}
 #axis-title {margin:0 0 15px;text-align:center}
+/* Acquisition and inspection */
+.ms-nav {grid-template-columns:repeat(6,minmax(0,1fr))}
+.ms-nav a {font-size:clamp(.79rem,1.08vw,.93rem)}
+.ms-perception,.ms-acquire {display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center}
+.ms-perception .ms-pane {padding-block:22px}
+.ms-perception figure {width:min(90%,400px);margin:16px auto}
+#ill-scene {margin:0}
+#ill-scene svg,#histogram svg,.mask-lab canvas {display:block;width:100%;height:auto}
+.mask-lab canvas {aspect-ratio:1;image-rendering:pixelated;background:var(--night);border-radius:4px}
+.ms-acquire {grid-template-columns:minmax(0,.92fr) minmax(0,1.28fr);align-items:stretch}
+.ms-dark .eyebrow,.ms-dark .ms-stats dd {color:var(--cyan)}
+.ms-dark .ms-stats {border-color:#496171}
+.ms-dark :is(.ms-stats dt,legend) {color:#dae7e8}
+.ms-target {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:15px 0}
+#sampling {display:grid;grid-template-columns:repeat(3,1fr);gap:8px;min-width:0;margin:20px 0 0;padding:0;border:0}
+#sampling legend {font-size:.875rem;font-weight:650;margin-bottom:8px;padding:0}
+#sampling label {cursor:pointer;border:1px solid #587181;border-radius:4px;display:flex;align-items:center;justify-content:center;gap:8px;padding:10px}
+#sampling label:has(:checked) {background:#9be2c8;color:var(--night);border-color:#9be2c8}
+#sampling input {accent-color:#11634f;margin:0}
+.ms-pair {margin-top:0}
+.ms-optics {grid-template-columns:repeat(3,minmax(0,1fr));align-items:end}
+.ms-optics figure {align-self:end}
+.ms-session {display:flex;gap:10px 24px;flex-wrap:wrap;justify-content:space-between;margin:0 0 18px;font:615 .84rem/1.6 var(--sans);color:var(--muted)}
+.ms-session span {font-variant-numeric:tabular-nums}
+.ms-session a {white-space:nowrap}
+.ms-theory {max-width:90ch}
+.ms-draw.ms-dense {gap:0;box-shadow:0 0 0 1px #374c58}
+.ms-dense button.ms-off::before,.ms-dense button.ms-off::after {width:75%;left:12%}
+.ms-dense button:hover {z-index:2;outline:1px solid white}
+.ms-acquire .ms-range {display:flex;flex-wrap:wrap;justify-content:space-between}
+#histogram {cursor:crosshair}
+.mask-lab code {font:500 .84rem/1.6 var(--mono);overflow-wrap:anywhere}
+.mask-lab pre {background:var(--night);color:white;overflow:auto;padding:16px;line-height:1.55;border-radius:5px}
+@media(max-width:1020px) {
+  .ms-nav {grid-template-columns:repeat(3,minmax(0,1fr))}
+  .ms-nav a {flex-direction:row;font-size:.885rem}
+  .ms-acquire {grid-template-columns:1fr}
+  .ms-acquire>.ms-pane {min-width:0}
+}
+@media(max-width:680px) {
+  .ms-perception {grid-template-columns:minmax(0,1fr)}
+  .ms-perception figure {margin:0 auto 15px}
+  .ms-nav {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ms-nav a {font-size:.77rem}
+  .ms-acquire .ms-pane {width:100%}
+  .ms-optics {gap:5px}
+  .ms-optics figcaption {overflow-wrap:anywhere}
+}

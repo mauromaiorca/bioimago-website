@@ -1,27 +1,45 @@
 Bioimago Methods Lab · BML-002 · What does a mask add?
-Version 1.0.0 · 22 December 2026 · Mauro Maiorca (curator)
+Version 1.1.0 · 22 December 2026 · Mauro Maiorca (curator)
 https://bioimago.eu/methods-lab/bml-002/
 
 Extract the full folder. Open index.html in a modern browser with JavaScript.
-The five experiments and essay.html work offline. References to other pages
-and research papers need internet access. Calculations run locally.
+The six experiments, article and figures work offline. Literature, other
+lessons, the source half-maps and JANAS installation require internet access.
 Use arrow keys and Space to paint a cell. Pointer dragging paints a stroke.
 Export before closing the page. A reload starts a fresh session.
 
-To reproduce the table, open experiment 05 and click Repeat the article example.
-The 3D calculation uses a 16-cubed field, six central planes of the test
-pattern, additive Gaussian noise with sigma 0.08 and seed 42. The noise-free
-signal has a hard radial cutoff at two cycles per field. For the soft edge
-the weights are blurred in 3D with sigma 1 voxel. See math.js for conventions.
-The JSON records the weights, controls, synthetic observations for selection,
-Fourier output and curves. The CSV includes all four correlation series.
-Empty CSV entries indicate negligible power. Run node verify.cjs for unit tests.
+Sampling controls pixel pitch over a fixed 128 Å field. The initial setting
+is 32 × 32 with no optical blur, added noise or electron transfer. The
+reference is a deterministic pattern on a 256 × 256 grid. Gaussian blur
+uses sigma in Å. Electron defocus is in micrometres. Zero disables the CTF.
+The recorded intensities carry across the remaining steps. Resampling
+regrids the current mask and resets drawing history and spectral edits.
 
-The examples illustrate mechanisms. The synthetic pattern, scale and noise
-are teaching choices. The lab does not estimate a specimen's resolution.
+The JSON download records the acquisition, sampled PSF, intensities, mask,
+inspection settings, histogram, filtered image and correlation curves.
+In the CSV, pitch is in Å and frequency is in inverse Å. Empty entries
+indicate negligible power. Run node verify.cjs to test the numerical model.
+
+Open experiment 06 and choose Load 16³ control for the original example.
+This replaces the acquisition and current mask. The artificial volume uses
+six central slices, a two-cycle radial cutoff, sigma 0.08 and seed 42.
+The soft comparison smooths the mask in 3D with sigma 1 voxel.
+This example illustrates a mechanism. It cannot measure specimen resolution.
+
+The separate real-data example in essay.html uses EMD-41230 from Aiyer et al.
+https://www.ebi.ac.uk/emdb/EMD-41230
+Follow the commands in the essay with JANAS 2.1.7.1. The source volumes are
+not bundled. The Bioimago script apply_mask.py requires numpy and mrcfile.
+It preserves fractional weights. It checks grid metadata and expects aligned
+volumes. It cannot verify registration from the data. Use a fresh directory.
+To regenerate the illustrations with Matplotlib, run maps.py in that working
+directory after producing the masks and three comparison_setN.csv files.
+Run the optional margin check first to regenerate emd41230-radii.csv as well.
+The plots and derived CSV files in this archive can also be inspected directly.
+
 AI assisted with drafting, coding and testing. Bioimago's original text and
 numerical examples are licensed under CC BY 4.0.
 https://creativecommons.org/licenses/by/4.0/
 Original code is covered by LICENSE-MIT.txt. The pixel silhouette is based on
-the supplied Space Invaders reference. These licences do not cover third-party designs,
-trademarks or publications.
+the supplied Space Invaders reference. These licences do not cover third-party
+designs, software, trademarks or publications.

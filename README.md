@@ -38,7 +38,7 @@ python3 tools/discovery.py --check
 
 ## Maintaining BML-002
 
-Edit the templates in `tools/masking/` and the JavaScript and CSS in `site/methods-lab/bml-002/`. The build reads the shared navigation and computes the article table with Node.js. The checked-in plot is produced by `python3 tools/masking/plot.py` with Matplotlib. Regenerate it when the data change. Keep the archived edition and the worked example in sync.
+Edit the templates in `tools/masking/` and the JavaScript and CSS in `site/methods-lab/bml-002/`. The build reuses site navigation and checks the original control with Node.js. The synthetic figure is produced by tools/masking/plot.py. For the real data, follow the commands in the essay, then run tools/masking/maps.py from the analysis directory with Matplotlib, NumPy and mrcfile. Copy the derived EMD-41230 figures and CSVs into the BML-002 directory. Keep source volumes outside the site and preserve earlier archives.
 
 ~~~sh
 node tools/masking/verify.cjs

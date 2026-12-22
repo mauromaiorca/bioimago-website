@@ -15,12 +15,15 @@ BML = LAB / 'bml-002'
 ESSAY = SITE / 'perspectives/masking-and-fourier-correlation.html'
 LESSON = BASE + 'methods-lab/bml-002/'
 ARTICLE = BASE + ESSAY.relative_to(SITE).as_posix()
-VERSION = '1.0.0'
+VERSION = '1.1.0'
 ARCHIVE = 'BML-002-v' + VERSION + '.zip'
 CHART = 'masking-fsc.png'
 ALT = 'Simulated FSC under three masking conditions. At shell 6, FSC rises from −0.015 unmasked to 0.967 with a hard mask and falls to 0.303 with a soft mask.'
+COVER = 'emd41230-sections.png'
+COVER_ALT = 'Central sections from apoferritin half-map 1, EMD-41230, with a spherical mask. Bioimago analysis of data from Aiyer et al.'
 SCRIPTS = '''<link rel="stylesheet" href="masking.css">
 <script defer src="math.js"></script>
+<script defer src="acquisition.js"></script>
 <script defer src="lab.js"></script>'''
 
 
@@ -40,24 +43,23 @@ def lesson(offline):
 
 
 def essay(offline, values):
-    rows = []
-    for i in range(2, 7):
-        row = ''.join(f'<td>{values[k][i]["value"]:.3f}</td>' for k in ('raw', 'weighted', 'soft'))
-        rows.append(f'<tr><th scope="row">{i+1}</th>{row}</tr>')
+    if [round(values[k][5]['value'], 3) for k in ('raw', 'weighted', 'soft')] != [-.015, .967, .303]:
+        raise ValueError('Check the 16³ example against the article')
     page = (HERE / 'essay.html').read_text(encoding='utf-8')
     if offline:
         page = page.replace('href="../', 'href="' + BASE)
     lab = 'index.html' if offline else '../methods-lab/bml-002/'
-    return (page.replace('@ROWS@', '\n'.join(rows)).replace('@RUN@', lab+'#correlation')
-            .replace('@DRAW@', lab+'#mask').replace('@ALT@', ALT)
+    return (page.replace('@ASSET@', '' if offline else lab).replace('@RUN@', lab+'#correlation')
+            .replace('@INSPECT@', lab+'#inspection').replace('@START@',lab+'#context')
+            .replace('@ALT@', ALT)
             .replace('@CHART@', CHART if offline else lab+CHART))
 
 
 def render(main, is_lab, offline):
     title = re.search('<h1>(.*?)</h1>', main)[1]
-    description = ('Draw spatial and frequency masks. Explore pixel size, focus, image morphology, Fourier ring correlation (FRC) and Fourier shell correlation (FSC) in JavaScript.'
-                   if is_lab else 'How can a mask inflate Fourier shell correlation in cryo-EM? A reproducible example separates selection bias, overfitting and shared edges.')
-    styles = SCRIPTS if is_lab else ''
+    description = ('Simulate sampling, blur, noise and cryo-EM defocus. Inspect intensity histograms and test spatial masks, image morphology and Fourier correlation.'
+                   if is_lab else 'Compare cryo-EM half-maps with JANAS. Inspect apoferritin map histograms, apply hard and soft masks and assess the change in Fourier shell correlation.')
+    styles = SCRIPTS if is_lab else '<link rel="stylesheet" href="'+('' if offline else '../methods-lab/bml-002/')+'article.css">'
     if offline:
         return f'''<!doctype html>
 <html lang="en-GB">
@@ -83,20 +85,21 @@ def render(main, is_lab, offline):
     head = template.split('<script type="application/ld+json">')[0]
     head = head.replace(meta['name'], title).replace(meta['url'], url).replace(meta['description'], description)
     head = re.sub(r'<meta property="og:image".*?<meta name="twitter:card"',
-                  f'''<meta property="og:image" content="{LESSON+CHART}">
+                  f'''<meta property="og:image" content="{LESSON+COVER}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="675">
-<meta property="og:image:alt" content="{ALT}">
+<meta property="og:image:alt" content="{COVER_ALT}">
 <meta name="twitter:card"''', head, flags=re.S)
     meta.update({'@id':url+('#lesson' if is_lab else '#article'), 'name':title, 'url':url,
-                 'image':LESSON+CHART, 'description':description, 'datePublished':'2026-12-22',
+                 'image':LESSON+COVER, 'description':description, 'datePublished':'2026-12-22',
                  'dateModified':'2026-12-22', 'license':'https://creativecommons.org/licenses/by/4.0/',
                  'citation':list(dict.fromkeys(re.findall(r'href="(https://(?:doi.org|pubmed.ncbi.nlm.nih.gov|scikit-image.org)/[^"]+)"', main)))})
     if is_lab:
         meta['hasPart'].update(url=LESSON+ARCHIVE, license=LESSON+'LICENSE-MIT.txt', version=VERSION)
-        meta.update(version=VERSION, teaches=['Spatial calibration','Masking','Mathematical morphology','Fourier correlation'])
+        meta.update(version=VERSION, teaches=['Sampling and image formation','Intensity histograms','Spatial calibration','Masking','Mathematical morphology','Fourier correlation'])
     else:
         meta.update(headline=title, mainEntityOfPage=url)
+        meta['citation'].append('https://www.ebi.ac.uk/emdb/EMD-41230')
     crumbs['itemListElement'][-1].update(item=url, name=title)
     for obj in [meta, crumbs]:
         head += '<script type="application/ld+json">'+json.dumps(obj, ensure_ascii=False, indent=2)+'</script>\n'
@@ -113,7 +116,10 @@ def archive(values, licence):
              'styles.css':css[css.index(':root {'):].encode(), 'journal.css':(SITE/'journal.css').read_bytes(),
              'LICENSE-MIT.txt':licence, 'verify.cjs':(HERE/'verify.cjs').read_bytes(),
              'README.txt':(HERE/'README.txt').read_bytes()}
-    for name in ['math.js','lab.js','masking.css',CHART]:
+    files['maps.py'] = (HERE/'maps.py').read_bytes()
+    for name in ['math.js','acquisition.js','lab.js','masking.css','article.css','apply_mask.py',CHART,
+                 COVER,'emd41230-profile.png','emd41230-histogram.png','emd41230-fsc.png',
+                 'emd41230-histogram.csv','emd41230-fsc.csv','emd41230-radii.csv']:
         files[name] = (BML/name).read_bytes()
     buf = BytesIO()
     with ZipFile(buf, 'w') as package:

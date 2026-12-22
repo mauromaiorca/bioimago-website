@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>What does a mask add? | Bioimago Lab</title>
-<meta name="description" content="Draw spatial and frequency masks. Explore pixel size, focus, image morphology, Fourier ring correlation (FRC) and Fourier shell correlation (FSC) in JavaScript.">
+<meta name="description" content="Simulate sampling, blur, noise and cryo-EM defocus. Inspect intensity histograms and test spatial masks, image morphology and Fourier correlation.">
 <meta name="theme-color" content="#122a30">
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://bioimago.eu/methods-lab/bml-002/">
@@ -13,12 +13,12 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_GB">
 <meta property="og:title" content="What does a mask add? | Bioimago Lab">
-<meta property="og:description" content="Draw spatial and frequency masks. Explore pixel size, focus, image morphology, Fourier ring correlation (FRC) and Fourier shell correlation (FSC) in JavaScript.">
+<meta property="og:description" content="Simulate sampling, blur, noise and cryo-EM defocus. Inspect intensity histograms and test spatial masks, image morphology and Fourier correlation.">
 <meta property="og:url" content="https://bioimago.eu/methods-lab/bml-002/">
-<meta property="og:image" content="https://bioimago.eu/methods-lab/bml-002/masking-fsc.png">
+<meta property="og:image" content="https://bioimago.eu/methods-lab/bml-002/emd41230-sections.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="675">
-<meta property="og:image:alt" content="Simulated FSC under three masking conditions. At shell 6, FSC rises from −0.015 unmasked to 0.967 with a hard mask and falls to 0.303 with a soft mask.">
+<meta property="og:image:alt" content="Central sections from apoferritin half-map 1, EMD-41230, with a spherical mask. Bioimago analysis of data from Aiyer et al.">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -26,7 +26,7 @@
   "@id": "https://bioimago.eu/methods-lab/bml-002/#lesson",
   "url": "https://bioimago.eu/methods-lab/bml-002/",
   "name": "What does a mask add?",
-  "description": "Draw spatial and frequency masks. Explore pixel size, focus, image morphology, Fourier ring correlation (FRC) and Fourier shell correlation (FSC) in JavaScript.",
+  "description": "Simulate sampling, blur, noise and cryo-EM defocus. Inspect intensity histograms and test spatial masks, image morphology and Fourier correlation.",
   "inLanguage": "en-GB",
   "editor": {
     "@type": "Person",
@@ -38,7 +38,7 @@
   "isPartOf": {
     "@id": "https://bioimago.eu/methods-lab/#collection"
   },
-  "image": "https://bioimago.eu/methods-lab/bml-002/masking-fsc.png",
+  "image": "https://bioimago.eu/methods-lab/bml-002/emd41230-sections.png",
   "learningResourceType": "Interactive exercise",
   "educationalUse": "Practice",
   "isAccessibleForFree": true,
@@ -51,16 +51,18 @@
   ],
   "hasPart": {
     "@type": "SoftwareSourceCode",
-    "url": "https://bioimago.eu/methods-lab/bml-002/BML-002-v1.0.0.zip",
+    "url": "https://bioimago.eu/methods-lab/bml-002/BML-002-v1.1.0.zip",
     "programmingLanguage": "JavaScript",
     "license": "https://bioimago.eu/methods-lab/bml-002/LICENSE-MIT.txt",
-    "version": "1.0.0"
+    "version": "1.1.0"
   },
   "datePublished": "2026-12-22",
   "dateModified": "2026-12-22",
   "license": "https://creativecommons.org/licenses/by/4.0/",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "teaches": [
+    "Sampling and image formation",
+    "Intensity histograms",
     "Spatial calibration",
     "Masking",
     "Mathematical morphology",
@@ -96,6 +98,7 @@
 <link rel="stylesheet" href="../../journal.css">
 <link rel="stylesheet" href="masking.css">
 <script defer src="math.js"></script>
+<script defer src="acquisition.js"></script>
 <script defer src="lab.js"></script>
 </head>
 <body class="edition">
@@ -117,63 +120,109 @@
 <header class="ms-head">
 <div class="eyebrow"><a href="../">Bioimago Lab</a> &nbsp; / &nbsp; BML-002 &nbsp; · &nbsp; Image context and masking</div>
 <h1>What does a mask add?</h1>
-<p>Choose what counts as signal. Change the viewing context, draw a mask around a pixel alien and see which details come from the boundary you drew.</p>
-<div class="ms-links"><a href="../../perspectives/masking-and-fourier-correlation.html">Read the In Depth essay →</a><a href="#notes">Methods and sources ↓</a><a download href="BML-002-v1.0.0.zip">Lab and source · ZIP ↓</a></div>
+<p>Which details came from the specimen, the instrument or the way you selected the data? Follow one image from acquisition through inspection, masking and Fourier correlation.</p>
+<div class="ms-links"><a href="../../perspectives/masking-and-fourier-correlation.html">Read the In Depth essay →</a><a href="#notes">Methods and sources ↓</a><a download href="BML-002-v1.1.0.zip">Lab and source · ZIP ↓</a></div>
 </header>
 <nav class="ms-nav" aria-label="Masking experiments">
-<a id="context" href="#context"><b>01</b> Context &amp; scale</a>
-<a id="mask" href="#mask"><b>02</b> Draw a mask</a>
-<a id="morphology" href="#morphology"><b>03</b> Image morphology</a>
-<a id="frequency" href="#frequency"><b>04</b> Frequency masks</a>
-<a id="correlation" href="#correlation"><b>05</b> FRC &amp; FSC</a>
+<a id="context" href="#context"><b>01</b> Context &amp; acquisition</a>
+<a id="inspection" href="#inspection"><b>02</b> Image inspection</a>
+<a id="mask" href="#mask"><b>03</b> Spatial masking</a>
+<a id="morphology" href="#morphology"><b>04</b> Image morphology</a>
+<a id="frequency" href="#frequency"><b>05</b> Frequency masks</a>
+<a id="correlation" href="#correlation"><b>06</b> FRC &amp; FSC</a>
 </nav>
 <noscript><p>Enable JavaScript to draw and calculate locally. The worked example and methods below can be read without scripts.</p></noscript>
 <div id="ms-interactive" hidden>
-<section class="ms-board ms-duo" data-pages="context" aria-labelledby="ms-see">
+<div class="ms-session" data-pages="inspection mask morphology frequency correlation"><span id="session"></span><a href="#context">Change acquisition ↑</a></div>
+<section class="ms-board ms-perception" data-pages="context" aria-labelledby="ms-see">
 <div class="ms-pane">
-<div class="eyebrow">Perception · 01</div><h2 id="ms-see">Which disc looks different?</h2>
-<p>Compare the two central discs. Predict which looks brighter or larger, then remove the surrounding cues.</p>
-<div class="ms-row"><label>Illusion <select id="illusion"><option value="light">Simultaneous contrast</option><option value="size">Ebbinghaus illusion</option></select></label></div>
+<div class="eyebrow">01 · Perception</div><h2 id="ms-see">Which disc looks different?</h2>
+<p>Compare the central discs. What changes if you take away the surround?</p>
+<div class="ms-row"><label>Illusion <select id="illusion"><option value="light">Simultaneous contrast</option><option value="size">Ebbinghaus illusion</option></select></label>
+<button id="reveal" class="ms-primary" aria-pressed="false">Remove context</button><button id="swap">Swap sides</button></div>
+<p class="ms-small" id="ill-answer" role="status"></p></div>
 <figure><div id="ill-scene"></div><figcaption>Bioimago · synthetic visual demonstration</figcaption></figure>
-<div class="ms-row"><button id="reveal" class="ms-primary" aria-pressed="false">Remove context</button><button id="swap">Swap sides</button></div>
-<p class="ms-insight" id="ill-answer" role="status"></p>
-<p>The surround can influence perception even with identical targets. In an instrument, changing focus can also change the recorded values. Check both the display and the acquisition.</p>
-</div>
-<div class="ms-pane ms-tint">
-<div class="eyebrow">Acquisition · 02</div><h2>How large is the alien?</h2>
-<div class="ms-previews"><figure><figcaption>Recorded intensity</figcaption><div id="focus-image"></div></figure>
-<figure><figcaption>At or above threshold</figcaption><div id="focus-seg"></div></figure></div>
-<div id="calibration"></div>
-<label class="ms-range" for="blur">Focus blur · simulated σ <span class="ms-value" id="blur-label"></span><input id="blur" type="range" min="0" max="2" step=".1" value="0"></label>
-<label class="ms-range" for="level">Detection threshold <span class="ms-value" id="level-label"></span><input id="level" type="range" min="0.05" max="0.95" step="0.05" value="0.5"></label>
-<div class="ms-row"><button id="double-pitch">Double pixel size</button><button id="reset-context">Reset acquisition</button><button id="transfer" class="ms-primary">Use detection as mask →</button></div>
+</section>
+<section class="ms-board ms-acquire" data-pages="context" aria-labelledby="acquire-heading">
+<div class="ms-pane ms-dark">
+<div class="eyebrow">02 · Acquisition</div><h2 id="acquire-heading">Which details reach the detector?</h2>
+<p>The field stays 128 Å wide. Change the number of detector samples along each axis and watch the fine stripes across the centre.</p>
+<label class="ms-target">Reference <select id="target"><option value="detail">Fine structure</option><option value="binary">Binary silhouette</option></select></label>
+<fieldset id="sampling"><legend>Sampling · pixels per side</legend>
+<label><input name="samples" type="radio" value="16" id="coarse">16</label>
+<label><input name="samples" type="radio" value="32" id="standard" checked>32</label>
+<label><input name="samples" type="radio" value="64" id="fine">64</label>
+</fieldset>
 <dl class="ms-stats" id="scale-stats" aria-live="polite"></dl>
-<details><summary>Why does the area change?</summary><p>A pixel width of p µm gives a pixel area of p² µm². Doubling a calibration value quadruples the reported area of an unchanged mask. A Gaussian blur changes intensities and can move the threshold crossing. Use detection as mask copies those binary decisions into the editor. The original, sharp model remains the reference. This illustration leaves out the instrument’s optical transfer function.</p></details>
+<label class="ms-range" for="blur">Focus Gaussian Blur <span class="ms-value" id="blur-label"></span><input id="blur" type="range" min="0" max="8" step=".25" value="0"></label>
+<label class="ms-range" for="add-noise">Additive Gaussian Noise <span class="ms-value" id="add-label"></span><input id="add-noise" type="range" min="0" max=".4" step=".01" value="0"></label>
+<label class="ms-range" for="defocus">Electron Microscopy Defocus <span class="ms-value" id="defocus-label"></span><input id="defocus" type="range" min="0" max="2.5" step=".05" value="0"></label>
+<div class="ms-row"><button id="new-noise">New noise</button><button id="tem-example">Try cryo-EM</button><button id="reset-context">Reset acquisition</button></div>
+<p class="ms-small" id="acq-seed"></p>
+</div>
+<div class="ms-pane">
+<div class="ms-previews ms-pair"><figure><figcaption>Ground truth · 256 × 256</figcaption><canvas width="256" height="256" id="reference" aria-label="Fixed high-resolution reference with fine and coarse stripes"></canvas></figure>
+<figure><figcaption id="recorded-label">Recorded intensity</figcaption><canvas id="focus-image" aria-label="Pixel averages after optical transfer and noise"></canvas></figure></div>
+<p id="sampling-tip" class="ms-insight"></p>
+<div class="ms-previews ms-optics">
+<figure><figcaption>Point spread function</figcaption><canvas id="psf" aria-label="Signed sampled point spread function"></canvas></figure>
+<figure><figcaption>CTF² · predicted rings</figcaption><canvas id="rings" aria-label="Squared transfer function within the axial Nyquist limit"></canvas></figure>
+<figure><figcaption>Recorded power</figcaption><canvas id="power" aria-label="Log power of the acquired image with zero frequency at centre"></canvas></figure>
+</div>
+<p class="ms-small" id="optics-tip"></p>
+<p class="ms-small">PSF contrast is square-root scaled. Cyan indicates positive response and amber negative response. Predicted Thon rings show the ideal contrast transfer pattern. The measured log power also depends on the object, detector and noise.</p>
+<a class="go" href="#inspection">Inspect this acquisition and its histogram →</a>
 </div>
 </section>
-<label id="pitch-wrap" class="ms-range" for="pitch">Pixel size <span class="ms-value" id="pitch-label"></span><input id="pitch" type="range" min="0.025" max="0.8" step="0.025" value="0.1"></label>
+<details class="ms-theory" data-pages="context"><summary>How are sampling, PSF and electron defocus simulated?</summary>
+<p>The reference is a deterministic 256 × 256 test pattern. The field width L is fixed, so the detector pitch is L/N. A square pixel integrates the fine samples within its area. The Nyquist period is twice the pitch. Optical blur can make the useful resolution coarser. Sampling more finely cannot recover contrast already lost in the optics.</p>
+<p>The transfer function includes a Gaussian factor exp(−2π²σ²q²) for spatial frequency q in Å⁻¹. A nonzero underfocus activates the <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6692911/">weak-phase CTF</a> at 300 kV, λ = 0.019687 Å, Cₛ = 2.7 mm and amplitude contrast A = 0.07. With positive underfocus Δf in Å, χ = πλΔf q² − πCₛλ³q⁴/2 and CTF = −sin(χ + arcsin A). Zero bypasses the electron model entirely. The disc shows CTF² up to the detector Nyquist frequency, before blur and pixel integration.</p>
+<p>We pass a unit point through the same linear system and integrate its response over each detector pixel to obtain the PSF. Centred Gaussian noise is added after detection in reference intensity units. Noise changes the image while the PSF stays fixed. The model uses periodic boundaries, isotropic defocus and no astigmatism, dose envelope or detector noise correlations. <a href="https://cryoem101.org/chapter-5/">Read about Thon rings and contrast transfer.</a></p>
+</details>
+<section class="ms-board ms-duo" data-pages="inspection" aria-labelledby="inspect-heading">
+<div class="ms-pane">
+<div class="eyebrow">Image inspection</div><h2 id="inspect-heading">Which intensities belong together?</h2>
+<div class="ms-previews"><figure><figcaption>Recorded intensity</figcaption><canvas id="inspect-image" aria-label="Same recording as the acquisition panel"></canvas></figure>
+<figure><figcaption>At or above threshold</figcaption><canvas id="focus-seg" aria-label="Pixels retained at the current threshold"></canvas></figure></div>
+<label class="ms-range" for="level">Detection threshold <span class="ms-value" id="level-label"></span><input id="level" type="range" min="0" max="1" step=".001" value=".50"></label>
+<dl class="ms-stats" id="segment-stats" aria-live="polite"></dl>
+<p class="ms-small">The threshold acts on the entire recording. Copying the detection replaces the mask. Undo in the editor restores the previous weights.</p>
+<div class="ms-row"><button id="transfer" class="ms-primary">Use detection as mask →</button><a class="go" href="#mask">Keep current mask →</a></div>
+<p class="ms-insight" id="threshold-tip"></p></div>
+<div class="ms-pane ms-tint"><div class="eyebrow">Recorded intensity</div><h2>Intensity histogram</h2>
+<div class="ms-row"><label>Bins <select id="bins"><option value="32">32</option><option value="16">16</option><option value="64">64</option><option value="128">128</option></select></label>
+<label>Region <select id="region"><option value="all">All pixels</option><option value="mask">Current mask · W &gt; 0.1</option></select></label></div>
+<div id="histogram"></div><p class="ms-small">Select a bar to place the threshold at its lower edge, or use the slider. The vertical line marks the threshold. Bar heights show the percentage of the selected population.</p>
+<dl id="hist-stats" class="ms-stats" aria-live="polite"></dl>
+<p class="ms-small" id="hist-read"></p>
+<h3>Inspect a real volume in JANAS</h3>
+<p><code>janas_utils map_histogram</code> plots the distribution, quantiles and local extrema for a 3D MRC map. Its optional mask selects voxels with W &gt; 0.1, the convention used here.</p>
+<pre><code>janas_utils map_histogram half1.mrc --bins 128
+janas_utils map_histogram half1.mrc soft.mrc --bins 128</code></pre>
+<a class="go" href="../../perspectives/masking-and-fourier-correlation.html#histograms">Inspect apoferritin half-maps with JANAS →</a>
+</div></section>
 <section class="ms-board" data-pages="mask morphology" aria-labelledby="draw-heading">
 <div class="ms-duo">
 <div class="ms-pane ms-dark">
 <div class="ms-row ms-spread"><h2 id="draw-heading">Paint the mask</h2><button id="reset-mask">Reset mask</button></div>
-<p class="ms-small">Drag across the grid or use the arrow keys and Space. Cyan shows the model. Amber shows the weight you paint.</p>
-<div class="ms-row ms-spread"><label>View <select id="mode"><option value="overlay">Overlay</option><option value="weights">Weights only</option><option value="original">Model only</option></select></label><span id="coord"></span></div>
-<div id="draw" class="ms-grid ms-draw" role="group" aria-label="Draw spatial weights on the pixel alien"></div>
+<p class="ms-small">Drag across the grid or use the arrow keys and Space. Cyan shows positive recorded intensity, violet shows negative intensity and amber shows the weights.</p>
+<div class="ms-row ms-spread"><label>View <select id="mode"><option value="overlay">Overlay</option><option value="weights">Weights only</option><option value="original">Recording only</option></select></label><span id="coord"></span></div>
+<div id="draw" class="ms-grid ms-draw" role="group" aria-label="Draw spatial weights on the recording"></div>
 <div class="ms-row ms-spread"><button id="eraser" aria-pressed="false">Eraser</button><button id="undo">Undo</button><button id="redo">Redo</button><button id="clear">Clear</button></div>
 <label class="ms-range" for="weight">Brush weight <span class="ms-value" id="weight-label"></span><input id="weight" type="range" min="0" max="1" step=".05" value="1"></label>
 <label class="ms-range" for="alpha">Overlay opacity · display only <span class="ms-value" id="alpha-label"></span><input id="alpha" type="range" min="0" max="1" step=".05" value=".60"></label>
 </div>
 <div class="ms-pane ms-work">
-<div class="ms-row"><label>Load mask <select id="preset"><option value="">Choose an example…</option><option value="blank">Empty mask</option><option value="full">All pixels</option><option value="loose">Loose ellipse</option><option value="soft">Soft ellipse</option><option value="trace">Exact silhouette</option><option value="defects">Gaps &amp; specks</option></select></label><button id="feather">Soften edge</button></div>
+<div class="ms-row"><label>Load mask <select id="preset"><option value="">Choose an example…</option><option value="blank">Empty mask</option><option value="full">All pixels</option><option value="loose">Loose ellipse</option><option value="soft">Soft ellipse</option><option value="trace">Reference silhouette</option><option value="defects">Gaps &amp; specks</option></select></label><button id="feather">Soften edge</button></div>
 <div data-pages="mask">
 <h2>A weight at every pixel</h2>
-<p>Set the brush to 0.50 and paint across an antenna. The weighted image keeps half its intensity. Reduce overlay opacity and check which numbers stay fixed.</p>
+<p>Set the brush to 0.50 and paint over a bright pixel. The weighted image keeps half its intensity. Reduce overlay opacity and check which numbers stay fixed.</p>
 <div class="ms-previews"><figure><figcaption>Mask · W</figcaption><div id="weight-image"></div></figure><figure><figcaption>Output · W × I</figcaption><div id="weighted-image"></div></figure></div>
 <dl class="ms-stats" id="mask-stats" aria-live="polite"></dl>
 <p class="ms-insight" id="sample-value"></p>
-<div class="ms-live"><div class="eyebrow">Live · mask vs model</div>
+<div class="ms-live"><div class="eyebrow">Live · mask vs recording</div>
 <div class="ms-row"><button id="ring-live">2D · FRC</button><button id="shell-live">3D · FSC</button><output id="instant"></output></div>
-<p class="ms-small" id="instant-info"></p><a class="go" href="#curve-heading">Inspect all seven bins ↓</a></div>
+<p class="ms-small" id="instant-info"></p><a class="go" href="#curve-heading">Inspect all bins ↓</a></div>
 <p class="ms-small">Dark mask pixels reject signal, white pixels retain it and intermediate weights taper the edge. Soften edge smooths the current weights with a Gaussian of σ = 1 pixel. Undo restores the previous mask.</p>
 <a class="go" href="#morphology">Reshape this mask →</a>
 </div>
@@ -194,7 +243,7 @@
 <div class="ms-pane ms-dark">
 <h2 id="freq-title">Paint in Fourier space</h2>
 <p class="ms-small">The centre is zero frequency. Brighter cyan means a larger log amplitude. A warm cross marks an excluded coefficient. Toggle a cell to reject or restore it and its conjugate partner.</p>
-<div class="ms-row ms-spread"><label>Input <select id="source"><option value="model">Model I</option><option value="weighted">Masked W × I</option></select></label><span id="wave-label"></span></div>
+<div class="ms-row ms-spread"><label>Input <select id="source"><option value="model">Recording I</option><option value="weighted">Masked W × I</option></select></label><span id="wave-label"></span></div>
 <div id="freq-grid" class="ms-grid ms-draw" role="group" aria-label="Edit conjugate Fourier pairs with arrows and Space"></div>
 <div class="ms-row"><button id="pass">Pass all</button><button id="low">Low-pass</button><button id="high">High-pass</button><button id="band">Band-pass</button></div>
 </div>
@@ -206,7 +255,7 @@
 <div class="ms-previews"><figure><figcaption>Input</figcaption><div id="freq-input"></div></figure><figure><figcaption>Inverse transform</figcaption><div id="freq-output"></div></figure></div>
 <p class="ms-small">Output uses cyan for positive and orange for negative values, with zero in black. The output display saturates at ±1. The measurements retain the full numerical range.</p>
 <dl class="ms-stats" id="freq-stats" aria-live="polite"></dl>
-<p class="ms-insight">Choose Pass all with the model as input and remove just the central coefficient. The image loses its mean. Removing that constant offset changes every pixel.</p>
+<p class="ms-insight">Choose Pass all with the recording as input and remove just the central coefficient. The image loses its mean. Removing that constant offset changes every pixel.</p>
 <p>This filter is separate from the correlation experiment. It acts on Fourier coefficients. A spatial mask multiplies image values and can mix frequencies.</p>
 </div>
 </section>
@@ -215,24 +264,25 @@
 <div class="ms-row ms-spread"><h2 id="curve-heading">Compare by spatial frequency</h2><a href="#mask" data-pages="correlation" class="go">Edit this mask →</a></div>
 <div class="ms-row">
 <label>Calculation <select id="dimension"><option value="2">2D · FRC</option><option value="3">3D · FSC</option></select></label>
-<label>Compare <select id="comparison"><option value="shape">Mask and model</option><option value="halves">Two noisy observations</option><option value="noise">Noise only</option></select></label>
-<button id="published" class="ms-primary">Repeat the article example</button></div>
-<div class="ms-row" id="depth-row"><label class="ms-range" for="depth">Mask depth <span class="ms-value" id="depth-label"></span><input type="range" id="depth" min="2" max="16" step="2" value="6"></label><p class="ms-small">The model occupies six central slices. Mask weights repeat across the selected central slices and vanish elsewhere. Voxels are isotropic.</p></div>
-<div class="ms-row" id="noise-row"><label class="ms-range" for="noise">Noise σ <span class="ms-value" id="noise-label"></span><input type="range" id="noise" min="0" max=".30" step=".01" value=".08"></label><button id="resample">New noise</button><span id="seed"></span></div>
+<label>Compare <select id="comparison"><option value="shape">Mask and recording</option><option value="repeat">Repeat acquisition</option><option value="halves">Low-pass control</option><option value="noise">Noise only</option></select></label>
+<button id="published" title="Replace the acquisition and mask with the original binary control">Load 16³ control</button></div>
+<p id="control-state" class="ms-small"></p>
+<div class="ms-row" id="depth-row"><label class="ms-range" for="depth">Mask depth <span class="ms-value" id="depth-label"></span><input type="range" id="depth" min="2" max="16" step="2" value="6"></label><p class="ms-small">The recording fills the central 3/8 of the volume. Mask weights repeat across the selected central slices and vanish elsewhere. Voxels are isotropic.</p></div>
+<div class="ms-row" id="noise-row"><label class="ms-range" for="noise">Control noise σ <span class="ms-value" id="noise-label"></span><input type="range" id="noise" min="0" max=".30" step=".01" value=".08"></label><button id="resample">New noise</button><span id="seed"></span></div>
 <div class="ms-chart-pair">
 <figure><figcaption id="axis-title"></figcaption><div id="plot"></div><div id="legend" class="ms-legend"></div>
 <label class="ms-range" for="bin">Inspect ring or shell <span class="ms-value" id="bin-label"></span><input type="range" id="bin" min="1" max="7" step="1" value="6"></label>
 <dl id="curve-stats" class="ms-stats" aria-live="polite"></dl></figure>
-<div><div class="ms-row ms-spread"><figure class="ms-mini"><figcaption>Model</figcaption><div id="curve-model"></div></figure><figure class="ms-mini"><figcaption>Mask</figcaption><div id="curve-mask"></div></figure><figure class="ms-mini"><figcaption id="section-label">Weighted</figcaption><div id="curve-cut"></div></figure></div>
+<div><div class="ms-row ms-spread"><figure class="ms-mini"><figcaption>Recording</figcaption><div id="curve-model"></div></figure><figure class="ms-mini"><figcaption>Mask</figcaption><div id="curve-mask"></div></figure><figure class="ms-mini"><figcaption id="section-label">Weighted</figcaption><div id="curve-cut"></div></figure></div>
 <h3 id="interpret-title"></h3><p id="interpret"></p>
 <p class="ms-insight" id="bin-message"></p></div>
 </div>
 <details><summary>Show all correlations and sampling counts</summary><div id="curve-table"></div><p class="ms-small">Counts include conjugate samples. A dash means at least one input has negligible energy in that bin. These counts do not give independent degrees of freedom.</p></details>
 <details><summary>How the calculation works</summary>
-<p>Fourier ring correlation (FRC) groups coefficients on a 2D grid. Fourier shell correlation (FSC) groups them by 3D radius on a 16 × 16 × 16 volume. Each bin uses the real part of the summed cross product with one input conjugated, normalised by the geometric mean of the two summed powers.</p>
+<p>Fourier ring correlation (FRC) groups coefficients on a 2D grid. Fourier shell correlation (FSC) groups them by 3D radius on an N × N × N volume. Each bin uses the real part of the summed cross product with one input conjugated, normalised by the geometric mean of the two summed powers.</p>
 <p class="ms-math">C(k) = Re Σ A(q) B(q)* / √(Σ |A(q)|² × Σ |B(q)|²)</p>
-<p>Each sum covers k − 0.5 ≤ |q| &lt; k + 0.5. We report bins 1–7, omitting DC and the outermost frequencies. Inputs have no mean subtraction. Frequency is k / (16p) with pixel pitch p. The model-to-mask comparison describes shared shape. It provides no independent test of resolution.</p>
-<p>Two noisy observations share only signal at |q| ≤ 2. Separate pseudo-random Gaussian noise is added to each. The softened comparison smooths the same weights with a Gaussian of σ = 1 sample in all active dimensions. Noise only removes the shared signal. An individual noisy curve can fluctuate substantially on this small grid.</p></details>
+<p>Each sum covers k − 0.5 ≤ |q| &lt; k + 0.5. We report bins 1 to N/2 − 1, omitting DC and the outermost frequencies. Inputs have no mean subtraction. Frequency is k / (Np) with pixel pitch p. The recording-to-mask comparison describes shared shape. It provides no independent test of resolution.</p>
+<p>The low-pass control shares only signal at |q| ≤ 2. Each control receives a separate draw of pseudo-random Gaussian noise. Repeat acquisition uses the recorded plane and a second noise draw at the same acquisition settings. In 3D these are extruded planes. They illustrate the calculation and have no independent information along z. The softened comparison smooths the same weights with a Gaussian of σ = 1 sample in all active dimensions. Noise only removes the shared signal. An individual noisy curve can fluctuate substantially on this small grid.</p></details>
 </div>
 </section>
 <section class="ms-board ms-duo" data-pages="correlation" aria-labelledby="selection-title">
@@ -253,14 +303,14 @@
 <p>Specify the object, the measurable feature and the population of images. Check the original metadata for lateral pixel pitch, z spacing, objective, numerical aperture, channel, binning, focal plane and any resampling. Verify calibration against a known scale and inspect focus across the field. Missing metadata limits what can be inferred.</p>
 <p>A spatial weight specifies where a measurement is made. To measure a membrane, a narrow band around an independently identified cell boundary may be appropriate. A frequency weight specifies which spatial variations reach the reconstruction. A pair of narrow peaks from periodic stripes can be suppressed in Fourier space, at the cost of losing any biological signal at the same frequencies.</p><p>Record how each mask was chosen, the boundary rule, the software version and whether evaluation data influenced the choice.</p>
 <h3>A worked control</h3>
-<p>In the <a href="#correlation">correlation experiment</a>, select “Repeat the article example”. With the exact mask, a six-slice model, noise σ = 0.08 and seed 42, shell 6 has no shared ground-truth signal. Compare the curves before masking, after masking and after smoothing the mask. Read <a href="../../perspectives/masking-and-fourier-correlation.html">why a shared boundary can produce agreement</a>.</p>
+<p>In the <a href="#correlation">correlation experiment</a>, select “Load 16³ control”. This replaces the acquisition and mask with the original binary pattern. With the exact mask, a six-slice model, noise σ = 0.08 and seed 42, shell 6 has no shared ground-truth signal. Compare the curves before masking, after masking and after smoothing the mask. Read <a href="../../perspectives/masking-and-fourier-correlation.html">why a shared boundary can produce agreement</a>.</p>
 <p><a href="../bml-001/metrics/#dice">BML-001 · Compare validation metrics →</a> &nbsp; <a href="../fourier-analysis/">Fourier analysis →</a></p></div>
 <div><div class="eyebrow">Methods and attribution</div><h2>Reproduce the experiment</h2>
-<p>All calculations run locally in JavaScript. The scale and blur are illustrative. The test pattern adapts a pixel alien from the supplied <cite>Space Invaders</cite> reference. The motif is third-party artwork. Its 3D extrusion is an artificial volume. No specimen images are involved.</p>
+<p>All calculations run locally in JavaScript. The scale and blur are illustrative. The test pattern adapts a pixel alien from the supplied <cite>Space Invaders</cite> reference. The motif is third-party artwork. Its 3D extrusion is an artificial volume. The exercises use synthetic images. The companion essay analyses deposited apoferritin maps.</p>
 <p>Opening applies erosion followed by dilation. Closing reverses that order. The minimum and maximum use the selected flat neighbourhood clipped to the field. Intermediate mask weights are retained. The Fourier filter uses a periodic grid with paired, conjugate-symmetric edits.</p>
 <p>Read <a href="https://doi.org/10.1038/s41592-021-01327-9">Hammer et al. on metadata</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/32464426/">the brightness contrast study</a>, <a href="https://scikit-image.org/docs/stable/api/skimage.morphology.html">the morphology guide</a>, <a href="https://doi.org/10.1038/nmeth.2448">Nieuwenhuizen et al. on FRC</a> and <a href="https://doi.org/10.1016/j.ultramic.2013.06.004">Chen et al. on masking and FSC</a>.</p>
-<p>Mauro Maiorca (curator) · BML-002 v1.0.0 · Bioimago Methods Lab. AI assisted with drafting, coding and testing. Bioimago’s original text and synthetic numerical examples use <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Original code uses the <a href="LICENSE-MIT.txt">MIT licence</a>. These licences exclude third-party designs and publications.</p>
-<a download href="BML-002-v1.0.0.zip">Lab and source · ZIP ↓</a></div></section>
+<p>Mauro Maiorca (curator) · BML-002 v1.1.0 · Bioimago Methods Lab. AI assisted with drafting, coding and testing. Bioimago’s original text and synthetic numerical examples use <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Original code uses the <a href="LICENSE-MIT.txt">MIT licence</a>. These licences exclude third-party designs and publications.</p>
+<a download href="BML-002-v1.1.0.zip">Lab and source · ZIP ↓</a></div></section>
 </main>
 <footer class="journal-foot shell">
   <div><a href="../../">Bioimago</a> <span>Independent writing on biological imaging</span></div>

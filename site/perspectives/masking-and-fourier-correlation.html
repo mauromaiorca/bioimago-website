@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Did the reconstruction improve, or did the mask change? | Bioimago</title>
-<meta name="description" content="How can a mask inflate Fourier shell correlation in cryo-EM? A reproducible example separates selection bias, overfitting and shared edges.">
+<meta name="description" content="Compare cryo-EM half-maps with JANAS. Inspect apoferritin map histograms, apply hard and soft masks and assess the change in Fourier shell correlation.">
 <meta name="theme-color" content="#122a30">
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://bioimago.eu/perspectives/masking-and-fourier-correlation.html">
@@ -13,12 +13,12 @@
 <meta property="og:type" content="article">
 <meta property="og:locale" content="en_GB">
 <meta property="og:title" content="Did the reconstruction improve, or did the mask change? | Bioimago">
-<meta property="og:description" content="How can a mask inflate Fourier shell correlation in cryo-EM? A reproducible example separates selection bias, overfitting and shared edges.">
+<meta property="og:description" content="Compare cryo-EM half-maps with JANAS. Inspect apoferritin map histograms, apply hard and soft masks and assess the change in Fourier shell correlation.">
 <meta property="og:url" content="https://bioimago.eu/perspectives/masking-and-fourier-correlation.html">
-<meta property="og:image" content="https://bioimago.eu/methods-lab/bml-002/masking-fsc.png">
+<meta property="og:image" content="https://bioimago.eu/methods-lab/bml-002/emd41230-sections.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="675">
-<meta property="og:image:alt" content="Simulated FSC under three masking conditions. At shell 6, FSC rises from −0.015 unmasked to 0.967 with a hard mask and falls to 0.303 with a soft mask.">
+<meta property="og:image:alt" content="Central sections from apoferritin half-map 1, EMD-41230, with a spherical mask. Bioimago analysis of data from Aiyer et al.">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -26,7 +26,7 @@
   "@id": "https://bioimago.eu/perspectives/masking-and-fourier-correlation.html#article",
   "url": "https://bioimago.eu/perspectives/masking-and-fourier-correlation.html",
   "name": "Did the reconstruction improve, or did the mask change?",
-  "description": "How can a mask inflate Fourier shell correlation in cryo-EM? A reproducible example separates selection bias, overfitting and shared edges.",
+  "description": "Compare cryo-EM half-maps with JANAS. Inspect apoferritin map histograms, apply hard and soft masks and assess the change in Fourier shell correlation.",
   "inLanguage": "en-GB",
   "editor": {
     "@type": "Person",
@@ -42,14 +42,16 @@
   "headline": "Did the reconstruction improve, or did the mask change?",
   "mainEntityOfPage": "https://bioimago.eu/perspectives/masking-and-fourier-correlation.html",
   "dateModified": "2026-12-22",
-  "image": "https://bioimago.eu/methods-lab/bml-002/masking-fsc.png",
+  "image": "https://bioimago.eu/methods-lab/bml-002/emd41230-sections.png",
   "citation": [
-    "https://doi.org/10.1107/S2052252520011574",
     "https://doi.org/10.1038/nmeth.2448",
-    "https://doi.org/10.1038/nn.2303",
-    "https://doi.org/10.1038/nmeth.2115",
+    "https://doi.org/10.1038/s41467-023-44555-7",
+    "https://doi.org/10.1038/s41592-021-01327-9",
+    "https://doi.org/10.1107/S2052252520011574",
     "https://doi.org/10.1016/j.ultramic.2013.06.004",
-    "https://doi.org/10.1038/s41592-021-01327-9"
+    "https://doi.org/10.1038/nmeth.2115",
+    "https://doi.org/10.1038/nn.2303",
+    "https://www.ebi.ac.uk/emdb/EMD-41230"
   ],
   "datePublished": "2026-12-22",
   "license": "https://creativecommons.org/licenses/by/4.0/"
@@ -81,6 +83,7 @@
 <link rel="icon" type="image/png" href="../assets/favicon.png">
 <link rel="stylesheet" href="../styles.css">
 <link rel="stylesheet" href="../journal.css">
+<link rel="stylesheet" href="../methods-lab/bml-002/article.css">
 </head>
 <body class="edition">
 <a href="#main" class="skip">Skip to content</a>
@@ -101,45 +104,107 @@
 <header class="entry-head">
 <div class="eyebrow"><a href="../perspectives/">In Depth</a> &nbsp; / &nbsp; Image analysis and cryo-EM</div>
 <h1>Did the reconstruction improve, or did the mask change?</h1>
-<p>Two maps agree at a spatial frequency where neither contains any true signal. A controlled example shows how the outline of a mask can get into a resolution estimate.</p>
-<div class="signature">Bioimago essay &nbsp; · &nbsp; 22 December 2026 &nbsp; · &nbsp; Companion to BML-002</div></header>
-<div class="article-shell"><article class="prose essay">
-<p class="lead-para">At one Fourier shell the correlation is −0.015. Apply the same tight mask to both volumes and it rises to 0.967. The volumes, their alignment and every noise sample are unchanged. Where did the agreement come from?</p>
-<p>We can answer this question exactly because we built the volumes. They contain a deliberately blurred pixel alien. The mask still remembers the shape of its antennae.</p>
-<figure class="evidence-table">
-<figcaption><strong>One pair of volumes, three analyses</strong><span>Bioimago simulation · Fourier shell correlation (FSC)</span></figcaption>
-<img loading="lazy" src="../methods-lab/bml-002/masking-fsc.png" alt="Simulated FSC under three masking conditions. At shell 6, FSC rises from −0.015 unmasked to 0.967 with a hard mask and falls to 0.303 with a soft mask." width="1200" height="675" style="width:100%;height:auto">
-<div class="table-scroll"><table aria-label="FSC in five shells with no common input signal">
-<thead><tr><th scope="col">Shell</th><th scope="col">No mask</th><th scope="col">Hard edge</th><th scope="col">Soft edge</th></tr></thead>
-<tbody><tr><th scope="row">3</th><td>-0.088</td><td>0.985</td><td>0.987</td></tr>
-<tr><th scope="row">4</th><td>-0.062</td><td>0.960</td><td>0.874</td></tr>
-<tr><th scope="row">5</th><td>-0.017</td><td>0.961</td><td>0.656</td></tr>
-<tr><th scope="row">6</th><td>-0.015</td><td>0.967</td><td>0.303</td></tr>
-<tr><th scope="row">7</th><td>0.098</td><td>0.953</td><td>0.116</td></tr></tbody></table></div>
-<p>Each shell k includes frequencies from k − 0.5 up to, but excluding, k + 0.5 cycles per field. All five shells lie beyond the signal cutoff. These values come from a single synthetic realisation, seed 42. <a href="../methods-lab/bml-002/#correlation">Reproduce the table in BML-002 →</a></p>
-</figure>
-<h2>What did the mask bring into the measurement?</h2>
-<p>Start with a binary silhouette on a 16 × 16 grid and repeat it across the central six slices of a 16³ volume. Retain only Fourier coefficients within a radius of two cycles per field. Add independent Gaussian noise with a standard deviation of 0.08 to each copy. The two maps now share coarse structure. Their fine detail consists entirely of noise.</p>
-<p>Now multiply both by the original, sharp silhouette in three dimensions. At each point along the edge, a common smooth intensity drops abruptly to zero in both maps. That drop has a broad spectrum. In Fourier space, multiplication by the mask convolves the spectrum of each map with the spectrum of the mask. Shared low frequencies can therefore contribute to the same high-frequency shell in both maps. <a href="https://doi.org/10.1107/S2052252520011574">Penczek (<em>IUCrJ</em>, 2020)</a> examines this coupling and its implications for FSC estimation.</p>
-<p>Blur the mask with a Gaussian of σ = 1 voxel. The correlation at shell 6 falls to 0.303. At shell 3 it actually rises slightly. A softer edge reduces some leakage, with no guarantee that every shell improves. This deliberately extreme example gives the mask access to detail absent from the observations. Its numbers have no direct interpretation in ångströms.</p>
-<div class="callout"><strong>A useful negative control</strong>Choose “Noise only” in <a href="../methods-lab/bml-002/#correlation">the lab</a>. A fixed common mask acting on two independent, symmetric noise fields leaves the expected correlation at zero wherever defined. With very few retained samples, individual estimates can vary widely. Repeat the draw. The large, sustained increase above required shared low-frequency signal.</div>
-<h2>Which two quantities are being compared?</h2>
-<p>In two dimensions, Fourier ring correlation (FRC) compares coefficients in concentric rings. <a href="https://doi.org/10.1038/nmeth.2448">Nieuwenhuizen et al. (<em>Nature Methods</em>, 2013)</a> used independent image estimates to assess resolution in optical nanoscopy. The three-dimensional analogue, FSC, compares shells. Both calculations normalise the cross product by the power in the two inputs at each scale.</p>
-<p>The choice of inputs determines the claim. Compare a mask with a model and a high correlation describes shared geometry. A mask following an object is often exactly what the experiment needs. An exact copy gives unity in every populated shell with nonzero power. <strong>No mask–model correlation threshold diagnoses overfitting.</strong> To ask whether a feature is reproducible, compare independently estimated maps and examine what information the processing has allowed them to share.</p>
-<h2>Three ways evidence can become misleading</h2>
-<p><strong>Selection bias.</strong> Suppose a treatment is expected to brighten part of a cell. Draw a region around the brightest pixels in the treatment channel and report their mean in that same channel. Even with no effect, the fluctuations used for selection enter the estimate. In our noise-only example, the brightest 32 of 256 pixels have a mean of 1.551 standard deviations. Those positions average 0.283 in an independent repeat. Both images have zero population mean.</p>
-<p>As <a href="https://doi.org/10.1038/nn.2303">Kriegeskorte et al. (<em>Nature Neuroscience</em>, 2009)</a> explain, the statistical issue is dependence between selection and the reported statistic under the null hypothesis. A separate acquisition or an independently defined anatomical region can protect the comparison. With a second channel, check bleed-through, registration and any shared preprocessing. If the intended outcome really is the mean of the brightest eighth of pixels, name that quantity explicitly and apply the same rule to every sample.</p>
-<p><strong>Refinement overfitting.</strong> In single-particle cryo-EM, adjusting a reconstruction to noise can propagate spurious detail through shared alignment references. <a href="https://doi.org/10.1038/nmeth.2115">Scheres and Chen (<em>Nature Methods</em>, 2012)</a> showed the value of independent refinement of two particle subsets. Preserve the split throughout refinement and document any information shared between halves.</p>
-<p><strong>Mask-induced correlation.</strong> The table above involves no fitting at all. A mask can genuinely improve sensitivity by excluding solvent noise, while a tight or abrupt boundary can also inflate the measured correlation. <a href="https://doi.org/10.1016/j.ultramic.2013.06.004">Chen et al. (<em>Ultramicroscopy</em>, 2013)</a> describe high-resolution noise substitution and tests for masking artefacts. A useful check is to randomise high-frequency phases independently before applying the same mask and examine residual agreement beyond the randomisation boundary. Use an established implementation and report its settings. Our small simulation illustrates the mechanism and leaves that correction to reconstruction software.</p>
-<h2>What would make the conclusion credible?</h2>
-<p>First state what the measurement represents. Counting puncta, estimating their total signal and locating a boundary put different demands on the same image. Verify focal plane, sampling, magnification changes and resampling history against the acquisition record. A radius of three pixels spans 0.30 µm at 0.10 µm per pixel and 0.60 µm at twice that pitch. That difference alone can change which puncta merge. <a href="https://doi.org/10.1038/s41592-021-01327-9">Hammer et al. (<em>Nature Methods</em>, 2021)</a> give a framework for recording microscopy metadata.</p>
-<p>Define the mask source, expansion in physical units, edge profile and sensitivity checks before inspecting the final comparison. Show the unmasked result alongside a plausible range of margins and edge widths. Keep the underlying observations fixed across these comparisons. Publish the weights and the code. If a biological claim survives only one finely tuned contour, the next experiment should test that claim using independent information.</p>
-<p class="scope">Original Bioimago analysis and synthetic calculations · Mauro Maiorca, curator. AI assisted with drafting, coding and testing. Original text and numerical examples are available under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The linked studies report their own experiments.</p>
-</article><aside class="read-next"><h2>Explore the evidence</h2>
-<a href="../methods-lab/bml-002/#correlation"><small>Bioimago Lab · BML-002</small>Repeat the three FSC calculations →</a>
-<a href="../methods-lab/bml-002/#mask"><small>Interactive exercise</small>Draw a mask and compare it with the model →</a>
+<p>How to separate a change in the region you measure from a change in the evidence for fine detail. A practical guide using two deposited cryo-EM half-maps and JANAS.</p>
+<div class="signature">Bioimago analysis &nbsp; · &nbsp; 22 December 2026 &nbsp; · &nbsp; Companion to BML-002</div></header>
+<div class="article-shell"><article class="prose essay map-study">
+<p class="lead-para">Your new reconstruction reaches 1.91 Å. Yesterday’s reached 2.12 Å. Before attributing the difference to improved alignment, ask what happens when you apply today’s mask to yesterday’s half-maps.</p>
+<p>We made that comparison with a single pair of apoferritin maps. Changing the region alone moved the estimated resolution by about 0.21 Å. Both estimates describe the same reconstruction. What, then, does each one measure?</p>
+<figure><a href="../methods-lab/bml-002/emd41230-sections.png"><img src="../methods-lab/bml-002/emd41230-sections.png" width="1200" height="675" alt="Three perpendicular slices of apoferritin. An amber circle surrounds the particle with solvent outside and an empty cavity inside."></a>
+<figcaption><strong>1 · Inspect the support in three directions.</strong> The sphere removes exterior solvent but leaves the central cavity. A mask that follows the protein surface would ask a different question. Sections of half-map 1 from <a href="https://www.ebi.ac.uk/emdb/EMD-41230">EMD-41230</a>. All figures below are Bioimago calculations.</figcaption></figure>
+<h2>Start with the claim you intend to make</h2>
+<p>A mask assigns each pixel or voxel a weight. The choice of weights determines which parts of an image can influence the answer. In fluorescence microscopy, an average across a whole cell can hide a change confined to its membrane. In cryo-EM, reproducibility across a rigid core can hide weak evidence for a peripheral domain. A spatial frequency filter poses a further question about which scales of variation count.</p>
+<p>Suppose two processing pipelines produce different maps of the same complex. For a fair comparison, register the volumes on a common physical grid, specify the region in advance and use it for both pipelines. Then hold each pair of half-maps fixed and vary the mask. The first comparison tests the processing change. The second measures sensitivity to the region and its boundary.</p>
+<div class="callout"><strong>Keep these inputs separate.</strong> Fourier shell correlation (FSC) compares two volumes by spatial frequency. For reproducibility, use independently refined half-maps. A mask compared with a model measures geometric similarity. The latter can be high by design. For 2D image estimates, the corresponding calculation uses Fourier rings, as in <a href="https://doi.org/10.1038/nmeth.2448">Nieuwenhuizen et al. (2013)</a>.</div>
+<h2 id="data">Check the data before drawing a contour</h2>
+<p>We use the untilted apoferritin reconstruction deposited by <a href="https://doi.org/10.1038/s41467-023-44555-7">Aiyer et al. (<em>Nature Communications</em>, 2024)</a>. The archive reports 1.92 Å. The estimates below are our own sensitivity analysis. They use a simple spherical mask and a specific binning convention, so they need not reproduce the authors’ validation protocol.</p>
+<p>Download <a href="https://ftp.ebi.ac.uk/pub/databases/emdb/structures/EMD-41230/other/emd_41230_half_map_1.map.gz">half-map 1</a> and <a href="https://ftp.ebi.ac.uk/pub/databases/emdb/structures/EMD-41230/other/emd_41230_half_map_2.map.gz">half-map 2</a>. In a fresh directory, decompress the files and check both headers. The commands below were run with <a href="https://www.topf-group.org/janas">JANAS</a> 2.1.7.1. Check your installation with <code>janas_utils --version</code> and each subcommand’s <code>--help</code>.</p>
+<pre><code>gzip -dc emd_41230_half_map_1.map.gz &gt; half1.mrc
+gzip -dc emd_41230_half_map_2.map.gz &gt; half2.mrc
+janas_utils angpix half1.mrc
+janas_utils angpix half2.mrc</code></pre>
+<p>Each file has 256³ voxels at 0.83 Å per voxel, spanning 212.48 Å per side. Confirm the axis order, origin, voxel spacing along each axis and any previous resampling. Equal spacing alone cannot reveal an origin shift. Inspect corresponding sections in both volumes. Use unsharpened, unmasked halves when available and record any filtering already applied.</p>
+<p>Changing the pixel size in a header changes the ruler. Acquiring more samples over a fixed field can move the sampling limit. Neither operation restores information lost to the optical transfer function. In microscopy, preserve the <a href="https://doi.org/10.1038/s41592-021-01327-9">acquisition metadata</a> and check focus and calibration. <a href="../methods-lab/bml-002/#context">Vary sampling, noise and defocus in the lab →</a></p>
+<h2 id="weights">Define the region in physical units</h2>
+<p>For a compact particle, a broad sphere is an informative first control. Here an 82-pixel radius corresponds to 68.06 Å. We use a second copy with a Gaussian edge of σ = 4 Å, about 4.82 pixels. Both choices describe this example. For an elongated or asymmetric assembly, examine whether the envelope clips a flexible domain or includes a neighbour.</p>
+<pre><code>janas_utils clip roundMask half1.mrc hard.mrc 82
+janas_utils mask countPixels hard.mrc
+janas_utils clip blur hard.mrc soft.mrc 4</code></pre>
+<figure><a href="../methods-lab/bml-002/emd41230-profile.png"><img src="../methods-lab/bml-002/emd41230-profile.png" loading="lazy" width="1200" height="595" alt="Hard and Gaussian-smoothed spherical weights beside profiles showing the transition around radius 82 pixels."></a><figcaption><strong>2 · Check the transition.</strong> JANAS takes the sphere radius in pixels and the Gaussian standard deviation in ångströms. This sphere contains 2,309,704 voxels. Smoothing changes the contribution of points on both sides of the edge.</figcaption></figure>
+<p>In real space a mask multiplies each voxel by its weight. In Fourier space that multiplication becomes convolution. An abrupt boundary can spread common low-frequency information into higher shells. A gradual transition can reduce that coupling while also attenuating real signal near the edge. <a href="https://doi.org/10.1107/S2052252520011574">Penczek (<em>IUCrJ</em>, 2020)</a> discusses the consequences for resolution estimation.</p>
+<h2 id="histograms">Inspect intensities before applying the weights</h2>
+<p>What fraction of the distribution belongs to the solvent? The <code>map_histogram</code> utility in JANAS shows the intensity distribution, a box plot, percentiles and local extrema. Inspect the same half-map twice.</p>
+<pre><code>janas_utils map_histogram half1.mrc --bins 128
+janas_utils map_histogram half1.mrc soft.mrc --bins 128</code></pre>
+<figure><a href="../methods-lab/bml-002/emd41230-histogram.png"><img src="../methods-lab/bml-002/emd41230-histogram.png" loading="lazy" width="1200" height="675" alt="Log-scale intensity distributions for all voxels and those with mask weight above 0.1. The selected population has a larger positive tail."></a><figcaption><strong>3 · Keep the horizontal scale fixed.</strong> We replotted the two populations with shared bin edges. Each is normalised separately. The vertical scale is logarithmic so the tails remain visible. <a download href="../methods-lab/bml-002/emd41230-histogram.csv">Download bin counts (CSV)</a>.</figcaption></figure>
+<p>The whole map contains 16,777,216 voxels. JANAS selects 2,844,720 with soft-mask weight above 0.1. The 99th percentile rises from 0.457 to 0.865 map units. The intensities at individual locations have stayed fixed. The population has changed. A valley in a histogram can suggest a threshold to inspect in the volume. It cannot identify a molecular boundary on its own.</p>
+<p>Keep the inclusion rules straight. In this JANAS version <code>map_histogram</code> selects W &gt; 0.1, while <code>mask countPixels</code> defaults to W &gt; 0.01. For the next step every intermediate weight is retained. Multiplying the map before inspecting its histogram would also introduce many near-zero values.</p>
+<h2 id="comparison">Run the same FSC calculation three times</h2>
+<p>Keep the original half-maps intact. Apply identical weights to each member of a pair. This version of <code>janas_utils fsc</code> accepts multiple pairs of maps. To prepare the weighted copies, download the <a href="../methods-lab/bml-002/apply_mask.py" download>Bioimago Python helper</a> into the working directory. It uses NumPy and mrcfile, checks the grid and multiplies the arrays. It refuses to overwrite an existing output. This helper is separate from JANAS.</p>
+<pre><code>python3 -m pip install numpy mrcfile
+python3 apply_mask.py half1.mrc hard.mrc hard1.mrc
+python3 apply_mask.py half2.mrc hard.mrc hard2.mrc
+python3 apply_mask.py half1.mrc soft.mrc soft1.mrc
+python3 apply_mask.py half2.mrc soft.mrc soft2.mrc
+
+janas_utils fsc \
+  --hmaps half1.mrc half2.mrc \
+  --hmaps hard1.mrc hard2.mrc \
+  --hmaps soft1.mrc soft2.mrc \
+  --bins 128 --output_prefix comparison --no-plot</code></pre>
+<p>Run the Python steps in an environment with these dependencies. Remove <code>--no-plot</code> to see the JANAS overlay. The files <code>comparison_set1.csv</code> through <code>comparison_set3.csv</code> follow the input order. JANAS 2.1.7.1 spans radii out to the corners of the Fourier grid. For the plot we retain shells with centres up to the per-axis Nyquist frequency of 0.6024 Å⁻¹.</p>
+<figure><a href="../methods-lab/bml-002/emd41230-fsc.png"><img src="../methods-lab/bml-002/emd41230-fsc.png" loading="lazy" width="1200" height="675" alt="The unmasked curve crosses 0.143 near 0.47 inverse ångströms. Both spherical masks cross near 0.52 inverse ångströms."></a><figcaption><strong>4 · Inspect the whole curve and the crossing.</strong> The separation between the two edge choices is small compared with the change from the original box to the sphere. <a download href="../methods-lab/bml-002/emd41230-fsc.csv">Download the three full curves (CSV)</a>.</figcaption></figure>
+<figure class="evidence-table"><figcaption>One pair of half-maps <span>JANAS · 128 bins · threshold 0.143</span></figcaption>
+<table aria-label="Resolution estimates for three masking conditions"><thead><tr><th scope="col">Weights</th><th scope="col">Crossing (Å⁻¹)</th><th scope="col">Period (Å)</th></tr></thead><tbody>
+<tr><th scope="row">Full box</th><td>0.470659</td><td>2.125</td></tr>
+<tr><th scope="row">Hard sphere</th><td>0.522992</td><td>1.912</td></tr>
+<tr><th scope="row">Soft sphere</th><td>0.524150</td><td>1.908</td></tr>
+</tbody></table>
+<p>Values retain the precision of the software output to aid reproduction. The digits do not express uncertainty. These are direct, uncorrected FSCs.</p></figure>
+<p>Removing much of the solvent can improve the sensitivity of the comparison. The shift between the hard and soft masks here is 0.00116 Å⁻¹, smaller than the spacing of adjacent shell centres, about 0.00815 Å⁻¹. There is little basis here for claiming that one edge reveals finer structure. These measurements alone cannot apportion the change between solvent exclusion and frequency mixing.</p>
+<h2>How would you challenge the result?</h2>
+<p><strong>Change the margin.</strong> We repeated the calculation at radii of 78 and 86 pixels. That moves the nominal boundary by 3.32 Å in either direction. A smaller region could exclude a flexible surface feature worth measuring. A larger region includes more solvent. Inspect the omitted density before deciding which comparison answers your question.</p>
+<figure class="evidence-table"><figcaption>Does the conclusion survive moving the edge? <span>Period at FSC = 0.143</span></figcaption>
+<table aria-label="Mask radius sensitivity in the apoferritin example"><thead><tr><th scope="col">Radius</th><th scope="col">Hard edge</th><th scope="col">Soft edge</th></tr></thead>
+<tbody><tr><th scope="row">78 px · 64.74 Å</th><td>1.899 Å</td><td>1.902 Å</td></tr>
+<tr><th scope="row">82 px · 68.06 Å</th><td>1.912 Å</td><td>1.908 Å</td></tr>
+<tr><th scope="row">86 px · 71.38 Å</th><td>1.921 Å</td><td>1.916 Å</td></tr></tbody></table>
+<p>In these maps the radius changes the estimate more than the taper. Choosing the smallest period after trying several masks would favour the smallest sphere. <a download href="../methods-lab/bml-002/emd41230-radii.csv">Download all six curves (CSV)</a>.</p></figure>
+<details class="map-control"><summary>Repeat the margin check with JANAS</summary>
+<p>Run the following loop in Bash or Zsh in the same directory. It leaves the original files untouched.</p>
+<pre><code>for r in 78 86
+do
+  janas_utils clip roundMask half1.mrc hard-$r.mrc "$r"
+  janas_utils clip blur hard-$r.mrc soft-$r.mrc 4
+  for k in hard soft
+  do
+    for i in 1 2
+    do
+      python3 apply_mask.py half$i.mrc $k-$r.mrc $k-$r-$i.mrc
+    done
+  done
+  janas_utils fsc \
+    --hmaps hard-$r-1.mrc hard-$r-2.mrc \
+    --hmaps soft-$r-1.mrc soft-$r-2.mrc \
+    --bins 128 --output_prefix sensitivity-$r --no-plot
+done</code></pre></details>
+<p><strong>Test for leakage.</strong> Randomise high-frequency phases independently in both halves above a documented cutoff, apply the same mask and examine residual agreement beyond that cutoff. Use a validated correction in your reconstruction software. <a href="https://doi.org/10.1016/j.ultramic.2013.06.004">Chen et al. (<em>Ultramicroscopy</em>, 2013)</a> discuss noise substitution and mask controls. A threshold crossing by itself cannot perform this check.</p>
+<p><strong>Check independence.</strong> A common refinement reference can propagate noise between halves. Preserve the half-set split through refinement, as discussed by <a href="https://doi.org/10.1038/nmeth.2115">Scheres and Chen (<em>Nature Methods</em>, 2012)</a>. Selection can introduce a different bias. Choosing the brightest locations and measuring those same fluctuations inflates an intensity estimate even in pure noise. Use independent information to define the region, or explicitly define the statistic as conditional on selection. See <a href="https://doi.org/10.1038/nn.2303">Kriegeskorte et al. (<em>Nature Neuroscience</em>, 2009)</a>.</p>
+<details class="map-control"><summary>Why a sharp contour can create detail · synthetic control</summary>
+<p>In a separate 16³ example, two volumes share only signal below or at two cycles per field. A tight mask contains information missing from the observations. At shell 6 the unmasked FSC of −0.015 rises to 0.967 with the sharp mask. Applying a one-voxel Gaussian to the mask gives 0.303.</p>
+<img loading="lazy" src="../methods-lab/bml-002/masking-fsc.png" alt="Simulated FSC under three masking conditions. At shell 6, FSC rises from −0.015 unmasked to 0.967 with a hard mask and falls to 0.303 with a soft mask." width="1200" height="675">
+<p><a href="../methods-lab/bml-002/#correlation">Open the correlation experiment</a> and choose “Load 16³ control”. Switch to noise only to remove the shared low-frequency signal. For independent symmetric noise and a fixed mask, the expected correlation is zero where defined. Individual estimates can fluctuate widely.</p>
+</details>
+<p><strong>Report the comparison that supports your claim.</strong> State the voxel size, mask source, distance from the object, edge function, frequency bins, correction and half-set provenance. Publish the weights and curves. If a proposed improvement vanishes under a common mask, the evidence supports a change in measurement conditions. The claim that the reconstruction improved needs a separate test.</p>
+<p class="scope">Original Bioimago analysis · Mauro Maiorca, curator. Data from <a href="https://www.ebi.ac.uk/emdb/EMD-41230">Aiyer et al., EMD-41230</a>. <a href="https://gitlab.com/topf-lab/janas">JANAS</a> is a separate research software project co-developed by the curator. The sphere, taper and comparisons are Bioimago’s choices. AI assisted with drafting, coding and testing. Original text, plots and derived numerical examples use <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The <a href="../methods-lab/bml-002/LICENSE-MIT.txt">MIT licence</a> covers the Bioimago code.</p>
+</article><aside class="read-next"><h2>Work through the analysis</h2>
+<a href="#data"><small>01 · Public data</small>Download the half-maps</a>
+<a href="#weights"><small>02 · Spatial weights</small>Check the mask boundary</a>
+<a href="#histograms"><small>03 · JANAS</small>Inspect the histogram</a>
+<a href="#comparison"><small>04 · Half-map FSC</small>Compare three curves</a>
+<a href="../methods-lab/bml-002/#inspection"><small>Bioimago Lab</small>Change sampling and inspect intensities →</a>
+<a href="../methods-lab/bml-002/#correlation"><small>Interactive control</small>Test the effect of a shared mask →</a>
 <a href="../perspectives/cryo-em-map-quality.html"><small>In Depth</small>Does a sharper map support the same ligand pose? →</a>
-<a href="../methods-lab/bml-001/pitfalls/"><small>Bioimago Lab · BML-001</small>Validation pitfalls →</a></aside></div>
+</aside></div>
 </main>
 <footer class="journal-foot shell">
   <div><a href="../">Bioimago</a> <span>Independent writing on biological imaging</span></div>
