@@ -790,7 +790,7 @@
   on('save',()=>{
     const f=output(),morphology={operation:val('operation'),shape:val('shape'),radius:num('radius')};
     download('experiment.json',JSON.stringify({
-      version:'1.6.0',grid:n,fieldAngstrom:optics.field,pixelSizeAngstrom:pitch(),order:'row-major, x fastest, zero based',
+      version:'1.6.1',grid:n,fieldAngstrom:optics.field,pixelSizeAngstrom:pitch(),order:'row-major, x fastest, zero based',
       model,support,regionLabel:reading?.label||null,edge:{sigmaPixels:num('edge-width'),sigmaAngstrom:num('edge-width')*pitch()},mask,weighted:times(model,mask),
       acquisition:{...config(),reference:optics.sources[val('target')]||{title:optics.names.detail,bitDepth:16,countsPerUnit:optics.unit},blurUnit:'angstrom',defocusUnit:'micrometre',wedgeUnit:'degrees, full opening about Fourier X',coverage:frame.coverage,psf:frame.psf,clean:frame.clean,recorded},
       processing:{...processing(),boundary:'reflect',order:'median then invert',output:'model'},

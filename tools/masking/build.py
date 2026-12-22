@@ -15,7 +15,7 @@ BML = LAB / 'bml-002'
 ESSAY = SITE / 'perspectives/masking-and-fourier-correlation.html'
 LESSON = BASE + 'methods-lab/bml-002/'
 ARTICLE = BASE + ESSAY.relative_to(SITE).as_posix()
-VERSION = '1.6.0'
+VERSION = '1.6.1'
 ARCHIVE = 'BML-002-v' + VERSION + '.zip'
 CHART = 'masking-fsc.png'
 ALT = 'Simulated FSC under three masking conditions. At shell 6, FSC rises from −0.015 unmasked to 0.967 with a hard mask and falls to 0.303 with a soft mask.'
@@ -79,7 +79,8 @@ def render(main, is_lab, offline):
 </html>
 '''
     if is_lab:
-        # Keep the new editor markup and its assets in step across cached releases.
+        # Keep the source divider and its downloads in sync with the hybrid grids.
+        main = re.sub(r'((?:src|href)="[\w-]+\.png)"', rf'\1?v={VERSION}"', main)
         styles = styles.replace('.css"', f'.css?v={VERSION}"').replace('.js"', f'.js?v={VERSION}"')
     # Reuse journal navigation and author metadata for both pages.
     src = LAB / 'image-classification/index.html' if is_lab else ESSAY.with_name('cryo-em-map-quality.html')
@@ -122,7 +123,7 @@ def archive(values, licence):
              'README.txt':(HERE/'README.txt').read_bytes()}
     files['maps.py'] = (HERE/'maps.py').read_bytes()
     files['sample-references.cjs'] = (HERE/'sample-references.cjs').read_bytes()
-    for name in ['cat.png','dog.png','PROMPTS.md']:
+    for name in ['cat.png','dog-small.png','PROMPTS.md']:
         files['stimuli/'+name] = (HERE/'stimuli'/name).read_bytes()
     for name in ['math.js','reference-fields.js','rubin-vase-field.svg','duck-rabbit.png','einstein-1921.png','monroe-1954.png','cat-tabby.png','dog-labrador.png',
                  'acquisition.js','lab.js','masking.css','article.css','apply_mask.py',CHART,

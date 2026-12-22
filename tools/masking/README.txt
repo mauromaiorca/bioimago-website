@@ -1,5 +1,5 @@
 Bioimago Methods Lab · BML-002 · What does a mask add?
-Version 1.6.0 · 22 December 2026 · Mauro Maiorca (curator)
+Version 1.6.1 · 22 December 2026 · Mauro Maiorca (curator)
 https://bioimago.eu/methods-lab/bml-002/
 
 Extract the full folder. Open index.html in a modern browser with JavaScript.
@@ -72,8 +72,12 @@ Retain this credit, the licence link and an indication of changes on reuse.
 Hybrid animals · tabby cat and Labrador puppy
 Both sources are AI-generated illustrations for this exercise. The original
 1254 × 1254 images and the generation prompts are included in stimuli/.
-The cat guided the pose of the puppy. The registered input grids are
-cat-tabby.png and dog-labrador.png.
+The cat guided the pose and framing of the puppy. We use cat.png and
+dog-small.png to produce cat-tabby.png and dog-labrador.png. The pupils
+are 80 pixels apart on both grids. To match head size, we aligned the
+puppy's crown and chin with the cat's and widened the field of view
+gradually outside the pupils. This brings the ears closer to the cheeks
+of the cat without moving the eyes, nose or mouth.
 
 Registration and filtering of both hybrids
 Inspired by Evan Wallace, Hybrid Images, Brown University, 2011.

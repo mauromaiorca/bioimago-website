@@ -43,7 +43,7 @@
           url:'https://commons.wikimedia.org/wiki/File:Marilyn_Monroe,_Korea,_1954.jpg',rights:'CC BY 2.0',licence:'https://creativecommons.org/licenses/by/2.0/',file:'monroe-1954.png',band:'Low pass, 10–14 cycles per field transition'}
       ]},
     pets:{title:'Hybrid animals',creator:'Bioimago',year:2026,method:'https://doi.org/10.1145/1141911.1141919',
-      transform:'AI-generated sources registered to eye, nose and mouth landmarks, greyscale sampling, local contrast and Fourier filtering, summed and quantised to 8 bits',
+      transform:'AI-generated sources registered by head size and eye, nose and mouth landmarks, greyscale sampling, local contrast and Fourier filtering, summed and quantised to 8 bits',
       components:[
         {title:'Tabby cat',source:'OpenAI image generation',file:'cat-tabby.png',band:'High pass, 14–20 cycles per field transition'},
         {title:'Labrador puppy',source:'OpenAI image generation',file:'dog-labrador.png',band:'Low pass, 8–14 cycles per field transition'}

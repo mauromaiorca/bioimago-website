@@ -55,15 +55,15 @@
   ],
   "hasPart": {
     "@type": "SoftwareSourceCode",
-    "url": "https://bioimago.eu/methods-lab/bml-002/BML-002-v1.6.0.zip",
+    "url": "https://bioimago.eu/methods-lab/bml-002/BML-002-v1.6.1.zip",
     "programmingLanguage": "JavaScript",
     "license": "https://bioimago.eu/methods-lab/bml-002/LICENSE-MIT.txt",
-    "version": "1.6.0"
+    "version": "1.6.1"
   },
   "datePublished": "2026-12-22",
   "dateModified": "2026-12-22",
   "license": "https://creativecommons.org/licenses/by/4.0/",
-  "version": "1.6.0",
+  "version": "1.6.1",
   "teaches": [
     "Sampling and image formation",
     "Figure and ground",
@@ -108,11 +108,11 @@
 <link rel="icon" type="image/png" href="../../assets/favicon.png">
 <link rel="stylesheet" href="../../styles.css">
 <link rel="stylesheet" href="../../journal.css">
-<link rel="stylesheet" href="masking.css?v=1.6.0">
-<script defer src="math.js?v=1.6.0"></script>
-<script defer src="reference-fields.js?v=1.6.0"></script>
-<script defer src="acquisition.js?v=1.6.0"></script>
-<script defer src="lab.js?v=1.6.0"></script>
+<link rel="stylesheet" href="masking.css?v=1.6.1">
+<script defer src="math.js?v=1.6.1"></script>
+<script defer src="reference-fields.js?v=1.6.1"></script>
+<script defer src="acquisition.js?v=1.6.1"></script>
+<script defer src="lab.js?v=1.6.1"></script>
 </head>
 <body class="edition">
 <a href="#main" class="skip">Skip to content</a>
@@ -134,7 +134,7 @@
 <div class="eyebrow"><a href="../">Bioimago Lab</a> &nbsp; / &nbsp; BML-002 &nbsp; · &nbsp; Image formation, context, and masking</div>
 <h1>What does a mask add?</h1>
 <p>Which details came from the specimen, the instrument or the way you selected the data? Follow one image through image formation, processing, masking and Fourier correlation.</p>
-<div class="ms-links"><a href="../../perspectives/masking-and-fourier-correlation.html">Read the In Depth essay →</a><a href="#notes">Methods and sources ↓</a><a download href="BML-002-v1.6.0.zip">Lab and source · ZIP ↓</a></div>
+<div class="ms-links"><a href="../../perspectives/masking-and-fourier-correlation.html">Read the In Depth essay →</a><a href="#notes">Methods and sources ↓</a><a download href="BML-002-v1.6.1.zip">Lab and source · ZIP ↓</a></div>
 </header>
 <nav class="ms-nav" aria-label="Masking experiments">
 <a id="context" href="#context"><b>01</b> Image formation</a>
@@ -198,12 +198,12 @@
 <div class="ms-row ms-spread"><strong id="near-label"></strong><strong id="far-label"></strong></div>
 <div class="ms-split" id="split-images">
 <div id="human-inputs">
-<img src="einstein-1921.png" width="256" height="256" loading="lazy" alt="Registered portrait of Albert Einstein with a moustache">
-<img src="monroe-1954.png" width="256" height="256" loading="lazy" alt="Registered portrait of Marilyn Monroe smiling">
+<img src="einstein-1921.png?v=1.6.1" width="256" height="256" loading="lazy" alt="Registered portrait of Albert Einstein with a moustache">
+<img src="monroe-1954.png?v=1.6.1" width="256" height="256" loading="lazy" alt="Registered portrait of Marilyn Monroe smiling">
 </div>
 <div id="animal-inputs" hidden>
-<img src="cat-tabby.png" width="256" height="256" loading="lazy" alt="AI-generated tabby cat with long white whiskers">
-<img src="dog-labrador.png" width="256" height="256" loading="lazy" alt="AI-generated Labrador puppy with floppy ears">
+<img src="cat-tabby.png?v=1.6.1" width="256" height="256" loading="lazy" alt="AI-generated tabby cat with long white whiskers">
+<img src="dog-labrador.png?v=1.6.1" width="256" height="256" loading="lazy" alt="AI-generated Labrador puppy with floppy ears">
 </div>
 </div>
 <label for="alignment" class="ms-range">Source divider <span class="ms-value" id="split-label">50%</span><input id="alignment" type="range" min="0" max="100" step="1" value="50" autocomplete="off"></label>
@@ -481,19 +481,19 @@ janas_utils map_histogram half1.mrc soft.mrc --bins 128</code></pre>
 <p>All calculations run locally in JavaScript. The scale and blur are illustrative. The alien test pattern adapts a pixel alien from the supplied <cite>Space Invaders</cite> reference. The motif is third-party artwork. Its 3D extrusion is an artificial volume. The companion essay analyses deposited apoferritin maps.</p>
 <h3 id="image-sources">Reference images and reuse</h3>
 <p><strong>Rubin’s vase.</strong> Bioimago’s geometric illustration of <a href="https://carlsbergfondet.dk/en/anniversary-stories/the-psychologist-behind-the-vase/">Edgar Rubin’s figure–ground example</a>. One reflected curve defines the profiles and the vase. The white field extends to all four edges. <a href="rubin-vase-field.svg" download>Bioimago SVG · CC BY 4.0 ↓</a></p>
-<p><strong>Animal sketch.</strong> Anonymous, <a href="https://commons.wikimedia.org/wiki/File:Kaninchen_und_Ente.png"><i>Kaninchen und Ente</i></a>, <i>Fliegende Blätter</i>, 23 October 1892. Public-domain scan. We sample the drawing between the printed captions. <a href="duck-rabbit.png" download>Original scan ↓</a></p>
+<p><strong>Animal sketch.</strong> Anonymous, <a href="https://commons.wikimedia.org/wiki/File:Kaninchen_und_Ente.png"><i>Kaninchen und Ente</i></a>, <i>Fliegende Blätter</i>, 23 October 1892. Public-domain scan. We sample the drawing between the printed captions. <a href="duck-rabbit.png?v=1.6.1" download>Original scan ↓</a></p>
 <p><strong>Pixel alien.</strong> The 256 × 256 reference uses unsigned 16-bit samples. Its stripes and dots redistribute intensity within each foreground block while keeping the mean at 32,768 counts. Each background block is zero. At 16 × 16 with all effects off, the detector averages each block into one pixel. Increasing sampling resolves details that the average conceals.</p>
 <p><strong>Hybrid images.</strong> We registered each pair at the eyes, nose and mouth, sampled in greyscale and adjusted local contrast. The high-pass weight for Einstein and the cat rises over 14–20 cycles per field. The low-pass weight falls over 10–14 for Monroe and 8–14 for the dog. We add the two bands once. Sampling and processing can mix contributions from the two sources.</p>
 <p>The method follows <a href="https://doi.org/10.1145/1141911.1141919">Oliva, Torralba &amp; Schyns, <i>Hybrid Images</i> (2006)</a>. <a href="https://cs.brown.edu/courses/cs143/2011/results/proj1/edwallac/">Evan Wallace’s examples at Brown University</a> inspired the comparison. Bioimago uses direct Fourier filtering and its own registered pairs.</p>
-<p><strong>Hybrid animals.</strong> We generated two synthetic portraits with OpenAI’s image generation tool, using the cat as a pose reference for the dog. The offline kit includes the original images and prompts. Download the aligned inputs for the <a href="cat-tabby.png" download>tabby cat</a> and the <a href="dog-labrador.png" download>Labrador puppy</a>.</p>
-<p><strong>Fine detail.</strong> Harris &amp; Ewing Studio, <a href="https://www.si.edu/object/albert-einstein%3Anpg_S_NPG.84.288"><i>Albert Einstein</i></a> (1921). National Portrait Gallery, Smithsonian Institution, gift of Aileen Conkey. <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>. <a href="einstein-1921.png" download>Registered samples ↓</a></p>
-<p><strong>Broad shapes.</strong> USMC Archives, <a href="https://www.flickr.com/photos/usmcarchives/6780274176/"><i>Marilyn Monroe, Korea, 1954</i></a>. Robert H. McKinley Collection, Marine Corps Archives and Special Collections. <a href="https://commons.wikimedia.org/wiki/File:Marilyn_Monroe,_Korea,_1954.jpg">Source and attribution</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>. <a href="monroe-1954.png" download>Registered samples ↓</a></p>
+<p><strong>Hybrid animals.</strong> We used OpenAI’s image generation tool to create the two portraits. We matched the puppy’s head size to the cat’s while keeping the eyes, nose and mouth aligned. The offline kit includes the source images and prompts. Download the aligned inputs for the <a href="cat-tabby.png?v=1.6.1" download>tabby cat</a> and the <a href="dog-labrador.png?v=1.6.1" download>Labrador puppy</a>.</p>
+<p><strong>Fine detail.</strong> Harris &amp; Ewing Studio, <a href="https://www.si.edu/object/albert-einstein%3Anpg_S_NPG.84.288"><i>Albert Einstein</i></a> (1921). National Portrait Gallery, Smithsonian Institution, gift of Aileen Conkey. <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>. <a href="einstein-1921.png?v=1.6.1" download>Registered samples ↓</a></p>
+<p><strong>Broad shapes.</strong> USMC Archives, <a href="https://www.flickr.com/photos/usmcarchives/6780274176/"><i>Marilyn Monroe, Korea, 1954</i></a>. Robert H. McKinley Collection, Marine Corps Archives and Special Collections. <a href="https://commons.wikimedia.org/wiki/File:Marilyn_Monroe,_Korea,_1954.jpg">Source and attribution</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>. <a href="monroe-1954.png?v=1.6.1" download>Registered samples ↓</a></p>
 <p>The simulated field width of 128 Å has no physical meaning for the drawings or portraits. The offline kit includes the registered images and the code for reproducing both hybrids.</p>
 
 <p>Opening applies erosion followed by dilation. Closing reverses that order. The minimum and maximum use the selected flat neighbourhood clipped to the field. Intermediate mask weights are retained. The soft edge uses a Gaussian with a radius of ⌈3σ⌉ pixels. At the image boundary the kernel is clipped and renormalised. The Fourier filter uses a periodic grid with paired, conjugate-symmetric edits.</p>
 <p>Read <a href="https://doi.org/10.1038/s41592-021-01327-9">Hammer et al. on metadata</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/32464426/">the brightness contrast study</a>, <a href="https://scikit-image.org/docs/stable/api/skimage.morphology.html">the morphology guide</a>, <a href="https://doi.org/10.1038/nmeth.2448">Nieuwenhuizen et al. on FRC</a> and <a href="https://doi.org/10.1016/j.ultramic.2013.06.004">Chen et al. on masking and FSC</a>.</p>
-<p>Mauro Maiorca (curator) · BML-002 v1.6.0 · Bioimago Methods Lab. AI assisted with drafting, coding and testing. Bioimago’s original text and synthetic numerical examples use <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Original code uses the <a href="LICENSE-MIT.txt">MIT licence</a>. These licences exclude third-party designs, photographs and publications.</p>
-<a download href="BML-002-v1.6.0.zip">Lab and source · ZIP ↓</a></div></section>
+<p>Mauro Maiorca (curator) · BML-002 v1.6.1 · Bioimago Methods Lab. AI assisted with drafting, coding and testing. Bioimago’s original text and synthetic numerical examples use <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Original code uses the <a href="LICENSE-MIT.txt">MIT licence</a>. These licences exclude third-party designs, photographs and publications.</p>
+<a download href="BML-002-v1.6.1.zip">Lab and source · ZIP ↓</a></div></section>
 </main>
 <footer class="journal-foot shell">
   <div><a href="../../">Bioimago</a> <span>Independent writing on biological imaging</span></div>

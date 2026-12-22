@@ -20,14 +20,21 @@ const portraits=[
 const animals=[
   {file:'cat.png',grid:'cat-tabby.png',width:1254,height:1254,x:629,dx:358,spacing:80,
     rows:[[0,0,0],[114,578,0],[161,793,2],[184,885,3],[256,1254,3]]},
-  {file:'dog.png',grid:'dog-labrador.png',width:1254,height:1254,x:626.5,dx:385,spacing:80,
-    rows:[[0,0,0],[114,523,0],[161,783,.5],[184,937,0],[256,1254,0]]}
+  {file:'dog-small.png',grid:'dog-labrador.png',width:1254,height:1254,x:627,dx:326,spacing:80,span:1090,
+    rows:[[0,0,0],[46,218,0],[114,560,0],[161,780,0],[184,902,0],[206,995,0],[256,1254,0]]}
 ];
 function sourcePoint(p,x,y){
   const j=p.rows.findIndex(pt=>pt[0]>=y);
   const from=p.rows[j-1],to=p.rows[j],f=(y-from[0])/(to[0]-from[0]);
   const ordinate=from[1]+(to[1]-from[1])*f,shift=from[2]+(to[2]-from[2])*f;
-  if(p.dy===undefined)return [p.x+p.dx*(x-128)/p.spacing+shift,ordinate];
+  if(p.dy===undefined){
+    const offset=x-128,scale=p.dx/p.spacing;
+    // Keep eye spacing fixed. Beyond the pupils, ease into a wider field
+    // of view so the puppy's ears fit the width of the tabby's cheeks.
+    const t=clamp((Math.abs(offset)-p.spacing/2)/56);
+    const extra=p.span ? (p.span/256-scale)*t*t*(3-2*t) : 0;
+    return [p.x+offset*(scale+extra)+shift,ordinate];
+  }
   const u=(x-138+shift)/p.spacing,v=ordinate/p.spacing,scale=p.width/480;
   return [(p.x+p.dx*u-p.dy*v)*scale,(p.y+p.dy*u+p.dx*v)*scale];
 }
