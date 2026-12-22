@@ -198,6 +198,7 @@ console.log('Changing pitch reintegrates a preset from the fine field and keeps 
 const animals=openLab(storage,'#choose-pets');
 const pet=animals.$;
 assert.equal(pet('target').value,'pets');
+assert.equal(pet('alignment').value,'50');
 assert(!pet('hybrid-demo').hidden&&pet('human-inputs').hidden&&!pet('animal-inputs').hidden);
 pet('portrait-sharp').click();
 const cat=pet('focus-image').bitmap.slice();
@@ -213,7 +214,8 @@ assert.deepEqual(pet('hybrid-record').bitmap,dog);
 animals.go('mask');animals.verify(64,dog);
 animals.go('context');pet('choose-hybrid').click();
 assert.deepEqual(pet('focus-image').bitmap,blurred);
-assert.equal(pet('alignment').value,'50');
+assert.equal(pet('alignment').value,'56');
+assert.equal(pet('split-images').style.getPropertyValue('--divider'),'56%');
 assert(pet('animal-inputs').hidden&&!pet('human-inputs').hidden);
 pet('choose-pets').click();assert.deepEqual(pet('focus-image').bitmap,dog);
 animals.go('mask');pet('clear').click();

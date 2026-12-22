@@ -4,19 +4,13 @@ const fs=require('node:fs'),path=require('node:path'),sharp=require('sharp');
 const folder=fs.existsSync(path.join(__dirname,'duck-rabbit.png'))?__dirname:path.resolve(__dirname,'../../site/methods-lab/bml-002');
 const fine=require(path.join(folder,'math.js')).create(256);
 const clamp=x=>Math.max(0,Math.min(1,x));
-// Inverse landmark registration. Each row gives the output ordinate, source
-// ordinate and lateral correction on the centre line (top, eyes, nose, mouth,
-// bottom). Interpolate between landmarks before sampling. The photographs
-// use rotated coordinates based on the eye vector at a source width of 480.
+const registration=require('./portrait-registration.cjs');
 const portraits=[
-  {file:'Albert_Einstein_1921.jpg',grid:'einstein-1921.png',width:5072,height:7874,
-    x:256.5,y:221.8,dx:58,dy:12,spacing:60,
-    rows:[[0,-122,0],[120,0,0],[161,43,2],[190,73,2],[256,135,0]]},
-  {file:'Marilyn_Monroe,_Korea,_1954.jpg',grid:'monroe-1954.png',width:1627,height:2420,
-    x:222.5,y:255.5,dx:32.5,dy:-2,spacing:60,
-    rows:[[0,-111,0],[120,0,0],[161,32,-8],[190,59,-5],[256,118,0]]}
+  {file:'Albert_Einstein_1921.jpg',grid:'einstein-1921.png',width:5072,height:7874,offset:0},
+  {file:'Marilyn_Monroe,_Korea,_1954.jpg',grid:'monroe-1954.png',width:1627,height:2420,offset:2}
 ];
-// The two AI-generated sources are level, so use original pixel coordinates.
+// The two AI-generated sources are level. Each row gives output ordinate,
+// source ordinate and lateral correction along the centre line.
 const animals=[
   {file:'cat.png',grid:'cat-tabby.png',width:1254,height:1254,x:629,dx:358,spacing:80,
     rows:[[0,0,0],[114,578,0],[161,793,2],[184,885,3],[256,1254,3]]},
@@ -24,19 +18,16 @@ const animals=[
     rows:[[0,0,0],[46,218,0],[114,560,0],[161,780,0],[184,902,0],[206,995,0],[256,1254,0]]}
 ];
 function sourcePoint(p,x,y){
+  if(p.offset!==undefined)return registration.sourcePoint(p.offset,x,y);
   const j=p.rows.findIndex(pt=>pt[0]>=y);
   const from=p.rows[j-1],to=p.rows[j],f=(y-from[0])/(to[0]-from[0]);
   const ordinate=from[1]+(to[1]-from[1])*f,shift=from[2]+(to[2]-from[2])*f;
-  if(p.dy===undefined){
-    const offset=x-128,scale=p.dx/p.spacing;
-    // Keep eye spacing fixed. Beyond the pupils, ease into a wider field
-    // of view so the puppy's ears fit the width of the tabby's cheeks.
-    const t=clamp((Math.abs(offset)-p.spacing/2)/56);
-    const extra=p.span ? (p.span/256-scale)*t*t*(3-2*t) : 0;
-    return [p.x+offset*(scale+extra)+shift,ordinate];
-  }
-  const u=(x-138+shift)/p.spacing,v=ordinate/p.spacing,scale=p.width/480;
-  return [(p.x+p.dx*u-p.dy*v)*scale,(p.y+p.dy*u+p.dx*v)*scale];
+  const offset=x-128,scale=p.dx/p.spacing;
+  // Keep eye spacing fixed. Beyond the pupils, ease into a wider field
+  // of view so the puppy's ears fit the width of the tabby's cheeks.
+  const t=clamp((Math.abs(offset)-p.spacing/2)/56);
+  const extra=p.span ? (p.span/256-scale)*t*t*(3-2*t) : 0;
+  return [p.x+offset*(scale+extra)+shift,ordinate];
 }
 async function portrait(p,originals){
   const file=path.join(folder,p.grid);

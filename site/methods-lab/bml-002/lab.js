@@ -198,13 +198,14 @@
       'Start with 64 pixels and no blur. Watch the mouth and hair as you increase the blur. Now try 32 pixels without blur. Which features tell you who you see?');
     text('hybrid-reading',pets?
       'The tabby cat supplies the sharp whiskers, stripes and pointed ear contours. The puppy supplies the broad muzzle, dark nose and floppy ears. The same field contains both animals.':
-      'Albert Einstein supplies the fine contours of the hair, eyes and moustache. Marilyn Monroe supplies the broad shapes of the cheeks and smile. The same field contains both portraits.');
+      'Albert Einstein supplies the fine contours of the hair, eyes and moustache. Marilyn Monroe supplies the broad shapes of the cheeks and smile. The divider starts at the centre of the mouth. Follow the jawline to see how closely the faces align.');
     $('human-inputs').hidden=pets;
     $('animal-inputs').hidden=!pets;
     text('near-label',pets?'Cat · detail':'Einstein · detail');
     text('far-label',pets?'Dog · broad shapes':'Monroe · broad shapes');
     text('hybrid-credit',pets?'AI-generated source images · Bioimago':'Harris & Ewing · CC0 / USMC Archives · CC BY 2.0');
-    set('alignment',50);positionDivider();
+    // The historical portraits are angled. The mouth centre is at x ≈ 143.
+    set('alignment',pets?50:56);positionDivider();
   }
   function chooseReference(target){
     if(target===activeTarget)return;
@@ -790,7 +791,7 @@
   on('save',()=>{
     const f=output(),morphology={operation:val('operation'),shape:val('shape'),radius:num('radius')};
     download('experiment.json',JSON.stringify({
-      version:'1.6.1',grid:n,fieldAngstrom:optics.field,pixelSizeAngstrom:pitch(),order:'row-major, x fastest, zero based',
+      version:'1.6.2',grid:n,fieldAngstrom:optics.field,pixelSizeAngstrom:pitch(),order:'row-major, x fastest, zero based',
       model,support,regionLabel:reading?.label||null,edge:{sigmaPixels:num('edge-width'),sigmaAngstrom:num('edge-width')*pitch()},mask,weighted:times(model,mask),
       acquisition:{...config(),reference:optics.sources[val('target')]||{title:optics.names.detail,bitDepth:16,countsPerUnit:optics.unit},blurUnit:'angstrom',defocusUnit:'micrometre',wedgeUnit:'degrees, full opening about Fourier X',coverage:frame.coverage,psf:frame.psf,clean:frame.clean,recorded},
       processing:{...processing(),boundary:'reflect',order:'median then invert',output:'model'},

@@ -35,7 +35,7 @@
     vase:{title:'Rubin’s vase',creator:'Bioimago',year:2026,rights:'CC BY 4.0',
       url:'rubin-vase-field.svg',file:'rubin-vase-field.svg',sourceRegionXYWH:[0,0,1024,1024]},
     hybrid:{title:'Hybrid portrait',creator:'Bioimago',year:2026,method:'https://doi.org/10.1145/1141911.1141919',
-      transform:'Registered greyscale samples, local contrast adjustment and Fourier filtering, summed and quantised to 8 bits',
+      transform:'Thin-plate spline registration to a shared face shape using 35 manually estimated landmarks, greyscale sampling, local contrast adjustment and Fourier filtering, summed and quantised to 8 bits',
       components:[
         {title:'Albert Einstein',creator:'Harris & Ewing Studio, National Portrait Gallery, Smithsonian Institution',year:1921,
           url:'https://www.si.edu/object/albert-einstein%3Anpg_S_NPG.84.288',rights:'CC0 1.0',file:'einstein-1921.png',band:'High pass, 14–20 cycles per field transition'},

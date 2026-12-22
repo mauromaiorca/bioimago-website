@@ -212,6 +212,24 @@ for(const n of [16,32,64]){
   }
 }
 console.log('Reference sampling, ambiguous figures, coverage and shared regions verified.');
+// The two inverse maps should stay inside the source photos. A bilinear
+// cell has an affine Jacobian determinant, so test all four corners.
+const {landmarks,sourcePoint}=require('./portrait-registration.cjs');
+assert.equal(landmarks.length,35);
+for(const [offset,width,height,pitch] of [[0,5072,7874,10.4],[2,1627,2420,1.84]]){
+  for(const [x,y,...ref] of landmarks){
+    const [u,v]=sourcePoint(offset,x,y);
+    assert(Math.hypot(u-ref[offset],v-ref[offset+1])<pitch*.7,'Registration drift at '+[x,y]);
+  }
+  const grid=Array.from({length:257**2},(_,i)=>sourcePoint(offset,i%257,Math.floor(i/257)));
+  assert(grid.every(([u,v])=>u>=0&&u<width&&v>=0&&v<height));
+  const cross=([x,y],[a,b],[c,d])=>(a-x)*(d-y)-(c-x)*(b-y);
+  for(let y=0;y<256;y++)for(let x=0;x<256;x++){
+    const i=x+y*257,a=grid[i],b=grid[i+1],c=grid[i+258],d=grid[i+257];
+    assert(Math.min(cross(a,b,d),cross(b,c,a),cross(c,d,b),cross(d,a,c))>0,'Fold at '+[x,y]);
+  }
+}
+console.log('Portrait landmarks, source bounds and cell orientation verified.');
 // The two views come from one field. Test independent Fourier projections of
 // the recorded data, including the samples precisely on the split radius.
 for(const target of ['hybrid','pets']){

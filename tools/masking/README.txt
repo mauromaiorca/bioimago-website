@@ -1,5 +1,5 @@
 Bioimago Methods Lab · BML-002 · What does a mask add?
-Version 1.6.1 · 22 December 2026 · Mauro Maiorca (curator)
+Version 1.6.2 · 22 December 2026 · Mauro Maiorca (curator)
 https://bioimago.eu/methods-lab/bml-002/
 
 Extract the full folder. Open index.html in a modern browser with JavaScript.
@@ -82,11 +82,19 @@ of the cat without moving the eyes, nose or mouth.
 Registration and filtering of both hybrids
 Inspired by Evan Wallace, Hybrid Images, Brown University, 2011.
 https://cs.brown.edu/courses/cs143/2011/results/proj1/edwallac/
-The implementation uses direct Fourier filtering. Each pair is registered
-to a common 256 × 256 greyscale grid. We estimate the eye centres and
-interpolate between landmarks at the eyes, nose and mouth. The alignment
-is approximate. Move the divider in Reveal to inspect the registered
-sources. The divider has no effect on the acquired image.
+Each pair shares a 256 × 256 greyscale grid. In Reveal, move the divider
+to compare the registered inputs. It has no effect on the acquisition.
+
+For Einstein and Monroe, we marked 35 corresponding points around the
+eyes, nose, mouth, hairline and face outline. Both portraits move towards
+the midpoint of each pair. A smoothed thin-plate spline maps the common
+grid back to each original JPEG. Eight additional points control the
+frame. See portrait-registration.cjs for coordinates and weights.
+We interpolate the source coordinates inside each cell and average
+8 × 8 intensity samples from the original photo. The viewer starts at
+56% of the width, near the centre of the mouth. The moustache, smile
+and shadows make several landmarks approximate. These transformed
+portraits illustrate spatial scale and are unsuitable for morphometry.
 
 After local contrast adjustment, radial cosine weights rise from 0 to 1
 over 14–20 cycles per field for Einstein and the cat. The low pass falls
