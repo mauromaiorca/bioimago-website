@@ -196,7 +196,8 @@
 .ms-register .ms-row,.ms-register .ms-range {margin:9px 0}
 .ms-split {--divider:50%;position:relative;aspect-ratio:1;overflow:hidden;border-radius:4px}
 .ms-split img {position:absolute;inset:0;width:100%;height:auto;display:block}
-.ms-split img+img {clip-path:inset(0 0 0 var(--divider))}
+.ms-split canvas {position:absolute;inset:0;image-rendering:auto;border-radius:0}
+.ms-split img+img,.ms-split canvas {clip-path:inset(0 0 0 var(--divider))}
 .ms-split::after {content:"";position:absolute;top:0;bottom:0;left:var(--divider);width:1px;background:white;box-shadow:0 0 2px #142635}
 @media(max-width:940px){
   .ms-nav a {flex-basis:23%;padding-inline:4px}

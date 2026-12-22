@@ -1,0 +1,45 @@
+<div id="experiment-local" hidden>
+<section class="ms-board ms-pane">
+<div class="eyebrow">Cost function masking</div><h2>Can a perfect fit miss the target?</h2>
+<p>Two groups of fiducials move to the right by different amounts. Group A shifts by 2 px and B by 10 px. You can apply one translation to the whole field. Change the weights in the fitting mask. The two test targets never enter the fit.</p>
+<div class="reg-fit">
+<div>
+<figure><div id="reg-field"></div><figcaption>Blue crosses mark fixed positions. Gold rings show where the moving points land after correction. The tinted regions show which fiducials influence the fit.</figcaption></figure>
+<label class="ms-range">Weight on group B <span class="ms-value" id="weight-value"></span><input id="reg-weight" type="range" min="0" max="100" step="1" value="50"></label>
+<div class="ms-row"><button id="weight-a">A only</button><button id="weight-both">Equal weight</button><button id="weight-b">B only</button></div>
+</div>
+<div class="ms-tint reg-report">
+<h3>One correction for the whole field</h3>
+<dl class="reg-numbers"><div><dt>Shift to the left</dt><dd id="fit-shift"></dd></div><div><dt>Weighted fit RMS</dt><dd id="fit-error"></dd></div><div><dt>Target A error</dt><dd id="test-a"></dd></div><div><dt>Target B error</dt><dd id="test-b"></dd></div></dl>
+<p id="fit-reading" role="status"></p>
+</div></div>
+<details><summary>Calculate the shift yourself</summary>
+<p>Let w be the fraction of total weight on B. Minimise (1 − w)(2 − d)² + w(10 − d)² over the leftward correction d. The minimum occurs at d = 2 + 8w. The square root of that weighted sum gives the fit RMS. The two targets moved by 3 and 9 px, so their absolute errors are |3 − d| and |9 − d|.</p>
+<p>The mask acts on landmark residuals. Excluding B removes its influence on the estimated shift. B remains visible and available for inspection.</p></details>
+</section>
+<div class="ms-footer"><a href="#validate" class="go">Next · Validate the result →</a><a href="@ESSAY@#mask-roles">What else can a mask change? →</a></div>
+</div>
+<div id="experiment-validate" hidden>
+<section class="ms-board ms-pane">
+<div class="eyebrow">Independent checks</div><h2>What happens between the landmarks?</h2>
+<p>The control groups still move by 2 and 10 px. Compare your last translation with a position-dependent correction that interpolates those two displacements exactly. The test targets lie one eighth and seven eighths of the way across the interval.</p>
+<div class="reg-fit">
+<div>
+<div id="reg-plot"></div>
+<p class="ms-small">The horizontal line shows your single correction. The sloping line shows linear interpolation. Gold circles show the displacements at two withheld targets.</p>
+<label class="ms-range">Unobserved local motion <span class="ms-value" id="bend-value"></span><input id="reg-bend" type="range" min="-4" max="4" step=".5" value="0"></label>
+<div class="ms-row"><button id="bend-0">Linear motion</button><button id="bend-3">Hidden change</button></div>
+</div>
+<div class="ms-tint reg-report">
+<h3>Which model would you trust?</h3>
+<p id="validation-setting"></p>
+<table class="reg-table"><caption>Root mean square error in reference pixels</caption><thead><tr><th>Correction</th><th>Fit</th><th>Test</th></tr></thead>
+<tbody><tr><th>Translation</th><td id="global-fit"></td><td id="global-test"></td></tr><tr><th>Linear field</th><td>0.00</td><td id="linear-test"></td></tr></tbody></table>
+<p id="validation-text" role="status"></p>
+<a class="go" href="#local">Change the fitting mask →</a>
+</div></div>
+<p>The slider adds a displacement to test target A and subtracts it from B. Both fitted models stay fixed. For translation the fit score uses the mask weights, while the linear field fits both endpoints. The two test scores always give the withheld targets equal weight.</p>
+<p><strong>Try equal weights and Hidden change.</strong> The test targets now move together, even though the controls move apart. In real images, use separate landmarks for model selection and reserve an untouched test set for final evaluation. Repeatedly choosing the best setting on the same test targets makes them part of model development.</p>
+</section>
+<div class="ms-footer"><a href="@ESSAY@" class="go">Read the review on masking and local registration →</a><a href="#landmarks">Return to the hybrid images ↑</a></div>
+</div>

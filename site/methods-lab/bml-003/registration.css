@@ -1,0 +1,77 @@
+/* Interactive registration. The controls and both images share a square grid. */
+.mask-lab .reg-head {padding-bottom:18px}
+.reg-head .ms-row {gap:12px 24px;margin-bottom:8px}
+.reg-head p {max-width:90ch;margin:0}
+.reg-switch {display:flex;flex-wrap:wrap;gap:6px}
+.reg-studio {padding:clamp(14px,2.4vw,30px)}
+.reg-mobile {display:none}
+.reg-images {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,28px)}
+.reg-images figure {margin:0}
+.reg-images figcaption,.reg-tools,.reg-commit {display:flex;align-items:center;justify-content:space-between;gap:8px 18px;flex-wrap:wrap}
+.reg-images figcaption {color:#cedce1;margin:0 0 10px;gap:4px 8px}
+.reg-images figcaption b {color:white;font-size:.97rem}
+.reg-square {position:relative;overflow:hidden;width:100%;aspect-ratio:1;border-radius:4px;isolation:isolate;background:#263947}
+.reg-square canvas,.reg-square svg {position:absolute;inset:0;display:block;width:100%;height:100%;image-rendering:auto;pointer-events:none}
+#reg-mesh {fill:none;stroke:#e5fff7;stroke-width:.7;opacity:.65}
+#reg-mesh.reg-off {display:none}
+#reg-stage {user-select:none;-webkit-user-select:none}
+.reg-dot,.reg-handle {position:absolute;transform:translate(-50%,-50%);border-radius:50%}
+.reg-dot {width:13px;height:13px;pointer-events:none;background:#12353e5e;border:2px solid #61f5f3;box-shadow:0 0 0 1px #082b35}
+.reg-dot.is-selected {box-shadow:0 0 0 2px #082b35,0 0 0 4px #75f9fa}
+#reg-handles .reg-handle {width:26px;height:26px;min-height:0;padding:0;cursor:grab;touch-action:none;border:0;background:transparent}
+#reg-handles .reg-handle::after {content:"";position:absolute;inset:8px;background:#ffbc49;box-shadow:0 0 0 1.5px #14212c;border-radius:50%}
+#reg-handles .reg-handle:is(:focus-visible,[aria-pressed=true],:hover) {box-shadow:inset 0 0 0 2px #ffcf69,0 0 0 1px #152938;z-index:2;outline:0}
+#reg-handles .reg-handle:focus-visible {outline:2px solid white;outline-offset:2px}
+#reg-handles .reg-handle:active {cursor:grabbing}
+.reg-tools {margin-top:19px}
+.reg-tools .ms-row {margin:0;gap:8px}
+.reg-tools label {color:white}
+.reg-tools input {accent-color:#ffc06d}
+.mask-lab .reg-tools button[aria-pressed=true] {color:var(--ink);background:var(--cyan)}
+.reg-panel,.reg-axes {display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(20px,4vw,55px)}
+.reg-axes {grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.reg-panel .ms-range {margin:10px 0 0}
+.reg-metrics {padding-left:clamp(20px,3vw,42px);border-left:1px solid var(--rule)}
+.reg-metrics output {font:600 1.3rem var(--mono);color:var(--accent)}
+.reg-commit {padding:19px clamp(20px,2.6vw,34px);gap:10px 30px}
+.reg-commit p {margin:4px 0 0}
+.reg-commit>div {flex:1 1 420px}
+#reg-feedback {margin-bottom:0}
+@media(max-width:780px){
+  .reg-mobile {display:flex;align-items:center;gap:8px;color:white;margin-bottom:12px}
+  .reg-mobile input {accent-color:#ffc06d}
+  .reg-images {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .reg-studio:not(:has(#reg-both:checked)) .reg-fixed {display:none}
+  .reg-studio:has(#reg-both:checked) .reg-preview {grid-column:span 2;width:min(256px,74%);justify-self:center}
+  .reg-panel {grid-template-columns:1fr}
+  .reg-metrics {border:0;border-top:1px solid var(--rule);padding:16px 0 0}
+  .reg-images figcaption {display:block}
+  .reg-images figcaption span {display:block}
+}
+@media(max-width:540px){
+  .reg-studio {padding:12px 8px}
+  .reg-images {gap:8px}
+  .reg-images figcaption,.reg-images figcaption b {font-size:.77rem}
+  .reg-axes {grid-template-columns:1fr;gap:1px}
+  .reg-tools .ms-row {gap:7px}
+  .mask-lab .reg-tools button {font-size:.78rem;padding-inline:8px}
+  .reg-dot {height:9px;width:9px}
+  #reg-handles .reg-handle {width:19px;height:19px}
+  #reg-handles .reg-handle::after {inset:6px}
+}
+.reg-fit {display:grid;grid-template-columns:1.24fr 1fr;gap:clamp(16px,3vw,42px);margin:24px 0}
+#reg-plot svg,#reg-field svg {width:100%;height:auto;display:block;background:var(--night);border-radius:5px;font:550 15px var(--sans)}
+.reg-fit figcaption {margin:9px 0}
+.reg-report {padding:clamp(16px,2.4vw,27px);border-radius:6px;align-self:start}
+.reg-report h3 {margin-top:0}
+.reg-numbers {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:20px 0}
+.reg-numbers dt {font-size:.87rem;font-weight:650}
+.reg-numbers dd {font:600 clamp(1.2rem,2.6vw,1.9rem) var(--serif);color:var(--accent)}
+.reg-table {width:100%;text-align:right;font-size:.95rem;margin:16px 0;border-collapse:collapse}
+.reg-table caption {font:.83rem/1.45 var(--sans);text-align:left;padding-block:8px}
+.reg-table :is(td,th) {padding:9px 4px;border-bottom:1px solid #90ab9d;font-variant-numeric:tabular-nums}
+.reg-table th:first-child {text-align:left}
+.reg-page .ms-nav a {flex:1 1 31%}
+.reg-page .ms-notes {margin-top:36px}
+@media(max-width:760px){.reg-fit {grid-template-columns:1fr}}
+@media(max-width:600px){.reg-page .ms-nav a {flex-basis:100%;justify-content:start;padding-block:8px}}

@@ -52,6 +52,11 @@
       url:'https://commons.wikimedia.org/wiki/File:Kaninchen_und_Ente.png',file:'duck-rabbit.png',sourceRegionXYWH:[0,250,1120,840]}
   };
   const spectra=new Map();
+  function setHybrid(target,data){
+    if(!isHybrid(target)||!Array.isArray(data)||data.length!==side*side)throw RangeError('Expected a 256 × 256 hybrid');
+    references[target]=data;
+    spectra.delete(target);
+  }
   // 300 kV, 2.7 mm spherical aberration, 7% amplitude contrast. Positive underfocus.
   const wavelength=.019687,cs=2.7e7,amplitude=.07;
   function ctf(q,defocus){
@@ -191,7 +196,7 @@
     const sd=length?Math.sqrt(base.sum(selected.map(v=>(v-mean)**2))/length):null;
     return {low,high,width,all,inside,length,mean,sd};
   }
-  const api={references,names,sources,readingMask,example,angularMask,dualSlice,ctf,side,field,truth,counts,unit,whiteLevel,isHybrid,splitRadius,regrid,detector,limitAngle,imageFormation,record,processImage,histogram};
+  const api={references,names,sources,readingMask,example,angularMask,dualSlice,ctf,side,field,truth,counts,unit,whiteLevel,isHybrid,setHybrid,splitRadius,regrid,detector,limitAngle,imageFormation,record,processImage,histogram};
   if(typeof module==='object')module.exports=api;
   else host.BMLAcquisition=api;
 })(globalThis);

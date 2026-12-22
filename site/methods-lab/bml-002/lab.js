@@ -1,5 +1,23 @@
 /* BML-002 · Bioimago Methods Lab. See LICENSE-MIT.txt. */
-(()=>{
+// Only an explicit hand-off from BML-003 loads the registered input grids.
+// The URL contains sixteen bounded coordinates, never image data.
+async function importedAlignment(){
+  if(!location.search||location.protocol==='file:')return null;
+  const raw=new URLSearchParams(location.search).get('landmarks');
+  if(raw==null)return null;
+  if(!/^(hybrid|pets)(?:\.\d{1,3}){16}$/.test(raw))throw Error('Invalid landmarks');
+  const [key,...values]=raw.split('.');
+  const points=Array.from({length:8},(_,i)=>values.slice(i*2,i*2+2).map(Number));
+  await Promise.all(['hybrid','registration-inputs','registration'].map(name=>new Promise((resolve,reject)=>{
+    const script=document.createElement('script');
+    script.async=false;script.onload=resolve;script.onerror=reject;
+    script.src='../bml-003/'+name+'.js?v=1.0.0';document.head.appendChild(script);
+  })));
+  const reg=window.BMLRegistration;
+  if(!reg.valid(key,points))throw Error('Invalid mesh');
+  return {key,...reg.render(key,points),settings:reg.describe(key,points)};
+}
+function startLab(imported){
   'use strict';
   const base=window.BML2,optics=window.BMLAcquisition,{sum,times}=base;
   let m=base,{n,size,model,plane}=base,acqSeed=42,frame,draw,waves;
@@ -191,6 +209,8 @@
   watch('alignment',positionDivider);
   function showHybrid(target){
     const pets=target==='pets';
+    $('edit-pair').href=$('edit-pair').dataset.base+(pets?'#animals':'#portraits');
+    $('reg-notice').hidden=imported?.key!==target;
     pixels('hybrid-original',optics.references[target],mono);
     text('hybrid-title',pets?'Which animal survives the blur?':'When does the expression change?');
     text('hybrid-task',pets?
@@ -379,7 +399,18 @@
   }
   on('tem-example',()=>presetAcquisition(.65,0));
   on('et-example',()=>presetAcquisition(0,60));
-  on('reset-context',()=>applyCapture(defaults));
+  function clearAlignment(){
+    if(!imported)return;
+    const key=imported.key;
+    optics.setHybrid(key,window.BMLReferenceFields[key]);
+    pixels('thumb-'+key,optics.references[key],mono);
+    $('moved-'+key).hidden=$('reg-notice').hidden=true;
+    detector=null;imported=null;
+    if(window.history?.replaceState)window.history.replaceState(window.history.state,'',location.pathname+'#context');
+    if(val('target')===key)pixels('hybrid-original',optics.references[key],mono);
+  }
+  on('restore-alignment',()=>{clearAlignment();acquire();});
+  on('reset-context',()=>{clearAlignment();applyCapture(defaults);});
 
   const threshold=()=>model.map(v=>Number(v>=num('level')));
   function inspection(){
@@ -791,7 +822,8 @@
   on('save',()=>{
     const f=output(),morphology={operation:val('operation'),shape:val('shape'),radius:num('radius')};
     download('experiment.json',JSON.stringify({
-      version:'1.6.2',grid:n,fieldAngstrom:optics.field,pixelSizeAngstrom:pitch(),order:'row-major, x fastest, zero based',
+      version:'1.7.0',grid:n,fieldAngstrom:optics.field,pixelSizeAngstrom:pitch(),order:'row-major, x fastest, zero based',
+      registration:imported?.key===val('target')?imported.settings:undefined,
       model,support,regionLabel:reading?.label||null,edge:{sigmaPixels:num('edge-width'),sigmaAngstrom:num('edge-width')*pitch()},mask,weighted:times(model,mask),
       acquisition:{...config(),reference:optics.sources[val('target')]||{title:optics.names.detail,bitDepth:16,countsPerUnit:optics.unit},blurUnit:'angstrom',defocusUnit:'micrometre',wedgeUnit:'degrees, full opening about Fourier X',coverage:frame.coverage,psf:frame.psf,clean:frame.clean,recorded},
       processing:{...processing(),boundary:'reflect',order:'median then invert',output:'model'},
@@ -836,8 +868,22 @@
     $('ms-interactive').hidden=false;
   }
   on('next-panel',()=>{location.hash=next();});
-  const initial=lastAcquisition();
+  const initial={...lastAcquisition()};
+  if(imported){
+    const {key,hybrid,moving}=imported;
+    initial.target=key;
+    optics.setHybrid(key,hybrid);
+    pixels('thumb-'+key,hybrid,mono);
+    pixels('moved-'+key,moving,mono);
+    $('moved-'+key).hidden=false;
+    text('import-shift',fmt(imported.settings.rmsShiftPx)+' px');
+  }
   setProcessing(initial.processing);
   applyCapture(initial,false);
   window.addEventListener('hashchange',route);route();
-})();
+}
+if(!location.search)startLab(null);
+else importedAlignment().then(startLab,()=>{
+  document.getElementById('import-error').hidden=false;
+  startLab(null);
+});

@@ -61,17 +61,21 @@
     <loc>https://bioimago.eu/methods-lab/bml-002/</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image>
-      <image:loc>https://bioimago.eu/methods-lab/bml-002/einstein-1921.png?v=1.6.2</image:loc>
+      <image:loc>https://bioimago.eu/methods-lab/bml-002/einstein-1921.png?v=1.7.0</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bioimago.eu/methods-lab/bml-002/monroe-1954.png?v=1.6.2</image:loc>
+      <image:loc>https://bioimago.eu/methods-lab/bml-002/monroe-1954.png?v=1.7.0</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bioimago.eu/methods-lab/bml-002/cat-tabby.png?v=1.6.2</image:loc>
+      <image:loc>https://bioimago.eu/methods-lab/bml-002/cat-tabby.png?v=1.7.0</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bioimago.eu/methods-lab/bml-002/dog-labrador.png?v=1.6.2</image:loc>
+      <image:loc>https://bioimago.eu/methods-lab/bml-002/dog-labrador.png?v=1.7.0</image:loc>
     </image:image>
+  </url>
+  <url>
+    <loc>https://bioimago.eu/methods-lab/bml-003/</loc>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://bioimago.eu/methods-lab/fourier-analysis/</loc>
@@ -83,7 +87,7 @@
   </url>
   <url>
     <loc>https://bioimago.eu/methods-lab/image-processing/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://bioimago.eu/methods-lab/image-segmentation/</loc>
@@ -167,6 +171,16 @@
     </image:image>
     <image:image>
       <image:loc>https://bioimago.eu/methods-lab/bml-002/masking-fsc.png</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://bioimago.eu/perspectives/masking-and-local-registration.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image>
+      <image:loc>https://bioimago.eu/methods-lab/bml-003/mask-displacement.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bioimago.eu/methods-lab/bml-003/fit-and-test.png</image:loc>
     </image:image>
   </url>
 </urlset>

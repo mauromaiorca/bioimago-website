@@ -1,0 +1,35 @@
+<main id="main" class="shell mask-lab reg-page">
+<header class="ms-head">
+<div class="eyebrow"><a href="@LAB@">Bioimago Lab</a> &nbsp; / &nbsp; BML-003 &nbsp; · &nbsp; Image registration</div>
+<h1>What should line up?</h1>
+<p>When two images share a coordinate system, do the same features meet? Move landmarks on a face, then test how fitting one region can hide a large error in another.</p>
+<div class="ms-links"><a href="@ESSAY@">Read the In Depth review →</a><a href="#sources">Methods and sources ↓</a>@KIT@</div>
+</header>
+<nav class="ms-nav" aria-label="Image registration experiments">
+<a href="#landmarks" id="landmarks"><b>01</b> Align the landmarks</a>
+<a href="#local" id="local"><b>02</b> Fit a region</a>
+<a href="#validate" id="validate"><b>03</b> Validate the result</a>
+</nav>
+<noscript>Enable JavaScript to move landmarks. The review and reference notes are available without scripts.</noscript>
+<div id="reg-interactive" data-formation="@LAB@bml-002/" hidden>
+<div id="experiment-landmarks">
+@EDITOR@
+<div class="ms-footer"><a class="go" href="#local">Next · Fit a region →</a><button id="reg-png">Save hybrid · PNG ↓</button><button id="reg-save">Save landmarks · JSON ↓</button></div>
+<p class="ms-small">The PNG contains the full 256 × 256 edited hybrid before preview blur. The JSON includes coordinates, transformation, source credits and links. Keep the <a href="#sources">credits and licences</a> with the image.</p>
+</div>
+@LOCAL@
+</div>
+<section class="ms-notes" id="sources">
+<div><div class="eyebrow">Methods</div><h2>What changed between the two images?</h2>
+<p>Image registration estimates a mapping between coordinate systems. A translation moves every point by the same amount. A rigid transform can also rotate the field. A local deformation can move one region relative to another. The right model depends on the motion you expect and the change you want to measure.</p>
+<p>The initial photographs share 35 estimated landmarks, aligned using a smoothed thin-plate spline. The interactive experiment starts from these registered images. It gives you eight additional handles on the broad source, with the frame fixed. Displacements are relative to that starting geometry. Points are specified in reference pixels, with the origin at the top left pixel centre.</p>
+<p>Following <a href="https://doi.org/10.1145/1141911.1141919">Oliva, Torralba and Schyns (2006)</a>, the two sources contribute different frequency bands. After local contrast adjustment, the high-pass weight rises over 14–20 cycles per field. The low-pass weight falls over 10–14 for Monroe and 8–14 for the dog. The code standardises, combines and quantises the two bands once.</p>
+<p>The second experiment uses a synthetic displacement field. Inspect the error at points that did not influence the fit. See <a href="https://pubmed.ncbi.nlm.nih.gov/21827972/">Rohlfing (2012)</a> on the limits of image similarity as a check on registration.</p></div>
+<div><div class="eyebrow">Image sources and reuse</div><h2>Credit the original images</h2>
+<p><strong>Albert Einstein, 1921.</strong> Harris &amp; Ewing Studio, National Portrait Gallery, Smithsonian Institution, gift of Aileen Conkey. <a href="https://www.si.edu/object/albert-einstein%3Anpg_S_NPG.84.288">Collection record</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>.</p>
+<p><strong>Marilyn Monroe, Korea, 1954.</strong> USMC Archives, Robert H. McKinley Collection (COLL/4802), Marine Corps Archives and Special Collections. <a href="https://www.flickr.com/photos/usmcarchives/6780274176/">Source</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>. Both photos have been cropped, aligned, converted to greyscale and filtered. Describe your edits when sharing a hybrid.</p>
+<p>The cat and dog are synthetic portraits made with OpenAI’s image generation tool for Bioimago. <a href="@LAB@bml-002/#image-sources">BML-002</a> documents the source images and initial alignment.</p>
+<p>Bioimago Methods Lab · Mauro Maiorca, curator. Bioimago’s text and synthetic numerical examples use <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Original code uses the <a href="LICENSE-MIT.txt">MIT licence</a>. The photographs retain their own terms. AI assisted with drafting, coding and testing.</p>
+<p>BML-003 · v1.0.0 · @KIT@</p></div>
+</section>
+</main>

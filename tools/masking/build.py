@@ -15,7 +15,7 @@ BML = LAB / 'bml-002'
 ESSAY = SITE / 'perspectives/masking-and-fourier-correlation.html'
 LESSON = BASE + 'methods-lab/bml-002/'
 ARTICLE = BASE + ESSAY.relative_to(SITE).as_posix()
-VERSION = '1.6.2'
+VERSION = '1.7.0'
 ARCHIVE = 'BML-002-v' + VERSION + '.zip'
 CHART = 'masking-fsc.png'
 ALT = 'Simulated FSC under three masking conditions. At shell 6, FSC rises from −0.015 unmasked to 0.967 with a hard mask and falls to 0.303 with a soft mask.'
@@ -34,10 +34,23 @@ def data():
     return json.loads(subprocess.check_output(['node', '-e', code], cwd=BML, text=True))
 
 
+def motivation(prefix, essay_url):
+    return ((HERE / 'motivation.html').read_text(encoding='utf-8').strip()
+            .replace('@LESSON@', prefix).replace('@ESSAY@', essay_url))
+
+
+def overview():
+    page = (LAB / 'index.html').read_text(encoding='utf-8')
+    start, end = '<!-- BML-002 motivation -->', '<!-- /BML-002 motivation -->'
+    note = motivation('bml-002/', '../' + ESSAY.relative_to(SITE).as_posix())
+    return (page[:page.index(start)+len(start)] + '\n' + note + '\n' + page[page.index(end):]).encode()
+
+
 def lesson(offline):
     kit = ('<a href="README.txt">Offline edition · Read me</a>' if offline else
            f'<a download href="{ARCHIVE}">Lab and source · ZIP ↓</a>')
     return ((HERE / 'lab.html').read_text(encoding='utf-8')
+            .replace('@MOTIVATION@', motivation('', '@ESSAY@'))
             .replace('@LAB@', BASE + 'methods-lab/' if offline else '../')
             .replace('@ESSAY@', 'essay.html' if offline else '../../' + ESSAY.relative_to(SITE).as_posix())
             .replace('@KIT@', kit))
@@ -58,9 +71,11 @@ def essay(offline, values):
 
 def render(main, is_lab, offline):
     title = re.search('<h1>(.*?)</h1>', main)[1]
-    description = ('Explore image formation, cryo-ET reconstruction, median filtering and contrast inversion. Inspect histograms, draw spatial masks and test Fourier correlation.'
+    description = ('Which details survive sampling, blur and masking? Test hybrid images, cryo-ET reconstruction and Fourier correlation, then check for shortcuts in AI validation.'
                    if is_lab else 'Compare cryo-EM half-maps with JANAS. Inspect apoferritin map histograms, apply hard and soft masks and assess the change in Fourier shell correlation.')
     styles = SCRIPTS if is_lab else '<link rel="stylesheet" href="'+('' if offline else '../methods-lab/bml-002/')+'article.css">'
+    if is_lab:
+        styles += '\n<link rel="stylesheet" href="'+('' if offline else '../bml-001/')+'motivation.css">'
     if offline:
         return f'''<!doctype html>
 <html lang="en-GB">
@@ -122,6 +137,7 @@ def archive(values, licence):
              'LICENSE-MIT.txt':licence, 'verify.cjs':(HERE/'verify.cjs').read_bytes(),
              'README.txt':(HERE/'README.txt').read_bytes()}
     files['maps.py'] = (HERE/'maps.py').read_bytes()
+    files['motivation.css'] = (LAB/'bml-001/motivation.css').read_bytes()
     files['sample-references.cjs'] = (HERE/'sample-references.cjs').read_bytes()
     files['portrait-registration.cjs'] = (HERE/'portrait-registration.cjs').read_bytes()
     for name in ['cat.png','dog-small.png','PROMPTS.md']:
@@ -143,7 +159,7 @@ def archive(values, licence):
 def build(check):
     values = data()
     licence = (LAB/'bml-001/LICENSE-MIT.txt').read_bytes()
-    outputs = {BML/'index.html':render(lesson(False), True, False).encode(),
+    outputs = {LAB/'index.html':overview(), BML/'index.html':render(lesson(False), True, False).encode(),
                ESSAY:render(essay(False,values),False,False).encode(),
                BML/'LICENSE-MIT.txt':licence, BML/ARCHIVE:archive(values,licence)}
     for dest, content in outputs.items():

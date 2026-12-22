@@ -1,11 +1,12 @@
 <main id="main" class="shell mask-lab">
 <header class="ms-head">
 <div class="eyebrow"><a href="@LAB@">Bioimago Lab</a> &nbsp; / &nbsp; BML-002 &nbsp; · &nbsp; Image formation, context, and masking</div>
-<h1>What does a mask add?</h1>
-<p>Which details came from the specimen, the instrument or the way you selected the data? Follow one image through image formation, processing, masking and Fourier correlation.</p>
+<h1>Which details can you trust?</h1>
+<p>Why does the same image show a different face when you blur it? Which structures disappear on a coarser pixel grid? Can a mask raise a correlation score without revealing new detail?</p>
+@MOTIVATION@
 <div class="ms-links"><a href="@ESSAY@">Read the In Depth essay →</a><a href="#notes">Methods and sources ↓</a>@KIT@</div>
 </header>
-<nav class="ms-nav" aria-label="Masking experiments">
+<nav class="ms-nav" aria-label="Image formation, context and masking experiments">
 <a id="context" href="#context"><b>01</b> Image formation</a>
 <a id="inspection" href="#inspection"><b>02</b> Preprocessing</a>
 <a id="mask" href="#mask"><b>03</b> Spatial masking</a>
@@ -16,6 +17,7 @@
 </nav>
 <noscript><p>Enable JavaScript to draw and calculate locally. The worked example and methods below can be read without scripts.</p></noscript>
 <div id="ms-interactive" hidden>
+<p class="ms-insight" id="import-error" role="alert" hidden>The BML-003 alignment could not be loaded. The lab is using its original references. <a href="@LAB@bml-003/">Return to Image registration →</a></p>
 <div class="ms-session" data-pages="inspection mask morphology soft-edge frequency correlation"><span id="session"></span><a id="processing-status" href="#inspection" data-pages="mask morphology soft-edge frequency correlation">Processing off</a><a href="#soft-edge" id="edge-status">Final edge off.</a><a href="#context">Change image or acquisition ↑</a></div>
 <div data-pages="context">
 <div class="ms-chooser" role="group" aria-labelledby="image-choice">
@@ -46,6 +48,8 @@
 <div class="eyebrow">01 · Context and spatial scale</div>
 <h2 id="hybrid-title">When does the expression change?</h2>
 <p id="hybrid-task"></p>
+<div id="reg-notice" hidden><p>Alignment from BML-003 · RMS shift <span id="import-shift"></span>. Keep this URL to reproduce it.</p><button id="restore-alignment">Restore original alignment</button></div>
+<a class="go" id="edit-pair" href="@LAB@bml-003/" data-base="@LAB@bml-003/">Explore landmark shifts in BML-003 →</a>
 <div class="ms-row" role="group" aria-label="Hybrid acquisition presets"><button id="portrait-sharp">64 px · sharp</button><button id="portrait-blur">64 px · blurred</button><button id="portrait-coarse">32 px · sharp</button></div>
 <label class="ms-range" for="hybrid-blur">Focus Gaussian Blur <span class="ms-value" id="hybrid-sigma"></span><input id="hybrid-blur" type="range" min="0" max="8" step=".25" value="0"></label>
 <p class="ms-small">These controls update Acquisition below. The three presets turn off noise, electron defocus and the missing wedge.</p>
@@ -69,10 +73,12 @@
 <div id="human-inputs">
 <img src="einstein-1921.png" width="256" height="256" loading="lazy" alt="Registered portrait of Albert Einstein with a moustache">
 <img src="monroe-1954.png" width="256" height="256" loading="lazy" alt="Registered portrait of Marilyn Monroe smiling">
+<canvas id="moved-hybrid" hidden aria-label="Marilyn Monroe after your landmark adjustments"></canvas>
 </div>
 <div id="animal-inputs" hidden>
 <img src="cat-tabby.png" width="256" height="256" loading="lazy" alt="AI-generated tabby cat with long white whiskers">
 <img src="dog-labrador.png" width="256" height="256" loading="lazy" alt="AI-generated Labrador puppy with floppy ears">
+<canvas id="moved-pets" hidden aria-label="Labrador puppy after your landmark adjustments"></canvas>
 </div>
 </div>
 <label for="alignment" class="ms-range">Source divider <span class="ms-value" id="split-label">50%</span><input id="alignment" type="range" min="0" max="100" step="1" value="50" autocomplete="off"></label>
@@ -362,6 +368,6 @@ janas_utils map_histogram half1.mrc soft.mrc --bins 128</code></pre>
 
 <p>Opening applies erosion followed by dilation. Closing reverses that order. The minimum and maximum use the selected flat neighbourhood clipped to the field. Intermediate mask weights are retained. The soft edge uses a Gaussian with a radius of ⌈3σ⌉ pixels. At the image boundary the kernel is clipped and renormalised. The Fourier filter uses a periodic grid with paired, conjugate-symmetric edits.</p>
 <p>Read <a href="https://doi.org/10.1038/s41592-021-01327-9">Hammer et al. on metadata</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/32464426/">the brightness contrast study</a>, <a href="https://scikit-image.org/docs/stable/api/skimage.morphology.html">the morphology guide</a>, <a href="https://doi.org/10.1038/nmeth.2448">Nieuwenhuizen et al. on FRC</a> and <a href="https://doi.org/10.1016/j.ultramic.2013.06.004">Chen et al. on masking and FSC</a>.</p>
-<p>Mauro Maiorca (curator) · BML-002 v1.6.2 · Bioimago Methods Lab. AI assisted with drafting, coding and testing. Bioimago’s original text and synthetic numerical examples use <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Original code uses the <a href="LICENSE-MIT.txt">MIT licence</a>. These licences exclude third-party designs, photographs and publications.</p>
+<p>Mauro Maiorca (curator) · BML-002 v1.7.0 · Bioimago Methods Lab. AI assisted with drafting, coding and testing. Bioimago’s original text and synthetic numerical examples use <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Original code uses the <a href="LICENSE-MIT.txt">MIT licence</a>. These licences exclude third-party designs, photographs and publications.</p>
 @KIT@</div></section>
 </main>

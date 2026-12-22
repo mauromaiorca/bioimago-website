@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What should line up? | Bioimago Lab</title>
+<meta name="description" content="Align landmarks in hybrid portraits. Change a fitting mask and test registration on independent targets. Interactive image registration experiments with source code.">
+<meta name="theme-color" content="#122a30">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://bioimago.eu/methods-lab/bml-003/">
+<link rel="alternate" type="application/rss+xml" title="Bioimago research news" href="https://bioimago.eu/feed.xml">
+<meta property="og:site_name" content="Bioimago">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="What should line up? | Bioimago Lab">
+<meta property="og:description" content="Align landmarks in hybrid portraits. Change a fitting mask and test registration on independent targets. Interactive image registration experiments with source code.">
+<meta property="og:url" content="https://bioimago.eu/methods-lab/bml-003/">
+<meta property="og:image" content="https://bioimago.eu/methods-lab/bml-003/mask-displacement.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta property="og:image:alt" content="A synthetic peak moves three samples. Its mean inside the fixed mask falls from 0.679 to 0.213.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "@id": "https://bioimago.eu/methods-lab/bml-003/#lesson",
+  "url": "https://bioimago.eu/methods-lab/bml-003/",
+  "name": "What should line up?",
+  "description": "Align landmarks in hybrid portraits. Change a fitting mask and test registration on independent targets. Interactive image registration experiments with source code.",
+  "inLanguage": "en-GB",
+  "editor": {
+    "@type": "Person",
+    "@id": "https://bioimago.eu/about/#mauro-maiorca",
+    "name": "Mauro Maiorca",
+    "url": "https://bioimago.eu/about/#mauro-maiorca",
+    "sameAs": "https://orcid.org/0000-0001-8329-6967"
+  },
+  "isPartOf": {
+    "@id": "https://bioimago.eu/methods-lab/#collection"
+  },
+  "image": "https://bioimago.eu/methods-lab/bml-003/mask-displacement.png",
+  "learningResourceType": "Interactive exercise",
+  "educationalUse": "Practice",
+  "isAccessibleForFree": true,
+  "citation": [
+    "https://doi.org/10.1145/1141911.1141919",
+    "https://pubmed.ncbi.nlm.nih.gov/21827972/"
+  ],
+  "hasPart": {
+    "@type": "SoftwareSourceCode",
+    "url": "https://bioimago.eu/methods-lab/bml-003/BML-003-v1.0.0.zip",
+    "programmingLanguage": "JavaScript",
+    "license": "https://bioimago.eu/methods-lab/bml-003/LICENSE-MIT.txt",
+    "version": "1.0.0"
+  },
+  "datePublished": "2026-12-22",
+  "dateModified": "2026-12-22",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "version": "1.0.0",
+  "teaches": [
+    "Image registration",
+    "Hybrid images",
+    "Cost function masking",
+    "Landmark displacement",
+    "Target registration error"
+  ]
+}</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://bioimago.eu/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Bioimago Lab",
+      "item": "https://bioimago.eu/methods-lab/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "What should line up?",
+      "item": "https://bioimago.eu/methods-lab/bml-003/"
+    }
+  ]
+}</script>
+<link rel="icon" type="image/png" href="../../assets/favicon.png">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../../journal.css">
+<link rel="stylesheet" href="../bml-002/masking.css?v=1.0.0">
+<link rel="stylesheet" href="registration.css?v=1.0.0">
+<script defer src="../bml-002/math.js?v=1.0.0"></script>
+<script defer src="hybrid.js?v=1.0.0"></script>
+<script defer src="registration-inputs.js?v=1.0.0"></script>
+<script defer src="registration.js?v=1.0.0"></script>
+<script defer src="registration-ui.js?v=1.0.0"></script>
+<script defer src="study.js?v=1.0.0"></script>
+<script defer src="studio.js?v=1.0.0"></script>
+</head>
+<body class="edition">
+<a href="#main" class="skip">Skip to content</a>
+<header class="journal-head">
+  <div class="shell journal-bar">
+    <a class="wordmark" href="../../" aria-label="Bioimago home"><span class="symbol" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>bioimago<span class="brand-domain">.eu</span></span></a>
+    <nav aria-label="Main navigation">
+      <a href="../../">Home</a>
+      <a href="../../news/">News</a>
+      <a href="../../funding/">Funding</a>
+      <a href="../../perspectives/">In Depth</a>
+      <a href="../../methods-lab/" aria-current="true">Bioimago Lab</a>
+      <a href="../../about/">About</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="shell mask-lab reg-page">
+<header class="ms-head">
+<div class="eyebrow"><a href="../">Bioimago Lab</a> &nbsp; / &nbsp; BML-003 &nbsp; · &nbsp; Image registration</div>
+<h1>What should line up?</h1>
+<p>When two images share a coordinate system, do the same features meet? Move landmarks on a face, then test how fitting one region can hide a large error in another.</p>
+<div class="ms-links"><a href="../../perspectives/masking-and-local-registration.html">Read the In Depth review →</a><a href="#sources">Methods and sources ↓</a><a download href="BML-003-v1.0.0.zip">Lab, review and source · ZIP ↓</a></div>
+</header>
+<nav class="ms-nav" aria-label="Image registration experiments">
+<a href="#landmarks" id="landmarks"><b>01</b> Align the landmarks</a>
+<a href="#local" id="local"><b>02</b> Fit a region</a>
+<a href="#validate" id="validate"><b>03</b> Validate the result</a>
+</nav>
+<noscript>Enable JavaScript to move landmarks. The review and reference notes are available without scripts.</noscript>
+<div id="reg-interactive" data-formation="../bml-002/" hidden>
+<div id="experiment-landmarks">
+<section class="ms-board reg-lab" aria-labelledby="reg-title">
+<div class="ms-pane reg-head">
+<div class="ms-row ms-spread">
+<div><div class="eyebrow">Image registration</div><h2 id="reg-title">How far can an eye move before you notice?</h2></div>
+<div class="reg-switch" role="group" aria-label="Image pair">
+<button id="reg-human" aria-pressed="true">Einstein + Monroe</button>
+<button id="reg-animals" aria-pressed="false">Cat + dog</button>
+</div></div>
+<p id="reg-intro">The fixed image supplies fine detail. The moving image supplies broad shapes. Drag a gold point away from its blue target, then bring it back. When do the two faces look like one?</p>
+</div>
+<div class="reg-studio ms-dark">
+<label class="reg-mobile"><input type="checkbox" id="reg-both" autocomplete="off"> Show both source images</label>
+<div class="reg-images">
+<figure class="reg-fixed">
+<figcaption><b>Fixed</b><span id="reg-fixed-name"></span></figcaption>
+<div class="reg-square"><canvas id="reg-fixed-image" width="256" height="256" role="img" aria-label="Fixed source with blue landmark targets"></canvas><div id="reg-targets" aria-hidden="true"></div></div>
+</figure>
+<figure class="reg-edit">
+<figcaption><b>Move points</b><span id="reg-moving-name"></span></figcaption>
+<div id="reg-stage" class="reg-square" role="group" aria-label="Movable landmarks" aria-describedby="reg-controls-help">
+<canvas id="reg-moving-image" width="256" height="256" role="img" aria-label="Warped source, before low-pass filtering"></canvas>
+<svg id="reg-mesh" aria-hidden="true" viewBox="0 0 256 256" class="reg-off"><path id="reg-lines"></path></svg>
+<div id="reg-guides" aria-hidden="true"></div><div id="reg-handles"></div>
+</div>
+</figure>
+<figure class="reg-preview">
+<figcaption><b id="reg-output-label">Live hybrid</b><span id="reg-scale"></span></figcaption>
+<div class="reg-square"><canvas id="reg-result" width="256" height="256" role="img" aria-label="Hybrid at the current alignment and preview blur"></canvas></div>
+</figure>
+</div>
+<div class="reg-tools">
+<div class="ms-row"><button id="reg-eye">Offset one eye</button><button id="reg-shift">Shift the face</button><button id="reg-reset">Reset points</button></div>
+<div class="ms-row"><label><input id="reg-grid" type="checkbox"> Show mesh</label><button id="reg-compare" aria-pressed="false">Compare original</button></div>
+</div>
+</div>
+<div class="reg-panel ms-pane">
+<div>
+<div class="ms-row ms-spread"><label>Landmark <select id="reg-point" autocomplete="off"></select></label><button id="reg-centre">Reset point</button></div>
+<p class="ms-small" id="reg-controls-help">Left and right follow the screen. Select a point and use arrow keys to move it by 1 px, or Shift + arrow for 5 px. Home restores one point.</p>
+<div class="reg-axes">
+<label class="ms-range">Horizontal <span class="ms-value" id="reg-x-value"></span><input id="reg-x" type="range" min="-36" max="36" step="1" value="0"></label>
+<label class="ms-range">Vertical <span class="ms-value" id="reg-y-value"></span><input id="reg-y" type="range" min="-36" max="36" step="1" value="0"></label>
+</div>
+</div>
+<div class="reg-metrics">
+<div class="ms-row ms-spread"><strong>RMS landmark shift</strong><output id="reg-rms">0.00 px</output></div>
+<label class="ms-range">Preview blur <span class="ms-value" id="reg-sigma-value"></span><input id="reg-sigma" type="range" min="0" max="6" step=".25" value="0"></label>
+<p class="ms-small" id="reg-feedback" role="status"></p>
+</div>
+</div>
+<div class="reg-commit ms-tint">
+<div><strong id="reg-summary">Try the result in Image formation</strong>
+<p class="ms-small">Open BML-002 with these points and your saved acquisition settings. Preview blur stays here. This link requires internet access.</p></div>
+<button class="ms-primary" id="reg-apply">Open in BML-002 →</button>
+</div>
+</section>
+<section class="ms-board ms-duo" aria-label="Registration experiments">
+<div class="ms-pane">
+<div class="eyebrow">Try it</div><h2>Which feature gives the mismatch away?</h2>
+<p id="reg-exercise"></p>
+<p>Select <strong>Shift the face</strong> and look for two contours along the jaw. Turn on the mesh. Which parts move together when you return a single point to its target?</p>
+<p><strong>Compare original</strong> shows the aligned hybrid at the same blur. Use <strong>Reset points</strong> to recover that alignment. Each pair keeps its own edits during the session.</p>
+</div>
+<div class="ms-pane">
+<div class="eyebrow">Validation</div><h2>Would the alignment hold elsewhere?</h2>
+<p>Imagine registering two microscopy channels to measure the distance between spots. Fitting the transformation to the very spots you want to compare could erase a real separation. Estimate the transformation with independent fiducials, then check other landmarks across the field.</p>
+<p>The readout here is the root mean square distance of the eight handles from their starting positions on a 256 × 256 grid. Zero means the starting alignment has been restored. Accuracy on a new specimen requires an independent check.</p>
+<details><summary>How the hybrid is rebuilt</summary>
+<p>The two source images start in registration. Here, eight controls and a fixed frame define triangles on the moving image. Each triangle maps back to the original input. We sample it with bilinear interpolation, then recompute the low frequencies. The fixed high frequencies and both filter settings stay the same.</p>
+<p>A point stops before a triangle can collapse or flip. The blur slider smooths the resulting hybrid in reference pixels. This geometric exercise uses no trained model. See <a href="#sources">sources and original alignment</a>.</p>
+</details></div>
+</section>
+<div class="ms-footer"><a class="go" href="#local">Next · Fit a region →</a><button id="reg-png">Save hybrid · PNG ↓</button><button id="reg-save">Save landmarks · JSON ↓</button></div>
+<p class="ms-small">The PNG contains the full 256 × 256 edited hybrid before preview blur. The JSON includes coordinates, transformation, source credits and links. Keep the <a href="#sources">credits and licences</a> with the image.</p>
+</div>
+<div id="experiment-local" hidden>
+<section class="ms-board ms-pane">
+<div class="eyebrow">Cost function masking</div><h2>Can a perfect fit miss the target?</h2>
+<p>Two groups of fiducials move to the right by different amounts. Group A shifts by 2 px and B by 10 px. You can apply one translation to the whole field. Change the weights in the fitting mask. The two test targets never enter the fit.</p>
+<div class="reg-fit">
+<div>
+<figure><div id="reg-field"></div><figcaption>Blue crosses mark fixed positions. Gold rings show where the moving points land after correction. The tinted regions show which fiducials influence the fit.</figcaption></figure>
+<label class="ms-range">Weight on group B <span class="ms-value" id="weight-value"></span><input id="reg-weight" type="range" min="0" max="100" step="1" value="50"></label>
+<div class="ms-row"><button id="weight-a">A only</button><button id="weight-both">Equal weight</button><button id="weight-b">B only</button></div>
+</div>
+<div class="ms-tint reg-report">
+<h3>One correction for the whole field</h3>
+<dl class="reg-numbers"><div><dt>Shift to the left</dt><dd id="fit-shift"></dd></div><div><dt>Weighted fit RMS</dt><dd id="fit-error"></dd></div><div><dt>Target A error</dt><dd id="test-a"></dd></div><div><dt>Target B error</dt><dd id="test-b"></dd></div></dl>
+<p id="fit-reading" role="status"></p>
+</div></div>
+<details><summary>Calculate the shift yourself</summary>
+<p>Let w be the fraction of total weight on B. Minimise (1 − w)(2 − d)² + w(10 − d)² over the leftward correction d. The minimum occurs at d = 2 + 8w. The square root of that weighted sum gives the fit RMS. The two targets moved by 3 and 9 px, so their absolute errors are |3 − d| and |9 − d|.</p>
+<p>The mask acts on landmark residuals. Excluding B removes its influence on the estimated shift. B remains visible and available for inspection.</p></details>
+</section>
+<div class="ms-footer"><a href="#validate" class="go">Next · Validate the result →</a><a href="../../perspectives/masking-and-local-registration.html#mask-roles">What else can a mask change? →</a></div>
+</div>
+<div id="experiment-validate" hidden>
+<section class="ms-board ms-pane">
+<div class="eyebrow">Independent checks</div><h2>What happens between the landmarks?</h2>
+<p>The control groups still move by 2 and 10 px. Compare your last translation with a position-dependent correction that interpolates those two displacements exactly. The test targets lie one eighth and seven eighths of the way across the interval.</p>
+<div class="reg-fit">
+<div>
+<div id="reg-plot"></div>
+<p class="ms-small">The horizontal line shows your single correction. The sloping line shows linear interpolation. Gold circles show the displacements at two withheld targets.</p>
+<label class="ms-range">Unobserved local motion <span class="ms-value" id="bend-value"></span><input id="reg-bend" type="range" min="-4" max="4" step=".5" value="0"></label>
+<div class="ms-row"><button id="bend-0">Linear motion</button><button id="bend-3">Hidden change</button></div>
+</div>
+<div class="ms-tint reg-report">
+<h3>Which model would you trust?</h3>
+<p id="validation-setting"></p>
+<table class="reg-table"><caption>Root mean square error in reference pixels</caption><thead><tr><th>Correction</th><th>Fit</th><th>Test</th></tr></thead>
+<tbody><tr><th>Translation</th><td id="global-fit"></td><td id="global-test"></td></tr><tr><th>Linear field</th><td>0.00</td><td id="linear-test"></td></tr></tbody></table>
+<p id="validation-text" role="status"></p>
+<a class="go" href="#local">Change the fitting mask →</a>
+</div></div>
+<p>The slider adds a displacement to test target A and subtracts it from B. Both fitted models stay fixed. For translation the fit score uses the mask weights, while the linear field fits both endpoints. The two test scores always give the withheld targets equal weight.</p>
+<p><strong>Try equal weights and Hidden change.</strong> The test targets now move together, even though the controls move apart. In real images, use separate landmarks for model selection and reserve an untouched test set for final evaluation. Repeatedly choosing the best setting on the same test targets makes them part of model development.</p>
+</section>
+<div class="ms-footer"><a href="../../perspectives/masking-and-local-registration.html" class="go">Read the review on masking and local registration →</a><a href="#landmarks">Return to the hybrid images ↑</a></div>
+</div>
+</div>
+<section class="ms-notes" id="sources">
+<div><div class="eyebrow">Methods</div><h2>What changed between the two images?</h2>
+<p>Image registration estimates a mapping between coordinate systems. A translation moves every point by the same amount. A rigid transform can also rotate the field. A local deformation can move one region relative to another. The right model depends on the motion you expect and the change you want to measure.</p>
+<p>The initial photographs share 35 estimated landmarks, aligned using a smoothed thin-plate spline. The interactive experiment starts from these registered images. It gives you eight additional handles on the broad source, with the frame fixed. Displacements are relative to that starting geometry. Points are specified in reference pixels, with the origin at the top left pixel centre.</p>
+<p>Following <a href="https://doi.org/10.1145/1141911.1141919">Oliva, Torralba and Schyns (2006)</a>, the two sources contribute different frequency bands. After local contrast adjustment, the high-pass weight rises over 14–20 cycles per field. The low-pass weight falls over 10–14 for Monroe and 8–14 for the dog. The code standardises, combines and quantises the two bands once.</p>
+<p>The second experiment uses a synthetic displacement field. Inspect the error at points that did not influence the fit. See <a href="https://pubmed.ncbi.nlm.nih.gov/21827972/">Rohlfing (2012)</a> on the limits of image similarity as a check on registration.</p></div>
+<div><div class="eyebrow">Image sources and reuse</div><h2>Credit the original images</h2>
+<p><strong>Albert Einstein, 1921.</strong> Harris &amp; Ewing Studio, National Portrait Gallery, Smithsonian Institution, gift of Aileen Conkey. <a href="https://www.si.edu/object/albert-einstein%3Anpg_S_NPG.84.288">Collection record</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>.</p>
+<p><strong>Marilyn Monroe, Korea, 1954.</strong> USMC Archives, Robert H. McKinley Collection (COLL/4802), Marine Corps Archives and Special Collections. <a href="https://www.flickr.com/photos/usmcarchives/6780274176/">Source</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>. Both photos have been cropped, aligned, converted to greyscale and filtered. Describe your edits when sharing a hybrid.</p>
+<p>The cat and dog are synthetic portraits made with OpenAI’s image generation tool for Bioimago. <a href="../bml-002/#image-sources">BML-002</a> documents the source images and initial alignment.</p>
+<p>Bioimago Methods Lab · Mauro Maiorca, curator. Bioimago’s text and synthetic numerical examples use <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Original code uses the <a href="LICENSE-MIT.txt">MIT licence</a>. The photographs retain their own terms. AI assisted with drafting, coding and testing.</p>
+<p>BML-003 · v1.0.0 · <a download href="BML-003-v1.0.0.zip">Lab, review and source · ZIP ↓</a></p></div>
+</section>
+</main>
+<footer class="journal-foot shell">
+  <div><a href="../../">Bioimago</a> <span>Independent writing on biological imaging</span></div>
+  <div><a href="../../about/#editorial">Editorial approach</a><a href="../../about/#image-credits">Image credits</a><a href="../../feed.xml">News RSS</a></div>
+</footer>
+</body>
+</html>

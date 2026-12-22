@@ -1,0 +1,18 @@
+<details class="bml-why" id="mask-motivation">
+<summary><span><strong>Motivation</strong> What does an AI model see? Can a deep learning model pass validation by recognising how an image was acquired or masked?</span> <span class="why-more">&gt;&gt;more</span><span class="why-less">&lt;&lt;less</span></summary>
+<div class="why-note">
+<div class="eyebrow">Bioimago Methods Lab · Context and validation</div>
+<h2>Would the prediction survive a change of microscope?</h2>
+<p class="why-lead">Suppose every treated sample was imaged on Monday and every control on Friday. The microscope was refocused in between. A model could learn the treatment label from the width of a blurred edge. Randomly splitting the fields into training and validation sets would preserve that clue in both sets.</p>
+<div class="why-columns">
+<section><h3>Which image features carry the signal?</h3>
+<p>In <a href="@LESSON@#choose-hybrid">the hybrid portrait</a>, keep sampling fixed and increase the blur. The smile becomes easier to see as the moustache fades. Now reduce sampling with no blur. Which details change? The source pixels are identical across the two experiments.</p>
+<p>In a study of radiographic AI, changing a left or right marker on a chest image shifted the model’s predictions. <a href="https://www.nature.com/articles/s42256-021-00338-7">DeGrave, Janizek and Lee (<em>Nature Machine Intelligence</em>, 2021)</a> used interventions like this to probe what their models had learned.</p></section>
+<section><h3>What does the boundary give away?</h3>
+<p>Suppose a human draws a tight mask around every positive case, while controls receive a rectangular crop. The outline itself can reveal the label. Test a classifier using only the masks. Compare it with the original model and repeat the analysis with the same masking rule for every class.</p>
+<p>In <a href="@LESSON@#correlation">the Fourier experiment</a>, change the edge of a shared mask while keeping both inputs fixed. Which correlations change? Inspect <a href="@ESSAY@">the same problem in real cryo-EM half-maps</a>.</p></section>
+</div>
+<div class="why-close"><h3>Design a validation set that can answer the question</h3>
+<p>Balance treatments within imaging sessions. Keep images from the same specimen together. Record pixel pitch, focus and preprocessing. Freeze the masking rule before testing, then report performance by instrument and site. If treatment and session never overlap, collect a balanced comparison before attributing the result to biology.</p></div>
+</div>
+</details>

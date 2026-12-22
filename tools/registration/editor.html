@@ -1,0 +1,72 @@
+<section class="ms-board reg-lab" aria-labelledby="reg-title">
+<div class="ms-pane reg-head">
+<div class="ms-row ms-spread">
+<div><div class="eyebrow">Image registration</div><h2 id="reg-title">How far can an eye move before you notice?</h2></div>
+<div class="reg-switch" role="group" aria-label="Image pair">
+<button id="reg-human" aria-pressed="true">Einstein + Monroe</button>
+<button id="reg-animals" aria-pressed="false">Cat + dog</button>
+</div></div>
+<p id="reg-intro">The fixed image supplies fine detail. The moving image supplies broad shapes. Drag a gold point away from its blue target, then bring it back. When do the two faces look like one?</p>
+</div>
+<div class="reg-studio ms-dark">
+<label class="reg-mobile"><input type="checkbox" id="reg-both" autocomplete="off"> Show both source images</label>
+<div class="reg-images">
+<figure class="reg-fixed">
+<figcaption><b>Fixed</b><span id="reg-fixed-name"></span></figcaption>
+<div class="reg-square"><canvas id="reg-fixed-image" width="256" height="256" role="img" aria-label="Fixed source with blue landmark targets"></canvas><div id="reg-targets" aria-hidden="true"></div></div>
+</figure>
+<figure class="reg-edit">
+<figcaption><b>Move points</b><span id="reg-moving-name"></span></figcaption>
+<div id="reg-stage" class="reg-square" role="group" aria-label="Movable landmarks" aria-describedby="reg-controls-help">
+<canvas id="reg-moving-image" width="256" height="256" role="img" aria-label="Warped source, before low-pass filtering"></canvas>
+<svg id="reg-mesh" aria-hidden="true" viewBox="0 0 256 256" class="reg-off"><path id="reg-lines"></path></svg>
+<div id="reg-guides" aria-hidden="true"></div><div id="reg-handles"></div>
+</div>
+</figure>
+<figure class="reg-preview">
+<figcaption><b id="reg-output-label">Live hybrid</b><span id="reg-scale"></span></figcaption>
+<div class="reg-square"><canvas id="reg-result" width="256" height="256" role="img" aria-label="Hybrid at the current alignment and preview blur"></canvas></div>
+</figure>
+</div>
+<div class="reg-tools">
+<div class="ms-row"><button id="reg-eye">Offset one eye</button><button id="reg-shift">Shift the face</button><button id="reg-reset">Reset points</button></div>
+<div class="ms-row"><label><input id="reg-grid" type="checkbox"> Show mesh</label><button id="reg-compare" aria-pressed="false">Compare original</button></div>
+</div>
+</div>
+<div class="reg-panel ms-pane">
+<div>
+<div class="ms-row ms-spread"><label>Landmark <select id="reg-point" autocomplete="off"></select></label><button id="reg-centre">Reset point</button></div>
+<p class="ms-small" id="reg-controls-help">Left and right follow the screen. Select a point and use arrow keys to move it by 1 px, or Shift + arrow for 5 px. Home restores one point.</p>
+<div class="reg-axes">
+<label class="ms-range">Horizontal <span class="ms-value" id="reg-x-value"></span><input id="reg-x" type="range" min="-36" max="36" step="1" value="0"></label>
+<label class="ms-range">Vertical <span class="ms-value" id="reg-y-value"></span><input id="reg-y" type="range" min="-36" max="36" step="1" value="0"></label>
+</div>
+</div>
+<div class="reg-metrics">
+<div class="ms-row ms-spread"><strong>RMS landmark shift</strong><output id="reg-rms">0.00 px</output></div>
+<label class="ms-range">Preview blur <span class="ms-value" id="reg-sigma-value"></span><input id="reg-sigma" type="range" min="0" max="6" step=".25" value="0"></label>
+<p class="ms-small" id="reg-feedback" role="status"></p>
+</div>
+</div>
+<div class="reg-commit ms-tint">
+<div><strong id="reg-summary">Try the result in Image formation</strong>
+<p class="ms-small">Open BML-002 with these points and your saved acquisition settings. Preview blur stays here. This link requires internet access.</p></div>
+<button class="ms-primary" id="reg-apply">Open in BML-002 →</button>
+</div>
+</section>
+<section class="ms-board ms-duo" aria-label="Registration experiments">
+<div class="ms-pane">
+<div class="eyebrow">Try it</div><h2>Which feature gives the mismatch away?</h2>
+<p id="reg-exercise"></p>
+<p>Select <strong>Shift the face</strong> and look for two contours along the jaw. Turn on the mesh. Which parts move together when you return a single point to its target?</p>
+<p><strong>Compare original</strong> shows the aligned hybrid at the same blur. Use <strong>Reset points</strong> to recover that alignment. Each pair keeps its own edits during the session.</p>
+</div>
+<div class="ms-pane">
+<div class="eyebrow">Validation</div><h2>Would the alignment hold elsewhere?</h2>
+<p>Imagine registering two microscopy channels to measure the distance between spots. Fitting the transformation to the very spots you want to compare could erase a real separation. Estimate the transformation with independent fiducials, then check other landmarks across the field.</p>
+<p>The readout here is the root mean square distance of the eight handles from their starting positions on a 256 × 256 grid. Zero means the starting alignment has been restored. Accuracy on a new specimen requires an independent check.</p>
+<details><summary>How the hybrid is rebuilt</summary>
+<p>The two source images start in registration. Here, eight controls and a fixed frame define triangles on the moving image. Each triangle maps back to the original input. We sample it with bilinear interpolation, then recompute the low frequencies. The fixed high frequencies and both filter settings stay the same.</p>
+<p>A point stops before a triangle can collapse or flip. The blur slider smooths the resulting hybrid in reference pixels. This geometric exercise uses no trained model. See <a href="#sources">sources and original alignment</a>.</p>
+</details></div>
+</section>

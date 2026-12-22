@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>In Depth | Bioimago essays on imaging and measurement</title>
-<meta name="description" content="Bioimago essays on how masking, segmentation scores, cryo-EM map quality and fluorescence background corrections affect biological conclusions.">
+<meta name="description" content="Critical reviews of image registration, masking, AI validation and microscopy. Explore the evidence behind local measurement errors from fMRI to cryo-EM.">
 <meta name="theme-color" content="#122a30">
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://bioimago.eu/perspectives/">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_GB">
 <meta property="og:title" content="In Depth | Bioimago essays on imaging and measurement">
-<meta property="og:description" content="Bioimago essays on how masking, segmentation scores, cryo-EM map quality and fluorescence background corrections affect biological conclusions.">
+<meta property="og:description" content="Critical reviews of image registration, masking, AI validation and microscopy. Explore the evidence behind local measurement errors from fMRI to cryo-EM.">
 <meta property="og:url" content="https://bioimago.eu/perspectives/">
 <meta property="og:image" content="https://bioimago.eu/assets/brain-dapi.jpg">
 <meta property="og:image:width" content="1280">
@@ -26,7 +26,7 @@
   "@id": "https://bioimago.eu/perspectives/#collection",
   "url": "https://bioimago.eu/perspectives/",
   "name": "In Depth",
-  "description": "Bioimago essays on how masking, segmentation scores, cryo-EM map quality and fluorescence background corrections affect biological conclusions.",
+  "description": "Critical reviews of image registration, masking, AI validation and microscopy. Explore the evidence behind local measurement errors from fMRI to cryo-EM.",
   "inLanguage": "en-GB",
   "editor": {
     "@type": "Person",
@@ -40,6 +40,11 @@
   },
   "image": "https://bioimago.eu/assets/brain-dapi.jpg",
   "hasPart": [
+    {
+      "@type": "Article",
+      "url": "https://bioimago.eu/perspectives/masking-and-local-registration.html",
+      "name": "Can a mask make the wrong alignment look right?"
+    },
     {
       "@type": "Article",
       "url": "https://bioimago.eu/perspectives/masking-and-fourier-correlation.html",
@@ -100,7 +105,10 @@
   </div>
 </header>
 <main id="main" class="shell ">
-<header class="section-top"><div class="eyebrow">Essays by Bioimago</div><h1>In Depth</h1><p>Close readings of individual measurement problems. Each essay starts with a concrete decision, works through the evidence and asks which conclusions survive a change in assumptions.</p></header><article class="depth-row"><div><div class="eyebrow">Masking and cryo-EM</div><div class="format">A practical guide with JANAS</div></div>
+<header class="section-top"><div class="eyebrow">Essays by Bioimago</div><h1>In Depth</h1><p>Close readings of individual measurement problems. Each essay starts with a concrete decision, works through the evidence and asks which conclusions survive a change in assumptions.</p></header>
+<article class="depth-row"><div><div class="eyebrow">Masking and local registration</div><div class="format">A critical review</div></div>
+<div><h2><a href="masking-and-local-registration.html">Can a mask make the wrong alignment look right?</a></h2><p>A region used for fitting can hide a large error elsewhere. Trace the consequences from functional MRI and image-guided biopsy to individual organelles, serial sections and cryo-EM. Test the geometry in BML-003.</p></div><a class="go" href="masking-and-local-registration.html" aria-label="Read the review on masking and local registration">Read review →</a></article>
+<article class="depth-row"><div><div class="eyebrow">Masking and cryo-EM</div><div class="format">A practical guide with JANAS</div></div>
     <div><h2><a href="masking-and-fourier-correlation.html">Did the reconstruction improve, or did the mask change?</a></h2><p>One pair of apoferritin half-maps gives estimates of 2.12 and 1.91 Å. Use JANAS to inspect the intensities and test the effect of the mask on Fourier shell correlation.</p></div><a class="go" href="masking-and-fourier-correlation.html" aria-label="Read the essay. Did the reconstruction improve, or did the mask change?">Read essay →</a></article>
 <article class="depth-row"><div><div class="eyebrow">Segmentation validation</div><div class="format">A worked comparison</div></div>
     <div><h2><a href="../perspectives/beyond-a-single-score.html">When averaging Dice reverses the ranking</a></h2><p>One segmentation model wins on pooled pixels. Another wins when specimens carry equal weight. The choice depends on what the study needs to estimate.</p></div><a class="go" href="../perspectives/beyond-a-single-score.html" aria-label="Read the essay. When averaging Dice reverses the ranking">Read essay →</a></article><article class="depth-row"><div><div class="eyebrow">Single-particle cryo-EM</div><div class="format">A reconstruction thought experiment</div></div>

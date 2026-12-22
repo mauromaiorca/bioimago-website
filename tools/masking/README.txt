@@ -1,5 +1,5 @@
-Bioimago Methods Lab · BML-002 · What does a mask add?
-Version 1.6.2 · 22 December 2026 · Mauro Maiorca (curator)
+Bioimago Methods Lab · BML-002 · Which details can you trust?
+Version 1.7.0 · 22 December 2026 · Mauro Maiorca (curator)
 https://bioimago.eu/methods-lab/bml-002/
 
 Extract the full folder. Open index.html in a modern browser with JavaScript.
@@ -181,3 +181,10 @@ https://creativecommons.org/licenses/by/4.0/
 Original code is covered by LICENSE-MIT.txt. The pixel silhouette is based on
 the supplied Space Invaders reference. These licences do not cover third-party
 designs, photographs, software, trademarks or publications.
+
+The online lesson can receive two-dimensional landmarks from BML-003.
+Only this explicit transfer loads the optional registration code. The URL
+keeps the coordinates. The JSON export includes them under registration.
+Restore original alignment clears the custom reference and keeps the
+acquisition. Reset acquisition also clears the transferred registration.
+The offline version includes the original references and links to BML-003.

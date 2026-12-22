@@ -1,0 +1,13 @@
+.review-contents {display:none}
+.map-study h2,.map-study h3 {scroll-margin-top:20px}
+@media screen and (min-width:801px) {
+  .article-shell>.read-next {position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto;padding-right:10px}
+  .article-shell>.read-next a {padding-block:11px}
+}
+@media screen and (max-width:800px) {
+  .article-shell>.read-next {display:none}
+  .review-contents {display:block;margin:0 0 20px}
+  .review-contents summary {color:var(--accent);font:700 .94rem/1.5 var(--sans);cursor:pointer}
+  .review-contents nav {margin-top:12px;padding-top:0}
+  .review-contents a {padding-block:9px;font-size:1rem}
+}
