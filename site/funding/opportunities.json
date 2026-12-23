@@ -20,24 +20,6 @@
       "reviewed": "2026-12-16"
     },
     {
-      "id": "erc-cog",
-      "title": "ERC Consolidator Grant 2027",
-      "funder": "European Research Council",
-      "region": "Europe",
-      "pathway": "Principal investigator grants",
-      "status": "open",
-      "opening": "2026-09-24",
-      "deadlines": [
-        "2027-01-12"
-      ],
-      "terms": "Call deadline; confirm portal cut-off and extensions.",
-      "support": "Frontier research funding; consult 2027 Work Programme for duration and limits.",
-      "eligibility": "PI with an eligible host in an EU Member State or associated country; normally 5–15 years after PhD from 2027, subject to recognised extensions and submission restrictions.",
-      "relevance": "Develop an independent programme in computational imaging or quantitative methodology; experienced researchers outside the PI window may join funded teams.",
-      "url": "https://erc.europa.eu/apply-grant/consolidator-grant",
-      "reviewed": "2026-12-16"
-    },
-    {
       "id": "instruct-access",
       "title": "Access to Instruct-ERIC technologies – sixth 2026 call",
       "funder": "Instruct-ERIC",
@@ -149,24 +131,6 @@
       "reviewed": "2026-12-16"
     },
     {
-      "id": "ebi-node",
-      "title": "Euro-BioImaging Node upgrades 2027",
-      "funder": "Euro-BioImaging ERIC",
-      "region": "Europe",
-      "pathway": "Partnerships & expert roles",
-      "status": "open",
-      "opening": "2026-12-01",
-      "deadlines": [
-        "2027-02-28"
-      ],
-      "terms": "Expression of interest must be submitted before 28 February 2027; confirm exact cut-off and submit earlier.",
-      "support": "Infrastructure membership/upgrade route, not a financial grant.",
-      "eligibility": "Existing Euro-BioImaging Nodes propose adding new facilities or sites in ERIC member countries.",
-      "relevance": "Opportunity for facility leadership, service integration and coordination of imaging/analysis capabilities with an existing Node.",
-      "url": "https://www.eurobioimaging.eu/news/euro-bioimaging-opens-call-for-node-upgrades-2027/",
-      "reviewed": "2026-12-16"
-    },
-    {
       "id": "embo-conf",
       "title": "EMBO scientific conferences 2027",
       "funder": "EMBO",
@@ -260,24 +224,6 @@
       "reviewed": "2026-12-16"
     },
     {
-      "id": "msca-choice",
-      "title": "MSCA Choose Europe for Science 2027",
-      "funder": "European Commission · HORIZON-MSCA-2027-COFUND-02",
-      "region": "Europe",
-      "pathway": "Leadership & careers",
-      "status": "open",
-      "opening": "2026-12-08",
-      "deadlines": [
-        "2027-04-06"
-      ],
-      "terms": "17:00 CEST.",
-      "support": "Co-funded institutional recruitment programmes aiming at longer-term research careers.",
-      "eligibility": "Organisations apply; not a direct application from an individual researcher. Subsequent posts depend on successful projects.",
-      "relevance": "Track participating institutions and plans for durable research positions and imaging-methodology programmes.",
-      "url": "https://marie-sklodowska-curie-actions.ec.europa.eu/actions/choose-europe-for-science",
-      "reviewed": "2026-12-16"
-    },
-    {
       "id": "msca-cofund",
       "title": "MSCA COFUND 2027",
       "funder": "European Commission · HORIZON-MSCA-2027-COFUND-01",
@@ -332,42 +278,6 @@
       "reviewed": "2026-12-16"
     },
     {
-      "id": "erc-synergy",
-      "title": "ERC Synergy Grant 2027",
-      "funder": "European Research Council",
-      "region": "International",
-      "pathway": "Collaborative research",
-      "status": "upcoming",
-      "opening": "2027-02-17",
-      "deadlines": [
-        "2027-05-11"
-      ],
-      "terms": "Scheduled opening 17 February and deadline 11 May 2027.",
-      "support": "Substantial frontier-research collaboration funding; see current Work Programme.",
-      "eligibility": "Group of 2–4 PIs with complementary expertise and eligible hosting arrangements.",
-      "relevance": "Bring together imaging, computational science and experimental biology around a single frontier scientific problem; a distinct PI role requires a competitive track record.",
-      "url": "https://erc.europa.eu/apply-grant/synergy-grant",
-      "reviewed": "2026-12-16"
-    },
-    {
-      "id": "infra-tech",
-      "title": "Horizon Europe INFRATECH 2027",
-      "funder": "European Research Executive Agency · HORIZON-INFRA-2027-01-TECH",
-      "region": "Europe",
-      "pathway": "Collaborative research",
-      "status": "upcoming",
-      "opening": "2027-03-09",
-      "deadlines": [
-        "2027-06-15"
-      ],
-      "terms": "Info day 10 March 2027; scheduled call closure 15 June.",
-      "support": "€152m overall indicative call budget; topic-specific terms differ.",
-      "eligibility": "Eligible research infrastructure and multi-organisation consortia; read individual topics and conditions.",
-      "relevance": "New scientific instrumentation, tools and digital methods, access and connections among research infrastructures; potential work-package leadership.",
-      "url": "https://rea.ec.europa.eu/funding-and-grants/horizon-europe-research-infrastructures/next-generation-scientific-instrumentation-tools-and-methods-and-advanced-digital-solutions_en?prefLang=sl",
-      "reviewed": "2026-12-16"
-    },
-    {
       "id": "mrc-brain",
       "title": "Improving multimodal stratification of brain disorders",
       "funder": "UKRI · MRC",
@@ -383,42 +293,6 @@
       "eligibility": "UK-based eligible MRC research organisation in an international consortium; conditions subject to launch.",
       "relevance": "Integration and assessment of multimodal imaging and other biomarkers for brain-disorder stratification.",
       "url": "https://www.ukri.org/opportunity/improving-multimodal-stratification-of-brain-disorders/",
-      "reviewed": "2026-12-16"
-    },
-    {
-      "id": "erc-adg",
-      "title": "ERC Advanced Grant 2027",
-      "funder": "European Research Council",
-      "region": "Europe",
-      "pathway": "Principal investigator grants",
-      "status": "upcoming",
-      "opening": "2027-05-27",
-      "deadlines": [
-        "2027-08-26"
-      ],
-      "terms": "Scheduled 27 May opening and 26 August deadline.",
-      "support": "Funding for ambitious frontier research; consult current work programme.",
-      "eligibility": "Established independent research leader with a strong track record and eligible host; not a career-age restricted early-career call.",
-      "relevance": "Build a senior research programme or identify groups preparing new programmes where imaging-methodological leadership is central.",
-      "url": "https://erc.europa.eu/apply-grant/advanced-grant",
-      "reviewed": "2026-12-16"
-    },
-    {
-      "id": "msca-pf",
-      "title": "MSCA Postdoctoral Fellowships 2027",
-      "funder": "European Commission · HORIZON-MSCA-2027-PF-01",
-      "region": "International",
-      "pathway": "Leadership & careers",
-      "status": "upcoming",
-      "opening": "2027-04-07",
-      "deadlines": [
-        "2027-09-08"
-      ],
-      "terms": "17:00 CEST.",
-      "support": "Individual postdoctoral fellowship with eligible host.",
-      "eligibility": "PhD holders within the applicable research-experience cap (normally eight years, with permitted exclusions) and mobility rules; verify 2027 rules. Established researchers may instead host or supervise.",
-      "relevance": "Supports transition into an area of imaging, computational methods or industry through training; not automatically appropriate for senior scientists.",
-      "url": "https://marie-sklodowska-curie-actions.ec.europa.eu/nl/node/1496",
       "reviewed": "2026-12-16"
     },
     {
@@ -458,24 +332,6 @@
       "reviewed": "2026-12-16"
     },
     {
-      "id": "msca-dn",
-      "title": "MSCA Doctoral Networks 2027",
-      "funder": "European Commission · HORIZON-MSCA-2027-DN-01",
-      "region": "International",
-      "pathway": "Leadership & careers",
-      "status": "upcoming",
-      "opening": "2027-05-26",
-      "deadlines": [
-        "2027-11-23"
-      ],
-      "terms": "17:00 CET.",
-      "support": "Funding for international doctoral programmes.",
-      "eligibility": "Eligible academic and non-academic partnerships of institutions; individuals later apply to advertised funded posts.",
-      "relevance": "Develop a cross-sector doctoral network on quantitative bioimaging; senior roles could include training, supervision and consortium management.",
-      "url": "https://marie-sklodowska-curie-actions.ec.europa.eu/funding/msca-doctoral-networks-2027",
-      "reviewed": "2026-12-16"
-    },
-    {
       "id": "dfg-grants",
       "title": "DFG Individual Research Grants",
       "funder": "German Research Foundation",
@@ -489,22 +345,6 @@
       "eligibility": "Qualified researchers (normally PhD) conducting publishable research through an eligible German institution; purely commercial institutions not eligible.",
       "relevance": "Host-backed independent image-analysis research, validation studies, cross-modality methods and scientific software.",
       "url": "https://www.dfg.de/en/research-funding/funding-opportunities/programmes/individual/research-grants",
-      "reviewed": "2026-12-16"
-    },
-    {
-      "id": "dfg-heisenberg",
-      "title": "DFG Heisenberg Programme",
-      "funder": "German Research Foundation",
-      "region": "Germany",
-      "pathway": "Leadership & careers",
-      "status": "rolling",
-      "opening": "",
-      "deadlines": [],
-      "terms": "Proposals accepted at any time.",
-      "support": "Heisenberg position, fellowship or professorship, subject to eligibility.",
-      "eligibility": "Outstanding researchers qualified for appointment to a professorship, including equivalent qualifications from private-sector research; exclusions apply.",
-      "relevance": "A route to independent academic leadership for eligible senior researchers; requires a substantive research programme and strong credentials.",
-      "url": "https://www.dfg.de/en/research-funding/funding-opportunities/programmes/individual/heisenberg",
       "reviewed": "2026-12-16"
     },
     {
@@ -636,22 +476,6 @@
       "reviewed": "2026-12-16"
     },
     {
-      "id": "ireland",
-      "title": "Research Ireland Investigators Programme",
-      "funder": "Research Ireland",
-      "region": "Ireland",
-      "pathway": "Principal investigator grants",
-      "status": "watch",
-      "opening": "",
-      "deadlines": [],
-      "terms": "Launch planned December 2026; new deadline to be announced. Earlier-call information remains on the official page.",
-      "support": "Research and innovation awards; wait for current call details.",
-      "eligibility": "Eligible Irish research organisations and applicants; do not treat previous rules as current.",
-      "relevance": "Potential route to establish research leadership with an Irish host or to join new interdisciplinary projects.",
-      "url": "https://www.researchireland.ie/funding/investigators",
-      "reviewed": "2026-12-16"
-    },
-    {
       "id": "arc",
       "title": "ARC Discovery Projects 2028 – forecast",
       "funder": "Australian Research Council",
@@ -665,22 +489,6 @@
       "eligibility": "Australian eligible administering organisations and Chief Investigator criteria; other roles subject to grant rules.",
       "relevance": "Connect with Australian research groups developing imaging, computational and analytical methods.",
       "url": "https://www.arc.gov.au/news-and-publications/media/forecast-opportunity-discovery-projects-2028",
-      "reviewed": "2026-12-16"
-    },
-    {
-      "id": "erc-results",
-      "title": "ERC Consolidator Grant 2026 – funded investigators announced",
-      "funder": "European Research Council",
-      "region": "Europe",
-      "pathway": "Recently funded projects",
-      "status": "results",
-      "opening": "",
-      "deadlines": [],
-      "terms": "Results announced December 2026; not an open grant and no advertised post is implied.",
-      "support": "€673m awarded to 309 researchers across disciplines.",
-      "eligibility": "Awardee list and project information are public; approach relevant PIs or monitor actual recruitment announcements.",
-      "relevance": "Identify newly funded projects with a need for imaging data analysis, scientific software or methodological validation. Search by keywords and panel.",
-      "url": "https://erc.europa.eu/news-events/news/erc-2026-consolidator-grants-results",
       "reviewed": "2026-12-16"
     },
     {
@@ -774,22 +582,6 @@
       "reviewed": "2026-12-16"
     },
     {
-      "id": "mur-fis",
-      "title": "Fondo Italiano per la Scienza – 2027–28 plan",
-      "funder": "Italian Ministry of University and Research",
-      "region": "Italy",
-      "pathway": "Principal investigator grants",
-      "status": "watch",
-      "opening": "",
-      "deadlines": [],
-      "terms": "Starting Grant edition planned for 2027; Consolidator/Advanced edition planned for 2028. No verified application deadlines yet.",
-      "support": "Planned competitive frontier-research funding; exact edition terms pending.",
-      "eligibility": "Career stage and host requirements will be defined in each call. 2027 Starting Grant is aimed at younger researchers, not a general senior award.",
-      "relevance": "Monitor longer-term senior PI routes in Italy and engage prospective Italian hosts; do not treat 2028 planning as an open call.",
-      "url": "https://www.mur.gov.it/it/news/martedi-24022026/ricerca-al-il-piano-triennale-bandi-programmati-nuovi-strumenti-e-risorse",
-      "reviewed": "2026-12-16"
-    },
-    {
       "id": "czi",
       "title": "CZI Science Funding – imaging and open science",
       "funder": "Chan Zuckerberg Initiative",
@@ -803,42 +595,6 @@
       "eligibility": "Eligibility depends on RFA; historically supported imaging centres and researchers around the world.",
       "relevance": "Monitor imaging scientist, open-source image-analysis software and visual proteomics opportunities, including funded teams.",
       "url": "https://chanzuckerberg.com/science/science-funding/",
-      "reviewed": "2026-12-16"
-    },
-    {
-      "id": "fimm-leaders",
-      "title": "FIMM–EMBL Group Leaders in Molecular Medicine and AI/Data Science for Health",
-      "funder": "University of Helsinki / FIMM",
-      "region": "Finland",
-      "pathway": "Leadership & careers",
-      "status": "open",
-      "opening": "2026-12-09",
-      "deadlines": [
-        "2027-01-17"
-      ],
-      "terms": "Advertised deadline 17 January; verify employer cut-off time and apply in advance.",
-      "support": "1–3 advertised group-leader positions, full-time; employment conditions on advertisement.",
-      "eligibility": "PhD and relevant independent-research experience; the advertisement is classified R2/R3 by EURAXESS. Review career-stage and research-fit criteria before applying.",
-      "relevance": "Independent programme in molecular medicine, multimodal cell phenotyping or applied AI and data science; a leadership-role listing, not grant eligibility.",
-      "url": "https://euraxess.ec.europa.eu/jobs/486067",
-      "reviewed": "2026-12-16"
-    },
-    {
-      "id": "i3s-manager",
-      "title": "Scientific Project Manager – i3S-HEALTH",
-      "funder": "i3S, Porto · EMBL partner vacancy listing",
-      "region": "Portugal",
-      "pathway": "Leadership & careers",
-      "status": "open",
-      "opening": "",
-      "deadlines": [
-        "2026-12-27"
-      ],
-      "terms": "Deadline listed on EMBL partner page; follow the linked original vacancy for eligibility and precise deadline time.",
-      "support": "Advertised scientific-project management position; salary not verified.",
-      "eligibility": "Review original employer vacancy and requirements before applying.",
-      "relevance": "Research coordination in a genomic medicine Teaming project; a possible cross-disciplinary management pathway, not an imaging-specific post.",
-      "url": "https://www.embl.org/careers/partners/",
       "reviewed": "2026-12-16"
     }
   ]

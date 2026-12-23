@@ -15,10 +15,10 @@ BML = LAB / 'bml-002'
 ESSAY = SITE / 'perspectives/masking-and-fourier-correlation.html'
 LESSON = BASE + 'methods-lab/bml-002/'
 ARTICLE = BASE + ESSAY.relative_to(SITE).as_posix()
-VERSION = '1.7.1'
+VERSION = '1.8.0'
 ARCHIVE = 'BML-002-v' + VERSION + '.zip'
 CHART = 'masking-fsc.png'
-ALT = 'Simulated FSC under three masking conditions. At shell 6, FSC rises from −0.015 unmasked to 0.967 with a hard mask and falls to 0.303 with a soft mask.'
+ALT = 'Simulated FSC under three masking conditions. At shell 6, FSC rises from @FSC_RAW@ unmasked to @FSC_HARD@ with a hard mask and falls to @FSC_SOFT@ with a soft mask.'
 COVER = 'emd41230-sections.png'
 ART = 'apoferritin.webp'
 COVER_ALT = 'Central sections from apoferritin half-map 1, EMD-41230, with a spherical mask. BioImago analysis of data from Aiyer et al.'
@@ -47,6 +47,13 @@ def overview():
     return (page[:page.index(start)+len(start)] + '\n' + note + '\n' + page[page.index(end):]).encode()
 
 
+def control_values(text,values):
+    for tag,key in [('RAW','raw'),('HARD','weighted'),('SOFT','soft')]:
+        number = format(values[key][5]['value'],'.3f').replace('-', '−')
+        text = text.replace('@FSC_'+tag+'@', number)
+    return text
+
+
 def lesson(offline):
     kit = ('<a href="README.txt">Offline edition · Read me</a>' if offline else
            f'<a download href="{ARCHIVE}">Lab and source · ZIP ↓</a>')
@@ -58,20 +65,22 @@ def lesson(offline):
 
 
 def essay(offline, values):
-    if [round(values[k][5]['value'], 3) for k in ('raw', 'weighted', 'soft')] != [-.015, .967, .303]:
+    if [round(values[k][5]['value'], 3) for k in ('raw', 'weighted', 'soft')] != [-.015, .934, .171]:
         raise ValueError('Check the 16³ example against the article')
-    page = (HERE / 'essay.html').read_text(encoding='utf-8')
+    page = control_values((HERE / 'essay.html').read_text(encoding='utf-8'), values)
     if offline:
         page = page.replace('href="../', 'href="' + BASE)
     page = page.replace('@ART@', '' if offline else '../assets/depth/')
     lab = 'index.html' if offline else '../methods-lab/bml-002/'
     return (page.replace('@ASSET@', '' if offline else lab).replace('@RUN@', lab+'#correlation')
             .replace('@INSPECT@', lab+'#inspection').replace('@START@',lab+'#context')
-            .replace('@ALT@', ALT)
+            .replace('@ALT@', control_values(ALT, values))
             .replace('@CHART@', CHART if offline else lab+CHART))
 
 
 def render(main, is_lab, offline):
+    if is_lab:
+        main = control_values(main, data())
     title = re.search('<h1>(.*?)</h1>', main)[1]
     description = ('Which details survive sampling, blur and masking? Test hybrid images, cryo-ET reconstruction and Fourier correlation, then check for shortcuts in AI validation.'
                    if is_lab else 'Compare cryo-EM half-maps with JANAS. Inspect apoferritin map histograms, apply hard and soft masks and assess the change in Fourier shell correlation.')

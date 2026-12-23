@@ -6,10 +6,27 @@
   const unit=n/16, size=n*n, seq=(count,f)=>Array.from({length:count},(_,i)=>f(i));
   const plane=f=>seq(size,i=>f(i%n,Math.floor(i/n),i));
   const sum=a=>a.reduce((s,x)=>s+x,0), times=(a,b)=>a.map((v,i)=>v*b[i]);
-  // The participant-supplied pixel reference, sampled as an 11 by 8 binary test pattern.
-  const glyph=['00100000100','00010001000','00111111100','01101110110',
-               '11111111111','10111111101','10100000101','00011011000'];
-  const model=plane((x,y)=>Number(glyph[Math.floor(y/unit)-4]?.[Math.floor(x/unit)-2]||0));
+  // Original BioImago branching vessel phantom. Each # occupies one detector
+  // cell at 16 × 16. Finer grids integrate the same fixed field of view.
+  const vessel=[
+    '................',
+    '...#......#.....',
+    '...#......#..##.',
+    '.###......####..',
+    '...##.....##....',
+    '....####.###.##.',
+    '......#####..#..',
+    '.......###.###..',
+    '.......#####....',
+    '....#..###......',
+    '..#######.......',
+    '.....####.......',
+    '......###.......',
+    '......###.......',
+    '.....####.......',
+    '................'
+  ];
+  const model=plane((x,y)=>Number(vessel[Math.floor(y/unit)][Math.floor(x/unit)]==='#'));
   const wrap=i=>(i%n+n)%n, wave=i=>i<n/2?i:i-n;
   const radius=i=>Math.hypot(wave(i%n),wave(Math.floor(i/n)%n),wave(Math.floor(i/size)));
   const radial=Float64Array.from({length:n===256?size:size*n},(_,i)=>radius(i));
@@ -83,9 +100,9 @@
       case 'blank':return plane(()=>0);
       case 'full':return plane(()=>1);
       case 'trace':return model.slice();
-      case 'loose':return plane((x,y)=>Number((((x+.5)/unit-7.5)/7)**2+(((y+.5)/unit-8)/6)**2<=1));
+      case 'loose':return plane((x,y)=>Number((((x+.5)/unit-8)/9.3)**2+(((y+.5)/unit-8)/9.45)**2<=1));
       case 'soft':return blur(preset('loose'),unit);
-      case 'defects':return plane((x,y,i)=>{const j=Math.floor(x/unit)+16*Math.floor(y/unit);return [17,222,239].includes(j)?1:[118,120].includes(j)?0:model[i];});
+      case 'defects':return plane((x,y,i)=>{const j=Math.floor(x/unit)+16*Math.floor(y/unit);return [17,222,235].includes(j)?1:[119,120].includes(j)?0:model[i];});
       default:throw Error('Unknown mask');
     }
   }

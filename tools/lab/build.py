@@ -33,7 +33,7 @@ def assemble(topic):
     css = (SITE/'styles.css').read_text(encoding='utf-8')
     css = css[css.index(':root {'):]
     files = {'index.html':html.encode(), 'styles.css':css.encode(),
-             'journal.css':(SITE/'journal.css').read_bytes()}
+             'journal.css':(SITE/'journal.css').read_bytes().split(b'\n/* Editorial introduction,',1)[0]}
     for name in ('practice.css','models.js','practical.js'):
         files[name] = (LAB/name).read_bytes()
     title = re.search(r'<h1>(.*?)</h1>',page)[1]

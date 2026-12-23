@@ -7,28 +7,28 @@
     <language>en-GB</language>
     <atom:link rel="self" type="application/rss+xml" href="https://bioimago.eu/feed.xml" />
     <item>
-      <title>Ten markers in four channels. Which signals are inferred?</title>
+      <title>Does SemaPlex recover the same phenotype in a new culture?</title>
       <link>https://bioimago.eu/news/semaplex.html</link>
       <guid isPermaLink="true">https://bioimago.eu/news/semaplex.html</guid>
-      <description>SemaPlex estimates individual stains from a mixture. What would count as an independent test of those estimates?</description>
+      <description>CycIF provides a second measurement of the same cells. A new culture tests whether the learned separation of nine markers transfers between experiments.</description>
     </item>
     <item>
-      <title>How independent is a segmentation benchmark?</title>
+      <title>Does the annotation tool change the ranking of 3D segmentation models?</title>
       <link>https://bioimago.eu/news/adaptfm.html</link>
       <guid isPermaLink="true">https://bioimago.eu/news/adaptfm.html</guid>
-      <description>AdaptFM brings annotation, model selection and fine-tuning into one workflow. The evaluation still needs a boundary between tuning and testing.</description>
+      <description>AdaptFM brings annotation and benchmarking into one workflow. Comparing two references on the same volumes can reveal how much the starting labels influence a model comparison.</description>
     </item>
     <item>
-      <title>Why an average staining score can hide a failed marker</title>
+      <title>Can the highest-ranked staining condition miss a rare phenotype?</title>
       <link>https://bioimago.eu/news/ffpe-benchmark.html</link>
       <guid isPermaLink="true">https://bioimago.eu/news/ffpe-benchmark.html</guid>
-      <description>A comparison of 24 preparation conditions raises a practical question. Which marker would invalidate an otherwise strong protocol?</description>
+      <description>Lee and colleagues compared cell-type proportions across 24 conditions. The next question is how often a rare population would be recovered on a repeat section.</description>
     </item>
     <item>
-      <title>Can a change in pose mimic molecular motion?</title>
+      <title>Which molecular motions recur in independent particle sets?</title>
       <link>https://bioimago.eu/news/solvar.html</link>
       <guid isPermaLink="true">https://bioimago.eu/news/solvar.html</guid>
-      <description>SOLVAR refines particle orientations as it estimates heterogeneity. How could a laboratory test whether the apparent motion is structural?</description>
+      <description>SOLVAR refines particle poses as it estimates structural variability. A reproducibility test needs to follow the same local change through two independent fits.</description>
     </item>
   </channel>
 </rss>

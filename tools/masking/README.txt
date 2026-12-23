@@ -1,5 +1,5 @@
 BioImago Methods Lab · BML-002 · Which details can you trust?
-Version 1.7.1 · 23 December 2026 · Mauro Maiorca (curator)
+Version 1.8.0 · 23 December 2026 · Mauro Maiorca (curator)
 https://bioimago.eu/methods-lab/bml-002/
 
 Extract the full folder. Open index.html in a modern browser with JavaScript.
@@ -10,7 +10,7 @@ With browser storage enabled, acquisition settings, noise seed and processing
 choices persist across visits. Acquisition and processing have separate resets.
 Mask edits last for the current page. Export before reloading or closing.
 
-Choose a reference in step 01. Pixel alien, Rubin’s vase, Animal sketch,
+Choose a reference in step 01. Branching vessel, Rubin’s vase, Animal sketch,
 Hybrid portrait and Hybrid animals each have an independent spatial mask
 for this page session. The last selected image is saved with the acquisition.
 For the drawings, open Reveal both readings and try both masks in step 03.
@@ -19,7 +19,10 @@ mask is intact. Changing the hand-drawn region clears that label.
 
 Reference sources and sampling
 ------------------------------
-Pixel alien · one 256 × 256 unsigned 16-bit reference
+Branching vessel · one 256 × 256 unsigned 16-bit reference
+The 16 × 16 vessel occupies 68 pixels in one four-connected region. The six-slice
+reference contains 408 foreground voxels. For seed 42 and noise SD 0.08, the
+shell-6 FSCs are -0.015 (unmasked), 0.934 (exact) and 0.171 (sigma 1 voxel).
 The intensity unit is 32,768 counts. Within each occupied 16 × 16 block,
 the sum is exactly 256 × 32,768 counts, even where individual samples
 form stripes and dots. Empty blocks contain zeros. With all effects off,
@@ -133,7 +136,7 @@ the same noise draw. Only the current result goes to step 02.
 
 Step 02 keeps the input intact. Median filter uses a square window of
 3, 5 or 7 pixels per side with reflected edges. Invert contrast follows
-the filter and uses white − I (white = 1.5 for the alien, 1 otherwise) or −I for signed EM
+the filter and uses white − I (white = 1.5 for the vessel, 1 otherwise) or −I for signed EM
 intensities. Values are clipped only for display. The threshold follows
 contrast inversion and is limited to the range of the working image.
 Reset processing restores the input without changing the spatial mask.
@@ -178,8 +181,8 @@ The plots and derived CSV files in this archive can also be inspected directly.
 AI assisted with drafting, coding and testing. BioImago's original text and
 numerical examples are licensed under CC BY 4.0.
 https://creativecommons.org/licenses/by/4.0/
-Original code is covered by LICENSE-MIT.txt. The pixel silhouette is based on
-the supplied Space Invaders reference. These licences do not cover third-party
+Original code is covered by LICENSE-MIT.txt. The original branching vessel is a
+BioImago synthetic mask (CC BY 4.0). These licences do not cover third-party
 designs, photographs, software, trademarks or publications.
 
 The online lesson can receive two-dimensional landmarks from BML-003.

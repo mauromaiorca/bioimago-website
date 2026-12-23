@@ -30,9 +30,9 @@
   "inLanguage": "en-GB",
   "editor": {
     "@type": "Person",
-    "@id": "https://bioimago.eu/about/#mauro-maiorca",
+    "@id": "https://bioimago.eu/editor/#mauro-maiorca",
     "name": "Mauro Maiorca",
-    "url": "https://bioimago.eu/about/#mauro-maiorca",
+    "url": "https://bioimago.eu/editor/",
     "sameAs": "https://orcid.org/0000-0001-8329-6967"
   },
   "isPartOf": {
@@ -49,7 +49,14 @@
     "https://metrics-reloaded.dkfz.de/metric-demo/segmentation",
     "https://doi.org/10.1109/CVPR46437.2021.01629",
     "https://doi.org/10.1038/s41592-023-02151-z"
-  ]
+  ],
+  "author": {
+    "@type": "Person",
+    "@id": "https://bioimago.eu/editor/#mauro-maiorca",
+    "name": "Mauro Maiorca",
+    "url": "https://bioimago.eu/editor/",
+    "sameAs": "https://orcid.org/0000-0001-8329-6967"
+  }
 }</script>
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -85,11 +92,11 @@
 <a href="#main" class="skip">Skip to content</a>
 <header class="journal-head">
   <div class="shell journal-bar">
-    <a class="wordmark" href="../" aria-label="BioImago home"><span class="symbol" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="brand-name">BioImago</span><span class="brand-note" aria-hidden="true">Biological imaging<br>and analysis</span></a>
+    <a class="wordmark" href="../" aria-label="BioImago home"><span class="symbol" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="brand-name">BioImago</span><span class="brand-note" aria-hidden="true">AI validation in<br>biological imaging</span></a>
     <nav aria-label="Main navigation">
       <a href="../">Home</a>
       <a href="../news/">News</a>
-      <a href="../funding/">Funding</a>
+      <a href="../editor/">Editor</a>
       <a href="../perspectives/" aria-current="true">In Depth</a>
       <a href="../methods-lab/">BioImago Lab</a>
       <a href="../about/">About</a>
@@ -100,7 +107,7 @@
 <header class="entry-head depth-head">
 <div class="depth-intro">
 <div class="eyebrow"><a href="../perspectives/">In Depth</a> &nbsp; / &nbsp; Segmentation validation</div>
-<h1>How does target size affect Dice-based model selection?</h1><p>Dice measures how closely a predicted mask overlaps a reference mask. In our example, a model scores 0.922 across two specimens while missing 60% of the smaller target.</p><div class="signature">BioImago essay &nbsp; · &nbsp; Updated 23 December 2026</div></div>
+<h1>How does target size affect Dice-based model selection?</h1><p>Dice measures how closely a predicted mask overlaps a reference mask. In our example, a model scores 0.922 across two specimens while missing 60% of the smaller target.</p><div class="signature"><a href="../editor/" rel="author">Mauro Maiorca</a> <span>·</span> Analysis <span>·</span> Updated <time datetime="2026-12-23">23 December 2026</time></div></div>
 <figure class="editorial-cover">
 <img class="feature-art" src="../assets/depth/vessels.webp" srcset="../assets/depth/vessels-800.webp 800w, ../assets/depth/vessels.webp 1672w" sizes="(max-width: 800px) 94vw, (max-width: 1340px) 48vw, 635px" alt="A turquoise segmentation mesh covers the main blood vessel and ends at a fork, leaving fine branches uncovered." width="1672" height="941" fetchpriority="high">
 <figcaption>Artistic representation of fine branches missed in vessel segmentation despite a high Dice score (pixel-wise F1). <span class="art-origin">AI-generated illustration.</span></figcaption>
@@ -122,6 +129,7 @@
 <p>Imagine a reference mask containing 1,000 vessel pixels. A model recovers 990 and adds no extra pixels. Its Dice score is 2 × 990 / (990 + 1,000) ≈ <strong>0.995</strong>.</p>
 <p>Where are the ten missing pixels? Along the edge of a wide vessel, their loss may slightly narrow the estimated diameter. At a bifurcation, the same ten pixels could form an entire fine branch. Dice gives both predictions the same score. A study of vascular branching would reach different conclusions from the two masks <a href="#ref-cldice">[3]</a>.</p>
 <p>Now let the reference contain only 20 vessel pixels. Missing ten of them, again with no extra pixels, gives 2 × 10 / (10 + 20) ≈ <strong>0.667</strong>. The same absolute error costs much more on a small target. What happens when a study combines specimens with very different target sizes?</p>
+<p><strong>Two different effects are at work.</strong> Within one vascular tree, the location of a missing pixel determines whether a path survives. Across specimens, the number of pixels in each mask determines how much influence that specimen has on a pooled score. Changing the averaging rule addresses only the second problem.</p>
 <h2 id="pooling">What does the pooled score estimate?</h2>
 <p>Consider two synthetic specimens with 900 and 100 foreground pixels. These counts describe target area, independent of image dimensions. In each specimen, both models predict the correct total area. Their masks differ in position and overlap with the reference.</p>
 <figure class="evidence-table">
@@ -169,12 +177,13 @@
 <p>In general, a pooled Dice score is a weighted mean of the specimen scores. Each weight is proportional to the sum of the predicted and reference foreground areas. This follows by summing the Dice numerators and denominators separately. When the models predict different areas, <strong>pooling can give the same specimen a different weight for each model</strong>. The shared weight in the graph isolates one effect under the equal-area assumption.</p>
 <h2>Which comparison supports the biological claim?</h2>
 <p>For a uniformly sampled specimen from this pair, B has the higher expected Dice. If the endpoint is pooled foreground overlap across the two images, A performs better. Neither calculation establishes how often a model will miss small targets in a new cohort. That requires independent specimens and results stratified by target size.</p>
-<p>For the vascular example, <strong>centreline Dice (clDice)</strong> measures how much of each mask’s centreline lies inside the other mask <a href="#ref-cldice">[3]</a>. If the study depends on a particular path, also test whether the segmentation connects its two endpoints. Giving every vascular tree equal weight can still leave a break in a thin vessel undetected.</p>
+<p>Shit and colleagues illustrate the first problem with tubular networks <a href="#ref-cldice">[3, Fig. 1]</a>. <strong>Centreline Dice (clDice)</strong> combines two fractions by their harmonic mean. How much of the predicted centreline lies inside the reference mask? How much of the reference centreline lies inside the prediction? A short gap can interrupt a path while changing both fractions very little. If the study depends on a particular path, also test whether the segmentation connects its two endpoints. Giving every vascular tree equal weight can still leave a break in a thin vessel undetected.</p>
 <p>In a multisite study, equal weight per specimen gives a high-volume site more influence. Equal weight per site addresses a different question about transfer to a new centre. Specify the population and unit of analysis before comparing models, document how empty mask pairs are handled, and show the paired differences alongside the aggregate.</p>
+<p>For a deep learning study, choose the primary comparison before inspecting test predictions. Keep all patches and scans from each specimen together and estimate uncertainty by resampling independent specimens or clusters. Two specimens are enough to illustrate a ranking reversal. A population estimate requires replication.</p>
 <h2>How the metric changes the question</h2>
 <p>A useful metric responds to the errors that could change the scientific conclusion. The Metrics Reloaded framework <a href="#ref-reloaded">[4]</a> guides this choice according to the task and the properties of the data.</p>
 <p>Consider two hypothetical segmentation tasks. In the first, the aim is to count nuclei. The analysis must distinguish individual objects even where they touch. In the second, the aim is to estimate irregular cell boundaries. Two models with a similar overlap score may differ substantially in the errors relevant to these tasks. The same overlap metric can therefore be informative in both cases without being sufficient in either.</p>
-<div class="table-scroll"><table><caption>Illustrative examples of complementary evaluation criteria, not universal metric prescriptions.</caption><thead><tr><th scope="col">Scientific task</th><th scope="col">Potential failure</th><th scope="col">Relevant assessment</th></tr></thead><tbody><tr><td>Cell counting</td><td>Missed or merged instances</td><td>Count error and instance-level detection performance</td></tr><tr><td>Boundary measurement</td><td>Displaced contours</td><td>Boundary-distance measures alongside overlap</td></tr><tr><td>Volumetry</td><td>Systematic overestimation</td><td>Agreement and bias of estimated volumes</td></tr><tr><td>Classification</td><td>Errors in a rare class</td><td>Class-specific performance and error analysis</td></tr></tbody></table></div>
+<div class="table-scroll"><table><caption>Examples of evaluation criteria for different biological questions.</caption><thead><tr><th scope="col">Scientific task</th><th scope="col">Potential failure</th><th scope="col">Relevant assessment</th></tr></thead><tbody><tr><td>Cell counting</td><td>Missed or merged instances</td><td>Count error and instance-level detection performance</td></tr><tr><td>Boundary measurement</td><td>Displaced contours</td><td>Boundary-distance measures alongside overlap</td></tr><tr><td>Volumetry</td><td>Systematic overestimation</td><td>Agreement and bias of estimated volumes</td></tr><tr><td>Classification</td><td>Errors in a rare class</td><td>Class-specific performance and error analysis</td></tr></tbody></table></div>
 <figure class="image-figure mask-thumb"><div class="image-window"><img src="../assets/mask-example.png" alt="Three constructed binary masks. Predictions A and B have equal Dice of 0.8889 but one and two connected components respectively." width="1200" height="675" loading="lazy"></div><figcaption><span class="credit-key"><span class="brand-case">BioImago</span> · Constructed example</span><span class="image-credit">Constructed numerical example · <a href="../methods-lab/bml-001/python/">reproducible code and calculation</a>.</span></figcaption></figure>
 <h2>Evaluation units and data independence</h2>
 <p>Performance estimates depend on both the metric and which measurements are treated as independent. Tiles, slices or particles derived from the same specimen may share acquisition conditions or biological information. A random split at an inappropriate level can consequently produce an optimistic picture of generalisation.</p>
@@ -188,7 +197,17 @@
 <li id="ref-f1">Metrics Reloaded. <a href="https://metrics-reloaded.dkfz.de/metric-demo/segmentation">Segmentation Metrics Playground</a>. Interactive definitions of Dice, precision, recall and other segmentation metrics.</li>
 <li id="ref-cldice">Shit S, Paetzold JC, Sekuboyina A et al. <a href="https://doi.org/10.1109/CVPR46437.2021.01629">clDice – A novel topology-preserving loss function for tubular structure segmentation</a>. <em>IEEE/CVF Conference on Computer Vision and Pattern Recognition</em> (2021).</li>
 <li id="ref-reloaded">Maier-Hein L, Reinke A, Godau P et al. <a href="https://doi.org/10.1038/s41592-023-02151-z">Metrics reloaded: recommendations for image analysis validation</a>. <em>Nature Methods</em> 21, 195–212 (2024).</li>
-</ol></article>
+</ol>
+<section class="reading-note" id="reading-record" aria-labelledby="reading-label">
+<h2 id="reading-label">Reading record</h2>
+<p>Full texts used for the definitions and task selection were Taha and Hanbury [1], Shit et al. [3, <a href="https://arxiv.org/abs/2003.07311v7">author manuscript</a>] and Maier-Hein et al. [4]. The playground [2] is a companion resource. BioImago constructed the vessel and specimen counts and recalculated the scores.</p>
+
+<p><strong>Editorial status.</strong> AI assisted the source checks and drafting. Mauro Maiorca’s review is pending.</p>
+
+<h2 id="corrections">Corrections and updates</h2>
+<p><time datetime="2026-12-23">23 December 2026</time> · Clarified when Dice equals F1, the model-specific weights in a pooled score and the distinction between branch continuity and specimen weighting. The two-specimen comparison is a teaching example.</p>
+</section>
+</article>
 <aside class="read-next"><h2>In this essay</h2>
 <a href="#dice-f1"><small>Definition</small>When are Dice and F1 equivalent?</a>
 <a href="#vessel-branches"><small>Vessel segmentation</small>What can a score of 0.995 hide?</a>
@@ -197,8 +216,8 @@
 <a href="../news/adaptfm.html"><small>News</small>An independent test for AdaptFM <span aria-hidden="true">→</span></a></aside></div>
 </main>
 <footer class="journal-foot shell">
-  <div><a href="../">BioImago</a> <span>Independent writing on biological imaging</span></div>
-  <div><a href="../about/#editorial">Editorial approach</a><a href="../about/#image-credits">Image credits</a><a href="../feed.xml">News RSS</a></div>
+  <div><a href="../">BioImago</a> <span>Validation of deep learning and AI in biological imaging: what was tested, on which data, and which claim the result can support.</span></div>
+  <div><a href="../funding/">Funding</a><a href="../about/#editorial">Editorial approach</a><a href="../about/#image-credits">Image credits</a><a href="../feed.xml">News RSS</a></div>
 </footer>
 </body>
 </html>

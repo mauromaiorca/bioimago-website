@@ -254,7 +254,7 @@ function startLab(imported){
       'Try a 3 × 3 median, then a 7 × 7 median. Does the narrow stem stay connected? Invert contrast and check which side of the contour the threshold selects.':
       hybrid?'Start with 64 px · sharp and try a 3 × 3 median. Which features disappear? Compare with Gaussian blur during acquisition. A median acts on the recorded samples.':
       source?'Look at the eye and the fine strokes on the left. What disappears when you apply a 5 × 5 median? Try inverting contrast to select dark ink with a high threshold.':
-      'At 32 × 32, add a little noise in Acquisition. Compare the antennae after 3 × 3 and 5 × 5 median filtering. Which details disappear along with the noise?');
+      'At 32 × 32, add a little noise in Acquisition. Compare the fine vessel tips after 3 × 3 and 5 × 5 median filtering. Which details disappear along with the noise?');
     if(hybrid)showHybrid(target);
     if(!ambiguous)return;
     pixels('reading-image',optics.references[target],mono);
@@ -822,7 +822,7 @@ function startLab(imported){
   on('save',()=>{
     const f=output(),morphology={operation:val('operation'),shape:val('shape'),radius:num('radius')};
     download('experiment.json',JSON.stringify({
-      version:'1.7.1',grid:n,fieldAngstrom:optics.field,pixelSizeAngstrom:pitch(),order:'row-major, x fastest, zero based',
+      version:'1.8.0',grid:n,fieldAngstrom:optics.field,pixelSizeAngstrom:pitch(),order:'row-major, x fastest, zero based',
       registration:imported?.key===val('target')?imported.settings:undefined,
       model,support,regionLabel:reading?.label||null,edge:{sigmaPixels:num('edge-width'),sigmaAngstrom:num('edge-width')*pitch()},mask,weighted:times(model,mask),
       acquisition:{...config(),reference:optics.sources[val('target')]||{title:optics.names.detail,bitDepth:16,countsPerUnit:optics.unit},blurUnit:'angstrom',defocusUnit:'micrometre',wedgeUnit:'degrees, full opening about Fourier X',coverage:frame.coverage,psf:frame.psf,clean:frame.clean,recorded},

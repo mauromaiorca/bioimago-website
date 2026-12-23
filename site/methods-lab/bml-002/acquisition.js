@@ -16,7 +16,7 @@
       if(j===6&&Math.abs(i-7)<=2)detail=9000*Math.cos(2*Math.PI*u);
       if(j===7&&Math.abs(i-7)<=1)detail=Math.hypot(d-.71,v-.5)<.23?17600:0;
       if(j===8&&Math.abs(i-7)<=2)detail=15500*Math.sin(2*Math.PI*u);
-      if(j>=9&&d>3.7)detail=11200*Math.sin(4*Math.PI*v);
+      if(j>=9&&i===7)detail=11200*Math.sin(4*Math.PI*u);
       cells.push({index:(j*block+y)*side+i*block+x,value:Math.round(detail)});
     }
     const total=cells.reduce((s,c)=>s+c.value,0),offset=Math.floor(total/cells.length);
@@ -27,7 +27,7 @@
   }
   const truth=Array.from(counts,v=>v/unit);
   const references={detail:truth,vase:fields.vase,duck:fields.duck,hybrid:fields.hybrid,pets:fields.pets};
-  const names={detail:'Pixel alien',vase:'Rubin’s vase',duck:'Animal sketch',hybrid:'Hybrid portrait',pets:'Hybrid animals'};
+  const names={detail:'Branching vessel',vase:'Rubin’s vase',duck:'Animal sketch',hybrid:'Hybrid portrait',pets:'Hybrid animals'};
   const isHybrid=target=>target==='hybrid'||target==='pets';
   const whiteLevel=target=>target==='detail'?1.5:1;
   const splitRadius=14;

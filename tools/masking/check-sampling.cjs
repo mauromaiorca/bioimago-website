@@ -231,4 +231,4 @@ const codes=new Set(old.$('focus-image').bitmap.filter((_,i)=>i%4===0));
 assert.deepEqual([...codes],[0,170]);
 old.go('inspection');old.slide('level',.25);old.$('invert').click();
 assert.equal(Number(old.$('level').value),1.25);
-console.log('Pet and portrait alignment controls, separate masks, legacy settings and alien inversion verified.');
+console.log('Pet and portrait alignment controls, separate masks, legacy settings and vessel inversion verified.');

@@ -6,8 +6,16 @@ const {sum,model,plane,preset,times,correlate,volume}=m;
 const near=(x,y,tol=1e-10)=>assert(Math.abs(x-y)<tol,x+' != '+y);
 const equal=(a,b)=>{assert.equal(a.length,b.length);a.forEach((v,i)=>near(v,b[i]));};
 const sq=a=>sum(times(a,a)),ones=preset('full'),zero=preset('blank');
-assert.equal(sum(model),46);assert.equal(m.components(model),5);
-assert.equal(sum(volume(model,6)),276);
+assert.equal(sum(model),68);assert.equal(m.components(model),1);
+assert.equal(sum(volume(model,6)),408);
+for(const n of [16,32,64,256]){
+  const grid=n===16?m:m.create(n), outer=grid.preset('loose'), gaps=grid.preset('defects');
+  const area=(n/16)**2;
+  assert.equal(sum(grid.model),68*area);
+  assert(grid.model.every((p,i)=>!p||outer[i]),'The loose ellipse should enclose the vessel');
+  assert.equal(sum(gaps.map((p,i)=>Number(p&&!grid.model[i]))),3*area);
+  assert.equal(sum(gaps.map((p,i)=>Number(!p&&grid.model[i]))),2*area);
+}
 assert.equal(m.components(ones),1);assert.equal(m.components(zero),0);
 assert.equal(m.components(plane((x,y)=>Number((x===15&&y===2)||(x===0&&y===3)))),2);
 const dot=plane((x,y)=>Number(x===8&&y===8));
@@ -56,7 +64,7 @@ assert.deepEqual(correlate(dot,dot).map(b=>b.count),[8,12,16,32,28,40,40]);
 const a=m.experiment(model,model,{dim:3,depth:6,sd:.08,seed:42});
 assert.deepEqual(a.raw.map(b=>b.count),[18,62,98,210,350,450,602]);
 a.shape.forEach(b=>near(b.value,1));
-const expected=[[-.088,.985,.987],[-.062,.960,.874],[-.017,.961,.656],[-.015,.967,.303],[.098,.953,.116]];
+const expected=[[-.088,.990,.986],[-.062,.983,.938],[-.017,.964,.698],[-.015,.934,.171],[.098,.904,.078]];
 expected.forEach((row,i)=>row.forEach((v,j)=>near(a[['raw','weighted','soft'][j]][i+2].value,v,.0005)));
 for(const dim of [2,3]){
   const z=m.experiment(model,model,{dim,depth:6,sd:0});

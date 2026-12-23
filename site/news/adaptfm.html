@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How independent is a segmentation benchmark? | BioImago</title>
-<meta name="description" content="AdaptFM brings annotation, model selection and fine-tuning into one workflow. The evaluation still needs a boundary between tuning and testing.">
+<title>Does the annotation tool change the ranking of 3D segmentation models? | BioImago</title>
+<meta name="description" content="AdaptFM brings annotation and benchmarking into one workflow. Comparing two references on the same volumes can reveal how much the starting labels influence a model comparison.">
 <meta name="theme-color" content="#122a30">
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://bioimago.eu/news/adaptfm.html">
@@ -12,37 +12,37 @@
 <meta property="og:site_name" content="BioImago">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="en_GB">
-<meta property="og:title" content="How independent is a segmentation benchmark? | BioImago">
-<meta property="og:description" content="AdaptFM brings annotation, model selection and fine-tuning into one workflow. The evaluation still needs a boundary between tuning and testing.">
+<meta property="og:title" content="Does the annotation tool change the ranking of 3D segmentation models? | BioImago">
+<meta property="og:description" content="AdaptFM brings annotation and benchmarking into one workflow. Comparing two references on the same volumes can reveal how much the starting labels influence a model comparison.">
 <meta property="og:url" content="https://bioimago.eu/news/adaptfm.html">
-<meta property="og:image" content="https://bioimago.eu/assets/news-adaptfm.png">
+<meta property="og:image" content="https://bioimago.eu/assets/diagrams/adaptfm.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="675">
-<meta property="og:image:alt" content="BioImago explanatory graphic for the commentary on Bakhtiar et al.">
+<meta property="og:image:alt" content="A proposed paired comparison. Two annotation routes produce separate references for the same held-out volumes. Both score the same frozen predictions.">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "Article",
   "@id": "https://bioimago.eu/news/adaptfm.html#article",
   "url": "https://bioimago.eu/news/adaptfm.html",
-  "name": "How independent is a segmentation benchmark?",
-  "description": "AdaptFM brings annotation, model selection and fine-tuning into one workflow. The evaluation still needs a boundary between tuning and testing.",
+  "name": "Does the annotation tool change the ranking of 3D segmentation models?",
+  "description": "AdaptFM brings annotation and benchmarking into one workflow. Comparing two references on the same volumes can reveal how much the starting labels influence a model comparison.",
   "inLanguage": "en-GB",
   "editor": {
     "@type": "Person",
-    "@id": "https://bioimago.eu/about/#mauro-maiorca",
+    "@id": "https://bioimago.eu/editor/#mauro-maiorca",
     "name": "Mauro Maiorca",
-    "url": "https://bioimago.eu/about/#mauro-maiorca",
+    "url": "https://bioimago.eu/editor/",
     "sameAs": "https://orcid.org/0000-0001-8329-6967"
   },
   "isPartOf": {
     "@id": "https://bioimago.eu/news/#collection"
   },
   "articleSection": "News",
-  "headline": "How independent is a segmentation benchmark?",
+  "headline": "Does the annotation tool change the ranking of 3D segmentation models?",
   "mainEntityOfPage": "https://bioimago.eu/news/adaptfm.html",
-  "dateModified": "2026-12-21",
-  "image": "https://bioimago.eu/assets/news-adaptfm.png",
+  "dateModified": "2026-12-23",
+  "image": "https://bioimago.eu/assets/diagrams/adaptfm.png",
   "dateCreated": "2026-12-15",
   "citation": {
     "@type": "ScholarlyArticle",
@@ -53,6 +53,13 @@
       "@type": "Periodical",
       "name": "Nature Methods"
     }
+  },
+  "author": {
+    "@type": "Person",
+    "@id": "https://bioimago.eu/editor/#mauro-maiorca",
+    "name": "Mauro Maiorca",
+    "url": "https://bioimago.eu/editor/",
+    "sameAs": "https://orcid.org/0000-0001-8329-6967"
   }
 }</script>
 <script type="application/ld+json">{
@@ -74,7 +81,7 @@
     {
       "@type": "ListItem",
       "position": 3,
-      "name": "How independent is a segmentation benchmark?",
+      "name": "Does the annotation tool change the ranking of 3D segmentation models?",
       "item": "https://bioimago.eu/news/adaptfm.html"
     }
   ]
@@ -87,11 +94,11 @@
 <a href="#main" class="skip">Skip to content</a>
 <header class="journal-head">
   <div class="shell journal-bar">
-    <a class="wordmark" href="../" aria-label="BioImago home"><span class="symbol" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="brand-name">BioImago</span><span class="brand-note" aria-hidden="true">Biological imaging<br>and analysis</span></a>
+    <a class="wordmark" href="../" aria-label="BioImago home"><span class="symbol" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="brand-name">BioImago</span><span class="brand-note" aria-hidden="true">AI validation in<br>biological imaging</span></a>
     <nav aria-label="Main navigation">
       <a href="../">Home</a>
       <a href="../news/" aria-current="true">News</a>
-      <a href="../funding/">Funding</a>
+      <a href="../editor/">Editor</a>
       <a href="../perspectives/">In Depth</a>
       <a href="../methods-lab/">BioImago Lab</a>
       <a href="../about/">About</a>
@@ -100,30 +107,38 @@
 </header>
 <main id="main" class="shell ">
 <div class="paper-top"><header class="entry-head">
-<div class="eyebrow"><a href="../news/">News</a> &nbsp; / &nbsp; 3D segmentation</div>
-<h1>How independent is a segmentation benchmark?</h1><p>AdaptFM brings annotation, model selection and fine-tuning into one workflow. The evaluation still needs a boundary between tuning and testing.</p><div class="signature">BioImago commentary &nbsp; · &nbsp; Prepared 15 December 2026</div></header><figure class="journal-art"><img class="feature-art" src="../assets/art-adaptfm.webp" alt="A fluorescent three-dimensional spheroid transitions into an illustrative object-segmentation overlay and optical sections." width="1672" height="941" fetchpriority="high"><figcaption>Artistic representation of independent validation in 3D cell segmentation. <span class="art-origin">AI-generated</span> <span class="reference-credit">Visual reference by <a href="https://commons.wikimedia.org/wiki/File:Brain_in_a_Dish_-_seeing_the_unknown.jpg">CatBS (iMed.ULisboa)</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</span></figcaption></figure></div><aside class="paper-source" aria-label="Source paper"><div><div class="eyebrow">Original paper · External</div><div>Published 9 December 2026</div></div>
+<div class="eyebrow"><a href="../news/">News</a> &nbsp; / &nbsp; 3D segmentation · Partial reading</div>
+<h1>Does the annotation tool change the ranking of 3D segmentation models?</h1><p>AdaptFM brings annotation and benchmarking into one workflow. Comparing two references on the same volumes can reveal how much the starting labels influence a model comparison.</p><div class="signature"><a href="../editor/" rel="author">Mauro Maiorca</a> <span>·</span> Commentary <span>·</span> Updated <time datetime="2026-12-23">23 December 2026</time></div></header><figure class="journal-art"><img class="feature-art" src="../assets/diagrams/adaptfm.png" width="1200" height="675" alt="A proposed paired comparison. Two annotation routes produce separate references for the same held-out volumes. Both score the same frozen predictions." fetchpriority="high"><figcaption><strong>BioImago diagram.</strong> Proposed comparison. Two references, one set of volumes and identical predictions.</figcaption></figure></div><aside class="paper-source" aria-label="Source paper"><div><div class="eyebrow">Original paper · External</div><div>Published 9 December 2026</div></div>
     <div><p>Bakhtiar H, South H, Heninger E et al. AdaptFM: an interactive framework for empirical evaluation and fine-tuning of foundation and deep learning models for 3D biological image segmentation. Nature Methods (2026).</p><a href="https://doi.org/10.1038/s41592-026-03417-y">Read the paper at Nature Methods ↗</a> <span>doi.org/10.1038/s41592-026-03417-y</span></div></aside><div class="article-shell"><article class="prose essay">
-<div class="part">01 &nbsp; / &nbsp; What the authors report</div>
-<h2>What the framework changes</h2>
-<p>For three-dimensional biological images, performance measured on a public dataset is not necessarily predictive of performance on a new acquisition. Bakhtiar and colleagues present AdaptFM to make comparison and adaptation of existing segmentation models part of the researcher’s workflow, rather than requiring a separate implementation for each model.</p>
-<p>Reference labels can be created through interactive annotation and corrected by the user. Researchers can compare existing models, including CellSAM, CellposeSAM and MicroSAM, on these labels. Where zero-shot results are insufficient, supported models can be fine-tuned. The framework includes overlap, object-level and boundary-based measures, as well as comparison of object counts. The authors provide example data spanning microscopy of leukaemia cells and organoids, among other applications.</p>
+<div class="part">01 &nbsp; / &nbsp; What the public materials describe</div>
+<h2>How the reference enters a benchmark</h2>
+<p>A researcher can trace a boundary from scratch or edit a contour supplied by a model. Both routes can produce careful annotations. They can also leave different errors at the contact between two nuclei. The model that suggested a contour could agree particularly well with the corrected version of its own output.</p>
+<p>In the publisher’s preview, Bakhtiar and colleagues describe interactive annotation, including click and text prompts, comparison of supported models and fine-tuning. Available measures include Dice, object and boundary scores and counts. The authors link to leukaemia and organoid images as well as radiology data. Supplementary Fig. S1 shows optional preprocessing and a route for combining two-dimensional segmentations into three-dimensional volumes.</p>
 <div class="part">02 &nbsp; / &nbsp; <span class="brand-case">BioImago</span> analysis</div>
-<figure class="image-figure news-figure article-image"><div class="image-window"><img src="../assets/news-adaptfm.png" alt="Editorial validation workflow: separate reference annotations into development and held-out specimens. Compare zero-shot models, adapt using development specimens only, and evaluate once on the held-out specimens." width="1200" height="675" loading="lazy"></div><figcaption>BioImago proposal · A separate test set added to the workflow for discussion. This diagram was drawn for this commentary.</figcaption></figure>
-<h2>The reference is a measurement too</h2>
-<p>Human-generated labels should not be treated as error-free observations. For example, nuclear boundaries may become uncertain between adjacent optical sections. The number of cells in dense organoids may depend on how partially visible objects are annotated. If a candidate segmentation model assists in creating the reference against which it is evaluated, errors shared by the model and the reference may go undetected. Agreement between independent annotators on a subset can help establish how meaningful the resulting performance differences are.</p>
-<p>Model selection, hyperparameter tuning and iterative correction also create repeated opportunities to fit the evaluation dataset. A high score after several rounds of adaptation is not an unbiased estimate of behaviour on a new specimen if the same material influenced those decisions. Where a model processes a volume slice by slice, inspect three-dimensional object connectivity rather than relying solely on per-plane overlap.</p>
+<h2>Two distinct sources of dependence</h2>
+<p>A model can influence a benchmark through the choice of its settings or through the labels against which it is judged. Reserving whole specimens before tuning limits the influence of the test set on model selection. The origin of the test labels still matters. For a count, two touching nuclei traced as one object can change the answer even when most foreground voxels agree.</p>
+<p>That is a possible source of bias in workflows with assisted annotation. Establishing its magnitude in any particular evaluation requires a record of how each reference was drawn and corrected.</p>
 <div class="part">03 &nbsp; / &nbsp; A test proposed by <span class="brand-case">BioImago</span></div>
-<h2>How to assess a deployment</h2>
-<p>Partition data by specimen or independent acquisition before annotation and tuning. Keep an untouched test set and define the primary metric according to the biological endpoint. Use instance detection for counting and boundary or volume agreement for morphometry. Record annotation effort, computational resources and the frequency of manual corrections. Compare the selected workflow with a simpler baseline on the same held-out data, including examples of failures.</p>
-<div class="callout"><strong>BioImago assessment</strong><p>A shared model-testing environment is useful precisely because it makes comparison possible. The framework should facilitate a scientific evaluation, not substitute for the design of one.</p></div>
-<div class="part">Reading record</div>
-<p class="scope"><strong>Material consulted by BioImago</strong><br>Indexed publisher description of workflow, available models, evaluation metrics, data and code statements. The software was not installed or benchmarked for this note.</p>
+<h2>Cross the annotation route with the model being scored</h2>
+<p>Reserve complete specimens before selecting models and settings. On each test volume, collect two independent references. One reader starts from the raw volume. Another corrects an initial segmentation whose provenance is recorded. Rotate readers and the source of the initial mask across volumes, so that one person or one candidate does not always supply the same route.</p>
+<p>Freeze all candidate predictions. Against each reference, measure object matches, splits and merges with the same matching rule. For each specimen, calculate the score difference between two candidates under each reference, then the change in that difference. Report paired uncertainty across specimens, disagreement between unaided readers on a subset and the time each route required.</p>
+<p>A reversal identifies a comparison sensitive to label provenance. A blinded third reader can examine the disputed objects in the original volume. Keep unresolved boundaries visible in the report.</p>
+<div class="callout"><strong>BioImago assessment</strong><p>The proposed comparison tests how much the starting mask affects the result. The public materials leave open whether the authors ran this comparison. The <a href="#reading-record">reading record</a> lists what we could check.</p></div>
 <h2>External data and code linked by the authors</h2>
-<ul class="reference-list"><li><a href="https://github.com/Zhao-Lab-UW-DHO/AdaptFM">AdaptFM source code and documentation</a></li><li><a href="https://huggingface.co/datasets/hbakhtiar/AdaptFM_Testing/tree/main">Example benchmarking data</a></li></ul></article><aside class="read-next"><h2>Continue reading</h2><a href="../perspectives/beyond-a-single-score.html"><small>In Depth</small>A change in model ranking <span aria-hidden="true">→</span></a><a href="../methods-lab/validation-worksheet/"><small><span class="brand-case">BioImago Lab</span></small>Design a validation study <span aria-hidden="true">→</span></a></aside></div>
+<ul class="reference-list"><li><a href="https://github.com/Zhao-Lab-UW-DHO/AdaptFM">AdaptFM source code and documentation</a></li><li><a href="https://huggingface.co/datasets/hbakhtiar/AdaptFM_Testing/tree/main">Example benchmarking data</a></li></ul><section class="reading-note" id="reading-record" aria-labelledby="reading-label">
+<h2 id="reading-label">Reading record</h2>
+<p>Partial reading. Publisher’s preview and data and code statements, <a href="https://static-content.springer.com/esm/art%3A10.1038%2Fs41592-026-03417-y/MediaObjects/41592_2026_3417_MOESM1_ESM.pdf">Supplementary Fig. S1</a>, the repository README and the public dataset file listing. The complete correspondence was unavailable for this check. Software performance was not independently tested.</p>
+
+<p><strong>Editorial status.</strong> AI assisted the source checks and drafting. Mauro Maiorca’s review is pending.</p>
+
+<h2 id="corrections">Corrections and updates</h2>
+<p><time datetime="2026-12-23">23 December 2026</time> · The previous suggestion to reserve a test set left the source of its labels implicit. The proposed paired comparison isolates the effect of annotation assistance. The reading record now specifies the accessible material.</p>
+</section>
+</article><aside class="read-next"><h2>Continue reading</h2><a href="../perspectives/beyond-a-single-score.html"><small>In Depth</small>A change in model ranking <span aria-hidden="true">→</span></a><a href="../methods-lab/validation-worksheet/"><small><span class="brand-case">BioImago Lab</span></small>Design a validation study <span aria-hidden="true">→</span></a></aside></div>
 </main>
 <footer class="journal-foot shell">
-  <div><a href="../">BioImago</a> <span>Independent writing on biological imaging</span></div>
-  <div><a href="../about/#editorial">Editorial approach</a><a href="../about/#image-credits">Image credits</a><a href="../feed.xml">News RSS</a></div>
+  <div><a href="../">BioImago</a> <span>Validation of deep learning and AI in biological imaging: what was tested, on which data, and which claim the result can support.</span></div>
+  <div><a href="../funding/">Funding</a><a href="../about/#editorial">Editorial approach</a><a href="../about/#image-credits">Image credits</a><a href="../feed.xml">News RSS</a></div>
 </footer>
 </body>
 </html>
