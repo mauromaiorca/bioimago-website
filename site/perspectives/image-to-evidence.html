@@ -3,22 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Can a background correction reverse an intensity difference? | Bioimago</title>
+<title>Can a background correction reverse an intensity difference? | BioImago</title>
 <meta name="description" content="A comparison of two fluorescent samples changes sign under a local background model. Which part of the signal did the correction remove?">
 <meta name="theme-color" content="#122a30">
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://bioimago.eu/perspectives/image-to-evidence.html">
-<link rel="alternate" type="application/rss+xml" title="Bioimago research news" href="https://bioimago.eu/feed.xml">
-<meta property="og:site_name" content="Bioimago">
+<link rel="alternate" type="application/rss+xml" title="BioImago research news" href="https://bioimago.eu/feed.xml">
+<meta property="og:site_name" content="BioImago">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="en_GB">
-<meta property="og:title" content="Can a background correction reverse an intensity difference? | Bioimago">
+<meta property="og:title" content="Can a background correction reverse an intensity difference? | BioImago">
 <meta property="og:description" content="A comparison of two fluorescent samples changes sign under a local background model. Which part of the signal did the correction remove?">
 <meta property="og:url" content="https://bioimago.eu/perspectives/image-to-evidence.html">
-<meta property="og:image" content="https://bioimago.eu/assets/hela-confocal.jpg">
-<meta property="og:image:width" content="1024">
-<meta property="og:image:height" content="1024">
-<meta property="og:image:alt" content="Multichannel confocal micrograph of living HeLa cells by 8x57is. CC BY-SA 4.0.">
+<meta property="og:image" content="https://bioimago.eu/assets/depth/fluorescence.jpg">
+<meta property="og:image:width" content="1672">
+<meta property="og:image:height" content="941">
+<meta property="og:image:alt" content="AI-generated illustration. Two green nuclei with narrow gold sampling bands. The surrounding fluorescence is stronger on the left.">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -41,8 +41,9 @@
   "articleSection": "In Depth",
   "headline": "Can a background correction reverse an intensity difference?",
   "mainEntityOfPage": "https://bioimago.eu/perspectives/image-to-evidence.html",
-  "dateModified": "2026-12-21",
-  "image": "https://bioimago.eu/assets/hela-confocal.jpg",
+  "datePublished": "2026-12-21",
+  "dateModified": "2026-12-23",
+  "image": "https://bioimago.eu/assets/depth/fluorescence.jpg",
   "citation": [
     "https://doi.org/10.1038/s41592-021-01166-8",
     "https://doi.org/10.1083/jcb.200903097"
@@ -80,21 +81,27 @@
 <a href="#main" class="skip">Skip to content</a>
 <header class="journal-head">
   <div class="shell journal-bar">
-    <a class="wordmark" href="../" aria-label="Bioimago home"><span class="symbol" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>bioimago<span class="brand-domain">.eu</span></span></a>
+    <a class="wordmark" href="../" aria-label="BioImago home"><span class="symbol" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="brand-name">BioImago</span><span class="brand-note" aria-hidden="true">Biological imaging<br>and analysis</span></a>
     <nav aria-label="Main navigation">
       <a href="../">Home</a>
       <a href="../news/">News</a>
       <a href="../funding/">Funding</a>
       <a href="../perspectives/" aria-current="true">In Depth</a>
-      <a href="../methods-lab/">Bioimago Lab</a>
+      <a href="../methods-lab/">BioImago Lab</a>
       <a href="../about/">About</a>
     </nav>
   </div>
 </header>
 <main id="main" class="shell ">
-<header class="entry-head">
+<header class="entry-head depth-head">
+<div class="depth-intro">
 <div class="eyebrow"><a href="../perspectives/">In Depth</a> &nbsp; / &nbsp; Quantitative fluorescence</div>
-<h1>Can a background correction reverse an intensity difference?</h1><p>A comparison of two fluorescent samples changes sign under a local background model. Which part of the signal did the correction remove?</p><div class="signature">Bioimago essay &nbsp; · &nbsp; 21 December 2026</div></header><div class="article-shell"><article class="prose essay"><p class="lead-para">Imagine a field in which one nucleus has a mean intensity of 120 and another has a mean of 100, both in detector units. A local annulus around the first gives 50. Around the second it gives 15. Subtract the local means and the ordering flips to 70 versus 85.</p>
+<h1>Can a background correction reverse an intensity difference?</h1><p>A comparison of two fluorescent samples changes sign under a local background model. Which part of the signal did the correction remove?</p><div class="signature">BioImago essay &nbsp; · &nbsp; 21 December 2026</div></div>
+<figure class="editorial-cover">
+<img class="feature-art" src="../assets/depth/fluorescence.webp" srcset="../assets/depth/fluorescence-800.webp 800w, ../assets/depth/fluorescence.webp 1672w" sizes="(max-width: 800px) 94vw, (max-width: 1340px) 48vw, 635px" alt="Two green nuclei with narrow gold sampling bands. The surrounding fluorescence is stronger on the left." width="1672" height="941" fetchpriority="high">
+<figcaption>Artistic representation of background bias in nuclear fluorescence. <span class="art-origin">AI-generated</span></figcaption>
+</figure>
+</header><div class="article-shell"><article class="prose essay"><p class="lead-para">Imagine a field in which one nucleus has a mean intensity of 120 and another has a mean of 100, both in detector units. A local annulus around the first gives 50. Around the second it gives 15. Subtract the local means and the ordering flips to 70 versus 85.</p>
 <h2>What does the annulus sample?</h2>
 <p>These invented values admit at least two explanations. The first nucleus may sit on a raised optical background. Alternatively, its annulus may include cytoplasmic signal related to the process being studied. Subtraction is defensible for estimating nuclear signal above a local baseline. It changes the interpretation if the intended quantity includes a genuine diffuse component.</p>
 <p>Keep the nuclear masks fixed. Compare the raw values, a field-level estimate from appropriate blank regions and an annular estimate that excludes neighbouring cells. Plot each paired change against the local background. Check whether a reversal follows the position in the field or the biological condition. If all treated fields were acquired in one batch, this check cannot separate the treatment effect from batch.</p>
@@ -111,7 +118,7 @@
     <div class="workflow-step"><strong>Measurement</strong><span>What is estimated?</span></div>
     <div class="workflow-step"><strong>Interpretation</strong><span>What is supported?</span></div>
   </div>
-  <figcaption><span class="credit-key">Bioimago diagram</span>Each stage introduces assumptions and uncertainty. Validation should address the links between stages, including the final output.</figcaption>
+  <figcaption><span class="credit-key"><span class="brand-case">BioImago</span> diagram</span>Each stage introduces assumptions and uncertainty. Validation should address the links between stages, including the final output.</figcaption>
 </figure>
 <h2>Follow the measurement back to the acquisition</h2>
 <p>Validation needs to identify the assumptions introduced at each stage. The acquisition determines which aspects of the specimen have been sampled. The processing pipeline transforms the recorded signal. A measurement procedure defines the estimated quantity. The interpretation should then be restricted to the claims that these steps, together, support.</p>
@@ -121,10 +128,10 @@
 <div class="callout"><strong>Question for review.</strong><p>If a processing step is changed while all else is held constant, is the resulting change in the measured quantity attributable to better recovery of the signal, the assumptions of the method, or an interaction between the two?</p></div>
 <p>This framing also makes collaboration more concrete. An imaging specialist, a software developer and a domain scientist need not share the same tools, but they do need to agree on the measurement and the claim before interpreting performance.</p>
 <h2>External references</h2>
-<ol class="reference-list"><li>Sarkans U et al. REMBI: Recommended Metadata for Biological Images—enabling reuse of microscopy data in biology. <em>Nature Methods</em> 18, 1418–1422 (2021). <a href="https://doi.org/10.1038/s41592-021-01166-8">DOI</a>.</li><li>QUAREP-LiMi. <a href="https://quarep.org/about/">Quality assessment and reproducibility for instruments and images in light microscopy</a>. Community initiative.</li><li>Waters JC. Accuracy and precision in quantitative fluorescence microscopy. <em>Journal of Cell Biology</em> 185, 1135–1148 (2009). <a href="https://doi.org/10.1083/jcb.200903097">DOI</a>.</li></ol></article><aside class="read-next"><h2>Continue reading</h2><a href="../methods-lab/image-processing/"><small>Bioimago Lab</small>Measure the effect of a kernel <span aria-hidden="true">→</span></a><a href="../news/semaplex.html"><small>News</small>Recorded and inferred signals <span aria-hidden="true">→</span></a></aside></div>
+<ol class="reference-list"><li>Sarkans U et al. REMBI: Recommended Metadata for Biological Images—enabling reuse of microscopy data in biology. <em>Nature Methods</em> 18, 1418–1422 (2021). <a href="https://doi.org/10.1038/s41592-021-01166-8">DOI</a>.</li><li>QUAREP-LiMi. <a href="https://quarep.org/about/">Quality assessment and reproducibility for instruments and images in light microscopy</a>. Community initiative.</li><li>Waters JC. Accuracy and precision in quantitative fluorescence microscopy. <em>Journal of Cell Biology</em> 185, 1135–1148 (2009). <a href="https://doi.org/10.1083/jcb.200903097">DOI</a>.</li></ol></article><aside class="read-next"><h2>Continue reading</h2><a href="../methods-lab/image-processing/"><small><span class="brand-case">BioImago Lab</span></small>Measure the effect of a kernel <span aria-hidden="true">→</span></a><a href="../news/semaplex.html"><small>News</small>Recorded and inferred signals <span aria-hidden="true">→</span></a></aside></div>
 </main>
 <footer class="journal-foot shell">
-  <div><a href="../">Bioimago</a> <span>Independent writing on biological imaging</span></div>
+  <div><a href="../">BioImago</a> <span>Independent writing on biological imaging</span></div>
   <div><a href="../about/#editorial">Editorial approach</a><a href="../about/#image-credits">Image credits</a><a href="../feed.xml">News RSS</a></div>
 </footer>
 </body>

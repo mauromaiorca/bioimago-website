@@ -1,4 +1,4 @@
-"""Rebuild or check Bioimago's public sitemap and research news RSS feed."""
+"""Rebuild or check BioImago's public sitemap and research news RSS feed."""
 import argparse
 import re
 import subprocess
@@ -87,20 +87,20 @@ def rss(pages):
     root = ET.Element('rss', version='2.0')
     channel = ET.SubElement(root, 'channel')
     news = pages[BASE + 'news/']
-    ET.SubElement(channel, 'title').text = 'Bioimago research news'
+    ET.SubElement(channel, 'title').text = 'BioImago research news'
     ET.SubElement(channel, 'link').text = news.url
     ET.SubElement(channel, 'description').text = news.meta['description']
     ET.SubElement(channel, 'language').text = 'en-GB'
     ET.SubElement(channel, f'{{{ATOM}}}link', rel='self', type='application/rss+xml',
                   href=BASE + 'feed.xml')
     # Archive order is editorial. Paper dates on cards are not the publication
-    # dates of the Bioimago commentaries. Use stable permalinks as RSS IDs.
+    # dates of the BioImago commentaries. Use stable permalinks as RSS IDs.
     if not news.stories:
         raise ValueError('No news stories found')
     for url in dict.fromkeys(news.stories):
         page = pages[url]
         item = ET.SubElement(channel, 'item')
-        ET.SubElement(item, 'title').text = page.meta['og:title'].removesuffix(' | Bioimago')
+        ET.SubElement(item, 'title').text = page.meta['og:title'].removesuffix(' | BioImago')
         ET.SubElement(item, 'link').text = url
         ET.SubElement(item, 'guid', isPermaLink='true').text = url
         ET.SubElement(item, 'description').text = page.meta['description']

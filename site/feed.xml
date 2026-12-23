@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
   <channel>
-    <title>Bioimago research news</title>
+    <title>BioImago research news</title>
     <link>https://bioimago.eu/news/</link>
     <description>Independent commentaries on selected microscopy, image analysis and cryo-EM papers, with links to the original studies and proposed validation tests.</description>
     <language>en-GB</language>

@@ -13,7 +13,7 @@ async function chart(name,body){
   await sharp(Buffer.from(svg)).png().toFile(path.join(folder,name+'.png'));
 }
 async function run(){
-  let body=t(44,55,'BIOIMAGO     /     SYNTHETIC FIELD',22,mint,700)+t(44,111,'What changed inside the mask?',48,light,650);
+  let body=t(44,55,'BioImago     /     SYNTHETIC FIELD',22,mint,700)+t(44,111,'What changed inside the mask?',48,light,650);
   const values=[];
   for(const [k,name] of ['Aligned','Signal shifted','Mask follows signal'].entries()){
     const x=48+380*k,y=191,peak=k===0?7:10,centre=k===2?10:7;
@@ -40,7 +40,7 @@ async function run(){
   console.log('Means',values);
   body+=t(48,641,'Same unit peak throughout. The gold boundary encloses 13 samples.',27,muted);
   await chart('mask-displacement',body);
-  body=t(44,55,'BIOIMAGO     /     BML-003',22,mint,700)+t(44,111,'A perfect fit can miss a target',48,light,650);
+  body=t(44,55,'BioImago     /     BML-003',22,mint,700)+t(44,111,'A perfect fit can miss a target',48,light,650);
   const X=w=>100+w*690,Y=v=>546-v*48;
   for(let i=0;i<=8;i+=2)body+=line(100,Y(i),790,Y(i),'#40606b',1.5)+t(74,Y(i)+7,i,24,muted,500,'end');
   body+=t(52,147,'Error (px)',22,muted);

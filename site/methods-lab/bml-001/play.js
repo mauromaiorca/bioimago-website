@@ -1,4 +1,4 @@
-/* Bioimago Methods Lab. Progress stays in this open page. */
+/* BioImago Methods Lab. Progress stays in this open page. */
 (() => {
   'use strict';
   const $=key=>document.getElementById(key);

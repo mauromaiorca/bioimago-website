@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>What should line up? | Bioimago Lab</title>
+<title>What should line up? | BioImago Lab</title>
 <meta name="description" content="Align landmarks in hybrid portraits. Change a fitting mask and test registration on independent targets. Interactive image registration experiments with source code.">
 <meta name="theme-color" content="#122a30">
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://bioimago.eu/methods-lab/bml-003/">
-<link rel="alternate" type="application/rss+xml" title="Bioimago research news" href="https://bioimago.eu/feed.xml">
-<meta property="og:site_name" content="Bioimago">
+<link rel="alternate" type="application/rss+xml" title="BioImago research news" href="https://bioimago.eu/feed.xml">
+<meta property="og:site_name" content="BioImago">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_GB">
-<meta property="og:title" content="What should line up? | Bioimago Lab">
+<meta property="og:title" content="What should line up? | BioImago Lab">
 <meta property="og:description" content="Align landmarks in hybrid portraits. Change a fitting mask and test registration on independent targets. Interactive image registration experiments with source code.">
 <meta property="og:url" content="https://bioimago.eu/methods-lab/bml-003/">
 <meta property="og:image" content="https://bioimago.eu/methods-lab/bml-003/mask-displacement.png">
@@ -48,15 +48,15 @@
   ],
   "hasPart": {
     "@type": "SoftwareSourceCode",
-    "url": "https://bioimago.eu/methods-lab/bml-003/BML-003-v1.0.0.zip",
+    "url": "https://bioimago.eu/methods-lab/bml-003/BML-003-v1.0.1.zip",
     "programmingLanguage": "JavaScript",
     "license": "https://bioimago.eu/methods-lab/bml-003/LICENSE-MIT.txt",
-    "version": "1.0.0"
+    "version": "1.0.1"
   },
   "datePublished": "2026-12-22",
-  "dateModified": "2026-12-22",
+  "dateModified": "2026-12-23",
   "license": "https://creativecommons.org/licenses/by/4.0/",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "teaches": [
     "Image registration",
     "Hybrid images",
@@ -78,7 +78,7 @@
     {
       "@type": "ListItem",
       "position": 2,
-      "name": "Bioimago Lab",
+      "name": "BioImago Lab",
       "item": "https://bioimago.eu/methods-lab/"
     },
     {
@@ -92,37 +92,37 @@
 <link rel="icon" type="image/png" href="../../assets/favicon.png">
 <link rel="stylesheet" href="../../styles.css">
 <link rel="stylesheet" href="../../journal.css">
-<link rel="stylesheet" href="../bml-002/masking.css?v=1.0.0">
-<link rel="stylesheet" href="registration.css?v=1.0.0">
-<script defer src="../bml-002/math.js?v=1.0.0"></script>
-<script defer src="hybrid.js?v=1.0.0"></script>
-<script defer src="registration-inputs.js?v=1.0.0"></script>
-<script defer src="registration.js?v=1.0.0"></script>
-<script defer src="registration-ui.js?v=1.0.0"></script>
-<script defer src="study.js?v=1.0.0"></script>
-<script defer src="studio.js?v=1.0.0"></script>
+<link rel="stylesheet" href="../bml-002/masking.css?v=1.0.1">
+<link rel="stylesheet" href="registration.css?v=1.0.1">
+<script defer src="../bml-002/math.js?v=1.0.1"></script>
+<script defer src="hybrid.js?v=1.0.1"></script>
+<script defer src="registration-inputs.js?v=1.0.1"></script>
+<script defer src="registration.js?v=1.0.1"></script>
+<script defer src="registration-ui.js?v=1.0.1"></script>
+<script defer src="study.js?v=1.0.1"></script>
+<script defer src="studio.js?v=1.0.1"></script>
 </head>
 <body class="edition">
 <a href="#main" class="skip">Skip to content</a>
 <header class="journal-head">
   <div class="shell journal-bar">
-    <a class="wordmark" href="../../" aria-label="Bioimago home"><span class="symbol" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>bioimago<span class="brand-domain">.eu</span></span></a>
+    <a class="wordmark" href="../../" aria-label="BioImago home"><span class="symbol" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="brand-name">BioImago</span><span class="brand-note" aria-hidden="true">Biological imaging<br>and analysis</span></a>
     <nav aria-label="Main navigation">
       <a href="../../">Home</a>
       <a href="../../news/">News</a>
       <a href="../../funding/">Funding</a>
       <a href="../../perspectives/">In Depth</a>
-      <a href="../../methods-lab/" aria-current="true">Bioimago Lab</a>
+      <a href="../../methods-lab/" aria-current="true">BioImago Lab</a>
       <a href="../../about/">About</a>
     </nav>
   </div>
 </header>
 <main id="main" class="shell mask-lab reg-page">
 <header class="ms-head">
-<div class="eyebrow"><a href="../">Bioimago Lab</a> &nbsp; / &nbsp; BML-003 &nbsp; · &nbsp; Image registration</div>
+<div class="eyebrow"><a href="../"><span class="brand-case">BioImago Lab</span></a> &nbsp; / &nbsp; BML-003 &nbsp; · &nbsp; Image registration</div>
 <h1>What should line up?</h1>
 <p>When two images share a coordinate system, do the same features meet? Move landmarks on a face, then test how fitting one region can hide a large error in another.</p>
-<div class="ms-links"><a href="../../perspectives/masking-and-local-registration.html">Read the In Depth review →</a><a href="#sources">Methods and sources ↓</a><a download href="BML-003-v1.0.0.zip">Lab, review and source · ZIP ↓</a></div>
+<div class="ms-links"><a href="../../perspectives/masking-and-local-registration.html">Read the In Depth review →</a><a href="#sources">Methods and sources ↓</a><a download href="BML-003-v1.0.1.zip">Lab, review and source · ZIP ↓</a></div>
 </header>
 <nav class="ms-nav" aria-label="Image registration experiments">
 <a href="#landmarks" id="landmarks"><b>01</b> Align the landmarks</a>
@@ -262,13 +262,13 @@
 <div><div class="eyebrow">Image sources and reuse</div><h2>Credit the original images</h2>
 <p><strong>Albert Einstein, 1921.</strong> Harris &amp; Ewing Studio, National Portrait Gallery, Smithsonian Institution, gift of Aileen Conkey. <a href="https://www.si.edu/object/albert-einstein%3Anpg_S_NPG.84.288">Collection record</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>.</p>
 <p><strong>Marilyn Monroe, Korea, 1954.</strong> USMC Archives, Robert H. McKinley Collection (COLL/4802), Marine Corps Archives and Special Collections. <a href="https://www.flickr.com/photos/usmcarchives/6780274176/">Source</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>. Both photos have been cropped, aligned, converted to greyscale and filtered. Describe your edits when sharing a hybrid.</p>
-<p>The cat and dog are synthetic portraits made with OpenAI’s image generation tool for Bioimago. <a href="../bml-002/#image-sources">BML-002</a> documents the source images and initial alignment.</p>
-<p>Bioimago Methods Lab · Mauro Maiorca, curator. Bioimago’s text and synthetic numerical examples use <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Original code uses the <a href="LICENSE-MIT.txt">MIT licence</a>. The photographs retain their own terms. AI assisted with drafting, coding and testing.</p>
-<p>BML-003 · v1.0.0 · <a download href="BML-003-v1.0.0.zip">Lab, review and source · ZIP ↓</a></p></div>
+<p>The cat and dog are synthetic portraits made with OpenAI’s image generation tool for BioImago. <a href="../bml-002/#image-sources">BML-002</a> documents the source images and initial alignment.</p>
+<p>BioImago Methods Lab · Mauro Maiorca, curator. BioImago’s text and synthetic numerical examples use <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Original code uses the <a href="LICENSE-MIT.txt">MIT licence</a>. The photographs retain their own terms. AI assisted with drafting, coding and testing.</p>
+<p>BML-003 · v1.0.1 · <a download href="BML-003-v1.0.1.zip">Lab, review and source · ZIP ↓</a></p></div>
 </section>
 </main>
 <footer class="journal-foot shell">
-  <div><a href="../../">Bioimago</a> <span>Independent writing on biological imaging</span></div>
+  <div><a href="../../">BioImago</a> <span>Independent writing on biological imaging</span></div>
   <div><a href="../../about/#editorial">Editorial approach</a><a href="../../about/#image-credits">Image credits</a><a href="../../feed.xml">News RSS</a></div>
 </footer>
 </body>

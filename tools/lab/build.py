@@ -51,7 +51,7 @@ example spatial and spectral columns describe different grids. The DC
 coefficient is at the centre of the spectral grid.
 
 The images and labels are deterministic teaching examples created for
-Bioimago. No experimental data are included. OpenAI ChatGPT and Codex
+BioImago. No experimental data are included. OpenAI ChatGPT and Codex
 assisted with drafting, implementation and testing. models.js contains
 the numerical methods. practical.js connects them to the controls.
 

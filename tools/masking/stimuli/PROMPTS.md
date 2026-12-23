@@ -1,6 +1,6 @@
 # Animal sources for BML-002
 
-Bioimago Methods Lab, 22 December 2026. The built-in OpenAI image generation tool created these synthetic portraits. The cat guided the puppy’s pose and scale. The images are independent of the examples on the Brown University page.
+BioImago Methods Lab, 22 December 2026. The built-in OpenAI image generation tool created these synthetic portraits. The cat guided the puppy’s pose and scale. The images are independent of the examples on the Brown University page.
 
 Version 1.6.1 uses `cat.png` and `dog-small.png`. Run `sample-references.cjs` to register them and mix the two frequency bands. The earlier edit target `dog.png` is available in the [version 1.6.0 archive](https://bioimago.eu/methods-lab/bml-002/BML-002-v1.6.0.zip).
 

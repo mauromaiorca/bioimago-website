@@ -1,6 +1,6 @@
-# [Bioimago](https://bioimago.eu/)
+# [BioImago](https://bioimago.eu/)
 
-Mauro Maiorca curates Bioimago, an independent publication covering biological imaging. The main navigation is Home, News, Funding, In Depth, Bioimago Lab and About.
+Mauro Maiorca curates BioImago, an independent publication covering biological imaging. The main navigation is Home, News, Funding, In Depth, BioImago Lab and About.
 
 - [Research news](https://bioimago.eu/news/) and [RSS feed](https://bioimago.eu/feed.xml)
 - [Grants, fellowships and access to imaging facilities](https://bioimago.eu/funding/)
@@ -66,7 +66,7 @@ Exploration is the default. Each metric retains separate working states for expl
 
 Edit the shared Motivation text in `tools/validation/motivation.html`. The build inserts the disclosure into the Lab overview and each BML-001 page, including the offline edition. Leave the marker comments in `site/methods-lab/index.html` in place. The overview keeps its other hand-edited content.
 
-The numerical checks exercise a solution within budget for each of the 30 optional challenges. They include tests for matching, threshold ranges, ties, empty cases, prevalence and averaging. The v2 archive includes the three routes, source, full exercise data, citations, licences, checksums and a preserved copy of the original offline lesson. The scientific references motivate the task categories and pitfalls. The examples, thresholds and scoring conventions are teaching choices.
+The numerical checks exercise a solution within budget for each of the 30 optional challenges. They include tests for matching, threshold ranges, ties, empty cases, prevalence and averaging. The v2 archive includes the three routes, source, full exercise data, citations, licences, checksums and a copy of the original offline lesson with updated BioImago attribution and fresh checksums. The scientific references motivate the task categories and pitfalls. The examples, thresholds and scoring conventions are teaching choices.
 
 ## Original BML-001 experiment
 

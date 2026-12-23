@@ -1,5 +1,5 @@
-Bioimago Methods Lab · BML-002 · Which details can you trust?
-Version 1.7.0 · 22 December 2026 · Mauro Maiorca (curator)
+BioImago Methods Lab · BML-002 · Which details can you trust?
+Version 1.7.1 · 23 December 2026 · Mauro Maiorca (curator)
 https://bioimago.eu/methods-lab/bml-002/
 
 Extract the full folder. Open index.html in a modern browser with JavaScript.
@@ -29,7 +29,7 @@ reference white level is 1.5 intensity units. The simulator retains
 floating-point values after image formation. Bit depth specifies the
 intensity codes, while grid size specifies the number of spatial samples.
 
-Rubin’s vase · rubin-vase-field.svg · Bioimago, 2026 · CC BY 4.0
+Rubin’s vase · rubin-vase-field.svg · BioImago, 2026 · CC BY 4.0
 https://carlsbergfondet.dk/en/anniversary-stories/the-psychologist-behind-the-vase/
 A reflected geometric curve defines the black vase and the white profiles.
 Sample the entire 1024 × 1024 field. The recorded white area fraction in
@@ -49,7 +49,7 @@ The animal sketch alone uses a 256 × 192 region centred in a 256 × 256
 white field. The simulated pixel scale has no physical meaning for any
 of these teaching images.
 
-Hybrid portrait · numerical demonstration by Bioimago, 2026
+Hybrid portrait · numerical demonstration by BioImago, 2026
 Method after A. Oliva, A. Torralba and P. G. Schyns, Hybrid images,
 ACM Transactions on Graphics 25 (3), 527–532, 2006.
 https://doi.org/10.1145/1141911.1141919
@@ -167,7 +167,7 @@ This example illustrates a mechanism. It cannot measure specimen resolution.
 The separate real-data example in essay.html uses EMD-41230 from Aiyer et al.
 https://www.ebi.ac.uk/emdb/EMD-41230
 Follow the commands in the essay with JANAS 2.1.7.1. The source volumes are
-not bundled. The Bioimago script apply_mask.py requires numpy and mrcfile.
+not bundled. The BioImago script apply_mask.py requires numpy and mrcfile.
 It preserves fractional weights. It checks grid metadata and expects aligned
 volumes. It cannot verify registration from the data. Use a fresh directory.
 To regenerate the illustrations with Matplotlib, run maps.py in that working
@@ -175,7 +175,7 @@ directory after producing the masks and three comparison_setN.csv files.
 Run the optional margin check first to regenerate emd41230-radii.csv as well.
 The plots and derived CSV files in this archive can also be inspected directly.
 
-AI assisted with drafting, coding and testing. Bioimago's original text and
+AI assisted with drafting, coding and testing. BioImago's original text and
 numerical examples are licensed under CC BY 4.0.
 https://creativecommons.org/licenses/by/4.0/
 Original code is covered by LICENSE-MIT.txt. The pixel silhouette is based on

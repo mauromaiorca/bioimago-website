@@ -17,7 +17,7 @@ SITE=ROOT/'site'
 WEB=SITE/'methods-lab/bml-001'
 DOMAIN='https://bioimago.eu/'
 BASE=DOMAIN+'methods-lab/bml-001/'
-VERSION='2.2.4'
+VERSION='2.2.5'
 ZIP=f'BML-001-v{VERSION}.zip'
 BIB=f'BML-001-v{VERSION}.bib'
 OFFLINE={'games':'','cases':'cases/','pitfalls':'pitfalls/'}
@@ -55,13 +55,13 @@ def link(key, label):
 def metadata(mode,up):
     path,tab,heading,title,desc,intro=PAGES[mode]
     url=BASE+path
-    name=title+' | Bioimago Lab'
+    name=title+' | BioImago Lab'
     tags=re.findall(r'<script type="application/ld\+json">(.*?)</script>',TEMPLATE,re.S)
     meta,crumbs=map(json.loads,tags)
     for k in ('encoding','timeRequired','teaches'):
         meta.pop(k)
     meta.update({'@id':url+'#lesson','url':url,'name':title,'description':desc,'version':VERSION,
-                 'dateModified':'2026-12-22','datePublished':'2026-12-22','citation':CITATIONS,
+                 'dateModified':'2026-12-23','datePublished':'2026-12-22','citation':CITATIONS,
                  'learningResourceType':'Interactive exercise','teaches':intro})
     meta['hasPart']['url']=BASE+ZIP
     crumbs['itemListElement'].pop()
@@ -102,7 +102,7 @@ def controls(mode,items):
 def case_page(paths,lab):
     body='''<div class="mx-case">
 <article class="mx-brief"><div id="modality" class="eyebrow"></div><h2 id="case-title"></h2>
-<figure><div id="illustration"></div><figcaption>Bioimago · synthetic schematic</figcaption></figure>
+<figure><div id="illustration"></div><figcaption>BioImago · synthetic schematic</figcaption></figure>
 <p id="brief"></p></article>
 <div class="mx-answer"><div id="question"></div><button id="again" class="mx-quiet">Restart case</button></div></div></section>'''
     body+=''.join(scene(c['id']) for c in cases)
@@ -213,16 +213,16 @@ def endmatter(paths,offline):
     companion = '' if offline else f'<p><a href="{file}../bml-002/#mask">BML-002 · Draw a mask and test its effect on Fourier correlation →</a></p>'
     downloads=('The extracted folder includes the code, the synthetic examples and the original experiment. See README.md for verification instructions.' if offline else
                f'<a class="mx-primary" download href="{file+ZIP}">Download BML-001 v{VERSION} · ZIP ↓</a>')
-    return f'''<section class="mx-notes mx-source" id="downloads"><div><div class="eyebrow">Bioimago Methods Lab · BML-001</div>
+    return f'''<section class="mx-notes mx-source" id="downloads"><div><div class="eyebrow"><span class="brand-case">BioImago Methods Lab</span> · BML-001</div>
 <h2>Use the lab offline</h2><p>Explore 30 metrics, work through ten research cases and investigate five validation pitfalls in your browser. Extract the archive and open <code>index.html</code>. Progress lasts until you leave the page. A verification script and worked solutions are included.</p>{downloads}
 <p><a id="original" href="{paths['legacy']}">Original experiment · Equal Dice, different object counts →</a></p>{companion}
-<p id="cite">Mauro Maiorca (curator). <cite>Choosing image analysis validation metrics</cite>. Bioimago Methods Lab, BML-001, version {VERSION} (2026). <a href="{file}{BIB}" download>BibTeX</a>.</p>
-<p>Bioimago text, diagrams and synthetic data are available under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The <a href="{file}LICENSE-MIT.txt">MIT licence</a> covers the code. AI assisted with drafting, coding and testing. The cases are fictional teaching examples.</p></div>
+<p id="cite">Mauro Maiorca (curator). <cite>Choosing image analysis validation metrics</cite>. BioImago Methods Lab, BML-001, version {VERSION} (2026). <a href="{file}{BIB}" download>BibTeX</a>.</p>
+<p>BioImago text, diagrams and synthetic data are available under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The <a href="{file}LICENSE-MIT.txt">MIT licence</a> covers the code. AI assisted with drafting, coding and testing. The cases are fictional teaching examples.</p></div>
 <div><div class="eyebrow">External literature and implementations</div><h2>Further reading</h2>
 <p>Maier-Hein L, Reinke A, Godau P et al. <a href="{REFERENCE}">Metrics reloaded: recommendations for image analysis validation</a>. <em>Nature Methods</em> 21, 195–212 (2024). <a href="https://www.nature.com/articles/s41592-023-02151-z/figures/1">Figure 1</a> motivates the distinction between four problem categories.</p>
 <p>Reinke A, Tizabi MD, Baumgartner M et al. <a href="{PITFALLS}">Understanding metric-related pitfalls in image analysis validation</a>. <em>Nature Methods</em> 21, 182–194 (2024).</p>
 <p>Compare the <a href="https://metrics-reloaded.dkfz.de/metric-library">Metrics Reloaded metric library</a>, <a href="https://scikit-learn.org/stable/modules/model_evaluation.html">scikit-learn evaluation guide</a>, <a href="https://github.com/google-deepmind/surface-distance">DeepMind surface distance code</a> and the <a href="https://openaccess.thecvf.com/content_CVPR_2019/papers/Kirillov_Panoptic_Segmentation_CVPR_2019_paper.pdf">panoptic segmentation paper</a>.</p>
-<p>Bioimago designed the problems, thresholds and scoring conventions for these exercises. The papers provide the scientific context. This is an independent teaching resource.</p></div></section>'''
+<p>BioImago designed the problems, thresholds and scoring conventions for these exercises. The papers provide the scientific context. This is an independent teaching resource.</p></div></section>'''
 
 
 def page(mode,offline=False):
@@ -235,8 +235,8 @@ def page(mode,offline=False):
     paths={key:(root+(OFFLINE[key] if offline else p[0])+ext or './') for key,p in PAGES.items()}
     paths.update(root=root,legacy=root+'equal-dice/'+ext)
     if offline:
-        head=f'<!doctype html>\n<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{title} | Bioimago Lab</title>'
-        header=f'<header class="shell journal-bar"><strong>Bioimago Methods Lab</strong><span>BML-001 · Offline edition</span></header>'
+        head=f'<!doctype html>\n<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{title} | BioImago Lab</title>'
+        header=f'<header class="shell journal-bar"><strong>BioImago Methods Lab</strong><span>BML-001 · Offline edition</span></header>'
         footer=''
         up=root
     else:
@@ -260,7 +260,7 @@ def page(mode,offline=False):
 <body class="edition"><a href="#main" class="skip">Skip to content</a>
 {header}
 <main id="main" class="shell mx">
-<header class="mx-head"><div class="eyebrow"><a href="{lab}">Bioimago Lab</a> &nbsp; / &nbsp; BML-001 &nbsp; · &nbsp; Image analysis validation</div>
+<header class="mx-head"><div class="eyebrow"><a href="{lab}"><span class="brand-case">BioImago Lab</span></a> &nbsp; / &nbsp; BML-001 &nbsp; · &nbsp; Image analysis validation</div>
 <h1>{heading}</h1><p>{intro}</p></header>
 {MOTIVATION.format(pitfalls=paths['pitfalls'])}
 <div class="mx-links"><nav class="mx-tabs" aria-label="BML-001">{tabs}</nav>
@@ -286,30 +286,42 @@ def lab_index():
     return re.sub(r'href="bml-001/BML-001-v2[.][0-9]+[.][0-9]+[.]zip"',f'href="bml-001/{ZIP}"',page)
 
 
+def checksums(files):
+    return ''.join(hashlib.sha256(v).hexdigest()+'  '+k+'\n' for k,v in sorted(files.items())).encode()
+
+
 def archive():
     files={folder+'index.html':page(k,True).encode() for k,folder in OFFLINE.items()}
     for name in ['validation.css','motivation.css','play.js','measure.js',BIB,'LICENSE-MIT.txt']:
         files[name]=(WEB/name).read_bytes()
     for name in ['styles.css','journal.css']:
         files[name]=re.sub(rb', url\("[^"]+\.ttf"\) format\("truetype"\)',b'',(SITE/name).read_bytes())
-    # Preserve the original teaching kit and its independent checksums.
+    # Leave the original release intact. Refresh the attribution in the bundled copy.
+    lesson={}
     with zipfile.ZipFile(WEB/LEGACY) as old:
         for name in old.namelist():
             file=name.split('/',1)[1]
-            if not file:continue
-            files['equal-dice/'+file]=old.read(name)
-            if file.startswith('assets/fonts/'):files[file]=old.read(name)
+            if not file or file=='SHA256SUMS':continue
+            lesson[file]=old.read(name)
+            if file.startswith('assets/fonts/'):files[file]=lesson[file]
+    lesson['index.html']=lesson['index.html'].replace(b'Bioimago',b'BioImago')
+    for file in ['BML-001-workbook.pdf','BML-001.bib']:
+        lesson[file]=(WEB/file).read_bytes()
+    for file in ['README.md','RIGHTS.md','explore_counts.py']:
+        lesson[file]=(ROOT/'methods-lab/BML-001'/file).read_bytes()
+    lesson['SHA256SUMS']=checksums(lesson)
+    files.update({'equal-dice/'+name:data for name,data in lesson.items()})
     files['verify.cjs']=Path(__file__).with_name('check.cjs').read_bytes()
     files['exercises.json']=json.dumps(dict(cases=cases,categories=categories,games=games,pitfalls=pitfalls),
                                         ensure_ascii=False,indent=2).encode()
     files['README.md']=f"""# Choosing image analysis validation metrics
 
-Bioimago Methods Lab, BML-001, version {VERSION} (2026). Curated by Mauro Maiorca.
+BioImago Methods Lab, BML-001, version {VERSION} (2026). Curated by Mauro Maiorca.
 {BASE}
 
 Extract the entire folder and open index.html in a modern browser with JavaScript enabled.
 No installation, external assets or connection are needed for the exercises. Links to the literature
-and other Bioimago lessons need internet access. Progress is kept only on the current page.
+and other BioImago lessons need internet access. Progress is kept only on the current page.
 
 Open the Motivation section on any of the three pages for examples of how context shapes training,
 inference, prompt design and validation. The synthetic examples are independent of the cited studies.
@@ -322,26 +334,27 @@ inference, prompt design and validation. The synthetic examples are independent 
 ## Source and verification
 
 * equal-dice/index.html opens the original six-mask experiment with its v1 worksheet and Python scripts.
+  This copy updates the spelling of BioImago and includes fresh checksums. The v1.0.0 archive is unchanged.
 * measure.js implements the calculations. play.js controls the exercises.
 * exercises.json contains the synthetic briefs, answers and challenge criteria.
 * Optionally run `node verify.cjs` with Node.js 18+ to check all 30 solutions, the parameter ranges,
   and numerical edge cases. No third-party packages are needed.
 
-The teaching conventions, example tolerances and case solutions are Bioimago choices.
+The teaching conventions, example tolerances and case solutions are BioImago choices.
 AI assisted with drafting, coding and testing. Inspect the implementation notes before reuse.
 See the linked studies at {REFERENCE} and {PITFALLS} for the scientific context.
 
 Text, original diagrams and synthetic data © 2026 Mauro Maiorca, CC BY 4.0.
 https://creativecommons.org/licenses/by/4.0/
-Credit the curator and Bioimago, link the licence and indicate changes. See {BIB}.
+Credit the curator and BioImago, link the licence and indicate changes. See {BIB}.
 Code is distributed under the MIT licence in LICENSE-MIT.txt. Font licences are in assets/fonts.
 The first edition includes its own notices in equal-dice/RIGHTS.md. Third-party works retain their licences.
 """.encode()
-    files['SHA256SUMS']=''.join(hashlib.sha256(v).hexdigest()+'  '+k+'\n' for k,v in sorted(files.items())).encode()
+    files['SHA256SUMS']=checksums(files)
     buf=io.BytesIO()
     with zipfile.ZipFile(buf,'w') as archive:
         for k,v in sorted(files.items()):
-            info=zipfile.ZipInfo(f'BML-001-v{VERSION}/'+k,(2026,12,22,0,0,0))
+            info=zipfile.ZipInfo(f'BML-001-v{VERSION}/'+k,(2026,12,23,0,0,0))
             info.external_attr=0o100644<<16
             archive.writestr(info,v,compress_type=zipfile.ZIP_DEFLATED)
     return buf.getvalue()

@@ -1,6 +1,6 @@
 # Equal Dice, different object counts
 
-Bioimago Methods Lab · BML-001 · v1.0.0 · 21 December 2026
+BioImago Methods Lab · BML-001 · v1.0.0 · 21 December 2026
 Curated by [Mauro Maiorca](https://orcid.org/0000-0001-8329-6967)
 
 [Online lesson](https://bioimago.eu/methods-lab/bml-001/) · [Printable worksheet](BML-001-workbook.pdf) · [Citation](BML-001.bib)
@@ -39,13 +39,13 @@ The first command prints the reference and cases A and B. The second checks the 
 
 ## Origin and scope
 
-The lesson extends the [Bioimago two-prediction example](https://bioimago.eu/software/equal-dice.html). These are deterministic teaching examples. They contain no microscopy, patient or experimental data. A connected component can represent part of a cell, several cells or an artefact. The frequency distribution depends on the specified grid and constraints. It does not estimate the performance of a real segmentation model.
+The lesson extends the [BioImago two-prediction example](https://bioimago.eu/software/equal-dice.html). These are deterministic teaching examples. They contain no microscopy, patient or experimental data. A connected component can represent part of a cell, several cells or an artefact. The frequency distribution depends on the specified grid and constraints. It does not estimate the performance of a real segmentation model.
 
 OpenAI ChatGPT and Codex were used to develop the synthetic cases, draft the text, implement the software and run computational checks. The code defines every mask and supports independent verification. This resource has not undergone external peer review.
 
 ## Attribution and reuse
 
-Maiorca, M. (curator, 2026). *Equal Dice, different object counts*. Bioimago Methods Lab, BML-001, version 1.0.0. https://bioimago.eu/methods-lab/bml-001/
+Maiorca, M. (curator, 2026). *Equal Dice, different object counts*. BioImago Methods Lab, BML-001, version 1.0.0. https://bioimago.eu/methods-lab/bml-001/
 
 BML-001 teaching text, diagrams, worksheets and synthetic data are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit the resource, link to the licence and indicate changes. The BML-001 code is licensed under the [MIT licence](LICENSE-MIT.txt). Preserve the copyright and permission notice in redistributed copies or substantial portions of the code. See [RIGHTS.md](RIGHTS.md) for the scope of each licence.
 

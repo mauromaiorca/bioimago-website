@@ -1,5 +1,5 @@
-Bioimago Methods Lab · BML-003 · Image registration
-Version 1.0.0 · 22 December 2026 · Mauro Maiorca (curator)
+BioImago Methods Lab · BML-003 · Image registration
+Version 1.0.1 · 23 December 2026 · Mauro Maiorca (curator)
 https://bioimago.eu/methods-lab/bml-003/
 
 Extract the complete folder and open index.html in a modern browser.
@@ -27,7 +27,7 @@ It is not an estimate of anatomical accuracy.
 
 registration-inputs.js carries the four 256 by 256 registered greyscale
 images from BML-002 as 8-bit values in hexadecimal order. The original
-registration parameters are in the BML-002 v1.6.2 and v1.7.0 archives.
+registration parameters are in the BML-002 v1.7.1 archive.
 hybrid.js implements the same local contrast and Fourier split for all
 landmark positions. The educational preview applies a separate Gaussian
 in reference pixels. Its sigma is independent of the instrument model.
@@ -62,9 +62,9 @@ The images were cropped, aligned, converted to greyscale and filtered.
 Keep the source attribution, licence link and modification notice on reuse.
 
 The cat and Labrador are synthetic portraits made using OpenAI image
-generation for Bioimago. The original prompts are included in BML-002.
+generation for BioImago. The original prompts are included in BML-002.
 AI assisted with drafting, literature discovery, coding and testing.
-Bioimago text, original illustrations and numerical examples use CC BY 4.0
+BioImago text, original illustrations and numerical examples use CC BY 4.0
 https://creativecommons.org/licenses/by/4.0/
 Original code uses the MIT licence in LICENSE-MIT.txt.
 Third-party images and cited papers retain their own terms.

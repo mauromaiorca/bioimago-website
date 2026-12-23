@@ -1,7 +1,7 @@
 <details class="bml-why" id="motivation">
 <summary><span><strong>Motivation:</strong> Why does validation matter in AI? How can a popular metric reward a deep learning model for answering the wrong question?</span> <span class="why-more">&gt;&gt;more</span><span class="why-less">&lt;&lt;less</span></summary>
 <div class="why-note">
-<div class="eyebrow">Bioimago Methods Lab · Why validation matters</div>
+<div class="eyebrow"><span class="brand-case">BioImago Methods Lab</span> · Why validation matters</div>
 <h2>What would count as success?</h2>
 <p class="why-lead">How well could you rank chest radiographs for pneumonia without seeing a single pixel? In a study by <a href="https://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.1002683">Zech et al. (<em>PLOS Medicine</em>, 2018)</a>, a rule based only on the hospital’s pneumonia prevalence achieved a <strong>ROC AUC of 0.861</strong> on the pooled test set from two hospital systems. The prevalence difference between sites made the ranking look useful. Within each hospital system, every pair of images tied.</p>
 <p>In machine learning, an underspecified question makes it easy to optimise a proxy for the outcome of interest. The training loss tells the model which errors to reduce. Choosing a validation metric requires a separate judgement. <strong>Which errors would undermine the scientific claim?</strong></p>
@@ -9,7 +9,7 @@
 <section>
 <h3>What should the model learn?</h3>
 <p>Two labs analyse the same fluorescence images. One measures the area occupied by foci. The other needs to locate every focus. Before training, the first lab can label foreground pixels. The second needs an annotation for each focus. With equal weight per pixel, a large focus can dominate the training loss. At inference, even with fixed model weights, a threshold can join two neighbours or erase a faint focus.</p>
-<p>In <a href="{pitfalls}#category">Bioimago’s synthetic field</a>, one focus covers 49 pixels and three others cover one each. Prediction A outlines the large focus perfectly and misses all three small ones.</p>
+<p>In <a href="{pitfalls}#category">BioImago’s synthetic field</a>, one focus covers 49 pixels and three others cover one each. Prediction A outlines the large focus perfectly and misses all three small ones.</p>
 <dl class="why-pair">
 <div><dt>Pixel recall</dt><dd><strong>94.2%</strong>49 of 52 pixels</dd></div>
 <div><dt>Object recall</dt><dd><strong>25%</strong>1 of 4 foci</dd></div>

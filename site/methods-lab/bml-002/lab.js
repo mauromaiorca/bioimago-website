@@ -1,4 +1,4 @@
-/* BML-002 · Bioimago Methods Lab. See LICENSE-MIT.txt. */
+/* BML-002 · BioImago Methods Lab. See LICENSE-MIT.txt. */
 // Only an explicit hand-off from BML-003 loads the registered input grids.
 // The URL contains sixteen bounded coordinates, never image data.
 async function importedAlignment(){
@@ -11,7 +11,7 @@ async function importedAlignment(){
   await Promise.all(['hybrid','registration-inputs','registration'].map(name=>new Promise((resolve,reject)=>{
     const script=document.createElement('script');
     script.async=false;script.onload=resolve;script.onerror=reject;
-    script.src='../bml-003/'+name+'.js?v=1.0.0';document.head.appendChild(script);
+    script.src='../bml-003/'+name+'.js?v=1.0.1';document.head.appendChild(script);
   })));
   const reg=window.BMLRegistration;
   if(!reg.valid(key,points))throw Error('Invalid mesh');
@@ -223,7 +223,7 @@ function startLab(imported){
     $('animal-inputs').hidden=!pets;
     text('near-label',pets?'Cat · detail':'Einstein · detail');
     text('far-label',pets?'Dog · broad shapes':'Monroe · broad shapes');
-    text('hybrid-credit',pets?'AI-generated source images · Bioimago':'Harris & Ewing · CC0 / USMC Archives · CC BY 2.0');
+    text('hybrid-credit',pets?'AI-generated source images · BioImago':'Harris & Ewing · CC0 / USMC Archives · CC BY 2.0');
     // The historical portraits are angled. The mouth centre is at x ≈ 143.
     set('alignment',pets?50:56);positionDivider();
   }
@@ -822,7 +822,7 @@ function startLab(imported){
   on('save',()=>{
     const f=output(),morphology={operation:val('operation'),shape:val('shape'),radius:num('radius')};
     download('experiment.json',JSON.stringify({
-      version:'1.7.0',grid:n,fieldAngstrom:optics.field,pixelSizeAngstrom:pitch(),order:'row-major, x fastest, zero based',
+      version:'1.7.1',grid:n,fieldAngstrom:optics.field,pixelSizeAngstrom:pitch(),order:'row-major, x fastest, zero based',
       registration:imported?.key===val('target')?imported.settings:undefined,
       model,support,regionLabel:reading?.label||null,edge:{sigmaPixels:num('edge-width'),sigmaAngstrom:num('edge-width')*pitch()},mask,weighted:times(model,mask),
       acquisition:{...config(),reference:optics.sources[val('target')]||{title:optics.names.detail,bitDepth:16,countsPerUnit:optics.unit},blurUnit:'angstrom',defocusUnit:'micrometre',wedgeUnit:'degrees, full opening about Fourier X',coverage:frame.coverage,psf:frame.psf,clean:frame.clean,recorded},

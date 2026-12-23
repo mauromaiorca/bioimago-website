@@ -15,12 +15,13 @@ BML = LAB / 'bml-002'
 ESSAY = SITE / 'perspectives/masking-and-fourier-correlation.html'
 LESSON = BASE + 'methods-lab/bml-002/'
 ARTICLE = BASE + ESSAY.relative_to(SITE).as_posix()
-VERSION = '1.7.0'
+VERSION = '1.7.1'
 ARCHIVE = 'BML-002-v' + VERSION + '.zip'
 CHART = 'masking-fsc.png'
 ALT = 'Simulated FSC under three masking conditions. At shell 6, FSC rises from −0.015 unmasked to 0.967 with a hard mask and falls to 0.303 with a soft mask.'
 COVER = 'emd41230-sections.png'
-COVER_ALT = 'Central sections from apoferritin half-map 1, EMD-41230, with a spherical mask. Bioimago analysis of data from Aiyer et al.'
+ART = 'apoferritin.webp'
+COVER_ALT = 'Central sections from apoferritin half-map 1, EMD-41230, with a spherical mask. BioImago analysis of data from Aiyer et al.'
 SCRIPTS = '''<link rel="stylesheet" href="masking.css">
 <script defer src="math.js"></script>
 <script defer src="reference-fields.js"></script>
@@ -62,6 +63,7 @@ def essay(offline, values):
     page = (HERE / 'essay.html').read_text(encoding='utf-8')
     if offline:
         page = page.replace('href="../', 'href="' + BASE)
+    page = page.replace('@ART@', '' if offline else '../assets/depth/')
     lab = 'index.html' if offline else '../methods-lab/bml-002/'
     return (page.replace('@ASSET@', '' if offline else lab).replace('@RUN@', lab+'#correlation')
             .replace('@INSPECT@', lab+'#inspection').replace('@START@',lab+'#context')
@@ -82,14 +84,14 @@ def render(main, is_lab, offline):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title} | Bioimago</title>
+<title>{title} | BioImago</title>
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="journal.css">
 {styles}
 </head>
 <body class="edition">
-<header class="shell journal-bar"><strong>Bioimago Methods Lab</strong><span>BML-002 · Offline edition</span></header>
+<header class="shell journal-bar"><strong>BioImago Methods Lab</strong><span>BML-002 · Offline edition</span></header>
 {main}</body>
 </html>
 '''
@@ -104,15 +106,17 @@ def render(main, is_lab, offline):
     meta, crumbs = [json.loads(v) for v in re.findall(r'<script type="application/ld\+json">(.*?)</script>', template, re.S)]
     head = template.split('<script type="application/ld+json">')[0]
     head = head.replace(meta['name'], title).replace(meta['url'], url).replace(meta['description'], description)
+    image = LESSON+COVER if is_lab else BASE+'assets/depth/apoferritin.jpg'
+    alt = COVER_ALT if is_lab else 'AI-generated illustration. A translucent mask around a cutaway of the apoferritin cage.'
     head = re.sub(r'<meta property="og:image".*?<meta name="twitter:card"',
-                  f'''<meta property="og:image" content="{LESSON+COVER}">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="675">
-<meta property="og:image:alt" content="{COVER_ALT}">
+                  f'''<meta property="og:image" content="{image}">
+<meta property="og:image:width" content="{1200 if is_lab else 1672}">
+<meta property="og:image:height" content="{675 if is_lab else 941}">
+<meta property="og:image:alt" content="{alt}">
 <meta name="twitter:card"''', head, flags=re.S)
     meta.update({'@id':url+('#lesson' if is_lab else '#article'), 'name':title, 'url':url,
-                 'image':LESSON+COVER, 'description':description, 'datePublished':'2026-12-22',
-                 'dateModified':'2026-12-22', 'license':'https://creativecommons.org/licenses/by/4.0/',
+                 'image':image, 'description':description, 'datePublished':'2026-12-22',
+                 'dateModified':'2026-12-23', 'license':'https://creativecommons.org/licenses/by/4.0/',
                  'citation':list(dict.fromkeys(re.findall(r'href="(https://(?:doi.org|pubmed.ncbi.nlm.nih.gov|pmc.ncbi.nlm.nih.gov|scikit-image.org)/[^"]+)"', main)))})
     if is_lab:
         meta['hasPart'].update(url=LESSON+ARCHIVE, license=LESSON+'LICENSE-MIT.txt', version=VERSION)
@@ -137,6 +141,7 @@ def archive(values, licence):
              'LICENSE-MIT.txt':licence, 'verify.cjs':(HERE/'verify.cjs').read_bytes(),
              'README.txt':(HERE/'README.txt').read_bytes()}
     files['maps.py'] = (HERE/'maps.py').read_bytes()
+    files[ART] = (SITE/'assets/depth'/ART).read_bytes()
     files['motivation.css'] = (LAB/'bml-001/motivation.css').read_bytes()
     files['sample-references.cjs'] = (HERE/'sample-references.cjs').read_bytes()
     files['portrait-registration.cjs'] = (HERE/'portrait-registration.cjs').read_bytes()
@@ -150,7 +155,7 @@ def archive(values, licence):
     buf = BytesIO()
     with ZipFile(buf, 'w') as package:
         for name, blob in sorted(files.items()):
-            info = ZipInfo(ARCHIVE[:-4]+'/'+name, (2026,12,22,0,0,0))
+            info = ZipInfo(ARCHIVE[:-4]+'/'+name, (2026,12,23,0,0,0))
             info.external_attr = 0o100644 << 16
             package.writestr(info, blob, compress_type=ZIP_DEFLATED, compresslevel=9)
     return buf.getvalue()

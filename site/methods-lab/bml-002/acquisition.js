@@ -32,9 +32,9 @@
   const whiteLevel=target=>target==='detail'?1.5:1;
   const splitRadius=14;
   const sources={
-    vase:{title:'Rubin’s vase',creator:'Bioimago',year:2026,rights:'CC BY 4.0',
+    vase:{title:'Rubin’s vase',creator:'BioImago',year:2026,rights:'CC BY 4.0',
       url:'rubin-vase-field.svg',file:'rubin-vase-field.svg',sourceRegionXYWH:[0,0,1024,1024]},
-    hybrid:{title:'Hybrid portrait',creator:'Bioimago',year:2026,method:'https://doi.org/10.1145/1141911.1141919',
+    hybrid:{title:'Hybrid portrait',creator:'BioImago',year:2026,method:'https://doi.org/10.1145/1141911.1141919',
       transform:'Thin-plate spline registration to a shared face shape using 35 manually estimated landmarks, greyscale sampling, local contrast adjustment and Fourier filtering, summed and quantised to 8 bits',
       components:[
         {title:'Albert Einstein',creator:'Harris & Ewing Studio, National Portrait Gallery, Smithsonian Institution',year:1921,
@@ -42,7 +42,7 @@
         {title:'Marilyn Monroe, Korea, 1954',creator:'USMC Archives, Robert H. McKinley Collection',year:1954,
           url:'https://commons.wikimedia.org/wiki/File:Marilyn_Monroe,_Korea,_1954.jpg',rights:'CC BY 2.0',licence:'https://creativecommons.org/licenses/by/2.0/',file:'monroe-1954.png',band:'Low pass, 10–14 cycles per field transition'}
       ]},
-    pets:{title:'Hybrid animals',creator:'Bioimago',year:2026,method:'https://doi.org/10.1145/1141911.1141919',
+    pets:{title:'Hybrid animals',creator:'BioImago',year:2026,method:'https://doi.org/10.1145/1141911.1141919',
       transform:'AI-generated sources registered by head size and eye, nose and mouth landmarks, greyscale sampling, local contrast and Fourier filtering, summed and quantised to 8 bits',
       components:[
         {title:'Tabby cat',source:'OpenAI image generation',file:'cat-tabby.png',band:'High pass, 14–20 cycles per field transition'},

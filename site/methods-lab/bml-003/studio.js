@@ -1,4 +1,4 @@
-/* BML-003 · Bioimago Methods Lab */
+/* BML-003 · BioImago Methods Lab */
 (()=>{
   'use strict';
   const $=id=>document.getElementById(id);
@@ -35,9 +35,9 @@
   });
   listen('reg-save',()=>{
     const settings=editor.export();
-    const credit=settings.pair==='pets'?'AI-generated cat and Labrador, Bioimago Methods Lab':
+    const credit=settings.pair==='pets'?'AI-generated cat and Labrador, BioImago Methods Lab':
       'Albert Einstein, Harris & Ewing Studio, Smithsonian NPG, CC0 1.0, https://www.si.edu/object/albert-einstein%3Anpg_S_NPG.84.288. Marilyn Monroe, Korea, 1954, USMC Archives, Robert H. McKinley Collection, https://www.flickr.com/photos/usmcarchives/6780274176/ CC BY 2.0 https://creativecommons.org/licenses/by/2.0/. Cropped, registered, greyscale, deformed and Fourier filtered.';
-    const doc={version:'1.0.0',credit,registration:settings,maskWeightB:Number($('reg-weight').value)/100,bendPx:Number($('reg-bend').value)};
+    const doc={version:'1.0.1',credit,registration:settings,maskWeightB:Number($('reg-weight').value)/100,bendPx:Number($('reg-bend').value)};
     save(new Blob([JSON.stringify(doc,null,2)],{type:'application/json'}),settings.pair+'.json');
   });
   const svg=(label,content)=>'<svg viewBox="0 0 480 258" role="img" aria-label="'+label+'" xmlns="http://www.w3.org/2000/svg">'+content+'</svg>';

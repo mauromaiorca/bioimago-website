@@ -33,7 +33,7 @@ def register(name, family, weight, opsz=None):
     # Font resource names must remain distinct even if a PDF reader caches them.
     for record in font["name"].names:
         if record.nameID == 6:
-            record.string = ("Bioimago-" + name).encode(record.getEncoding())
+            record.string = ("BioImago-" + name).encode(record.getEncoding())
     buffer = BytesIO()
     font.save(buffer)
     buffer.seek(0)
@@ -101,7 +101,7 @@ def mask(name,x,y,pitch,errors=False):
 def header(n,section,heading,sz=28):
     for i,c in enumerate([TEAL,"#aed7c8","#78aa98",RUST]):
         box(M+i%2*8,26+(i//2)*8,6.6,6.6,c)
-    label(M+22,38,"Bioimago Methods Lab","Bold",12)
+    label(M+22,38,"BioImago Methods Lab","Bold",12)
     label(R,38,f"BML-001     /     {section}","Bold",9,TEAL,"right")
     segment(M,53,R,53)
     label(M,92,heading,"Serif",sz)
@@ -225,10 +225,10 @@ if __name__=="__main__":
     examples=readcsv("examples.csv")[1:]
     grids={r[0].split("_")[0]:[int(p) for row in readcsv("masks/"+r[0]+".csv") for p in row] for r in examples}
     doc=canvas.Canvas(str(OUTPUT),pagesize=A4,invariant=1,lang="en-GB")
-    doc.setTitle("Bioimago Methods Lab | BML-001 | "+TITLE)
+    doc.setTitle("BioImago Methods Lab | BML-001 | "+TITLE)
     doc.setSubject("Student worksheet with worked answers. Curated by Mauro Maiorca.")
-    doc.setAuthor("Bioimago Methods Lab")
-    doc.setCreator("Bioimago Methods Lab / ReportLab")
+    doc.setAuthor("BioImago Methods Lab")
+    doc.setCreator("BioImago Methods Lab / ReportLab")
     first()
     second()
     third(examples[1:])

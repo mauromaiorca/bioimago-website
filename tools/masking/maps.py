@@ -22,12 +22,12 @@ plt.rcParams.update({'font.size':14,'axes.spines.top':False,'axes.spines.right':
 
 def panel(title,tag,height=6.75):
     f=plt.figure(figsize=(12,height),dpi=100)
-    f.text(.042,1-.42/height,'BIOIMAGO     /     EMD-41230      ·      '+tag.upper(),fontsize=14,color=teal,weight='medium')
+    f.text(.042,1-.42/height,'BioImago     /     EMD-41230      ·      '+tag.upper(),fontsize=14,color=teal,weight='medium')
     f.text(.04,1-1.0/height,title,fontfamily='DejaVu Serif',fontsize=25.5)
     return f
 
 def finish(fig,name):
-    fig.savefig('emd41230-'+name+'.png',metadata={'Software':'Bioimago Methods Lab'})
+    fig.savefig('emd41230-'+name+'.png',metadata={'Software':'BioImago Methods Lab'})
     plt.close(fig)
 
 m=load('half1')

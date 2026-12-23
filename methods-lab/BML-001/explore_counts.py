@@ -1,4 +1,4 @@
-"""Reproduce the Bioimago exercise with Python 3.9+ and no dependencies."""
+"""Reproduce the BioImago exercise with Python 3.9+ and no dependencies."""
 from collections import Counter
 import csv
 from itertools import combinations

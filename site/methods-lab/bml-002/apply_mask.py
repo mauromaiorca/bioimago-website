@@ -1,4 +1,4 @@
-"""Bioimago Methods Lab • pointwise 3D weights, independent of JANAS. MIT licence."""
+"""BioImago Methods Lab • pointwise 3D weights, independent of JANAS. MIT licence."""
 import argparse
 from pathlib import Path
 import numpy as np

@@ -1,9 +1,15 @@
 <main id="main" class="shell">
-<header class="entry-head">
+<header class="entry-head depth-head">
+<div class="depth-intro">
 <div class="eyebrow"><a href="../perspectives/">In Depth</a> &nbsp; / &nbsp; Masking and local image registration</div>
 <h1>Can a mask make the wrong alignment look right?</h1>
 <p>From functional MRI to a biopsy target, a cell and a moving protein domain, the region that drives a fit can be some distance from the region that matters.</p>
-<div class="signature">Bioimago · Narrative review &nbsp; · &nbsp; 22 December 2026 &nbsp; · &nbsp; Companion to BML-003</div>
+<div class="signature">BioImago · Narrative review &nbsp; · &nbsp; 22 December 2026 &nbsp; · &nbsp; Companion to BML-003</div>
+</div>
+<figure class="editorial-cover">
+<img class="feature-art" src="@ART@registration.webp" alt="Offset blue and amber sections of a brain with a small region highlighted on a cortical fold." width="1672" height="941" fetchpriority="high">
+<figcaption>Artistic representation of cortical misalignment outside the fitting mask. <span class="art-origin">AI-generated</span></figcaption>
+</figure>
 </header>
 <details class="review-contents"><summary>In this review · Browse all ten sections</summary>
 <nav class="read-next" aria-label="Review sections">@CONTENTS@</nav></details>
@@ -71,7 +77,7 @@
 <p>A flexible assembly may contain two well-resolved domains with variable relative orientations. A single pose describes their average poorly. <a href="https://pubmed.ncbi.nlm.nih.gov/29856314/">Nakane et al. (2018)</a> describe multi-body refinement in RELION, in which separate bodies are refined using partial signal subtraction. The way the researcher partitions the assembly becomes part of the motion model. Before interpreting a hinge, move the boundary within plausible limits and ask whether the inferred movement and interface density persist.</p>
 <p>The validation problem is different. Multiplying both half-maps by the same real-space mask convolves each spectrum with the spectrum of that mask. A sharp edge can move shared low-frequency signal into higher shells. Removing solvent can also legitimately improve the signal fraction in a region. A higher masked Fourier shell correlation (FSC) alone leaves both explanations open.</p>
 <p><strong>A mask that resembles the specimen is often useful.</strong> That resemblance alone does not establish overfitting. A fixed mask applied to independent zero-mean noise fields preserves their statistical independence. It can change correlations among frequencies within each field and the uncertainty of the estimate. A mask selected from both noisy observations introduces a different dependence. Record how it was derived and repeat the measurement with independently defined support where possible.</p>
-<p>Keep the two reconstruction halves independent, vary the mask width and edge, and use an appropriate high-frequency noise control. See <a href="https://www.nature.com/articles/nmeth.2115">Scheres and Chen (<em>Nature Methods</em>, 2012)</a> and <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3834153/">Chen et al. (2013)</a>. In <a href="../perspectives/masking-and-fourier-correlation.html#comparison">Bioimago’s JANAS comparison</a>, changing support on the same pair of apoferritin half-maps changes the apparent resolution from 2.12 to 1.91 Å. The maps are unchanged. The two numbers summarise different regions.</p>
+<p>Keep the two reconstruction halves independent, vary the mask width and edge, and use an appropriate high-frequency noise control. See <a href="https://www.nature.com/articles/nmeth.2115">Scheres and Chen (<em>Nature Methods</em>, 2012)</a> and <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3834153/">Chen et al. (2013)</a>. In <a href="../perspectives/masking-and-fourier-correlation.html#comparison">BioImago’s JANAS comparison</a>, changing support on the same pair of apoferritin half-maps changes the apparent resolution from 2.12 to 1.91 Å. The maps are unchanged. The two numbers summarise different regions.</p>
 <p>In cryo-electron tomography, the motion to correct may occur between successive tilts. <a href="https://pubmed.ncbi.nlm.nih.gov/35601683/">AreTomo</a> explicitly models local in-plane motion. Evaluate the residuals across patches and angles. The <a href="../methods-lab/bml-002/#frequency">missing wedge</a> places a separate limit on which directions were measured. Better alignment cannot supply missing angular observations.</p>
 <p>A final distinction matters when reading a map. <a href="https://www.nature.com/articles/s41594-026-01950-0">A 2026 Protein Data Bank-scale study in <em>Nature Structural &amp; Molecular Biology</em></a> used the DAQ score to flag possible modelling errors in cryo-EM structures. A sequence-register error assigns amino acids to the wrong positions along a chain. It is a different failure from a spatial error between images. A good global reconstruction score leaves both local questions open.</p>
 <h2 id="change">Across scales, what should remain stationary?</h2>
@@ -90,7 +96,7 @@
 <div class="callout"><strong>Return to the fMRI example.</strong> Report the mean in a fixed region, the mean in an independently localised region and the position of the localiser. A difference confined to the first estimate warrants a spatial explanation. To distinguish true topographic variation from registration error, inspect the native anatomy and the uncertainty of the independent correspondences.</div>
 <h3 id="scope">Scope and sources</h3>
 <p class="scope">This is a critical narrative review of selected primary studies, methodological papers and professional guidance available by 22 December 2026. We selected examples in which region choice or spatial correspondence can change a measurable outcome. The studies use different endpoints and populations. We did not perform a systematic search with formal screening or pool event rates. The clinical reports describe specific workflows and do not establish current diagnostic risk for an individual patient.</p>
-<p class="scope">Bioimago · Mauro Maiorca, curator. The explanatory figures and the two numerical experiments are original teaching examples. Code, source credits and this review are in the <a href="@ARCHIVE@">BML-003 kit</a>. AI assisted with literature discovery, drafting and code. Original Bioimago text and figures use <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Cited research belongs to its respective authors.</p>
+<p class="scope">BioImago · Mauro Maiorca, curator. The explanatory figures and the two numerical experiments are original teaching examples. Code, source credits and this review are in the <a href="@ARCHIVE@">BML-003 kit</a>. AI assisted with literature discovery, drafting and code. Original BioImago text and figures use <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Cited research belongs to its respective authors.</p>
 </article><aside class="read-next"><h2>In this review</h2>
 <a href="#fmri"><small>01 · fMRI</small>Location or response?</a>
 <a href="#mask-roles"><small>02 · Masks</small>Four different roles</a>
@@ -102,6 +108,6 @@
 <a href="#cryo"><small>08 · Cryo-EM and cryo-ET</small>Motion, masks and FSC</a>
 <a href="#change"><small>09 · Change detection</small>Glaciers and stars</a>
 <a href="#validation"><small>10 · Validation</small>Six checks before publication</a>
-<a href="@RUN@#local"><small>Bioimago Lab</small>Fit a mask and test independent points →</a>
+<a href="@RUN@#local"><small><span class="brand-case">BioImago Lab</span></small>Fit a mask and test independent points →</a>
 </aside></div>
 </main>

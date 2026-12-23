@@ -59,4 +59,4 @@ Intended use:
 - Metrics Reloaded (Nature Methods, 2024): https://doi.org/10.1038/s41592-023-02151-z
 - REMBI (Nature Methods, 2021): https://doi.org/10.1038/s41592-021-01166-8
 
-Independent working material from Bioimago; not a certified protocol or formal reporting standard. Adapt to the question; consult relevant discipline-specific guidance where applicable.
+Independent working material from BioImago; not a certified protocol or formal reporting standard. Adapt to the question; consult relevant discipline-specific guidance where applicable.

@@ -3,22 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>In Depth | Bioimago essays on imaging and measurement</title>
+<title>In Depth | BioImago essays on imaging and measurement</title>
 <meta name="description" content="Critical reviews of image registration, masking, AI validation and microscopy. Explore the evidence behind local measurement errors from fMRI to cryo-EM.">
 <meta name="theme-color" content="#122a30">
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://bioimago.eu/perspectives/">
-<link rel="alternate" type="application/rss+xml" title="Bioimago research news" href="https://bioimago.eu/feed.xml">
-<meta property="og:site_name" content="Bioimago">
+<link rel="alternate" type="application/rss+xml" title="BioImago research news" href="https://bioimago.eu/feed.xml">
+<meta property="og:site_name" content="BioImago">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_GB">
-<meta property="og:title" content="In Depth | Bioimago essays on imaging and measurement">
+<meta property="og:title" content="In Depth | BioImago essays on imaging and measurement">
 <meta property="og:description" content="Critical reviews of image registration, masking, AI validation and microscopy. Explore the evidence behind local measurement errors from fMRI to cryo-EM.">
 <meta property="og:url" content="https://bioimago.eu/perspectives/">
-<meta property="og:image" content="https://bioimago.eu/assets/brain-dapi.jpg">
-<meta property="og:image:width" content="1280">
-<meta property="og:image:height" content="712">
-<meta property="og:image:alt" content="DAPI-labelled nuclei in a mouse brain section. Micrograph by Syed07, CC BY 4.0.">
+<meta property="og:image" content="https://bioimago.eu/assets/depth/registration.jpg">
+<meta property="og:image:width" content="1672">
+<meta property="og:image:height" content="941">
+<meta property="og:image:alt" content="AI-generated illustration. Offset blue and amber sections of a brain with a small region highlighted on a cortical fold.">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -38,32 +38,37 @@
   "isPartOf": {
     "@id": "https://bioimago.eu/#website"
   },
-  "image": "https://bioimago.eu/assets/brain-dapi.jpg",
+  "image": "https://bioimago.eu/assets/depth/registration.jpg",
   "hasPart": [
     {
       "@type": "Article",
       "url": "https://bioimago.eu/perspectives/masking-and-local-registration.html",
-      "name": "Can a mask make the wrong alignment look right?"
+      "name": "Can a mask make the wrong alignment look right?",
+      "image": "https://bioimago.eu/assets/depth/registration.jpg"
     },
     {
       "@type": "Article",
       "url": "https://bioimago.eu/perspectives/masking-and-fourier-correlation.html",
-      "name": "Did the reconstruction improve, or did the mask change?"
+      "name": "Did the reconstruction improve, or did the mask change?",
+      "image": "https://bioimago.eu/assets/depth/apoferritin.jpg"
     },
     {
       "@type": "Article",
       "url": "https://bioimago.eu/perspectives/beyond-a-single-score.html",
-      "name": "When averaging Dice reverses the ranking"
+      "name": "How does target size affect Dice-based model selection?",
+      "image": "https://bioimago.eu/assets/depth/vessels.jpg"
     },
     {
       "@type": "Article",
       "url": "https://bioimago.eu/perspectives/cryo-em-map-quality.html",
-      "name": "Does a sharper map support the same ligand pose?"
+      "name": "Does a sharper map support the same ligand pose?",
+      "image": "https://bioimago.eu/assets/depth/ligand.jpg"
     },
     {
       "@type": "Article",
       "url": "https://bioimago.eu/perspectives/image-to-evidence.html",
-      "name": "Can a background correction reverse an intensity difference?"
+      "name": "Can a background correction reverse an intensity difference?",
+      "image": "https://bioimago.eu/assets/depth/fluorescence.jpg"
     }
   ]
 }</script>
@@ -93,30 +98,67 @@
 <a href="#main" class="skip">Skip to content</a>
 <header class="journal-head">
   <div class="shell journal-bar">
-    <a class="wordmark" href="../" aria-label="Bioimago home"><span class="symbol" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>bioimago<span class="brand-domain">.eu</span></span></a>
+    <a class="wordmark" href="../" aria-label="BioImago home"><span class="symbol" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="brand-name">BioImago</span><span class="brand-note" aria-hidden="true">Biological imaging<br>and analysis</span></a>
     <nav aria-label="Main navigation">
       <a href="../">Home</a>
       <a href="../news/">News</a>
       <a href="../funding/">Funding</a>
       <a href="../perspectives/" aria-current="page">In Depth</a>
-      <a href="../methods-lab/">Bioimago Lab</a>
+      <a href="../methods-lab/">BioImago Lab</a>
       <a href="../about/">About</a>
     </nav>
   </div>
 </header>
-<main id="main" class="shell ">
-<header class="section-top"><div class="eyebrow">Essays by Bioimago</div><h1>In Depth</h1><p>Close readings of individual measurement problems. Each essay starts with a concrete decision, works through the evidence and asks which conclusions survive a change in assumptions.</p></header>
-<article class="depth-row"><div><div class="eyebrow">Masking and local registration</div><div class="format">A critical review</div></div>
-<div><h2><a href="masking-and-local-registration.html">Can a mask make the wrong alignment look right?</a></h2><p>A region used for fitting can hide a large error elsewhere. Trace the consequences from functional MRI and image-guided biopsy to individual organelles, serial sections and cryo-EM. Test the geometry in BML-003.</p></div><a class="go" href="masking-and-local-registration.html" aria-label="Read the review on masking and local registration">Read review →</a></article>
-<article class="depth-row"><div><div class="eyebrow">Masking and cryo-EM</div><div class="format">A practical guide with JANAS</div></div>
-    <div><h2><a href="masking-and-fourier-correlation.html">Did the reconstruction improve, or did the mask change?</a></h2><p>One pair of apoferritin half-maps gives estimates of 2.12 and 1.91 Å. Use JANAS to inspect the intensities and test the effect of the mask on Fourier shell correlation.</p></div><a class="go" href="masking-and-fourier-correlation.html" aria-label="Read the essay. Did the reconstruction improve, or did the mask change?">Read essay →</a></article>
-<article class="depth-row"><div><div class="eyebrow">Segmentation validation</div><div class="format">A worked comparison</div></div>
-    <div><h2><a href="../perspectives/beyond-a-single-score.html">When averaging Dice reverses the ranking</a></h2><p>One segmentation model wins on pooled pixels. Another wins when specimens carry equal weight. The choice depends on what the study needs to estimate.</p></div><a class="go" href="../perspectives/beyond-a-single-score.html" aria-label="Read the essay. When averaging Dice reverses the ranking">Read essay →</a></article><article class="depth-row"><div><div class="eyebrow">Single-particle cryo-EM</div><div class="format">A reconstruction thought experiment</div></div>
-    <div><h2><a href="../perspectives/cryo-em-map-quality.html">Does a sharper map support the same ligand pose?</a></h2><p>A gain in global resolution can come from the rigid core. A ligand assignment depends on the evidence inside a much smaller volume.</p></div><a class="go" href="../perspectives/cryo-em-map-quality.html" aria-label="Read the essay. Does a sharper map support the same ligand pose?">Read essay →</a></article><article class="depth-row"><div><div class="eyebrow">Quantitative fluorescence</div><div class="format">A numerical example</div></div>
-    <div><h2><a href="../perspectives/image-to-evidence.html">Can a background correction reverse an intensity difference?</a></h2><p>A comparison of two fluorescent samples changes sign under a local background model. Which part of the signal did the correction remove?</p></div><a class="go" href="../perspectives/image-to-evidence.html" aria-label="Read the essay. Can a background correction reverse an intensity difference?">Read essay →</a></article>
+<main id="main" class="shell depth-archive">
+<header class="section-top">
+<div class="eyebrow">Essays and critical reviews</div>
+<h1>In Depth</h1>
+<p>Which conclusions survive a change in the analysis? Each essay traces a decision in biological imaging from the measurement to its interpretation.</p>
+</header>
+<article class="depth-row">
+<figure><a class="depth-art" href="masking-and-local-registration.html" aria-hidden="true" tabindex="-1"><img class="feature-art" src="../assets/depth/registration-800.webp" alt="" width="800" height="451" fetchpriority="high"></a><figcaption>Artistic representation of cortical misalignment outside the fitting mask.</figcaption></figure>
+<div>
+<div class="depth-meta"><span class="eyebrow">Masking and local registration</span><span>Critical review</span></div>
+<h2><a href="masking-and-local-registration.html">Can a mask make the wrong alignment look right?</a></h2>
+<p>A region used to fit a transformation can hide a large error elsewhere. Follow the consequences from fMRI and image-guided biopsy to individual organelles and cryo-EM.</p>
+<a class="go" href="masking-and-local-registration.html" aria-label="Read review about masking and local registration">Read review <span aria-hidden="true">→</span></a>
+</div></article>
+<article class="depth-row">
+<figure><a class="depth-art" href="masking-and-fourier-correlation.html" aria-hidden="true" tabindex="-1"><img class="feature-art" src="../assets/depth/apoferritin-800.webp" alt="" width="800" height="451" loading="lazy" decoding="async"></a><figcaption>Artistic representation of mask-dependent resolution estimates in cryo-EM.</figcaption></figure>
+<div>
+<div class="depth-meta"><span class="eyebrow">Masking and cryo-EM</span><span>Practical guide · JANAS</span></div>
+<h2><a href="masking-and-fourier-correlation.html">Did the reconstruction improve, or did the mask change?</a></h2>
+<p>One pair of apoferritin half-maps gives estimates of 2.12 and 1.91 Å. Use JANAS to inspect the intensities and test the effect of the mask on Fourier shell correlation.</p>
+<a class="go" href="masking-and-fourier-correlation.html" aria-label="Read guide about masking and cryo-em">Read guide <span aria-hidden="true">→</span></a>
+</div></article>
+<article class="depth-row">
+<figure><a class="depth-art" href="beyond-a-single-score.html" aria-hidden="true" tabindex="-1"><img class="feature-art" src="../assets/depth/vessels-800.webp" alt="" width="800" height="451" loading="lazy" decoding="async"></a><figcaption>Artistic representation of vessel branches missed despite a high Dice score.</figcaption></figure>
+<div>
+<div class="depth-meta"><span class="eyebrow">Segmentation validation</span><span>Worked example</span></div>
+<h2><a href="beyond-a-single-score.html">How does target size affect Dice-based model selection?</a></h2>
+<p>In a two-specimen example, one model misses 60% of the smaller target yet scores 0.922 on pooled Dice. Averaging Dice across specimens reverses the ranking.</p>
+<a class="go" href="beyond-a-single-score.html" aria-label="Read essay about segmentation validation">Read essay <span aria-hidden="true">→</span></a>
+</div></article>
+<article class="depth-row">
+<figure><a class="depth-art" href="cryo-em-map-quality.html" aria-hidden="true" tabindex="-1"><img class="feature-art" src="../assets/depth/ligand-800.webp" alt="" width="800" height="451" loading="lazy" decoding="async"></a><figcaption>Artistic representation of an ambiguous ligand pose in cryo-EM.</figcaption></figure>
+<div>
+<div class="depth-meta"><span class="eyebrow">Single-particle cryo-EM</span><span>Thought experiment</span></div>
+<h2><a href="cryo-em-map-quality.html">Does a sharper map support the same ligand pose?</a></h2>
+<p>A gain in global resolution can come from the rigid core. A ligand assignment depends on the evidence inside a much smaller volume.</p>
+<a class="go" href="cryo-em-map-quality.html" aria-label="Read essay about single-particle cryo-em">Read essay <span aria-hidden="true">→</span></a>
+</div></article>
+<article class="depth-row">
+<figure><a class="depth-art" href="image-to-evidence.html" aria-hidden="true" tabindex="-1"><img class="feature-art" src="../assets/depth/fluorescence-800.webp" alt="" width="800" height="451" loading="lazy" decoding="async"></a><figcaption>Artistic representation of background bias in nuclear fluorescence.</figcaption></figure>
+<div>
+<div class="depth-meta"><span class="eyebrow">Quantitative fluorescence</span><span>Worked example</span></div>
+<h2><a href="image-to-evidence.html">Can a background correction reverse an intensity difference?</a></h2>
+<p>The brighter nucleus becomes the dimmer one after local background subtraction. Which part of the measured signal did the correction remove?</p>
+<a class="go" href="image-to-evidence.html" aria-label="Read essay about quantitative fluorescence">Read essay <span aria-hidden="true">→</span></a>
+</div></article>
+<p class="art-credit">Cover illustrations generated with AI for BioImago. <a href="../about/#image-credits">Image credits and sources</a></p>
 </main>
 <footer class="journal-foot shell">
-  <div><a href="../">Bioimago</a> <span>Independent writing on biological imaging</span></div>
+  <div><a href="../">BioImago</a> <span>Independent writing on biological imaging</span></div>
   <div><a href="../about/#editorial">Editorial approach</a><a href="../about/#image-credits">Image credits</a><a href="../feed.xml">News RSS</a></div>
 </footer>
 </body>

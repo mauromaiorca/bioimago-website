@@ -8,8 +8,8 @@
 <meta name="theme-color" content="#122a30">
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://bioimago.eu/methods-lab/">
-<link rel="alternate" type="application/rss+xml" title="Bioimago research news" href="https://bioimago.eu/feed.xml">
-<meta property="og:site_name" content="Bioimago">
+<link rel="alternate" type="application/rss+xml" title="BioImago research news" href="https://bioimago.eu/feed.xml">
+<meta property="og:site_name" content="BioImago">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_GB">
 <meta property="og:title" content="BioImago Methods Lab (BML) | Interactive bioimage analysis">
@@ -18,7 +18,7 @@
 <meta property="og:image" content="https://bioimago.eu/assets/mask-example.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="675">
-<meta property="og:image:alt" content="BML-001 · Equal Dice, different object counts. Synthetic masks by Bioimago.">
+<meta property="og:image:alt" content="BML-001 · Equal Dice, different object counts. Synthetic masks by BioImago.">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -90,7 +90,7 @@
     {
       "@type": "ListItem",
       "position": 2,
-      "name": "Bioimago Lab",
+      "name": "BioImago Lab",
       "item": "https://bioimago.eu/methods-lab/"
     }
   ]
@@ -106,13 +106,13 @@
 <a href="#main" class="skip">Skip to content</a>
 <header class="journal-head">
   <div class="shell journal-bar">
-    <a class="wordmark" href="../" aria-label="Bioimago home"><span class="symbol" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>bioimago<span class="brand-domain">.eu</span></span></a>
+    <a class="wordmark" href="../" aria-label="BioImago home"><span class="symbol" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="brand-name">BioImago</span><span class="brand-note" aria-hidden="true">Biological imaging<br>and analysis</span></a>
     <nav aria-label="Main navigation">
       <a href="../">Home</a>
       <a href="../news/">News</a>
       <a href="../funding/">Funding</a>
       <a href="../perspectives/">In Depth</a>
-      <a href="../methods-lab/" aria-current="page">Bioimago Lab</a>
+      <a href="../methods-lab/" aria-current="page">BioImago Lab</a>
       <a href="../about/">About</a>
     </nav>
   </div>
@@ -126,7 +126,7 @@
 <details class="bml-why" id="motivation">
 <summary><span><strong>Motivation:</strong> Why does validation matter in AI? How can a popular metric reward a deep learning model for answering the wrong question?</span> <span class="why-more">&gt;&gt;more</span><span class="why-less">&lt;&lt;less</span></summary>
 <div class="why-note">
-<div class="eyebrow">Bioimago Methods Lab · Why validation matters</div>
+<div class="eyebrow"><span class="brand-case">BioImago Methods Lab</span> · Why validation matters</div>
 <h2>What would count as success?</h2>
 <p class="why-lead">How well could you rank chest radiographs for pneumonia without seeing a single pixel? In a study by <a href="https://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.1002683">Zech et al. (<em>PLOS Medicine</em>, 2018)</a>, a rule based only on the hospital’s pneumonia prevalence achieved a <strong>ROC AUC of 0.861</strong> on the pooled test set from two hospital systems. The prevalence difference between sites made the ranking look useful. Within each hospital system, every pair of images tied.</p>
 <p>In machine learning, an underspecified question makes it easy to optimise a proxy for the outcome of interest. The training loss tells the model which errors to reduce. Choosing a validation metric requires a separate judgement. <strong>Which errors would undermine the scientific claim?</strong></p>
@@ -134,7 +134,7 @@
 <section>
 <h3>What should the model learn?</h3>
 <p>Two labs analyse the same fluorescence images. One measures the area occupied by foci. The other needs to locate every focus. Before training, the first lab can label foreground pixels. The second needs an annotation for each focus. With equal weight per pixel, a large focus can dominate the training loss. At inference, even with fixed model weights, a threshold can join two neighbours or erase a faint focus.</p>
-<p>In <a href="bml-001/pitfalls/#category">Bioimago’s synthetic field</a>, one focus covers 49 pixels and three others cover one each. Prediction A outlines the large focus perfectly and misses all three small ones.</p>
+<p>In <a href="bml-001/pitfalls/#category">BioImago’s synthetic field</a>, one focus covers 49 pixels and three others cover one each. Prediction A outlines the large focus perfectly and misses all three small ones.</p>
 <dl class="why-pair">
 <div><dt>Pixel recall</dt><dd><strong>94.2%</strong>49 of 52 pixels</dd></div>
 <div><dt>Object recall</dt><dd><strong>25%</strong>1 of 4 foci</dd></div>
@@ -167,7 +167,7 @@
 <details class="bml-why" id="mask-motivation">
 <summary><span><strong>Motivation</strong> What does an AI model see? Can a deep learning model pass validation by recognising how an image was acquired or masked?</span> <span class="why-more">&gt;&gt;more</span><span class="why-less">&lt;&lt;less</span></summary>
 <div class="why-note">
-<div class="eyebrow">Bioimago Methods Lab · Context and validation</div>
+<div class="eyebrow"><span class="brand-case">BioImago Methods Lab</span> · Context and validation</div>
 <h2>Would the prediction survive a change of microscope?</h2>
 <p class="why-lead">Suppose every treated sample was imaged on Monday and every control on Friday. The microscope was refocused in between. A model could learn the treatment label from the width of a blurred edge. Randomly splitting the fields into training and validation sets would preserve that clue in both sets.</p>
 <div class="why-columns">
@@ -214,14 +214,14 @@
 <article class="subject"><div class="subject-head"><svg class="topic-art" aria-hidden="true" viewBox="0 0 142 82"><rect x="4" y="5" width="13" height="13" rx="1" fill="#263f4c"/><rect x="19" y="5" width="13" height="13" rx="1" fill="#263f4c"/><rect x="34" y="5" width="13" height="13" rx="1" fill="#263f4c"/><rect x="49" y="5" width="13" height="13" rx="1" fill="#4b968e"/><rect x="64" y="5" width="13" height="13" rx="1" fill="#4b968e"/><rect x="79" y="5" width="13" height="13" rx="1" fill="#4b968e"/><rect x="94" y="5" width="13" height="13" rx="1" fill="#263f4c"/><rect x="109" y="5" width="13" height="13" rx="1" fill="#263f4c"/><rect x="124" y="5" width="13" height="13" rx="1" fill="#263f4c"/><rect x="4" y="20" width="13" height="13" rx="1" fill="#263f4c"/><rect x="19" y="20" width="13" height="13" rx="1" fill="#263f4c"/><rect x="34" y="20" width="13" height="13" rx="1" fill="#4b968e"/><rect x="49" y="20" width="13" height="13" rx="1" fill="#a2ebca"/><rect x="64" y="20" width="13" height="13" rx="1" fill="#a2ebca"/><rect x="79" y="20" width="13" height="13" rx="1" fill="#a2ebca"/><rect x="94" y="20" width="13" height="13" rx="1" fill="#4b968e"/><rect x="109" y="20" width="13" height="13" rx="1" fill="#263f4c"/><rect x="124" y="20" width="13" height="13" rx="1" fill="#263f4c"/><rect x="4" y="35" width="13" height="13" rx="1" fill="#263f4c"/><rect x="19" y="35" width="13" height="13" rx="1" fill="#263f4c"/><rect x="34" y="35" width="13" height="13" rx="1" fill="#4b968e"/><rect x="49" y="35" width="13" height="13" rx="1" fill="#a2ebca"/><rect x="64" y="35" width="13" height="13" rx="1" fill="#f5a46d"/><rect x="79" y="35" width="13" height="13" rx="1" fill="#a2ebca"/><rect x="94" y="35" width="13" height="13" rx="1" fill="#4b968e"/><rect x="109" y="35" width="13" height="13" rx="1" fill="#263f4c"/><rect x="124" y="35" width="13" height="13" rx="1" fill="#263f4c"/><rect x="4" y="50" width="13" height="13" rx="1" fill="#263f4c"/><rect x="19" y="50" width="13" height="13" rx="1" fill="#263f4c"/><rect x="34" y="50" width="13" height="13" rx="1" fill="#4b968e"/><rect x="49" y="50" width="13" height="13" rx="1" fill="#a2ebca"/><rect x="64" y="50" width="13" height="13" rx="1" fill="#a2ebca"/><rect x="79" y="50" width="13" height="13" rx="1" fill="#a2ebca"/><rect x="94" y="50" width="13" height="13" rx="1" fill="#4b968e"/><rect x="109" y="50" width="13" height="13" rx="1" fill="#263f4c"/><rect x="124" y="50" width="13" height="13" rx="1" fill="#263f4c"/><rect x="4" y="65" width="13" height="13" rx="1" fill="#263f4c"/><rect x="19" y="65" width="13" height="13" rx="1" fill="#263f4c"/><rect x="34" y="65" width="13" height="13" rx="1" fill="#263f4c"/><rect x="49" y="65" width="13" height="13" rx="1" fill="#4b968e"/><rect x="64" y="65" width="13" height="13" rx="1" fill="#4b968e"/><rect x="79" y="65" width="13" height="13" rx="1" fill="#4b968e"/><rect x="94" y="65" width="13" height="13" rx="1" fill="#263f4c"/><rect x="109" y="65" width="13" height="13" rx="1" fill="#263f4c"/><rect x="124" y="65" width="13" height="13" rx="1" fill="#263f4c"/><rect x="47" y="18" height="47" width="47" fill="none" stroke="#fff" stroke-width="1.25"/></svg><h2><a href="../methods-lab/image-processing/">Convolution</a></h2></div>
 <p>Slide a 3 × 3 kernel across an image. Calculate a single output pixel and compare smoothing, sharpening and different treatments of the image boundary.</p><div class="topic-links"><a class="go" href="../methods-lab/image-processing/">What does a convolution change? <span aria-hidden="true">→</span></a></div></article>
 <article class="subject"><div class="subject-head"><svg class="topic-art" aria-hidden="true" viewBox="0 0 142 82"><rect x="4" y="9" width="4" height="64" rx="1" fill="rgb(133,216,190)"/><rect x="8" y="9" width="4" height="64" rx="1" fill="rgb(106,171,150)"/><rect x="12" y="9" width="4" height="64" rx="1" fill="rgb(50,81,71)"/><rect x="16" y="9" width="4" height="64" rx="1" fill="rgb(22,36,31)"/><rect x="20" y="9" width="4" height="64" rx="1" fill="rgb(49,80,70)"/><rect x="24" y="9" width="4" height="64" rx="1" fill="rgb(106,171,150)"/><rect x="28" y="9" width="4" height="64" rx="1" fill="rgb(133,216,190)"/><rect x="32" y="9" width="4" height="64" rx="1" fill="rgb(106,171,150)"/><rect x="36" y="9" width="4" height="64" rx="1" fill="rgb(50,81,71)"/><rect x="40" y="9" width="4" height="64" rx="1" fill="rgb(22,36,31)"/><rect x="44" y="9" width="4" height="64" rx="1" fill="rgb(50,81,71)"/><rect x="48" y="9" width="4" height="64" rx="1" fill="rgb(105,170,149)"/><rect x="52" y="9" width="4" height="64" rx="1" fill="rgb(133,216,190)"/><rect x="56" y="9" width="4" height="64" rx="1" fill="rgb(106,171,150)"/><rect x="60" y="9" width="4" height="64" rx="1" fill="rgb(50,81,71)"/><rect x="64" y="9" width="4" height="64" rx="1" fill="rgb(22,36,31)"/><path d="M75 41h64M107 9v64" stroke="#42616c"/><circle cx="107" cy="41" r="25" stroke="#58737d" fill="none"/><circle cx="87" cy="41" r="3.5" fill="#a2ebca"/><circle cx="107" cy="41" r="3.5" fill="#f5a46d"/><circle cx="127" cy="41" r="3.5" fill="#a2ebca"/></svg><h2><a href="../methods-lab/fourier-analysis/">Fourier analysis</a></h2></div>
-<p>Fourier analysis represents an image as a sum of spatial waves. Change their frequency, direction and phase, then reconstruct the image after filtering.</p><div class="topic-links"><a class="go" href="../methods-lab/fourier-analysis/">Which frequencies survive the filter? <span aria-hidden="true">→</span></a></div></article></div></section><section id="downloads"><div class="title-row"><h2>Download software</h2></div><p class="subtitle">These exercises are made by Bioimago. Extract a ZIP and open its index.html in your browser. The source code and examples are included.</p><div class="download-row"><strong>BML-003 · Image registration</strong><a class="source-down" download href="bml-003/BML-003-v1.0.0.zip">Lab, review and source (ZIP) ↓</a></div><div class="download-row"><strong>BML-002 · Image formation, context, and masking</strong><a class="source-down" download href="bml-002/BML-002-v1.7.0.zip">Lab, essay and source (ZIP) ↓</a></div><div class="download-row"><strong>BML-001 · Choosing validation metrics</strong><a class="source-down" download href="bml-001/BML-001-v2.2.4.zip">Interactive lab and source (ZIP) ↓</a></div><div class="download-row"><strong><a href="bml-001/equal-dice/">Original experiment · Equal Dice, different object counts</a></strong><div><a class="source-down" download href="../methods-lab/bml-001/BML-001-v1.0.0.zip">Lab, data and Python (ZIP) ↓</a><a class="source-down" download href="../assets/equal_dice_example.py">Python script ↓</a><a class="source-down" download href="../methods-lab/bml-001/BML-001-workbook.pdf">Worksheet (PDF) ↓</a></div></div><div class="download-row"><strong>Image segmentation</strong><a class="source-down" download href="../methods-lab/image-segmentation/bioimago-image-segmentation.zip">Offline exercise and source (ZIP) ↓</a></div><div class="download-row"><strong>Image classification</strong><a class="source-down" download href="../methods-lab/image-classification/bioimago-image-classification.zip">Offline exercise and source (ZIP) ↓</a></div><div class="download-row"><strong>Convolution</strong><a class="source-down" download href="../methods-lab/image-processing/bioimago-image-processing.zip">Offline exercise and source (ZIP) ↓</a></div><div class="download-row"><strong>Fourier analysis</strong><a class="source-down" download href="../methods-lab/fourier-analysis/bioimago-fourier-analysis.zip">Offline exercise and source (ZIP) ↓</a></div></section><aside class="outside-tools"><h2>Third-party software</h2>
-<p>For work on your own images, these links lead to projects maintained outside Bioimago. Each project provides its own documentation and licence.</p>
+<p>Fourier analysis represents an image as a sum of spatial waves. Change their frequency, direction and phase, then reconstruct the image after filtering.</p><div class="topic-links"><a class="go" href="../methods-lab/fourier-analysis/">Which frequencies survive the filter? <span aria-hidden="true">→</span></a></div></article></div></section><section id="downloads"><div class="title-row"><h2>Download software</h2></div><p class="subtitle">These exercises are made by BioImago. Extract a ZIP and open its index.html in your browser. The source code and examples are included.</p><div class="download-row"><strong>BML-003 · Image registration</strong><a class="source-down" download href="bml-003/BML-003-v1.0.1.zip">Lab, review and source (ZIP) ↓</a></div><div class="download-row"><strong>BML-002 · Image formation, context, and masking</strong><a class="source-down" download href="bml-002/BML-002-v1.7.1.zip">Lab, essay and source (ZIP) ↓</a></div><div class="download-row"><strong>BML-001 · Choosing validation metrics</strong><a class="source-down" download href="bml-001/BML-001-v2.2.5.zip">Interactive lab and source (ZIP) ↓</a></div><div class="download-row"><strong><a href="bml-001/equal-dice/">Original experiment · Equal Dice, different object counts</a></strong><div><a class="source-down" download href="../methods-lab/bml-001/BML-001-v1.0.0.zip">Lab, data and Python (ZIP) ↓</a><a class="source-down" download href="../assets/equal_dice_example.py">Python script ↓</a><a class="source-down" download href="../methods-lab/bml-001/BML-001-workbook.pdf">Worksheet (PDF) ↓</a></div></div><div class="download-row"><strong>Image segmentation</strong><a class="source-down" download href="../methods-lab/image-segmentation/bioimago-image-segmentation.zip">Offline exercise and source (ZIP) ↓</a></div><div class="download-row"><strong>Image classification</strong><a class="source-down" download href="../methods-lab/image-classification/bioimago-image-classification.zip">Offline exercise and source (ZIP) ↓</a></div><div class="download-row"><strong>Convolution</strong><a class="source-down" download href="../methods-lab/image-processing/bioimago-image-processing.zip">Offline exercise and source (ZIP) ↓</a></div><div class="download-row"><strong>Fourier analysis</strong><a class="source-down" download href="../methods-lab/fourier-analysis/bioimago-fourier-analysis.zip">Offline exercise and source (ZIP) ↓</a></div></section><aside class="outside-tools"><h2>Third-party software</h2>
+<p>For work on your own images, these links lead to projects maintained outside BioImago. Each project provides its own documentation and licence.</p>
 <ul><li><a href="https://fiji.sc/">Fiji ↗</a> &nbsp; Image processing</li>
 <li><a href="https://napari.org/">napari ↗</a> &nbsp; Multidimensional image viewing</li>
 <li><a href="https://bio3d.colorado.edu/imod/">IMOD ↗</a> &nbsp; Electron tomography</li></ul></aside>
 </main>
 <footer class="journal-foot shell">
-  <div><a href="../">Bioimago</a> <span>Independent writing on biological imaging</span></div>
+  <div><a href="../">BioImago</a> <span>Independent writing on biological imaging</span></div>
   <div><a href="../about/#editorial">Editorial approach</a><a href="../about/#image-credits">Image credits</a><a href="../feed.xml">News RSS</a></div>
 </footer>
 </body>

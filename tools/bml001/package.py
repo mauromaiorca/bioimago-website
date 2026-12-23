@@ -33,7 +33,7 @@ def offline(out):
     page = (WEB/"equal-dice/index.html").read_text(encoding="utf-8")
     lesson = page[page.index('<main '):page.index('</main>')]
     lesson = re.sub(r'<div class="breadcrumb">.*?</div>',
-                   '<div class="breadcrumb">Bioimago Methods Lab / BML-001 / Offline edition</div>',lesson)
+                   '<div class="breadcrumb">BioImago Methods Lab / BML-001 / Offline edition</div>',lesson)
     # Paths in the original article now start one level deeper than the v1 assets.
     lesson = re.sub(r'((?:href|src)=")\.\./',r'\1',lesson)
     lesson = lesson.replace('../../assets/mask-example.png','assets/mask-example.png')

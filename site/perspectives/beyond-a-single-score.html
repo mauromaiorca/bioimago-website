@@ -3,30 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>When averaging Dice reverses the ranking | Bioimago</title>
-<meta name="description" content="One segmentation model wins on pooled pixels. Another wins when specimens carry equal weight. The choice depends on what the study needs to estimate.">
+<title>How does target size affect Dice-based model selection? | BioImago</title>
+<meta name="description" content="Pooling Dice gives larger masks more influence. A worked example shows how the size of a target can reverse the ranking of two segmentation models.">
 <meta name="theme-color" content="#122a30">
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://bioimago.eu/perspectives/beyond-a-single-score.html">
-<link rel="alternate" type="application/rss+xml" title="Bioimago research news" href="https://bioimago.eu/feed.xml">
-<meta property="og:site_name" content="Bioimago">
+<link rel="alternate" type="application/rss+xml" title="BioImago research news" href="https://bioimago.eu/feed.xml">
+<meta property="og:site_name" content="BioImago">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="en_GB">
-<meta property="og:title" content="When averaging Dice reverses the ranking | Bioimago">
-<meta property="og:description" content="One segmentation model wins on pooled pixels. Another wins when specimens carry equal weight. The choice depends on what the study needs to estimate.">
+<meta property="og:title" content="How does target size affect Dice-based model selection? | BioImago">
+<meta property="og:description" content="Pooling Dice gives larger masks more influence. A worked example shows how the size of a target can reverse the ranking of two segmentation models.">
 <meta property="og:url" content="https://bioimago.eu/perspectives/beyond-a-single-score.html">
-<meta property="og:image" content="https://bioimago.eu/assets/art-specimen-weight.jpg">
+<meta property="og:image" content="https://bioimago.eu/assets/depth/vessels.jpg">
 <meta property="og:image:width" content="1672">
 <meta property="og:image:height" content="941">
-<meta property="og:image:alt" content="AI-generated illustration of two tissue specimens of different sizes balanced equally, each with two segmentation outlines.">
+<meta property="og:image:alt" content="AI-generated illustration. A turquoise segmentation mesh covers the main blood vessel and ends at a fork, leaving fine branches uncovered.">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "Article",
   "@id": "https://bioimago.eu/perspectives/beyond-a-single-score.html#article",
   "url": "https://bioimago.eu/perspectives/beyond-a-single-score.html",
-  "name": "When averaging Dice reverses the ranking",
-  "description": "One segmentation model wins on pooled pixels. Another wins when specimens carry equal weight. The choice depends on what the study needs to estimate.",
+  "name": "How does target size affect Dice-based model selection?",
+  "description": "Pooling Dice gives larger masks more influence. A worked example shows how the size of a target can reverse the ranking of two segmentation models.",
   "inLanguage": "en-GB",
   "editor": {
     "@type": "Person",
@@ -39,10 +39,11 @@
     "@id": "https://bioimago.eu/perspectives/#collection"
   },
   "articleSection": "In Depth",
-  "headline": "When averaging Dice reverses the ranking",
+  "headline": "How does target size affect Dice-based model selection?",
   "mainEntityOfPage": "https://bioimago.eu/perspectives/beyond-a-single-score.html",
-  "dateModified": "2026-12-21",
-  "image": "https://bioimago.eu/assets/art-specimen-weight.jpg",
+  "datePublished": "2026-12-21",
+  "dateModified": "2026-12-23",
+  "image": "https://bioimago.eu/assets/depth/vessels.jpg",
   "citation": [
     "https://doi.org/10.1038/s41592-023-02151-z"
   ]
@@ -66,7 +67,7 @@
     {
       "@type": "ListItem",
       "position": 3,
-      "name": "When averaging Dice reverses the ranking",
+      "name": "How does target size affect Dice-based model selection?",
       "item": "https://bioimago.eu/perspectives/beyond-a-single-score.html"
     }
   ]
@@ -74,43 +75,90 @@
 <link rel="icon" type="image/png" href="../assets/favicon.png">
 <link rel="stylesheet" href="../styles.css">
 <link rel="stylesheet" href="../journal.css">
+<link rel="stylesheet" href="dice-weight.css">
+<script defer src="dice-weight.js"></script>
 </head>
 <body class="edition">
 <a href="#main" class="skip">Skip to content</a>
 <header class="journal-head">
   <div class="shell journal-bar">
-    <a class="wordmark" href="../" aria-label="Bioimago home"><span class="symbol" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>bioimago<span class="brand-domain">.eu</span></span></a>
+    <a class="wordmark" href="../" aria-label="BioImago home"><span class="symbol" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="brand-name">BioImago</span><span class="brand-note" aria-hidden="true">Biological imaging<br>and analysis</span></a>
     <nav aria-label="Main navigation">
       <a href="../">Home</a>
       <a href="../news/">News</a>
       <a href="../funding/">Funding</a>
       <a href="../perspectives/" aria-current="true">In Depth</a>
-      <a href="../methods-lab/">Bioimago Lab</a>
+      <a href="../methods-lab/">BioImago Lab</a>
       <a href="../about/">About</a>
     </nav>
   </div>
 </header>
 <main id="main" class="shell ">
-<header class="entry-head">
+<header class="entry-head depth-head">
+<div class="depth-intro">
 <div class="eyebrow"><a href="../perspectives/">In Depth</a> &nbsp; / &nbsp; Segmentation validation</div>
-<h1>When averaging Dice reverses the ranking</h1><p>One segmentation model wins on pooled pixels. Another wins when specimens carry equal weight. The choice depends on what the study needs to estimate.</p><div class="signature">Bioimago essay &nbsp; · &nbsp; 21 December 2026</div></header><div class="article-shell"><article class="prose essay"><p class="lead-para">Suppose two models segment the same two specimens. In each specimen, both models predict exactly as much foreground as the reference. Only the overlap differs. You can pick either model as the winner without changing a single pixel.</p>
+<h1>How does target size affect Dice-based model selection?</h1><p>In a two-specimen example, one model misses 60% of the smaller target yet scores 0.922 on pooled Dice. Averaging Dice across specimens reverses the ranking.</p><div class="signature">BioImago essay &nbsp; · &nbsp; Updated 23 December 2026</div></div>
+<figure class="editorial-cover">
+<img class="feature-art" src="../assets/depth/vessels.webp" srcset="../assets/depth/vessels-800.webp 800w, ../assets/depth/vessels.webp 1672w" sizes="(max-width: 800px) 94vw, (max-width: 1340px) 48vw, 635px" alt="A turquoise segmentation mesh covers the main blood vessel and ends at a fork, leaving fine branches uncovered." width="1672" height="941" fetchpriority="high">
+<figcaption>Artistic representation of vessel branches missed despite a high Dice score. <span class="art-origin">AI-generated</span></figcaption>
+</figure>
+</header><div class="article-shell"><article class="prose essay">
+<p class="lead-para">A missing vessel can account for a tiny fraction of a vascular tree and still sever the only path to a branch. What would a high Dice score tell us about the reliability of that path?</p>
+<p>There are two distinct questions here. Within one image, the Dice coefficient measures foreground overlap. It says little about where the errors occur. Across images, the way we combine Dice scores determines how much influence each specimen has on the result. We can isolate this second effect by keeping every prediction fixed.</p>
+<h2>What does the pooled score estimate?</h2>
+<p>Consider two synthetic specimens with 900 and 100 foreground pixels. These counts describe target area, independent of image dimensions. In each specimen, both models predict the correct total area. Their masks differ in position and overlap with the reference.</p>
 <figure class="evidence-table">
-<figcaption><strong>Two models, two specimens</strong><span>Bioimago worked example · synthetic counts</span></figcaption>
+<figcaption><strong>Two models, two specimens</strong><span>BioImago worked example · synthetic counts</span></figcaption>
 <table><thead><tr><th scope="col">Specimen</th><th scope="col">Foreground<br>in each mask</th><th scope="col">Model A<br>overlap</th><th scope="col">Model B<br>overlap</th></tr></thead>
-<tbody><tr><th scope="row">Large</th><td>900</td><td>882</td><td>792</td></tr>
-<tr><th scope="row">Small</th><td>100</td><td>40</td><td>80</td></tr></tbody></table>
-<p>All entries are pixel counts. Each overlap is the intersection of one model’s prediction with the reference.</p></figure>
-<p>With equal predicted and reference areas, Dice reduces to overlap divided by reference area. Model A scores 0.98 and 0.40. Model B scores 0.88 and 0.80.</p>
-<p><strong>Pool the masks first.</strong> Model A scores (882 + 40) / 1,000 = <strong>0.922</strong>. Model B scores (792 + 80) / 1,000 = 0.872. The large specimen supplies nine tenths of the foreground.</p>
-<p><strong>Average the two scores.</strong> Model A scores (0.98 + 0.40) / 2 = 0.69. Model B scores (0.88 + 0.80) / 2 = <strong>0.84</strong>. The smaller specimen now carries half the weight.</p>
-<p>For unequal mask sizes, write the pooled Dice as Σ (wᵢ Dᵢ) / Σ wᵢ, where Dᵢ is each specimen’s Dice and wᵢ is the sum of its reference and predicted foreground areas. This identity holds for pairs with nonzero combined area. Define how you handle empty pairs before calculating the unweighted mean.</p>
-<p>For a randomly selected specimen from this pair, B has the higher expected Dice. If the task is to maximise pooled foreground agreement, A wins. In the general case, pooling weights each specimen by the sum of predicted and reference areas. That weight can itself depend on which model is under evaluation.</p>
-<p>In a multisite study, a further choice arises. Equal weight per specimen gives a high-volume site more influence. Equal weight per site answers a different question about transfer to a new centre. Specify the target population before comparing the scores, and show the paired specimen-level differences alongside the aggregate.</p>
+<tbody><tr><th scope="row">Large target</th><td>900</td><td>882</td><td>792</td></tr>
+<tr><th scope="row">Small target</th><td>100</td><td>40</td><td>80</td></tr></tbody></table>
+<p>Overlap counts the pixels shared by a prediction and its reference. Model A omits 60 pixels of the smaller target and includes 60 pixels outside it.</p></figure>
+<p>Dice is twice the area of intersection divided by the sum of the predicted and reference areas. Because those areas are equal here, dividing each overlap by the reference area gives the individual scores. Model A scores 0.98 and 0.40. Model B scores 0.88 and 0.80.</p>
+<p><strong>Pool the foreground counts.</strong> Model A scores (882 + 40) / 1,000 = <strong>0.922</strong>. Model B scores (792 + 80) / 1,000 = 0.872. Model A gains 90 pixels of overlap on the large target and loses 40 on the small one.</p>
+<p><strong>Average the two specimen scores.</strong> Model A scores (0.98 + 0.40) / 2 = 0.69. Model B scores (0.88 + 0.80) / 2 = <strong>0.84</strong>. The advantage of 0.40 for B on the small target now outweighs the advantage of 0.10 for A on the large target.</p>
+<h2>At what weight does the ranking reverse?</h2>
+<p>Let <i>w</i> denote the weight assigned to the specimen with the smaller target. The two weighted scores are 0.98 − 0.58<i>w</i> and 0.88 − 0.08<i>w</i>. They meet when <i>w</i> = 0.20. The crossover follows from these four scores and will change with the data.</p>
+<figure class="dice-trade" id="weighting" aria-labelledby="weight-caption">
+<figcaption id="weight-caption"><strong>Model selection at fixed predictions</strong><span>Weighted mean Dice</span></figcaption>
+<div class="weight-legend" aria-hidden="true"><span>Model A</span><span>Model B</span></div>
+<svg viewBox="0 0 600 288" role="img" aria-labelledby="weight-title weight-desc" xmlns="http://www.w3.org/2000/svg" font-family="Manrope, Arial, sans-serif" font-size="18" fill="#4b6064">
+<title id="weight-title">Dice by the weight assigned to the specimen with the smaller target</title>
+<desc id="weight-desc">Model A declines from 0.98 to 0.40 and model B from 0.88 to 0.80. The lines cross at a weight of 20 percent, at Dice 0.864.</desc>
+<path stroke="#cdd7d1" d="M60 28H560 M60 98H560 M60 168H560 M60 238H560"/>
+<g text-anchor="end"><text x="48" y="34">1.0</text><text x="48" y="104">0.8</text><text x="48" y="174">0.6</text><text x="48" y="244">0.4</text></g>
+<g text-anchor="middle" class="weight-ticks"><text x="60" y="269">0%</text><text x="160" y="269">20%</text><text x="260" y="269">40%</text><text x="360" y="269">60%</text><text x="460" y="269">80%</text><text x="560" y="269">100%</text></g>
+<path fill="none" stroke="#9caea6" d="M60 28V238H560"/>
+<path stroke="#4b6064" stroke-dasharray="4 6" d="M160 75.6V238"/>
+<path stroke="#11634f" stroke-width="3.5" d="M60 35L560 238"/>
+<path stroke="#994526" stroke-width="3.5" stroke-dasharray="11 7" d="M60 70L560 98"/>
+<g id="weight-track" transform="translate(110 0)" fill="#fffefa" stroke-width="3.5">
+<path stroke="#132a30" stroke-width="1.6" d="M0 23V238"/>
+<circle stroke="#11634f" id="weight-a" cy="55.3" r="7"/>
+<rect stroke="#994526" id="weight-b" x="-5" y="67.8" width="10" height="10"/>
+</g>
+</svg>
+<div class="weight-heading"><label for="target-weight">Weight of the small-target specimen</label> <strong id="weight-value">10%</strong></div>
+<div id="weight-controls" hidden>
+<input id="target-weight" type="range" value="10" min="0" max="100" step="1" autocomplete="off" aria-describedby="weight-result">
+<div class="weight-presets">
+<button type="button" data-weight="10" aria-pressed="true">Pooled · 10%</button>
+<button type="button" data-weight="20" aria-pressed="false">Crossover · 20%</button>
+<button type="button" data-weight="50" aria-pressed="false">Equal · 50%</button>
+</div>
+</div>
+<output id="weight-result" for="target-weight" aria-live="polite">Model A 0.922 · Model B 0.872 · A leads by 0.050</output>
+<p>Pooling gives the specimen with the smaller target 10% of the weight. Both models score 0.864 at 20%. Equal weighting gives each specimen 50%.</p>
+</figure>
+<p>In general, a pooled Dice score is a weighted mean of the specimen scores. Each weight is proportional to the sum of the predicted and reference foreground areas. This follows by summing the Dice numerators and denominators separately. When the models predict different areas, <strong>pooling can give the same specimen a different weight for each model</strong>. The shared weight in the graph isolates one effect under the equal-area assumption.</p>
+<h2>Which comparison supports the biological claim?</h2>
+<p>For a uniformly sampled specimen from this pair, B has the higher expected Dice. If the endpoint is pooled foreground overlap across the two images, A performs better. Neither calculation establishes how often a model will miss small targets in a new cohort. That requires independent specimens and results stratified by target size.</p>
+<p>For the vascular example, inspect errors along individual branches and test whether the paths between predefined landmarks remain connected. A specimen-level mean can give every vascular tree the same influence while still overlooking a break in a thin vessel within each tree.</p>
+<p>In a multisite study, equal weight per specimen gives a high-volume site more influence. Equal weight per site addresses a different question about transfer to a new centre. Specify the population and unit of analysis before comparing models, document how empty mask pairs are handled, and show the paired differences alongside the aggregate.</p>
 <h2>How the metric changes the question</h2>
-<p>Validation metrics quantify aspects of a discrepancy between a prediction and a reference. The central issue is not which metric is most popular, but whether the discrepancy it measures corresponds to a relevant scientific or operational error. Metrics Reloaded [1] develops a framework for selecting metrics in relation to properties of the task and data.</p>
+<p>Validation metrics quantify aspects of a discrepancy between a prediction and a reference. A useful metric responds to the errors that could change the scientific conclusion. Metrics Reloaded [1] develops a framework for selecting metrics in relation to properties of the task and data.</p>
 <p>Consider two hypothetical segmentation tasks. In the first, the aim is to count nuclei. The analysis must distinguish individual objects even where they touch. In the second, the aim is to estimate irregular cell boundaries. Two models with a similar overlap score may differ substantially in the errors relevant to these tasks. The same overlap metric can therefore be informative in both cases without being sufficient in either.</p>
 <div class="table-scroll"><table><caption>Illustrative examples of complementary evaluation criteria, not universal metric prescriptions.</caption><thead><tr><th scope="col">Scientific task</th><th scope="col">Potential failure</th><th scope="col">Relevant assessment</th></tr></thead><tbody><tr><td>Cell counting</td><td>Missed or merged instances</td><td>Count error and instance-level detection performance</td></tr><tr><td>Boundary measurement</td><td>Displaced contours</td><td>Boundary-distance measures alongside overlap</td></tr><tr><td>Volumetry</td><td>Systematic overestimation</td><td>Agreement and bias of estimated volumes</td></tr><tr><td>Classification</td><td>Errors in a rare class</td><td>Class-specific performance and error analysis</td></tr></tbody></table></div>
-<figure class="image-figure mask-thumb"><div class="image-window"><img src="../assets/mask-example.png" alt="Three constructed binary masks. Predictions A and B have equal Dice of 0.8889 but one and two connected components respectively." width="1200" height="675" loading="lazy"></div><figcaption><span class="credit-key">Bioimago · Constructed example</span><span class="image-credit">Constructed numerical example · <a href="../methods-lab/bml-001/python/">reproducible code and calculation</a>.</span></figcaption></figure>
+<figure class="image-figure mask-thumb"><div class="image-window"><img src="../assets/mask-example.png" alt="Three constructed binary masks. Predictions A and B have equal Dice of 0.8889 but one and two connected components respectively." width="1200" height="675" loading="lazy"></div><figcaption><span class="credit-key"><span class="brand-case">BioImago</span> · Constructed example</span><span class="image-credit">Constructed numerical example · <a href="../methods-lab/bml-001/python/">reproducible code and calculation</a>.</span></figcaption></figure>
 <h2>Evaluation units and data independence</h2>
 <p>Performance estimates depend on both the metric and which measurements are treated as independent. Tiles, slices or particles derived from the same specimen may share acquisition conditions or biological information. A random split at an inappropriate level can consequently produce an optimistic picture of generalisation.</p>
 <p>Define the evaluation unit in advance, group related observations when constructing training and test partitions, and report variation across the independent units that matter to the research question. When available, use data from an independent acquisition or site to investigate transferability. External evaluation does not by itself establish validity for every target population.</p>
@@ -118,10 +166,10 @@
 <p>A report should describe the reference and its uncertainty, state how exceptions and missing observations are handled, show errors that affect the interpretation, and explain the relationship between the chosen metrics and the intended use. A single average score is rarely a complete answer to all these questions.</p>
 <div class="callout"><strong>Working principle.</strong><p>Report the size of each error and its consequences for the measurement. Avoid declaring one method universally superior when results depend on multiple outcomes, datasets or use conditions.</p></div>
 <h2>External references</h2>
-<ol class="reference-list"><li>Maier-Hein L, Reinke A, Godau P et al. Metrics reloaded: recommendations for image analysis validation. <em>Nature Methods</em> 21, 195–212 (2024). <a href="https://doi.org/10.1038/s41592-023-02151-z">DOI</a>.</li></ol></article><aside class="read-next"><h2>Continue reading</h2><a href="../methods-lab/bml-001/pitfalls/#aggregation"><small>Bioimago Lab</small>Try weighting by patient or field <span aria-hidden="true">→</span></a><a href="../news/adaptfm.html"><small>News</small>An independent test for AdaptFM <span aria-hidden="true">→</span></a></aside></div>
+<ol class="reference-list"><li>Maier-Hein L, Reinke A, Godau P et al. Metrics reloaded: recommendations for image analysis validation. <em>Nature Methods</em> 21, 195–212 (2024). <a href="https://doi.org/10.1038/s41592-023-02151-z">DOI</a>.</li></ol></article><aside class="read-next"><h2>In this essay</h2><a href="#weighting"><small>Interactive figure</small>Change the contribution of the smaller target ↓</a><a href="../methods-lab/bml-001/pitfalls/#aggregation"><small><span class="brand-case">BioImago Lab</span></small>Try weighting by patient or field <span aria-hidden="true">→</span></a><a href="../news/adaptfm.html"><small>News</small>An independent test for AdaptFM <span aria-hidden="true">→</span></a></aside></div>
 </main>
 <footer class="journal-foot shell">
-  <div><a href="../">Bioimago</a> <span>Independent writing on biological imaging</span></div>
+  <div><a href="../">BioImago</a> <span>Independent writing on biological imaging</span></div>
   <div><a href="../about/#editorial">Editorial approach</a><a href="../about/#image-credits">Image credits</a><a href="../feed.xml">News RSS</a></div>
 </footer>
 </body>

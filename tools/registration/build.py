@@ -13,9 +13,10 @@ LAB = SITE / 'methods-lab'
 BML = LAB / 'bml-003'
 SHARED = LAB / 'bml-002'
 REVIEW = SITE / 'perspectives/masking-and-local-registration.html'
-VERSION = '1.0.0'
+VERSION = '1.0.1'
 ARCHIVE = 'BML-003-v' + VERSION
 ASSETS = ['mask-displacement.png', 'fit-and-test.png']
+ART = 'registration.webp'
 SCRIPTS = ['hybrid.js', 'registration-inputs.js', 'registration.js', 'registration-ui.js', 'study.js', 'studio.js']
 LAB_URL = BASE + 'methods-lab/bml-003/'
 REVIEW_URL = BASE + REVIEW.relative_to(SITE).as_posix()
@@ -33,6 +34,7 @@ def body(article, offline):
         content = read('review.html')
         links = content.split('<h2>In this review</h2>')[1].split('</aside>')[0]
         content = content.replace('@CONTENTS@', links)
+        content = content.replace('@ART@', '' if offline else '../assets/depth/')
         if offline:
             content = content.replace('href="../', 'href="' + BASE)
         prefix = '' if offline else '../methods-lab/bml-003/'
@@ -61,12 +63,12 @@ def render(article=False, offline=False):
 <html lang="en-GB"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title} | Bioimago</title>
+<title>{title} | BioImago</title>
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="journal.css">
 {extra}</head><body class="edition">
-<header class="shell journal-bar"><strong>Bioimago Methods Lab</strong><span>BML-003 · Offline edition</span></header>
+<header class="shell journal-bar"><strong>BioImago Methods Lab</strong><span>BML-003 · Offline edition</span></header>
 {content}
 </body></html>
 '''
@@ -76,17 +78,18 @@ def render(article=False, offline=False):
     data, crumbs = [json.loads(v) for v in re.findall(r'<script type="application/ld\+json">(.*?)</script>', template, re.S)]
     head = template[:template.index('<meta property="og:image"')]
     head = head.replace(data['url'], url).replace(data['name'], title).replace(data['description'], DESCRIPTION[article])
-    image = LAB_URL + ASSETS[0]
+    image = BASE+'assets/depth/registration.jpg' if article else LAB_URL + ASSETS[0]
+    alt = 'AI-generated illustration. Blue and amber cortical outlines diverge away from a selected region.' if article else ALT
     head += f'''<meta property="og:image" content="{image}">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="675">
-<meta property="og:image:alt" content="{ALT}">
+<meta property="og:image:width" content="{1672 if article else 1200}">
+<meta property="og:image:height" content="{941 if article else 675}">
+<meta property="og:image:alt" content="{alt}">
 <meta name="twitter:card" content="summary_large_image">
 '''
     refs = re.findall(r'href="(https://(?:doi.org|pubmed.ncbi.nlm.nih.gov|pmc.ncbi.nlm.nih.gov|www.nature.com|www.frontiersin.org|tc.copernicus.org|iopscience.iop.org)/[^"]+)"', content)
     data.update({'@id':url + ('#article' if article else '#lesson'), 'url':url, 'name':title,
                  'image':image, 'description':DESCRIPTION[article], 'citation':list(dict.fromkeys(refs)),
-                 'dateModified':'2026-12-22', 'datePublished':'2026-12-22'})
+                 'dateModified':'2026-12-23', 'datePublished':'2026-12-22'})
     if article:
         data.update(headline=title, mainEntityOfPage=url)
     else:
@@ -110,10 +113,11 @@ def archive(licence):
         files[path.name] = path.read_bytes()
     for name in SCRIPTS + ASSETS + ['registration.css', 'review.css']:
         files[name] = (BML/name).read_bytes()
+    files[ART] = (SITE/'assets/depth'/ART).read_bytes()
     buffer = BytesIO()
     with ZipFile(buffer, 'w') as package:
         for name, blob in sorted(files.items()):
-            info = ZipInfo(ARCHIVE+'/'+name, (2026,12,22,0,0,0))
+            info = ZipInfo(ARCHIVE+'/'+name, (2026,12,23,0,0,0))
             info.external_attr = 0o100644 << 16
             package.writestr(info, blob, compress_type=ZIP_DEFLATED, compresslevel=9)
     return buffer.getvalue()

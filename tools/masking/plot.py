@@ -12,7 +12,7 @@ sans = FontProperties(fname=fonts/'manrope.ttf')
 bg, ink, muted = '#fffefa', '#122a30', '#43575c'
 fig = plt.figure(figsize=(12, 6.75), dpi=100, facecolor=bg)
 ax = fig.add_axes([.095,.185,.845,.56],facecolor=bg)
-fig.text(.065,.925,'BIOIMAGO    /    METHODS LAB     ·     BML-002',color='#11634f',fontproperties=sans,fontsize=15)
+fig.text(.065,.925,'BioImago    /    METHODS LAB     ·     BML-002',color='#11634f',fontproperties=sans,fontsize=15)
 fig.text(.061,.825,'One pair of volumes, three FSC curves',color=ink,fontproperties=serif,fontsize=36)
 ax.set_xlim(.8,7.2)
 ax.set_ylim(-.2,1.14)
@@ -31,4 +31,4 @@ for key,label,colour,style,marker in lines:
     ax.plot(range(1,8),[v['value'] for v in values[key]],marker=marker,ms=10,markeredgecolor=bg,
             linewidth=3.5,linestyle=style,color=colour,label=label)
 fig.legend(loc='lower center',bbox_to_anchor=(.5,-.001),ncols=3,frameon=False,fontsize=16,labelcolor=ink)
-fig.savefig(BML/CHART, metadata={'Software':'Bioimago Methods Lab'})
+fig.savefig(BML/CHART, metadata={'Software':'BioImago Methods Lab'})

@@ -3,22 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Does a sharper map support the same ligand pose? | Bioimago</title>
+<title>Does a sharper map support the same ligand pose? | BioImago</title>
 <meta name="description" content="A gain in global resolution can come from the rigid core. A ligand assignment depends on the evidence inside a much smaller volume.">
 <meta name="theme-color" content="#122a30">
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://bioimago.eu/perspectives/cryo-em-map-quality.html">
-<link rel="alternate" type="application/rss+xml" title="Bioimago research news" href="https://bioimago.eu/feed.xml">
-<meta property="og:site_name" content="Bioimago">
+<link rel="alternate" type="application/rss+xml" title="BioImago research news" href="https://bioimago.eu/feed.xml">
+<meta property="og:site_name" content="BioImago">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="en_GB">
-<meta property="og:title" content="Does a sharper map support the same ligand pose? | Bioimago">
+<meta property="og:title" content="Does a sharper map support the same ligand pose? | BioImago">
 <meta property="og:description" content="A gain in global resolution can come from the rigid core. A ligand assignment depends on the evidence inside a much smaller volume.">
 <meta property="og:url" content="https://bioimago.eu/perspectives/cryo-em-map-quality.html">
-<meta property="og:image" content="https://bioimago.eu/assets/cryo-validation.jpg">
-<meta property="og:image:width" content="1280">
-<meta property="og:image:height" content="789">
-<meta property="og:image:alt" content="Martin et al. (2017), eLife. Kir6.2 validation panels. CC BY-SA 4.0 via Commons.">
+<meta property="og:image" content="https://bioimago.eu/assets/depth/ligand.jpg">
+<meta property="og:image:width" content="1672">
+<meta property="og:image:height" content="941">
+<meta property="og:image:alt" content="AI-generated illustration. A gold ligand sits in a protein pocket. The density fades around two possible positions of its tip.">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -41,8 +41,9 @@
   "articleSection": "In Depth",
   "headline": "Does a sharper map support the same ligand pose?",
   "mainEntityOfPage": "https://bioimago.eu/perspectives/cryo-em-map-quality.html",
-  "dateModified": "2026-12-21",
-  "image": "https://bioimago.eu/assets/cryo-validation.jpg",
+  "datePublished": "2026-12-21",
+  "dateModified": "2026-12-23",
+  "image": "https://bioimago.eu/assets/depth/ligand.jpg",
   "citation": [
     "https://doi.org/10.1038/nmeth.2115",
     "https://doi.org/10.1038/s41592-024-02321-7"
@@ -80,21 +81,27 @@
 <a href="#main" class="skip">Skip to content</a>
 <header class="journal-head">
   <div class="shell journal-bar">
-    <a class="wordmark" href="../" aria-label="Bioimago home"><span class="symbol" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>bioimago<span class="brand-domain">.eu</span></span></a>
+    <a class="wordmark" href="../" aria-label="BioImago home"><span class="symbol" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="brand-name">BioImago</span><span class="brand-note" aria-hidden="true">Biological imaging<br>and analysis</span></a>
     <nav aria-label="Main navigation">
       <a href="../">Home</a>
       <a href="../news/">News</a>
       <a href="../funding/">Funding</a>
       <a href="../perspectives/" aria-current="true">In Depth</a>
-      <a href="../methods-lab/">Bioimago Lab</a>
+      <a href="../methods-lab/">BioImago Lab</a>
       <a href="../about/">About</a>
     </nav>
   </div>
 </header>
 <main id="main" class="shell ">
-<header class="entry-head">
+<header class="entry-head depth-head">
+<div class="depth-intro">
 <div class="eyebrow"><a href="../perspectives/">In Depth</a> &nbsp; / &nbsp; Single-particle cryo-EM</div>
-<h1>Does a sharper map support the same ligand pose?</h1><p>A gain in global resolution can come from the rigid core. A ligand assignment depends on the evidence inside a much smaller volume.</p><div class="signature">Bioimago essay &nbsp; · &nbsp; 21 December 2026</div></header><div class="article-shell"><article class="prose essay"><p class="lead-para">Two processing pipelines start from the same particle stack. One gives a sharper transmembrane domain. In a nearby pocket, the fitted ligand can still be rotated by half a turn without an obvious loss of agreement. What has the sharper reconstruction established?</p>
+<h1>Does a sharper map support the same ligand pose?</h1><p>A gain in global resolution can come from the rigid core. A ligand assignment depends on the evidence inside a much smaller volume.</p><div class="signature">BioImago essay &nbsp; · &nbsp; 21 December 2026</div></div>
+<figure class="editorial-cover">
+<img class="feature-art" src="../assets/depth/ligand.webp" srcset="../assets/depth/ligand-800.webp 800w, ../assets/depth/ligand.webp 1672w" sizes="(max-width: 800px) 94vw, (max-width: 1340px) 48vw, 635px" alt="A gold ligand sits in a protein pocket. The density fades around two possible positions of its tip." width="1672" height="941" fetchpriority="high">
+<figcaption>Artistic representation of an ambiguous ligand pose in cryo-EM. <span class="art-origin">AI-generated</span></figcaption>
+</figure>
+</header><div class="article-shell"><article class="prose essay"><p class="lead-para">Two processing pipelines start from the same particle stack. One gives a sharper transmembrane domain. In a nearby pocket, the fitted ligand can still be rotated by half a turn without an obvious loss of agreement. What has the sharper reconstruction established?</p>
 <h2>Hold the comparison still</h2>
 <p>Consider a hypothetical test. Before inspecting the final maps, identify the substituent that distinguishes the two poses and the region where its density should appear. Use the same coordinates, sampling grid and display conventions for both reconstructions. Record the particle sets, masks and sharpening separately. A difference that appears only after changing the contour level deserves a closer look.</p>
 <p>Fit the alternatives against one half-map and examine the discriminating region in the other, keeping the models fixed. Preserve the independence of the particle halves throughout refinement. If the pocket or either pose was selected after inspecting both halves, this comparison is exploratory. The second half has already informed the choice.</p>
@@ -111,10 +118,10 @@
 <ul><li>Does the change improve independently supported signal in the region of biological interest?</li><li>Is the comparison reproducible under clearly described processing and validation conditions?</li><li>Can an alternative explanation, such as a difference in particle selection or filtering, account for the apparent improvement?</li></ul>
 <div class="callout"><strong>Scope.</strong><p>This note does not prescribe a universal cryo-EM quality metric. Its aim is to separate reconstruction assessment from the specific structural inference and to make the criteria for improvement explicit.</p></div>
 <h2>External references</h2>
-<ol class="reference-list"><li>Scheres SHW, Chen S. Prevention of overfitting in cryo-EM structure determination. <em>Nature Methods</em> 9, 853–854 (2012). <a href="https://doi.org/10.1038/nmeth.2115">DOI</a>.</li><li>On bias, variance, overfitting, gold standard and consensus in single-particle analysis by cryo-electron microscopy (2022). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8972802/">Full text</a>.</li><li>Lawson CL, Kryshtafovych A, Pintilie GD et al. Outcomes of the EMDataResource cryo-EM Ligand Modeling Challenge. <em>Nature Methods</em> 21, 1340–1348 (2024). <a href="https://doi.org/10.1038/s41592-024-02321-7">DOI</a>.</li></ol></article><aside class="read-next"><h2>Continue reading</h2><a href="masking-and-fourier-correlation.html"><small>In Depth</small>Did the reconstruction improve, or did the mask change? →</a><a href="../methods-lab/fourier-analysis/"><small>Bioimago Lab</small>Frequency, phase and filtering <span aria-hidden="true">→</span></a><a href="../news/solvar.html"><small>News</small>Molecular motion and pose error <span aria-hidden="true">→</span></a></aside></div>
+<ol class="reference-list"><li>Scheres SHW, Chen S. Prevention of overfitting in cryo-EM structure determination. <em>Nature Methods</em> 9, 853–854 (2012). <a href="https://doi.org/10.1038/nmeth.2115">DOI</a>.</li><li>On bias, variance, overfitting, gold standard and consensus in single-particle analysis by cryo-electron microscopy (2022). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8972802/">Full text</a>.</li><li>Lawson CL, Kryshtafovych A, Pintilie GD et al. Outcomes of the EMDataResource cryo-EM Ligand Modeling Challenge. <em>Nature Methods</em> 21, 1340–1348 (2024). <a href="https://doi.org/10.1038/s41592-024-02321-7">DOI</a>.</li></ol></article><aside class="read-next"><h2>Continue reading</h2><a href="masking-and-fourier-correlation.html"><small>In Depth</small>Did the reconstruction improve, or did the mask change? →</a><a href="../methods-lab/fourier-analysis/"><small><span class="brand-case">BioImago Lab</span></small>Frequency, phase and filtering <span aria-hidden="true">→</span></a><a href="../news/solvar.html"><small>News</small>Molecular motion and pose error <span aria-hidden="true">→</span></a></aside></div>
 </main>
 <footer class="journal-foot shell">
-  <div><a href="../">Bioimago</a> <span>Independent writing on biological imaging</span></div>
+  <div><a href="../">BioImago</a> <span>Independent writing on biological imaging</span></div>
   <div><a href="../about/#editorial">Editorial approach</a><a href="../about/#image-credits">Image credits</a><a href="../feed.xml">News RSS</a></div>
 </footer>
 </body>

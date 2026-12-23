@@ -6,7 +6,7 @@
   </url>
   <url>
     <loc>https://bioimago.eu/about/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <image:image>
       <image:loc>https://bioimago.eu/assets/hela-intensity.jpg</image:loc>
     </image:image>
@@ -25,110 +25,110 @@
   </url>
   <url>
     <loc>https://bioimago.eu/funding/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://bioimago.eu/methods-lab/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://bioimago.eu/methods-lab/bml-001/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://bioimago.eu/methods-lab/bml-001/equal-dice/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <image:image>
       <image:loc>https://bioimago.eu/assets/mask-example.png</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bioimago.eu/methods-lab/bml-001/metrics/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://bioimago.eu/methods-lab/bml-001/pitfalls/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://bioimago.eu/methods-lab/bml-001/python/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://bioimago.eu/methods-lab/bml-002/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <image:image>
-      <image:loc>https://bioimago.eu/methods-lab/bml-002/einstein-1921.png?v=1.7.0</image:loc>
+      <image:loc>https://bioimago.eu/methods-lab/bml-002/einstein-1921.png?v=1.7.1</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bioimago.eu/methods-lab/bml-002/monroe-1954.png?v=1.7.0</image:loc>
+      <image:loc>https://bioimago.eu/methods-lab/bml-002/monroe-1954.png?v=1.7.1</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bioimago.eu/methods-lab/bml-002/cat-tabby.png?v=1.7.0</image:loc>
+      <image:loc>https://bioimago.eu/methods-lab/bml-002/cat-tabby.png?v=1.7.1</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bioimago.eu/methods-lab/bml-002/dog-labrador.png?v=1.7.0</image:loc>
+      <image:loc>https://bioimago.eu/methods-lab/bml-002/dog-labrador.png?v=1.7.1</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bioimago.eu/methods-lab/bml-003/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://bioimago.eu/methods-lab/fourier-analysis/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://bioimago.eu/methods-lab/image-classification/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://bioimago.eu/methods-lab/image-processing/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://bioimago.eu/methods-lab/image-segmentation/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://bioimago.eu/methods-lab/validation-worksheet/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://bioimago.eu/news/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://bioimago.eu/news/adaptfm.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <image:image>
       <image:loc>https://bioimago.eu/assets/news-adaptfm.png</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bioimago.eu/news/ffpe-benchmark.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <image:image>
       <image:loc>https://bioimago.eu/assets/news-ffpe-benchmark.png</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bioimago.eu/news/semaplex.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <image:image>
       <image:loc>https://bioimago.eu/assets/news-semaplex.png</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bioimago.eu/news/solvar.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <image:image>
       <image:loc>https://bioimago.eu/assets/news-solvar.png</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bioimago.eu/perspectives/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://bioimago.eu/perspectives/beyond-a-single-score.html</loc>
@@ -139,21 +139,21 @@
   </url>
   <url>
     <loc>https://bioimago.eu/perspectives/cryo-em-map-quality.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <image:image>
       <image:loc>https://bioimago.eu/assets/cryo-validation.jpg</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bioimago.eu/perspectives/image-to-evidence.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <image:image>
       <image:loc>https://bioimago.eu/assets/hela-confocal.jpg</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bioimago.eu/perspectives/masking-and-fourier-correlation.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <image:image>
       <image:loc>https://bioimago.eu/methods-lab/bml-002/emd41230-sections.png</image:loc>
     </image:image>
@@ -172,7 +172,7 @@
   </url>
   <url>
     <loc>https://bioimago.eu/perspectives/masking-and-local-registration.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <image:image>
       <image:loc>https://bioimago.eu/methods-lab/bml-003/mask-displacement.png</image:loc>
     </image:image>

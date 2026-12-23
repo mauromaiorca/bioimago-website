@@ -1,4 +1,4 @@
-/* Bioimago Methods Lab */
+/* BioImago Methods Lab */
 .dm-lab [hidden] {display:none!important}
 .dm-lab {--panel:#192c3a;--tile:#2c414f;--border:#3a525f;--peach:#ffad84;--yellow:#ffde9e}
 .dm-lab h1,.dm-feature h2,.dm-article h2,.dm-options h2 {font:620 clamp(2.2rem,4vw,3.8rem)/1.07 var(--serif);letter-spacing:-.043em;text-wrap:balance}
