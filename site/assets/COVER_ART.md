@@ -10,7 +10,7 @@ Each of the five covers was generated from a text prompt in December 2026. No jo
 
 [Essay](../perspectives/beyond-a-single-score.html) · [Cover](depth/vessels.webp) · [Preview](depth/vessels.jpg)
 
-Artistic representation of vessel branches missed despite a high Dice score.
+Artistic representation of fine branches missed in vessel segmentation despite a high Dice score (pixel-wise F1). AI-generated illustration.
 
 #### Generation prompt
 

@@ -84,6 +84,6 @@ BioImago created these editorial illustrations with OpenAI’s image generation 
 
 - [Masking and local registration](../perspectives/masking-and-local-registration.html) · [Cover](depth/registration.webp) · Artistic representation of cortical misalignment outside the fitting mask.
 - [Masking and cryo-EM](../perspectives/masking-and-fourier-correlation.html) · [Cover](depth/apoferritin.webp) · Artistic representation of mask-dependent resolution estimates in cryo-EM.
-- [Segmentation validation](../perspectives/beyond-a-single-score.html) · [Cover](depth/vessels.webp) · Artistic representation of vessel branches missed despite a high Dice score.
+- [Segmentation validation](../perspectives/beyond-a-single-score.html) · [Cover](depth/vessels.webp) · Artistic representation of fine branches missed in vessel segmentation despite a high Dice score (pixel-wise F1). AI-generated illustration.
 - [Single-particle cryo-EM](../perspectives/cryo-em-map-quality.html) · [Cover](depth/ligand.webp) · Artistic representation of an ambiguous ligand pose in cryo-EM.
 - [Quantitative fluorescence](../perspectives/image-to-evidence.html) · [Cover](depth/fluorescence.webp) · Artistic representation of background bias in nuclear fluorescence.

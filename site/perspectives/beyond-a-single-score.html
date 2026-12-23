@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How does target size affect Dice-based model selection? | BioImago</title>
-<meta name="description" content="Pooling Dice gives larger masks more influence. A worked example shows how the size of a target can reverse the ranking of two segmentation models.">
+<meta name="description" content="How the Dice similarity coefficient relates to pixel-wise F1, why vessel branches can go missing and how target size affects segmentation model selection.">
 <meta name="theme-color" content="#122a30">
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://bioimago.eu/perspectives/beyond-a-single-score.html">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="article">
 <meta property="og:locale" content="en_GB">
 <meta property="og:title" content="How does target size affect Dice-based model selection? | BioImago">
-<meta property="og:description" content="Pooling Dice gives larger masks more influence. A worked example shows how the size of a target can reverse the ranking of two segmentation models.">
+<meta property="og:description" content="How the Dice similarity coefficient relates to pixel-wise F1, why vessel branches can go missing and how target size affects segmentation model selection.">
 <meta property="og:url" content="https://bioimago.eu/perspectives/beyond-a-single-score.html">
 <meta property="og:image" content="https://bioimago.eu/assets/depth/vessels.jpg">
 <meta property="og:image:width" content="1672">
@@ -26,7 +26,7 @@
   "@id": "https://bioimago.eu/perspectives/beyond-a-single-score.html#article",
   "url": "https://bioimago.eu/perspectives/beyond-a-single-score.html",
   "name": "How does target size affect Dice-based model selection?",
-  "description": "Pooling Dice gives larger masks more influence. A worked example shows how the size of a target can reverse the ranking of two segmentation models.",
+  "description": "How the Dice similarity coefficient relates to pixel-wise F1, why vessel branches can go missing and how target size affects segmentation model selection.",
   "inLanguage": "en-GB",
   "editor": {
     "@type": "Person",
@@ -45,6 +45,9 @@
   "dateModified": "2026-12-23",
   "image": "https://bioimago.eu/assets/depth/vessels.jpg",
   "citation": [
+    "https://doi.org/10.1186/s12880-015-0068-x",
+    "https://metrics-reloaded.dkfz.de/metric-demo/segmentation",
+    "https://doi.org/10.1109/CVPR46437.2021.01629",
     "https://doi.org/10.1038/s41592-023-02151-z"
   ]
 }</script>
@@ -97,15 +100,29 @@
 <header class="entry-head depth-head">
 <div class="depth-intro">
 <div class="eyebrow"><a href="../perspectives/">In Depth</a> &nbsp; / &nbsp; Segmentation validation</div>
-<h1>How does target size affect Dice-based model selection?</h1><p>In a two-specimen example, one model misses 60% of the smaller target yet scores 0.922 on pooled Dice. Averaging Dice across specimens reverses the ranking.</p><div class="signature">BioImago essay &nbsp; · &nbsp; Updated 23 December 2026</div></div>
+<h1>How does target size affect Dice-based model selection?</h1><p>Dice measures how closely a predicted mask overlaps a reference mask. In our example, a model scores 0.922 across two specimens while missing 60% of the smaller target.</p><div class="signature">BioImago essay &nbsp; · &nbsp; Updated 23 December 2026</div></div>
 <figure class="editorial-cover">
 <img class="feature-art" src="../assets/depth/vessels.webp" srcset="../assets/depth/vessels-800.webp 800w, ../assets/depth/vessels.webp 1672w" sizes="(max-width: 800px) 94vw, (max-width: 1340px) 48vw, 635px" alt="A turquoise segmentation mesh covers the main blood vessel and ends at a fork, leaving fine branches uncovered." width="1672" height="941" fetchpriority="high">
-<figcaption>Artistic representation of vessel branches missed despite a high Dice score. <span class="art-origin">AI-generated</span></figcaption>
+<figcaption>Artistic representation of fine branches missed in vessel segmentation despite a high Dice score (pixel-wise F1). <span class="art-origin">AI-generated illustration.</span></figcaption>
 </figure>
 </header><div class="article-shell"><article class="prose essay">
-<p class="lead-para">A missing vessel can account for a tiny fraction of a vascular tree and still sever the only path to a branch. What would a high Dice score tell us about the reliability of that path?</p>
-<p>There are two distinct questions here. Within one image, the Dice coefficient measures foreground overlap. It says little about where the errors occur. Across images, the way we combine Dice scores determines how much influence each specimen has on the result. We can isolate this second effect by keeping every prediction fixed.</p>
-<h2>What does the pooled score estimate?</h2>
+<p class="lead-para">If two segmentations give a tumour the same volume, do they identify the same tissue? The <strong>Dice similarity coefficient</strong> (DSC), also called the Sørensen–Dice index, measures how much the two regions overlap in space.</p>
+<p>Researchers use Dice to evaluate how well a model delineates nuclei in a micrograph, blood vessels in a retinal image or a tumour in an MRI scan. In binary segmentation, each pixel belongs either to the structure of interest or to the background. The pixels assigned to the structure form the foreground mask. In a 3D image, the same comparison uses voxels <a href="#ref-segmentation">[1]</a>.</p>
+<p>Why focus on the foreground? Suppose vessels occupy just 1% of an image. A model that labels every pixel as background achieves <strong>99% accuracy</strong> while missing every vessel. Its <strong>Dice score is zero</strong>. Correctly labelled background pixels contribute nothing to Dice.</p>
+<h2 id="dice-f1">When are Dice and F1 the same score?</h2>
+<p>Dice is twice the number of pixels shared by the predicted and reference masks divided by the sum of their foreground pixel counts. It ranges from 0 for no overlap to 1 for a perfect match. If both masks are empty, the formula gives 0/0, so the evaluation protocol must specify how to handle that case.</p>
+<div class="callout">
+<strong>Dice = pixel-wise F1 = 2TP / (2TP + FP + FN)</strong>
+<p>For a vessel mask, true positives (TP) are vessel pixels marked in both masks. False positives (FP) are extra pixels marked only by the model. False negatives (FN) are vessel pixels the model missed.</p>
+</div>
+<p><strong>Precision</strong> asks what fraction of the predicted vessel pixels the reference confirms. <strong>Recall</strong> asks what fraction of the reference vessel pixels the model recovers. Their harmonic mean is the <strong>F1 score</strong>. For the same binary foreground, pixel set and aggregation rule, F1 and Dice are mathematically identical <a href="#ref-f1">[2]</a>.</p>
+<p>The unit matters. An object-level F1 counts matched, missed and extra objects. A missed nucleus counts as one false negative at the object level, but may contribute hundreds of false-negative pixels to the Dice calculation.</p>
+<p><a href="../methods-lab/bml-001/metrics/#dice">Try Dice in BioImago Lab</a>. Select <em>Copy reference</em> to start at 1. Add a pixel outside the reference, then remove one inside it. Watch how each edit changes the score.</p>
+<h2 id="vessel-branches">How can a segmentation miss a branch and still score 0.995?</h2>
+<p>Imagine a reference mask containing 1,000 vessel pixels. A model recovers 990 and adds no extra pixels. Its Dice score is 2 × 990 / (990 + 1,000) ≈ <strong>0.995</strong>.</p>
+<p>Where are the ten missing pixels? Along the edge of a wide vessel, their loss may slightly narrow the estimated diameter. At a bifurcation, the same ten pixels could form an entire fine branch. Dice gives both predictions the same score. A study of vascular branching would reach different conclusions from the two masks <a href="#ref-cldice">[3]</a>.</p>
+<p>Now let the reference contain only 20 vessel pixels. Missing ten of them, again with no extra pixels, gives 2 × 10 / (10 + 20) ≈ <strong>0.667</strong>. The same absolute error costs much more on a small target. What happens when a study combines specimens with very different target sizes?</p>
+<h2 id="pooling">What does the pooled score estimate?</h2>
 <p>Consider two synthetic specimens with 900 and 100 foreground pixels. These counts describe target area, independent of image dimensions. In each specimen, both models predict the correct total area. Their masks differ in position and overlap with the reference.</p>
 <figure class="evidence-table">
 <figcaption><strong>Two models, two specimens</strong><span>BioImago worked example · synthetic counts</span></figcaption>
@@ -113,7 +130,7 @@
 <tbody><tr><th scope="row">Large target</th><td>900</td><td>882</td><td>792</td></tr>
 <tr><th scope="row">Small target</th><td>100</td><td>40</td><td>80</td></tr></tbody></table>
 <p>Overlap counts the pixels shared by a prediction and its reference. Model A omits 60 pixels of the smaller target and includes 60 pixels outside it.</p></figure>
-<p>Dice is twice the area of intersection divided by the sum of the predicted and reference areas. Because those areas are equal here, dividing each overlap by the reference area gives the individual scores. Model A scores 0.98 and 0.40. Model B scores 0.88 and 0.80.</p>
+<p>Here the predicted and reference areas are equal for each specimen, so Dice simplifies to the overlap divided by the reference area. Model A scores 0.98 and 0.40. Model B scores 0.88 and 0.80.</p>
 <p><strong>Pool the foreground counts.</strong> Model A scores (882 + 40) / 1,000 = <strong>0.922</strong>. Model B scores (792 + 80) / 1,000 = 0.872. Model A gains 90 pixels of overlap on the large target and loses 40 on the small one.</p>
 <p><strong>Average the two specimen scores.</strong> Model A scores (0.98 + 0.40) / 2 = 0.69. Model B scores (0.88 + 0.80) / 2 = <strong>0.84</strong>. The advantage of 0.40 for B on the small target now outweighs the advantage of 0.10 for A on the large target.</p>
 <h2>At what weight does the ranking reverse?</h2>
@@ -152,10 +169,10 @@
 <p>In general, a pooled Dice score is a weighted mean of the specimen scores. Each weight is proportional to the sum of the predicted and reference foreground areas. This follows by summing the Dice numerators and denominators separately. When the models predict different areas, <strong>pooling can give the same specimen a different weight for each model</strong>. The shared weight in the graph isolates one effect under the equal-area assumption.</p>
 <h2>Which comparison supports the biological claim?</h2>
 <p>For a uniformly sampled specimen from this pair, B has the higher expected Dice. If the endpoint is pooled foreground overlap across the two images, A performs better. Neither calculation establishes how often a model will miss small targets in a new cohort. That requires independent specimens and results stratified by target size.</p>
-<p>For the vascular example, inspect errors along individual branches and test whether the paths between predefined landmarks remain connected. A specimen-level mean can give every vascular tree the same influence while still overlooking a break in a thin vessel within each tree.</p>
+<p>For the vascular example, <strong>centreline Dice (clDice)</strong> measures how much of each mask’s centreline lies inside the other mask <a href="#ref-cldice">[3]</a>. If the study depends on a particular path, also test whether the segmentation connects its two endpoints. Giving every vascular tree equal weight can still leave a break in a thin vessel undetected.</p>
 <p>In a multisite study, equal weight per specimen gives a high-volume site more influence. Equal weight per site addresses a different question about transfer to a new centre. Specify the population and unit of analysis before comparing models, document how empty mask pairs are handled, and show the paired differences alongside the aggregate.</p>
 <h2>How the metric changes the question</h2>
-<p>Validation metrics quantify aspects of a discrepancy between a prediction and a reference. A useful metric responds to the errors that could change the scientific conclusion. Metrics Reloaded [1] develops a framework for selecting metrics in relation to properties of the task and data.</p>
+<p>A useful metric responds to the errors that could change the scientific conclusion. The Metrics Reloaded framework <a href="#ref-reloaded">[4]</a> guides this choice according to the task and the properties of the data.</p>
 <p>Consider two hypothetical segmentation tasks. In the first, the aim is to count nuclei. The analysis must distinguish individual objects even where they touch. In the second, the aim is to estimate irregular cell boundaries. Two models with a similar overlap score may differ substantially in the errors relevant to these tasks. The same overlap metric can therefore be informative in both cases without being sufficient in either.</p>
 <div class="table-scroll"><table><caption>Illustrative examples of complementary evaluation criteria, not universal metric prescriptions.</caption><thead><tr><th scope="col">Scientific task</th><th scope="col">Potential failure</th><th scope="col">Relevant assessment</th></tr></thead><tbody><tr><td>Cell counting</td><td>Missed or merged instances</td><td>Count error and instance-level detection performance</td></tr><tr><td>Boundary measurement</td><td>Displaced contours</td><td>Boundary-distance measures alongside overlap</td></tr><tr><td>Volumetry</td><td>Systematic overestimation</td><td>Agreement and bias of estimated volumes</td></tr><tr><td>Classification</td><td>Errors in a rare class</td><td>Class-specific performance and error analysis</td></tr></tbody></table></div>
 <figure class="image-figure mask-thumb"><div class="image-window"><img src="../assets/mask-example.png" alt="Three constructed binary masks. Predictions A and B have equal Dice of 0.8889 but one and two connected components respectively." width="1200" height="675" loading="lazy"></div><figcaption><span class="credit-key"><span class="brand-case">BioImago</span> · Constructed example</span><span class="image-credit">Constructed numerical example · <a href="../methods-lab/bml-001/python/">reproducible code and calculation</a>.</span></figcaption></figure>
@@ -166,7 +183,18 @@
 <p>A report should describe the reference and its uncertainty, state how exceptions and missing observations are handled, show errors that affect the interpretation, and explain the relationship between the chosen metrics and the intended use. A single average score is rarely a complete answer to all these questions.</p>
 <div class="callout"><strong>Working principle.</strong><p>Report the size of each error and its consequences for the measurement. Avoid declaring one method universally superior when results depend on multiple outcomes, datasets or use conditions.</p></div>
 <h2>External references</h2>
-<ol class="reference-list"><li>Maier-Hein L, Reinke A, Godau P et al. Metrics reloaded: recommendations for image analysis validation. <em>Nature Methods</em> 21, 195–212 (2024). <a href="https://doi.org/10.1038/s41592-023-02151-z">DOI</a>.</li></ol></article><aside class="read-next"><h2>In this essay</h2><a href="#weighting"><small>Interactive figure</small>Change the contribution of the smaller target ↓</a><a href="../methods-lab/bml-001/pitfalls/#aggregation"><small><span class="brand-case">BioImago Lab</span></small>Try weighting by patient or field <span aria-hidden="true">→</span></a><a href="../news/adaptfm.html"><small>News</small>An independent test for AdaptFM <span aria-hidden="true">→</span></a></aside></div>
+<ol class="reference-list">
+<li id="ref-segmentation">Taha AA, Hanbury A. <a href="https://doi.org/10.1186/s12880-015-0068-x">Metrics for evaluating 3D medical image segmentation: analysis, selection, and tool</a>. <em>BMC Medical Imaging</em> 15, 29 (2015).</li>
+<li id="ref-f1">Metrics Reloaded. <a href="https://metrics-reloaded.dkfz.de/metric-demo/segmentation">Segmentation Metrics Playground</a>. Interactive definitions of Dice, precision, recall and other segmentation metrics.</li>
+<li id="ref-cldice">Shit S, Paetzold JC, Sekuboyina A et al. <a href="https://doi.org/10.1109/CVPR46437.2021.01629">clDice – A novel topology-preserving loss function for tubular structure segmentation</a>. <em>IEEE/CVF Conference on Computer Vision and Pattern Recognition</em> (2021).</li>
+<li id="ref-reloaded">Maier-Hein L, Reinke A, Godau P et al. <a href="https://doi.org/10.1038/s41592-023-02151-z">Metrics reloaded: recommendations for image analysis validation</a>. <em>Nature Methods</em> 21, 195–212 (2024).</li>
+</ol></article>
+<aside class="read-next"><h2>In this essay</h2>
+<a href="#dice-f1"><small>Definition</small>When are Dice and F1 equivalent?</a>
+<a href="#vessel-branches"><small>Vessel segmentation</small>What can a score of 0.995 hide?</a>
+<a href="#weighting"><small>Interactive figure</small>Change the contribution of the smaller target ↓</a>
+<a href="../methods-lab/bml-001/pitfalls/#aggregation"><small><span class="brand-case">BioImago Lab</span></small>Try weighting by patient or field <span aria-hidden="true">→</span></a>
+<a href="../news/adaptfm.html"><small>News</small>An independent test for AdaptFM <span aria-hidden="true">→</span></a></aside></div>
 </main>
 <footer class="journal-foot shell">
   <div><a href="../">BioImago</a> <span>Independent writing on biological imaging</span></div>

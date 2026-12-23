@@ -132,11 +132,11 @@
 <a class="go" href="masking-and-fourier-correlation.html" aria-label="Read guide about masking and cryo-em">Read guide <span aria-hidden="true">→</span></a>
 </div></article>
 <article class="depth-row">
-<figure><a class="depth-art" href="beyond-a-single-score.html" aria-hidden="true" tabindex="-1"><img class="feature-art" src="../assets/depth/vessels-800.webp" alt="" width="800" height="451" loading="lazy" decoding="async"></a><figcaption>Artistic representation of vessel branches missed despite a high Dice score.</figcaption></figure>
+<figure><a class="depth-art" href="beyond-a-single-score.html" aria-hidden="true" tabindex="-1"><img class="feature-art" src="../assets/depth/vessels-800.webp" alt="" width="800" height="451" loading="lazy" decoding="async"></a><figcaption>Artistic representation of fine branches missed in vessel segmentation despite a high Dice score (pixel-wise F1). <span class="art-origin">AI-generated illustration.</span></figcaption></figure>
 <div>
 <div class="depth-meta"><span class="eyebrow">Segmentation validation</span><span>Worked example</span></div>
 <h2><a href="beyond-a-single-score.html">How does target size affect Dice-based model selection?</a></h2>
-<p>In a two-specimen example, one model misses 60% of the smaller target yet scores 0.922 on pooled Dice. Averaging Dice across specimens reverses the ranking.</p>
+<p>Dice measures how closely a predicted mask overlaps a reference mask. In our example, a model scores 0.922 across two specimens while missing 60% of the smaller target.</p>
 <a class="go" href="beyond-a-single-score.html" aria-label="Read essay about segmentation validation">Read essay <span aria-hidden="true">→</span></a>
 </div></article>
 <article class="depth-row">

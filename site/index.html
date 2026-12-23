@@ -62,12 +62,12 @@
 <section class="lead-story" aria-label="Featured essay">
 <div class="lead-copy"><div class="eyebrow"><a href="./perspectives/">In Depth</a> &nbsp; / &nbsp; Segmentation validation</div>
 <h1><a href="./perspectives/beyond-a-single-score.html">How does target size affect Dice-based model selection?</a></h1>
-<p>In a two-specimen example, one model misses 60% of the smaller target yet scores 0.922 on pooled Dice. Averaging Dice across specimens reverses the ranking.</p>
+<p>Dice measures how closely a predicted mask overlaps a reference mask. In our example, a model scores 0.922 across two specimens while missing 60% of the smaller target.</p>
 <a class="go" href="./perspectives/beyond-a-single-score.html">Explore the analysis <span aria-hidden="true">→</span></a>
 </div>
 <figure class="editorial-cover">
 <a href="./perspectives/beyond-a-single-score.html" aria-label="Read the analysis of target size and Dice-based model selection"><img class="feature-art" src="./assets/depth/vessels.webp" srcset="./assets/depth/vessels-800.webp 800w, ./assets/depth/vessels.webp 1672w" sizes="(max-width: 800px) 94vw, (max-width: 1340px) 48vw, 635px" alt="A turquoise segmentation mesh covers the main blood vessel and ends at a fork, leaving fine branches uncovered." width="1672" height="941" fetchpriority="high"></a>
-<figcaption>Artistic representation of vessel branches missed despite a high Dice score. <span class="art-origin">AI-generated</span></figcaption>
+<figcaption>Artistic representation of fine branches missed in vessel segmentation despite a high Dice score (pixel-wise F1). <span class="art-origin">AI-generated illustration.</span></figcaption>
 </figure>
 </section>
 <div class="below-lead">
