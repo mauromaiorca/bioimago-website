@@ -2,10 +2,7 @@
 <urlset xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://bioimago.eu/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <image:image>
-      <image:loc>https://bioimago.eu/assets/brain-dapi.jpg</image:loc>
-    </image:image>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://bioimago.eu/about/</loc>
@@ -135,7 +132,7 @@
   </url>
   <url>
     <loc>https://bioimago.eu/perspectives/beyond-a-single-score.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <image:image>
       <image:loc>https://bioimago.eu/assets/mask-example.png</image:loc>
     </image:image>

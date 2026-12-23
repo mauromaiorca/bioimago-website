@@ -70,10 +70,15 @@ Contextual original scientific images used as visual references for AI-generated
 
 ## AI-generated article covers
 
-The four `art-*.webp` covers are conceptual editorial illustrations generated with AI. They are not experimental data, accurate molecular structures or images from the publications. Original reference image licences and credits appear above and on the corresponding article pages. Generation prompts and source-paper records are in [COVER_ART.md](COVER_ART.md).
+The four research news covers are conceptual editorial illustrations generated with AI. They are not experimental data, accurate molecular structures or images from the publications. Original reference image licences and credits appear above and on the corresponding article pages. Generation prompts and source-paper records are in [COVER_ART.md](COVER_ART.md).
 
 ## BML-003 · Image registration
 
 [Align the landmarks](https://bioimago.eu/methods-lab/bml-003/#landmarks) uses the four registered reference grids credited above. The editor applies a piecewise affine deformation to the broad source before filtering and recombining the pair. Keep the original credits and licences with exported images. The JSON export includes the attribution for the chosen pair.
 
 Both plots in [Masking and local registration](https://bioimago.eu/perspectives/masking-and-local-registration.html) are original Bioimago numerical illustrations (2026, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). The samples and displacements are synthetic.
+
+
+## Home page · Segmentation validation
+
+[Equal weight per specimen](art-specimen-weight.webp) illustrates the [Bioimago essay on averaging Dice](../perspectives/beyond-a-single-score.html). Bioimago generated this conceptual illustration with OpenAI’s image generation tool in December 2026. The tissue sections and the two outlines are illustrative. The numerical example in the article uses synthetic pixel counts. The [JPEG](art-specimen-weight.jpg) supplies the link preview. See the [cover notes and prompts](COVER_ART.md#equal-weight-per-specimen).
