@@ -2,7 +2,7 @@
 
 Independent writing on biological imaging and analysis.
 
-[Mauro Maiorca](https://bioimago.eu/editor/) edits BioImago. The main navigation is Home, News, Editor, In Depth, BioImago Lab and About. Funding is in the footer.
+[Mauro Maiorca](https://bioimago.eu/editor/) edits BioImago. The main navigation is Home, News, In Depth, BioImago Lab and About. The editor profile is linked from About and the article bylines. Funding is in the footer.
 
 - [Research news](https://bioimago.eu/news/) and [RSS feed](https://bioimago.eu/feed.xml)
 - [Grants, fellowships and access to imaging facilities](https://bioimago.eu/funding/)
