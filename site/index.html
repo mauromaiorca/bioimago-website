@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BioImago | Validation of deep learning and AI in biological imaging</title>
-<meta name="description" content="Validation of deep learning and AI in biological imaging: what was tested, on which data, and which claim the result can support.">
+<title>BioImago | Independent analysis of biological imaging</title>
+<meta name="description" content="Independent commentary on biological imaging papers, in-depth analysis of microscopy and cryo-EM methods, interactive experiments and funding opportunities.">
 <meta name="theme-color" content="#122a30">
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://bioimago.eu/">
@@ -12,13 +12,13 @@
 <meta property="og:site_name" content="BioImago">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_GB">
-<meta property="og:title" content="BioImago | Validation of deep learning and AI in biological imaging">
-<meta property="og:description" content="Validation of deep learning and AI in biological imaging: what was tested, on which data, and which claim the result can support.">
+<meta property="og:title" content="BioImago | Independent analysis of biological imaging">
+<meta property="og:description" content="Independent commentary on biological imaging papers, in-depth analysis of microscopy and cryo-EM methods, interactive experiments and funding opportunities.">
 <meta property="og:url" content="https://bioimago.eu/">
-<meta property="og:image" content="https://bioimago.eu/assets/diagrams/dice.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="675">
-<meta property="og:image:alt" content="Pooled Dice favours A over B, 0.922 to 0.872. Equal specimen weights favour B over A, 0.840 to 0.690.">
+<meta property="og:image" content="https://bioimago.eu/assets/depth/vessels.jpg">
+<meta property="og:image:width" content="1672">
+<meta property="og:image:height" content="941">
+<meta property="og:image:alt" content="AI-generated illustration. A turquoise segmentation mesh covers the main blood vessel and ends at a fork, leaving fine branches uncovered.">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -26,7 +26,7 @@
   "@id": "https://bioimago.eu/#website",
   "url": "https://bioimago.eu/",
   "name": "BioImago",
-  "description": "Validation of deep learning and AI in biological imaging: what was tested, on which data, and which claim the result can support.",
+  "description": "Independent commentary on biological imaging papers, in-depth analysis of microscopy and cryo-EM methods, interactive experiments and funding opportunities.",
   "inLanguage": "en-GB",
   "editor": {
     "@type": "Person",
@@ -35,7 +35,7 @@
     "url": "https://bioimago.eu/editor/",
     "sameAs": "https://orcid.org/0000-0001-8329-6967"
   },
-  "image": "https://bioimago.eu/assets/diagrams/dice.png",
+  "image": "https://bioimago.eu/assets/depth/vessels.jpg",
   "alternateName": "bioimago.eu"
 }</script>
 <link rel="icon" type="image/png" href="./assets/favicon.png">
@@ -47,7 +47,7 @@
 <a href="#main" class="skip">Skip to content</a>
 <header class="journal-head">
   <div class="shell journal-bar">
-    <a class="wordmark" href="./" aria-label="BioImago home"><span class="symbol" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="brand-name">BioImago</span><span class="brand-note" aria-hidden="true">AI validation in<br>biological imaging</span></a>
+    <a class="wordmark" href="./" aria-label="BioImago home"><span class="symbol" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="brand-name">BioImago</span><span class="brand-note" aria-hidden="true">Biological imaging<br>and analysis</span></a>
     <nav aria-label="Main navigation">
       <a href="./" aria-current="page">Home</a>
       <a href="./news/">News</a>
@@ -59,16 +59,15 @@
   </div>
 </header>
 <main id="main" class="shell front">
-<div class="editorial-line"><p>Validation of deep learning and AI in biological imaging: what was tested, on which data, and which claim the result can support.</p><a href="./editor/" rel="author">Mauro Maiorca</a></div>
 <section class="lead-story" aria-label="Featured essay">
 <div class="lead-copy"><div class="eyebrow"><a href="./perspectives/">In Depth</a> &nbsp; / &nbsp; Segmentation validation</div>
 <h1><a href="./perspectives/beyond-a-single-score.html">How does target size affect Dice-based model selection?</a></h1>
-<p>Dice measures overlap between predicted and reference masks. Model A scores 0.922 when pixels are pooled, yet misses 60% of the smaller target. Which specimen should carry more weight?</p>
+<p>Dice measures how closely a predicted mask overlaps a reference mask. In our example, a model scores 0.922 across two specimens while missing 60% of the smaller target.</p>
 <a class="go" href="./perspectives/beyond-a-single-score.html">Explore the analysis <span aria-hidden="true">→</span></a>
 </div>
 <figure class="editorial-cover">
-<a href="./perspectives/beyond-a-single-score.html" aria-label="Read the analysis of target size and Dice-based model selection"><img class="feature-art" src="./assets/diagrams/dice.png" alt="Pooled Dice favours A over B, 0.922 to 0.872. Equal specimen weights favour B over A, 0.840 to 0.690." width="1200" height="675" fetchpriority="high"></a>
-<figcaption>Two synthetic specimens. Giving each equal weight reverses the model ranking.</figcaption>
+<a href="./perspectives/beyond-a-single-score.html" aria-label="Read the analysis of target size and Dice-based model selection"><img class="feature-art" src="./assets/depth/vessels.webp" srcset="./assets/depth/vessels-800.webp 800w, ./assets/depth/vessels.webp 1672w" sizes="(max-width: 800px) 94vw, (max-width: 1340px) 48vw, 635px" alt="A turquoise segmentation mesh covers the main blood vessel and ends at a fork, leaving fine branches uncovered." width="1672" height="941" fetchpriority="high"></a>
+<figcaption>Artistic representation of fine branches missed in vessel segmentation despite a high Dice score (pixel-wise F1). <span class="art-origin">AI-generated illustration.</span></figcaption>
 </figure>
 </section>
 <div class="below-lead">
@@ -89,16 +88,16 @@
 <section class="further-reading" aria-labelledby="more-depth">
 <div class="title-row"><h2 id="more-depth">In Depth</h2><a class="go" href="./perspectives/">All essays <span aria-hidden="true">→</span></a></div>
 <div class="further-grid">
-<figure><h3><a href="./perspectives/masking-and-local-registration.html"><img class="feature-art" src="./assets/diagrams/fit.png" alt="Local fitting gives errors of 1 and 7 pixels at two targets. With equal weights both errors are 3 pixels." width="1200" height="675" loading="lazy" decoding="async">Can a mask make the wrong alignment look right?</a></h3><figcaption>Synthetic targets. A local fit reduces the error nearby and increases it further away.</figcaption></figure>
-<figure><h3><a href="./perspectives/masking-and-fourier-correlation.html"><img class="feature-art" src="./assets/diagrams/fsc.png" alt="The 0.143 crossing changes from 2.125 Å to 1.912 Å or 1.908 Å with a mask." width="1200" height="675" loading="lazy" decoding="async">Did the reconstruction improve, or did the mask change?</a></h3><figcaption>BioImago calculation on <a href="https://www.ebi.ac.uk/emdb/EMD-41230">EMD-41230</a>. Uncorrected FSC at 0.143.</figcaption></figure>
-<figure><h3><a href="./perspectives/cryo-em-map-quality.html"><img class="feature-art" src="./assets/diagrams/ligand.png" alt="The same ring in two orientations places the orange group at opposite ends of a pocket." width="1200" height="675" loading="lazy" decoding="async">Does a sharper map support the same ligand pose?</a></h3><figcaption>Thought experiment. One substituent distinguishes the two poses.</figcaption></figure>
-<figure><h3><a href="./perspectives/image-to-evidence.html"><img class="feature-art" src="./assets/diagrams/intensity.png" alt="Mean intensity falls from 120 to 70 in A and from 100 to 85 in B." width="1200" height="675" loading="lazy" decoding="async">Can a background correction reverse an intensity difference?</a></h3><figcaption>Synthetic measurements. Local background subtraction reverses the difference.</figcaption></figure>
+<figure><h3><a href="./perspectives/masking-and-local-registration.html"><img class="feature-art" src="./assets/depth/registration-800.webp" alt="" width="800" height="451" loading="lazy" decoding="async">Can a mask make the wrong alignment look right?</a></h3><figcaption>Artistic representation of cortical misalignment outside the fitting mask.</figcaption></figure>
+<figure><h3><a href="./perspectives/masking-and-fourier-correlation.html"><img class="feature-art" src="./assets/depth/apoferritin-800.webp" alt="" width="800" height="451" loading="lazy" decoding="async">Did the reconstruction improve, or did the mask change?</a></h3><figcaption>Artistic representation of mask-dependent resolution estimates in cryo-EM.</figcaption></figure>
+<figure><h3><a href="./perspectives/cryo-em-map-quality.html"><img class="feature-art" src="./assets/depth/ligand-800.webp" alt="" width="800" height="451" loading="lazy" decoding="async">Does a sharper map support the same ligand pose?</a></h3><figcaption>Artistic representation of an ambiguous ligand pose in cryo-EM.</figcaption></figure>
+<figure><h3><a href="./perspectives/image-to-evidence.html"><img class="feature-art" src="./assets/depth/fluorescence-800.webp" alt="" width="800" height="451" loading="lazy" decoding="async">Can a background correction reverse an intensity difference?</a></h3><figcaption>Artistic representation of background bias in nuclear fluorescence.</figcaption></figure>
 </div>
-<p class="art-credit">Diagrams by BioImago · <a href="./about/#image-credits">Sources and credits</a></p>
+<p class="art-credit">AI-generated illustrations · <a href="./about/#image-credits">Image credits</a></p>
 </section>
 </main>
 <footer class="journal-foot shell">
-  <div><a href="./">BioImago</a> <span>Validation of deep learning and AI in biological imaging: what was tested, on which data, and which claim the result can support.</span></div>
+  <div><a href="./">BioImago</a> <span>Independent writing on biological imaging</span></div>
   <div><a href="./funding/">Funding</a><a href="./about/#editorial">Editorial approach</a><a href="./about/#image-credits">Image credits</a><a href="./feed.xml">News RSS</a></div>
 </footer>
 </body>

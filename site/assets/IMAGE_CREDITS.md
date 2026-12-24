@@ -41,9 +41,9 @@ the SIL Open Font License. Font files and both OFL texts are included in
 The WOFF2 files were compressed with FontTools without removing glyphs.
 
 
-## Current home and News graphics
+## Technical diagrams
 
-See the [source notes for the original diagrams](diagrams/README.md). Historical News artwork below is retained for provenance.
+See the [source notes for the original diagrams](diagrams/README.md). The editorial covers are documented in [COVER_ART.md](COVER_ART.md).
 
 ## Archived research news figures (December 2026)
 Generated locally for BioImago by `render_news_figures.py`. These are
@@ -72,9 +72,9 @@ Contextual original scientific images used as visual references for AI-generated
 | news-cover-ffpe.jpg | [DntsS (HEMS, i3S)](https://commons.wikimedia.org/wiki/File:Multiplex_immunofluorescence_of_an_ileal_lymphoid_follicle.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | Reduced resolution; no cropping or colour alteration. |
 | news-cover-solvar.jpg | [Helena-Bueno et al. · PDB 8RD8](https://commons.wikimedia.org/wiki/File:P._urativorans_70S_ribosome_with_Balon_and_RaiA.jpg) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | Original file, unchanged. |
 
-## Archived AI-generated News covers
+## AI-generated News covers
 
-The four former research news covers were conceptual editorial illustrations generated with AI. They are not experimental data, accurate molecular structures or images from the publications. Original reference image licences and credits appear above and on the corresponding article pages. Generation prompts and source-paper records are in [COVER_ART.md](COVER_ART.md).
+The four research news covers are conceptual editorial illustrations generated with AI. They are not experimental data, accurate molecular structures or images from the publications. Original reference image licences and credits appear above and on the corresponding article pages. Generation prompts and source-paper records are in [COVER_ART.md](COVER_ART.md).
 
 ## BML-003 · Image registration
 

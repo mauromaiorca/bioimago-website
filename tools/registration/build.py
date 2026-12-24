@@ -13,7 +13,7 @@ LAB = SITE / 'methods-lab'
 BML = LAB / 'bml-003'
 SHARED = LAB / 'bml-002'
 REVIEW = SITE / 'perspectives/masking-and-local-registration.html'
-VERSION = '1.0.2'
+VERSION = '1.0.3'
 ARCHIVE = 'BML-003-v' + VERSION
 ASSETS = ['mask-displacement.png', 'fit-and-test.png']
 ART = 'registration.webp'
@@ -89,7 +89,7 @@ def render(article=False, offline=False):
     refs = re.findall(r'href="(https://(?:doi.org|pubmed.ncbi.nlm.nih.gov|pmc.ncbi.nlm.nih.gov|www.nature.com|www.frontiersin.org|tc.copernicus.org|iopscience.iop.org)/[^"]+)"', content)
     data.update({'@id':url + ('#article' if article else '#lesson'), 'url':url, 'name':title,
                  'image':image, 'description':DESCRIPTION[article], 'citation':list(dict.fromkeys(refs)),
-                 'dateModified':'2026-12-23', 'datePublished':'2026-12-22'})
+                 'dateModified':'2026-12-24', 'datePublished':'2026-12-22'})
     if article:
         data.update(headline=title, mainEntityOfPage=url)
     else:
@@ -117,7 +117,7 @@ def archive(licence):
     buffer = BytesIO()
     with ZipFile(buffer, 'w') as package:
         for name, blob in sorted(files.items()):
-            info = ZipInfo(ARCHIVE+'/'+name, (2026,12,23,0,0,0))
+            info = ZipInfo(ARCHIVE+'/'+name, (2026,12,24,0,0,0))
             info.external_attr = 0o100644 << 16
             package.writestr(info, blob, compress_type=ZIP_DEFLATED, compresslevel=9)
     return buffer.getvalue()

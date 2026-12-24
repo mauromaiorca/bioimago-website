@@ -1,6 +1,6 @@
 # Editorial cover artwork
 
-The In Depth articles use AI-generated covers. Home and News use [original diagrams](diagrams/README.md) as of 23 December 2026. Former News covers are documented for provenance only. The AI-generated covers present scientific questions. The data figures and the original micrographs carry separate source notes.
+BioImago created these editorial illustrations with OpenAI’s image generation tool. Home, News and In Depth label them as AI-generated. The original research images and the [technical diagrams](diagrams/README.md) have separate source notes.
 
 ## In Depth
 

@@ -297,7 +297,7 @@ def archive():
     for name in ['styles.css','journal.css']:
         files[name]=re.sub(rb', url\("[^"]+\.ttf"\) format\("truetype"\)',b'',(SITE/name).read_bytes())
     # Pages for editorial content are outside the versioned teaching release.
-    files['journal.css']=files['journal.css'].split(b'\n/* Editorial introduction,',1)[0]
+    files['journal.css']=files['journal.css'].split(b'\n/* Editorial notes and contacts */',1)[0]
     # Leave the original release intact. Refresh the attribution in the bundled copy.
     lesson={}
     with zipfile.ZipFile(WEB/LEGACY) as old:

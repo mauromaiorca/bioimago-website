@@ -15,7 +15,7 @@ BML = LAB / 'bml-002'
 ESSAY = SITE / 'perspectives/masking-and-fourier-correlation.html'
 LESSON = BASE + 'methods-lab/bml-002/'
 ARTICLE = BASE + ESSAY.relative_to(SITE).as_posix()
-VERSION = '1.8.0'
+VERSION = '1.8.1'
 ARCHIVE = 'BML-002-v' + VERSION + '.zip'
 CHART = 'masking-fsc.png'
 ALT = 'Simulated FSC under three masking conditions. At shell 6, FSC rises from @FSC_RAW@ unmasked to @FSC_HARD@ with a hard mask and falls to @FSC_SOFT@ with a soft mask.'
@@ -125,7 +125,7 @@ def render(main, is_lab, offline):
 <meta name="twitter:card"''', head, flags=re.S)
     meta.update({'@id':url+('#lesson' if is_lab else '#article'), 'name':title, 'url':url,
                  'image':image, 'description':description, 'datePublished':'2026-12-22',
-                 'dateModified':'2026-12-23', 'license':'https://creativecommons.org/licenses/by/4.0/',
+                 'dateModified':'2026-12-24', 'license':'https://creativecommons.org/licenses/by/4.0/',
                  'citation':list(dict.fromkeys(re.findall(r'href="(https://(?:doi.org|pubmed.ncbi.nlm.nih.gov|pmc.ncbi.nlm.nih.gov|scikit-image.org)/[^"]+)"', main)))})
     if is_lab:
         meta['hasPart'].update(url=LESSON+ARCHIVE, license=LESSON+'LICENSE-MIT.txt', version=VERSION)
@@ -164,7 +164,7 @@ def archive(values, licence):
     buf = BytesIO()
     with ZipFile(buf, 'w') as package:
         for name, blob in sorted(files.items()):
-            info = ZipInfo(ARCHIVE[:-4]+'/'+name, (2026,12,23,0,0,0))
+            info = ZipInfo(ARCHIVE[:-4]+'/'+name, (2026,12,24,0,0,0))
             info.external_attr = 0o100644 << 16
             package.writestr(info, blob, compress_type=ZIP_DEFLATED, compresslevel=9)
     return buf.getvalue()

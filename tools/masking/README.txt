@@ -1,5 +1,5 @@
 BioImago Methods Lab · BML-002 · Which details can you trust?
-Version 1.8.0 · 23 December 2026 · Mauro Maiorca (curator)
+Version 1.8.1 · 24 December 2026 · Mauro Maiorca (curator)
 https://bioimago.eu/methods-lab/bml-002/
 
 Extract the full folder. Open index.html in a modern browser with JavaScript.

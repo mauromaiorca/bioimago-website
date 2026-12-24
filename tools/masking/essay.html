@@ -4,7 +4,7 @@
 <div class="eyebrow"><a href="../perspectives/">In Depth</a> &nbsp; / &nbsp; Image analysis and cryo-EM</div>
 <h1>Did the reconstruction improve, or did the mask change?</h1>
 <p>How to separate a change in the region you measure from a change in the evidence for fine detail. A practical guide using two deposited cryo-EM half-maps and JANAS.</p>
-<div class="signature"><a href="../editor/" rel="author">Mauro Maiorca</a> <span>·</span> Analysis · BML-002 <span>·</span> Updated <time datetime="2026-12-23">23 December 2026</time></div></div>
+<div class="signature">BioImago essay · BML-002 &nbsp; · &nbsp; Updated <time datetime="2026-12-23">23 December 2026</time></div></div>
 <figure class="editorial-cover">
 <img class="feature-art" src="@ART@apoferritin.webp" alt="A translucent envelope peels away from a cutaway illustration of the hollow apoferritin cage." width="1672" height="941" fetchpriority="high">
 <figcaption>Artistic representation of mask-dependent resolution estimates in cryo-EM. <span class="art-origin">AI-generated illustration.</span></figcaption>
@@ -108,12 +108,13 @@ done</code></pre></details>
 <p><strong>Report the comparison that supports your claim.</strong> State the voxel size, mask source, distance from the object, edge function, frequency bins, correction and half-set provenance. Publish the weights and curves. If a proposed improvement vanishes under a common mask, the evidence supports a change in measurement conditions. The claim that the reconstruction improved needs a separate test.</p>
 <p class="scope">Data from <a href="https://www.ebi.ac.uk/emdb/EMD-41230">Aiyer et al., EMD-41230</a>. The sphere, taper and comparisons are BioImago’s choices. Original text, plots and derived numerical examples use <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The <a href="@ASSET@LICENSE-MIT.txt">MIT licence</a> covers the BioImago code.</p>
 
+<p class="end-credit">By <a href="../editor/" rel="author">Mauro Maiorca</a></p>
 <section class="reading-note" id="reading-record" aria-labelledby="reading-label">
 <h2 id="reading-label">Reading record</h2>
 <p>Sources included the full texts of Aiyer et al., Scheres and Chen, Chen et al. and the EMPROVE preprint, together with the JANAS release description. We also consulted the full papers on optical resolution, microscopy metadata, reliable FSC estimates and circular analysis linked above. We reran JANAS 2.1.7.1 on the deposited apoferritin half-maps and reproduced all seven uncorrected curves at 128 bins. Independent NumPy calculations checked the synthetic control. The branching vessel is a separate simulation.</p>
 
-<p><strong>Editorial status.</strong> AI assisted the source checks and drafting. Mauro Maiorca’s review is pending.</p>
-<p><strong>Declaration of interest.</strong> Mauro Maiorca co-authored the EMPROVE preprint and develops JANAS, the software used for this analysis. Mauro Maiorca co-authored the <a href="https://pubmed.ncbi.nlm.nih.gov/38157562/">ChemEM paper</a> on ligand docking in cryo-EM maps.</p>
+<p><strong>Editorial status.</strong> AI assisted the source checks and drafting. The editor’s review is pending.</p>
+<p><strong>Declaration of interest.</strong> The editor co-authored the EMPROVE preprint and develops JANAS, the software used for this analysis. He also co-authored the <a href="https://pubmed.ncbi.nlm.nih.gov/38157562/">ChemEM paper</a> on ligand docking in cryo-EM maps.</p>
 <h2 id="corrections">Corrections and updates</h2>
 <p><time datetime="2026-12-23">23 December 2026</time> · Clarified the provenance of the ligand comparison and the limits of the Q-score. Replaced the synthetic object and recalculated its curves. At shell 6 the values are @FSC_RAW@, @FSC_HARD@ and @FSC_SOFT@ for the unmasked, hard and soft conditions. The deposited half-map results are unchanged.</p>
 </section>

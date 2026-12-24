@@ -1,6 +1,6 @@
 # [BioImago](https://bioimago.eu/)
 
-Validation of deep learning and AI in biological imaging: what was tested, on which data, and which claim the result can support.
+Independent writing on biological imaging and analysis.
 
 [Mauro Maiorca](https://bioimago.eu/editor/) edits BioImago. The main navigation is Home, News, Editor, In Depth, BioImago Lab and About. Funding is in the footer.
 
@@ -26,7 +26,7 @@ Keep the public Google verification HTML file and the IndexNow verification text
 
 ## Editorial structure and lab checks
 
-News separates the source paper and authors from the editorial analysis and proposed tests. Include the DOI, the scope of the reading, and a distinct credit for each figure. Home and News use original diagrams with source notes in site/assets/diagrams. In Depth retains labelled cover illustrations. Link the byline to Editor, state relevant interests and record dated substantive changes. Confirm human review only when the editor has checked that article. News links in the archive populate the RSS feed. The In Depth essays retain their established URLs. The earlier Images, Methods, Resources and Software pages are compatibility redirects. Leave them outside the sitemap.
+News separates the source paper and authors from the editorial analysis and proposed tests. Include the DOI, the scope of the reading, and a distinct credit for each figure. Home, News and In Depth use labelled editorial illustrations. Keep the technical diagram sources in site/assets/diagrams. Place a discreet byline linked to Editor just before the reading record, state relevant interests and record dated substantive changes. Confirm human review only when the editor has checked that article. News links in the archive populate the RSS feed. The In Depth essays retain their established URLs. The earlier Images, Methods, Resources and Software pages are compatibility redirects. Leave them outside the sitemap.
 
 The teaching topics are under site/methods-lab. Shared calculations are in models.js and interaction logic is in practical.js. For changes to a topic, the shared styles or the scripts, rebuild the four self-contained downloads and check them from the repository root.
 
