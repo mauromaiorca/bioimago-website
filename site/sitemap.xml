@@ -7,21 +7,6 @@
   <url>
     <loc>https://bioimago.eu/about/</loc>
     <lastmod>2026-12-29</lastmod>
-    <image:image>
-      <image:loc>https://bioimago.eu/assets/hela-intensity.jpg</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://bioimago.eu/assets/hela-confocal.jpg</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://bioimago.eu/assets/brain-dapi.jpg</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://bioimago.eu/assets/tomography.jpg</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://bioimago.eu/assets/cryo-validation.jpg</image:loc>
-    </image:image>
   </url>
   <url>
     <loc>https://bioimago.eu/editor/</loc>
