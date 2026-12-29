@@ -2,7 +2,7 @@
 <header class="ms-head">
 <div class="eyebrow"><a href="@LAB@"><span class="brand-case">BioImago Lab</span></a> &nbsp; / &nbsp; BML-002 &nbsp; · &nbsp; Image formation, context, and masking</div>
 <h1>Which details can you trust?</h1>
-<p>Why does the same image show a different face when you blur it? Which structures disappear on a coarser pixel grid? Can a mask raise a correlation score without revealing new detail?</p>
+<p>Seven linked experiments follow one image from acquisition to a resolution claim. Sample and blur it to see which structures reach the detector and what fills the missing angles of a tilt series. Filter it, read its histogram and paint a mask. Reshape the mask, soften its edge and remove directions in Fourier space. Then measure how far each choice moves a Fourier ring or shell correlation while the data stay the same.</p>
 @MOTIVATION@
 <div class="ms-links"><a href="@ESSAY@">Read the In Depth essay →</a><a href="#notes">Methods and sources ↓</a>@KIT@</div>
 </header>
@@ -368,6 +368,6 @@ janas_utils map_histogram half1.mrc soft.mrc --bins 128</code></pre>
 
 <p>Opening applies erosion followed by dilation. Closing reverses that order. The minimum and maximum use the selected flat neighbourhood clipped to the field. Intermediate mask weights are retained. The soft edge uses a Gaussian with a radius of ⌈3σ⌉ pixels. At the image boundary the kernel is clipped and renormalised. The Fourier filter uses a periodic grid with paired, conjugate-symmetric edits.</p>
 <p>Read <a href="https://doi.org/10.1038/s41592-021-01327-9">Hammer et al. on metadata</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/32464426/">the brightness contrast study</a>, <a href="https://scikit-image.org/docs/stable/api/skimage.morphology.html">the morphology guide</a>, <a href="https://doi.org/10.1038/nmeth.2448">Nieuwenhuizen et al. on FRC</a> and <a href="https://doi.org/10.1016/j.ultramic.2013.06.004">Chen et al. on masking and FSC</a>.</p>
-<p>Mauro Maiorca (curator) · BML-002 v1.8.1 · BioImago Methods Lab. AI assisted with drafting, coding and testing. BioImago’s original text and synthetic numerical examples use <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Original code uses the <a href="LICENSE-MIT.txt">MIT licence</a>. These licences exclude third-party designs, photographs and publications.</p>
+<p>Mauro Maiorca (curator) · BML-002 v1.8.2 · BioImago Methods Lab. AI assisted with drafting, coding and testing. BioImago’s original text and synthetic numerical examples use <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Original code uses the <a href="LICENSE-MIT.txt">MIT licence</a>. These licences exclude third-party designs, photographs and publications.</p>
 @KIT@</div></section>
 </main>
