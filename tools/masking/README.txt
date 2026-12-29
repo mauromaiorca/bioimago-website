@@ -1,5 +1,5 @@
-BioImago Methods Lab · BML-002 · Which details can you trust?
-Version 1.8.2 · 29 December 2026 · Mauro Maiorca (curator)
+BioImago Methods Lab · BML-002 · What decides what you see in an image?
+Version 1.8.3 · 29 December 2026 · Mauro Maiorca (curator)
 https://bioimago.eu/methods-lab/bml-002/
 
 Extract the full folder. Open index.html in a modern browser with JavaScript.
