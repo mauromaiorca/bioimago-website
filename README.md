@@ -2,7 +2,7 @@
 
 Independent writing on biological imaging and analysis.
 
-[Mauro Maiorca](https://bioimago.eu/editor/) edits BioImago. The main navigation is Home, News, In Depth, BioImago Lab and About. The editor profile is linked from About and the article bylines. Funding is in the footer.
+[Mauro Maiorca](https://bioimago.eu/editor/) edits BioImago. The main navigation is Home, News, Funding, In Depth, BioImago Lab and About. The editor profile is linked from About and the article bylines. The home page lists the nearest funding dates.
 
 - [Research news](https://bioimago.eu/news/) and [RSS feed](https://bioimago.eu/feed.xml)
 - [Grants, fellowships and access to imaging facilities](https://bioimago.eu/funding/)
@@ -23,6 +23,17 @@ GitHub Pages publishes the contents of `site/` on changes to that directory on `
 After editing public pages, run `python3 tools/discovery.py` from a Git checkout with Python 3.9 or later. Commit the updated sitemap and feed with the pages. Run `python3 tools/discovery.py --check` to verify the generated files. Use a full checkout so Git can supply each page's last modification date. The RSS feed follows the news archive in editorial order.
 
 Keep the public Google verification HTML file and the IndexNow verification text file at the site root. They are excluded from the sitemap. Preserve the existing indexing exclusions.
+
+## Funding registry
+
+`site/funding/opportunities.json` is the single source for the registry. Edit a record there, set its `reviewed` date only after reading the provider's notice, and set the top-level `reviewed` date to the day of the review. Then rebuild the registry page, the CSV, the calendar and the home page selection.
+
+~~~sh
+python3 -B tools/funding/build.py
+python3 -B tools/funding/build.py --check
+~~~
+
+The home page shows the four nearest dates among open and scheduled records. `site/funding/next.js` drops dates that have passed since the review.
 
 ## Editorial structure and lab checks
 
