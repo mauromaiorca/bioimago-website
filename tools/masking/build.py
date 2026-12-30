@@ -1,13 +1,15 @@
 """Build the BML-002 lesson, linked essay and standalone archive. Requires Node.js."""
 import argparse
-from io import BytesIO
 from pathlib import Path
 import json
 import re
 import subprocess
-from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
+import sys
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent / 'zenodo'))
+import registry
+
 SITE = HERE.parents[1] / 'site'
 BASE = 'https://bioimago.eu/'
 LAB = SITE / 'methods-lab'
@@ -17,6 +19,13 @@ LESSON = BASE + 'methods-lab/bml-002/'
 ARTICLE = BASE + ESSAY.relative_to(SITE).as_posix()
 VERSION = '1.8.3'
 ARCHIVE = 'BML-002-v' + VERSION + '.zip'
+# None while the site serves the kit. An entry in zenodo/releases.json moves it to Zenodo.
+RELEASE = registry.release('BML-002', VERSION)
+LABEL = 'BML-002 · Image formation, context, and masking'
+KEYWORDS = ['bioimage analysis', 'image formation', 'sampling', 'point spread function', 'contrast transfer function',
+            'missing wedge', 'cryo-electron tomography', 'cryo-EM', 'median filter', 'intensity histogram',
+            'masking', 'mathematical morphology', 'soft-edged mask', 'Fourier ring correlation',
+            'Fourier shell correlation', 'hybrid images', 'validation', 'interactive lesson']
 CHART = 'masking-fsc.png'
 ALT = 'Simulated FSC under three masking conditions. At shell 6, FSC rises from @FSC_RAW@ unmasked to @FSC_HARD@ with a hard mask and falls to @FSC_SOFT@ with a soft mask.'
 COVER = 'emd41230-sections.png'
@@ -44,7 +53,19 @@ def overview():
     page = (LAB / 'index.html').read_text(encoding='utf-8')
     start, end = '<!-- BML-002 motivation -->', '<!-- /BML-002 motivation -->'
     note = motivation('bml-002/', '../' + ESSAY.relative_to(SITE).as_posix())
-    return (page[:page.index(start)+len(start)] + '\n' + note + '\n' + page[page.index(end):]).encode()
+    page = page[:page.index(start)+len(start)] + '\n' + note + '\n' + page[page.index(end):]
+    rows = registry.row(LABEL, RELEASE) if RELEASE else (
+        f'<div class="download-row"><strong>{LABEL}</strong><a class="source-down" download '
+        f'href="bml-002/{ARCHIVE}">Lab, essay and source (ZIP) ↓</a></div>')
+    return registry.overview(page, 'BML-002', rows).encode()
+
+
+def heading():
+    return re.search('<h1>(.*?)</h1>', (HERE / 'lab.html').read_text(encoding='utf-8'))[1]
+
+
+def summary():
+    return re.search('<h1>.*?</h1>\n<p>(.*?)</p>', (HERE / 'lab.html').read_text(encoding='utf-8'), re.S)[1]
 
 
 def control_values(text,values):
@@ -56,9 +77,12 @@ def control_values(text,values):
 
 def lesson(offline):
     kit = ('<a href="README.txt">Offline edition · Read me</a>' if offline else
-           f'<a download href="{ARCHIVE}">Lab and source · ZIP ↓</a>')
-    return ((HERE / 'lab.html').read_text(encoding='utf-8')
-            .replace('@MOTIVATION@', motivation('', '@ESSAY@'))
+           registry.kit_link(RELEASE) if RELEASE else f'<a download href="{ARCHIVE}">Lab and source · ZIP ↓</a>')
+    page = (HERE / 'lab.html').read_text(encoding='utf-8').replace('@VERSION@', VERSION)
+    if RELEASE:
+        # The header keeps the link. The closing note carries the citation of the archived release.
+        page = page.replace('@KIT@', kit, 1).replace('@KIT@', registry.cite_html(heading(), RELEASE))
+    return (page.replace('@MOTIVATION@', motivation('', '@ESSAY@'))
             .replace('@LAB@', BASE + 'methods-lab/' if offline else '../')
             .replace('@ESSAY@', 'essay.html' if offline else '../../' + ESSAY.relative_to(SITE).as_posix())
             .replace('@KIT@', kit))
@@ -130,6 +154,8 @@ def render(main, is_lab, offline):
     if is_lab:
         meta['hasPart'].update(url=LESSON+ARCHIVE, license=LESSON+'LICENSE-MIT.txt', version=VERSION)
         meta.update(version=VERSION, teaches=['Sampling and image formation','Figure and ground','Ambiguous figures','Hybrid images and spatial frequencies','Limited-angle reconstruction','Intensity histograms','Median filtering','Contrast inversion','Spatial calibration','Masking','Mathematical morphology','Mask edge tapering','Missing wedge in electron tomography','Fourier correlation'])
+        if RELEASE:
+            registry.jsonld(meta, RELEASE, ARCHIVE)
     else:
         meta.update(headline=title, mainEntityOfPage=url)
         meta['citation'].extend(['https://www.ebi.ac.uk/emdb/EMD-41230', 'https://zenodo.org/records/21294706'])
@@ -149,43 +175,65 @@ def archive(values, licence):
              'styles.css':css[css.index(':root {'):].encode(), 'journal.css':(SITE/'journal.css').read_bytes(),
              'LICENSE-MIT.txt':licence, 'verify.cjs':(HERE/'verify.cjs').read_bytes(),
              'README.txt':(HERE/'README.txt').read_bytes()}
+    prompts = (HERE/'stimuli/PROMPTS.md').read_text(encoding='utf-8')
+    if RELEASE:
+        notice = "AI assisted with drafting, coding and testing. BioImago's original text and"
+        old = ('is available in the [version 1.6.0 archive]'
+               '(https://bioimago.eu/methods-lab/bml-002/BML-002-v1.6.0.zip).')
+        readme = files['README.txt'].decode('utf-8')
+        if readme.count(notice) != 1 or prompts.count(old) != 1:
+            raise ValueError('Check the release notes in README.txt and stimuli/PROMPTS.md')
+        readme = readme.replace(notice, 'The opening picture of essay.html, apoferritin.webp, is an AI-generated\n'
+                                'illustration made for BioImago.\n\n' + notice)
+        files['README.txt'] = registry.readme(readme, RELEASE, heading()).encode()
+        files['CITATION.cff'] = registry.cff(heading(), summary(), RELEASE, KEYWORDS, LESSON)
+        # Every source image travels with the archived kit. Earlier ZIP files leave the site.
+        files['stimuli/dog.png'] = (HERE/'stimuli/dog.png').read_bytes()
+        prompts = prompts.replace(old, 'is included in this folder.')
     files['maps.py'] = (HERE/'maps.py').read_bytes()
     files[ART] = (SITE/'assets/depth'/ART).read_bytes()
     files['motivation.css'] = (LAB/'bml-001/motivation.css').read_bytes()
     files['sample-references.cjs'] = (HERE/'sample-references.cjs').read_bytes()
     files['portrait-registration.cjs'] = (HERE/'portrait-registration.cjs').read_bytes()
-    for name in ['cat.png','dog-small.png','PROMPTS.md']:
+    for name in ['cat.png','dog-small.png']:
         files['stimuli/'+name] = (HERE/'stimuli'/name).read_bytes()
+    files['stimuli/PROMPTS.md'] = prompts.encode()
     for name in ['math.js','reference-fields.js','rubin-vase-field.svg','duck-rabbit.png','einstein-1921.png','monroe-1954.png','cat-tabby.png','dog-labrador.png',
                  'acquisition.js','lab.js','masking.css','article.css','apply_mask.py',CHART,
                  COVER,'emd41230-profile.png','emd41230-histogram.png','emd41230-fsc.png',
                  'emd41230-histogram.csv','emd41230-fsc.csv','emd41230-radii.csv']:
         files[name] = (BML/name).read_bytes()
-    buf = BytesIO()
-    with ZipFile(buf, 'w') as package:
-        for name, blob in sorted(files.items()):
-            info = ZipInfo(ARCHIVE[:-4]+'/'+name, (2026,12,29,0,0,0))
-            info.external_attr = 0o100644 << 16
-            package.writestr(info, blob, compress_type=ZIP_DEFLATED, compresslevel=9)
-    return buf.getvalue()
+    return files
 
 
-def build(check):
+def build(check, kit):
     values = data()
     licence = (LAB/'bml-001/LICENSE-MIT.txt').read_bytes()
+    files = archive(values, licence)
+    if kit:
+        if not RELEASE:
+            raise SystemExit(f'No archived release of BML-002 v{VERSION} in {registry.REGISTER}')
+        print(json.dumps(registry.write_kit(ARCHIVE, files, RELEASE)))
+        return
     outputs = {LAB/'index.html':overview(), BML/'index.html':render(lesson(False), True, False).encode(),
-               ESSAY:render(essay(False,values),False,False).encode(),
-               BML/'LICENSE-MIT.txt':licence, BML/ARCHIVE:archive(values,licence)}
+               ESSAY:render(essay(False,values),False,False).encode(), BML/'LICENSE-MIT.txt':licence}
+    if not RELEASE:
+        outputs[BML/ARCHIVE] = registry.pack(ARCHIVE, files, '2026-12-29')
     for dest, content in outputs.items():
         if check:
             if not dest.exists() or dest.read_bytes()!=content:
                 raise SystemExit('Out of date: '+str(dest))
         else:
             dest.write_bytes(content)
-    print('BML-002 lab, essay, licence and ZIP '+('verified' if check else 'written'))
+    if RELEASE:
+        registry.clear(BML, 'BML-002-v*.zip', check)
+    print('BML-002 lab, essay and licence '+('verified' if check else 'written')+
+          (f' · kit v{VERSION} archived at {registry.doi_url(RELEASE)}' if RELEASE else ' · ZIP on the site'))
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true')
-    build(parser.parse_args().check)
+    parser.add_argument('--kit', action='store_true', help='write the kit of the archived release to dist/kits')
+    args = parser.parse_args()
+    build(args.check, args.kit)

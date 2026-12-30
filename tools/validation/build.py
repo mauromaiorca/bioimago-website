@@ -1,13 +1,15 @@
 """Generate the three BML-001 routes and the self-contained teaching archive."""
 import argparse
 import hashlib
-import io
 import json
 import re
+import sys
 import zipfile
 from html import escape as e
 from itertools import groupby
 from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'zenodo'))
+import registry
 from cases import cases, categories, pitfalls
 from catalogue import games
 from scenes import scene
@@ -22,6 +24,18 @@ ZIP=f'BML-001-v{VERSION}.zip'
 BIB=f'BML-001-v{VERSION}.bib'
 OFFLINE={'games':'','cases':'cases/','pitfalls':'pitfalls/'}
 LEGACY='BML-001-v1.0.0.zip'
+# The first edition is a build input. Its copy outside site/ stays when the ZIP files leave the site.
+FIRST=ROOT/'methods-lab/BML-001/legacy'/LEGACY
+# None while the site serves the kit. An entry in zenodo/releases.json moves it to Zenodo.
+RELEASE=registry.release('BML-001',VERSION)
+TITLE='Choosing image analysis validation metrics'
+LABEL='BML-001 · Choosing validation metrics'
+SUMMARY=('Explore 30 metrics for masks, objects, rankings and probabilities, work through ten research cases and '
+         'test five validation pitfalls. Each exercise asks which errors would undermine the scientific claim '
+         'before a metric is chosen.')
+KEYWORDS=['bioimage analysis','image analysis validation','validation metrics','segmentation','object detection',
+          'image classification','Dice similarity coefficient','intersection over union','sensitivity and specificity',
+          'machine learning','deep learning','metric pitfalls','interactive lesson']
 TEMPLATE=(WEB/'equal-dice/index.html').read_text(encoding='utf-8')
 REFERENCE='https://doi.org/10.1038/s41592-023-02151-z'
 PITFALLS='https://doi.org/10.1038/s41592-023-02150-0'
@@ -64,6 +78,8 @@ def metadata(mode,up):
                  'dateModified':'2026-12-23','datePublished':'2026-12-22','citation':CITATIONS,
                  'learningResourceType':'Interactive exercise','teaches':intro})
     meta['hasPart']['url']=BASE+ZIP
+    if RELEASE:
+        registry.jsonld(meta,RELEASE,ZIP)
     crumbs['itemListElement'].pop()
     if path:
         crumbs['itemListElement'].append({'@type':'ListItem','position':4,'name':tab,'item':url})
@@ -212,11 +228,14 @@ def endmatter(paths,offline):
     file=paths['root']
     companion = '' if offline else f'<p><a href="{file}../bml-002/#mask">BML-002 · Draw a mask and test its effect on Fourier correlation →</a></p>'
     downloads=('The extracted folder includes the code, the synthetic examples and the original experiment. See README.md for verification instructions.' if offline else
+               registry.kit_link(RELEASE,'mx-primary') if RELEASE else
                f'<a class="mx-primary" download href="{file+ZIP}">Download BML-001 v{VERSION} · ZIP ↓</a>')
+    cite=(registry.cite_html(TITLE,RELEASE) if RELEASE else
+          f'<p id="cite">Mauro Maiorca (curator). <cite>Choosing image analysis validation metrics</cite>. BioImago Methods Lab, BML-001, version {VERSION} (2026). <a href="{file}{BIB}" download>BibTeX</a>.</p>')
     return f'''<section class="mx-notes mx-source" id="downloads"><div><div class="eyebrow"><span class="brand-case">BioImago Methods Lab</span> · BML-001</div>
 <h2>Use the lab offline</h2><p>Explore 30 metrics, work through ten research cases and investigate five validation pitfalls in your browser. Extract the archive and open <code>index.html</code>. Progress lasts until you leave the page. A verification script and worked solutions are included.</p>{downloads}
 <p><a id="original" href="{paths['legacy']}">Original experiment · Equal Dice, different object counts →</a></p>{companion}
-<p id="cite">Mauro Maiorca (curator). <cite>Choosing image analysis validation metrics</cite>. BioImago Methods Lab, BML-001, version {VERSION} (2026). <a href="{file}{BIB}" download>BibTeX</a>.</p>
+{cite}
 <p>BioImago text, diagrams and synthetic data are available under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The <a href="{file}LICENSE-MIT.txt">MIT licence</a> covers the code. AI assisted with drafting, coding and testing. The cases are fictional teaching examples.</p></div>
 <div><div class="eyebrow">External literature and implementations</div><h2>Further reading</h2>
 <p>Maier-Hein L, Reinke A, Godau P et al. <a href="{REFERENCE}">Metrics reloaded: recommendations for image analysis validation</a>. <em>Nature Methods</em> 21, 195–212 (2024). <a href="https://www.nature.com/articles/s41592-023-02151-z/figures/1">Figure 1</a> motivates the distinction between four problem categories.</p>
@@ -283,7 +302,37 @@ def lab_index():
         raise ValueError('Missing BML-001 motivation markers in Lab index')
     reading=MOTIVATION.format(pitfalls='bml-001/pitfalls/')
     page=page[:page.index(start)+len(start)]+'\n'+reading+'\n'+page[page.index(end):]
-    return re.sub(r'href="bml-001/BML-001-v2[.][0-9]+[.][0-9]+[.]zip"',f'href="bml-001/{ZIP}"',page)
+    first=('' if RELEASE else '<a class="source-down" download href="../methods-lab/bml-001/BML-001-v1.0.0.zip">Lab, data and Python (ZIP) ↓</a>')
+    rows=(registry.row(LABEL,RELEASE) if RELEASE else
+          f'<div class="download-row"><strong>{LABEL}</strong><a class="source-down" download href="bml-001/{ZIP}">Interactive lab and source (ZIP) ↓</a></div>')
+    rows+=('<div class="download-row"><strong><a href="bml-001/equal-dice/">Original experiment · Equal Dice, different object counts</a></strong><div>'
+           +first+'<a class="source-down" download href="../assets/equal_dice_example.py">Python script ↓</a>'
+           '<a class="source-down" download href="../methods-lab/bml-001/BML-001-workbook.pdf">Worksheet (PDF) ↓</a></div></div>')
+    return registry.overview(page,'BML-001',rows)
+
+
+def original():
+    """The hand-edited first lesson. Only its link to the offline package follows the archived release."""
+    link=(f'<a href="{registry.doi_url(RELEASE)}">Offline lab, data and Python · in the BML-001 kit ↗</a>' if RELEASE else
+          '<a href="../BML-001-v1.0.0.zip" download>Offline lab, data and Python ↓</a>')
+    page=registry.block(TEMPLATE,'BML-001 kit',link)
+    return page.replace(BASE+LEGACY,registry.file_url(RELEASE,ZIP)) if RELEASE else page
+
+
+def bibtex():
+    year=RELEASE['date'][:4]
+    return f"""@misc{{BioImagoBML001v{VERSION.replace('.','')},
+  editor       = {{Maiorca, Mauro}},
+  title        = {{Choosing image analysis validation metrics}},
+  howpublished = {{BioImago Methods Lab, {{BML-001}}}},
+  publisher    = {{Zenodo}},
+  year         = {{{year}}},
+  version      = {{{VERSION}}},
+  doi          = {{{RELEASE['doi']}}},
+  url          = {{{registry.doi_url(RELEASE)}}},
+  note         = {{Interactive teaching resource curated by Mauro Maiorca}}
+}}
+""".encode()
 
 
 def checksums(files):
@@ -292,15 +341,16 @@ def checksums(files):
 
 def archive():
     files={folder+'index.html':page(k,True).encode() for k,folder in OFFLINE.items()}
-    for name in ['validation.css','motivation.css','play.js','measure.js',BIB,'LICENSE-MIT.txt']:
+    for name in ['validation.css','motivation.css','play.js','measure.js','LICENSE-MIT.txt']:
         files[name]=(WEB/name).read_bytes()
+    files[BIB]=bibtex() if RELEASE else (WEB/BIB).read_bytes()
     for name in ['styles.css','journal.css']:
         files[name]=re.sub(rb', url\("[^"]+\.ttf"\) format\("truetype"\)',b'',(SITE/name).read_bytes())
     # Pages for editorial content are outside the versioned teaching release.
     files['journal.css']=files['journal.css'].split(b'\n/* Editorial notes and contacts */',1)[0]
     # Leave the original release intact. Refresh the attribution in the bundled copy.
     lesson={}
-    with zipfile.ZipFile(WEB/LEGACY) as old:
+    with zipfile.ZipFile(FIRST) as old:
         for name in old.namelist():
             file=name.split('/',1)[1]
             if not file or file=='SHA256SUMS':continue
@@ -352,23 +402,36 @@ Credit the curator and BioImago, link the licence and indicate changes. See {BIB
 Code is distributed under the MIT licence in LICENSE-MIT.txt. Font licences are in assets/fonts.
 The first edition includes its own notices in equal-dice/RIGHTS.md. Third-party works retain their licences.
 """.encode()
+    if RELEASE:
+        text=files['README.md'].decode('utf-8')
+        dated=f'version {VERSION} (2026). Curated by Mauro Maiorca.\n{BASE}\n'
+        if text.count(dated)!=1:
+            raise ValueError('Check the release lines of the BML-001 README')
+        every=f"\nAll versions · {registry.DOI}{RELEASE['concept_doi']}" if RELEASE.get('concept_doi') else ''
+        text=text.replace(dated,f"version {VERSION} ({registry.long_date(RELEASE['date'])}). Curated by Mauro Maiorca.\n{BASE}\n"
+                          f"Archived release · {registry.doi_url(RELEASE)}\n")
+        text+=f"\n## How to cite\n\n{registry.cite_text(TITLE,RELEASE)}{every}\nCITATION.cff and {BIB} carry the same record for reference managers.\n"
+        files['README.md']=text.encode()
+        files['CITATION.cff']=registry.cff(TITLE,SUMMARY,RELEASE,KEYWORDS,BASE)
     files['SHA256SUMS']=checksums(files)
-    buf=io.BytesIO()
-    with zipfile.ZipFile(buf,'w') as archive:
-        for k,v in sorted(files.items()):
-            info=zipfile.ZipInfo(f'BML-001-v{VERSION}/'+k,(2026,12,23,0,0,0))
-            info.external_attr=0o100644<<16
-            archive.writestr(info,v,compress_type=zipfile.ZIP_DEFLATED)
-    return buf.getvalue()
+    return files
 
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
     parser.add_argument('--check',action='store_true')
+    parser.add_argument('--kit',action='store_true',help='write the kit of the archived release to dist/kits')
     args=parser.parse_args()
+    if args.kit:
+        if not RELEASE:
+            raise SystemExit(f'No archived release of BML-001 v{VERSION} in {registry.REGISTER}')
+        print(json.dumps(registry.write_kit(ZIP,archive(),RELEASE)))
+        raise SystemExit
     outputs={WEB/p[0]/'index.html':page(k).encode() for k,p in PAGES.items()}
     outputs[WEB.parent/'index.html']=lab_index().encode()
-    outputs[WEB/ZIP]=archive()
+    outputs[WEB/'equal-dice/index.html']=original().encode()
+    if not RELEASE:
+        outputs[WEB/ZIP]=registry.pack(ZIP,archive(),'2026-12-23',None)
     for f,contents in outputs.items():
         if args.check:
             if not f.exists() or f.read_bytes()!=contents:
@@ -376,4 +439,8 @@ if __name__=='__main__':
         else:
             f.parent.mkdir(parents=True,exist_ok=True)
             f.write_bytes(contents)
-    print(f'{len(cases)} cases, {len(games)} interactive metrics, {len(pitfalls)} experiments, offline kit OK')
+    if RELEASE:
+        registry.clear(WEB,'BML-001-v*.zip',args.check)
+        registry.clear(WEB,'BML-001-v2*.bib',args.check)
+    print(f'{len(cases)} cases, {len(games)} interactive metrics, {len(pitfalls)} experiments, '+
+          (f'kit v{VERSION} archived at {registry.doi_url(RELEASE)}' if RELEASE else 'offline kit OK'))

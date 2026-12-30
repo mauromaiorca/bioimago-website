@@ -1,22 +1,40 @@
 """Build or verify the four downloadable HTML exercises, using only the standard library."""
 from argparse import ArgumentParser
 from io import BytesIO
+import json
 from pathlib import Path
 import re
+import sys
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'tools/zenodo'))
+import registry
+
 SITE = ROOT / 'site'
 LAB = SITE / 'methods-lab'
 ORIGIN = "https://bioimago.eu/"
 TOPICS = ('image-segmentation', 'image-classification', 'image-processing', 'fourier-analysis')
+NAMES = ('Image segmentation', 'Image classification', 'Convolution', 'Fourier analysis')
+# The four exercises share one archived kit. Until it has an entry in zenodo/releases.json
+# each exercise keeps its own ZIP on the site.
+VERSION = '1.0.0'
+KIT = 'BML-000-v' + VERSION + '.zip'
+RELEASE = registry.release('BML-000', VERSION)
+TITLE = 'Core methods in bioimage analysis'
+LABEL = 'BML-000 · Core methods in bioimage analysis'
+SUMMARY = ('Four short exercises on core methods in bioimage analysis. Separate two objects with a threshold, '
+           'classify twelve synthetic images, compute a 3 × 3 convolution by hand and filter an image in '
+           'Fourier space.')
+KEYWORDS = ['bioimage analysis', 'image segmentation', 'thresholding', 'image classification',
+            'precision and recall', 'convolution', 'Fourier analysis', 'low-pass filter', 'interactive lesson']
+SOURCE = re.compile(r'<a class="source-down"[^>]*>[^<]+</a>')
 
 
 def assemble(topic):
     page = (LAB / topic / 'index.html').read_text(encoding="utf-8")
     main = page[page.index('<main '):page.index('</main>')+7]
-    main = re.sub(r'<a class="source-down" download [^>]+>[^<]+</a>',
-                  '<span>Offline edition</span>', main)
+    main = SOURCE.sub('<span>Offline edition</span>', main)
     main = main.replace('href="../../', 'href="'+ORIGIN)
     html = page[:page.index('<meta name="theme-color"')] + '''<meta name="robots" content="noindex">
 <link rel="stylesheet" href="styles.css">
@@ -61,10 +79,102 @@ Online exercise
     return files
 
 
+def overview():
+    rows = registry.row(LABEL, RELEASE) if RELEASE else ''.join(
+        f'<div class="download-row"><strong>{name}</strong><a class="source-down" download '
+        f'href="../methods-lab/{topic}/bioimago-{topic}.zip">Offline exercise and source (ZIP) ↓</a></div>'
+        for topic, name in zip(TOPICS, NAMES))
+    return registry.overview((LAB / 'index.html').read_text(encoding='utf-8'), 'BML-000', rows).encode()
+
+
+def published(topic):
+    """The hand-edited exercise page with its link to the archived kit."""
+    page = (LAB / topic / 'index.html').read_text(encoding='utf-8')
+    if len(SOURCE.findall(page)) != 1:
+        raise ValueError(f'Expected one kit link in {topic}')
+    page = SOURCE.sub(lambda _: registry.kit_link(RELEASE, 'source-down'), page)
+    return page.replace(f'{ORIGIN}methods-lab/{topic}/bioimago-{topic}.zip', registry.file_url(RELEASE, KIT)).encode()
+
+
+def kit():
+    """One archive with the four exercises, each in a folder that runs on its own."""
+    files = {f'{topic}/{name}': blob for topic in TOPICS for name, blob in assemble(topic).items()}
+    files['LICENSE-MIT.txt'] = (LAB / 'bml-001/LICENSE-MIT.txt').read_bytes()
+    files['CITATION.cff'] = registry.cff(TITLE, SUMMARY, RELEASE, KEYWORDS, ORIGIN + 'methods-lab/')
+    links = ''.join(f'<li><a href="{topic}/index.html">{name}</a></li>\n' for topic, name in zip(TOPICS, NAMES))
+    files['index.html'] = f"""<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{TITLE} | BioImago</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="{TOPICS[0]}/styles.css"><link rel="stylesheet" href="{TOPICS[0]}/journal.css">
+</head><body class="edition"><main class="shell"><h1>{TITLE}</h1>
+<p>{SUMMARY}</p>
+<ul>
+{links}</ul>
+<p>BioImago Methods Lab · BML-000 · version {VERSION} · Offline edition. See README.md.</p>
+</main></body></html>
+""".encode()
+    every = f"\nAll versions · {registry.DOI}{RELEASE['concept_doi']}" if RELEASE.get('concept_doi') else ''
+    files['README.md'] = f"""# {TITLE}
+
+BioImago Methods Lab, BML-000, version {VERSION} ({registry.long_date(RELEASE['date'])}). Curated by Mauro Maiorca.
+{ORIGIN}methods-lab/
+Archived release · {registry.doi_url(RELEASE)}
+
+{SUMMARY}
+
+Extract the entire folder and open index.html in a modern browser with JavaScript enabled.
+Each exercise runs without a server. Links to other lessons and to the literature need internet access.
+
+1. Image segmentation in image-segmentation/index.html. Separate two objects with a threshold.
+2. Image classification in image-classification/index.html. Which images contain a compact spot?
+3. Convolution in image-processing/index.html. What does a convolution change?
+4. Fourier analysis in fourier-analysis/index.html. Which frequencies survive the filter?
+
+Every folder holds the page, the styles and the two scripts it needs. models.js contains the numerical
+methods and practical.js connects them to the controls. The README.txt in each folder describes the
+conventions for indices, coordinates and CSV export.
+
+The images and labels are deterministic teaching examples created for BioImago. No experimental data
+are included. AI assisted with drafting, coding and testing. This resource has not undergone external
+peer review.
+
+Text, original diagrams and synthetic data © 2026 Mauro Maiorca, CC BY 4.0.
+https://creativecommons.org/licenses/by/4.0/
+Credit the curator and BioImago, link the licence and indicate changes.
+Code is distributed under the MIT licence in LICENSE-MIT.txt.
+
+## How to cite
+
+{registry.cite_text(TITLE, RELEASE)}{every}
+CITATION.cff carries the same record for reference managers.
+""".encode()
+    return files
+
+
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument('--check',action='store_true')
+    parser.add_argument('--kit', action='store_true', help='write the kit of the archived release to dist/kits')
     args = parser.parse_args()
+    if args.kit:
+        if not RELEASE:
+            raise SystemExit(f'No archived release of BML-000 v{VERSION} in {registry.REGISTER}')
+        print(json.dumps(registry.write_kit(KIT, kit(), RELEASE)))
+        return
+    outputs = {LAB / 'index.html': overview()}
+    if RELEASE:
+        outputs.update({LAB / topic / 'index.html': published(topic) for topic in TOPICS})
+    for path, contents in outputs.items():
+        if args.check:
+            if path.read_bytes() != contents:
+                raise SystemExit(f'Needs rebuilding: {path.relative_to(ROOT)}')
+        else:
+            path.write_bytes(contents)
+    if RELEASE:
+        for topic in TOPICS:
+            registry.clear(LAB / topic, 'bioimago-*.zip', args.check)
+        print(f'Four exercises · kit v{VERSION} archived at {registry.doi_url(RELEASE)}')
+        return
     for topic in TOPICS:
         path = LAB/topic/f'bioimago-{topic}.zip'
         files = assemble(topic)

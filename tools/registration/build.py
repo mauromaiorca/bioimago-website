@@ -1,12 +1,14 @@
 """Generate BML-003, the companion review and a self-contained offline edition."""
 import argparse
-from io import BytesIO
 from pathlib import Path
 import json
 import re
-from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
+import sys
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent / 'zenodo'))
+import registry
+
 SITE = HERE.parents[1] / 'site'
 BASE = 'https://bioimago.eu/'
 LAB = SITE / 'methods-lab'
@@ -15,6 +17,12 @@ SHARED = LAB / 'bml-002'
 REVIEW = SITE / 'perspectives/masking-and-local-registration.html'
 VERSION = '1.0.3'
 ARCHIVE = 'BML-003-v' + VERSION
+# None while the site serves the kit. An entry in zenodo/releases.json moves it to Zenodo.
+RELEASE = registry.release('BML-003', VERSION)
+LABEL = 'BML-003 · Image registration'
+KEYWORDS = ['bioimage analysis', 'image registration', 'landmarks', 'piecewise affine transformation',
+            'cost function masking', 'target registration error', 'hybrid images', 'validation',
+            'interactive lesson']
 ASSETS = ['mask-displacement.png', 'fit-and-test.png']
 ART = 'registration.webp'
 SCRIPTS = ['hybrid.js', 'registration-inputs.js', 'registration.js', 'registration-ui.js', 'study.js', 'studio.js']
@@ -29,6 +37,21 @@ def read(name):
     return (HERE / name).read_text(encoding='utf-8').strip()
 
 
+def heading():
+    return re.search('<h1>(.*?)</h1>', read('lesson.html'))[1]
+
+
+def summary():
+    return re.search('<h1>.*?</h1>\n<p>(.*?)</p>', read('lesson.html'), re.S)[1]
+
+
+def overview():
+    rows = registry.row(LABEL, RELEASE) if RELEASE else (
+        f'<div class="download-row"><strong>{LABEL}</strong><a class="source-down" download '
+        f'href="bml-003/{ARCHIVE}.zip">Lab, review and source (ZIP) ↓</a></div>')
+    return registry.overview((LAB / 'index.html').read_text(encoding='utf-8'), 'BML-003', rows).encode()
+
+
 def body(article, offline):
     if article:
         content = read('review.html')
@@ -38,11 +61,18 @@ def body(article, offline):
         if offline:
             content = content.replace('href="../', 'href="' + BASE)
         prefix = '' if offline else '../methods-lab/bml-003/'
+        target = ('README.txt' if offline else registry.doi_url(RELEASE) if RELEASE else
+                  prefix + ARCHIVE + '.zip')
         return (content.replace('@ASSET@', prefix).replace('@RUN@', 'index.html' if offline else prefix)
-                .replace('@ARCHIVE@', ('README.txt' if offline else prefix + ARCHIVE + '.zip')))
+                .replace('@ARCHIVE@', target))
     kit = ('<a href="README.txt">Offline edition · Read me</a>' if offline else
+           registry.kit_link(RELEASE) if RELEASE else
            f'<a download href="{ARCHIVE}.zip">Lab, review and source · ZIP ↓</a>')
-    return (read('lesson.html').replace('@EDITOR@', read('editor.html')).replace('@LOCAL@', read('local.html'))
+    page = read('lesson.html').replace('@VERSION@', VERSION)
+    if RELEASE:
+        # The closing line keeps the link and gains the citation of the archived release.
+        page = page.replace('@KIT@', kit, 1).replace('@KIT@', kit + '</p>' + registry.cite_html(heading(), RELEASE)[:-4])
+    return (page.replace('@EDITOR@', read('editor.html')).replace('@LOCAL@', read('local.html'))
             .replace('@LAB@', BASE + 'methods-lab/' if offline else '../')
             .replace('@ESSAY@', 'review.html' if offline else '../../' + REVIEW.relative_to(SITE).as_posix())
             .replace('@KIT@', kit))
@@ -96,6 +126,8 @@ def render(article=False, offline=False):
         data['hasPart'].update(url=LAB_URL+ARCHIVE+'.zip', version=VERSION, license=LAB_URL+'LICENSE-MIT.txt')
         data.update(version=VERSION, teaches=['Image registration', 'Hybrid images', 'Cost function masking',
                                               'Landmark displacement', 'Target registration error'])
+        if RELEASE:
+            registry.jsonld(data, RELEASE, ARCHIVE + '.zip')
     crumbs['itemListElement'][-1].update(item=url, name=title)
     for obj in [data, crumbs]:
         head += '<script type="application/ld+json">'+json.dumps(obj, ensure_ascii=False, indent=2)+'</script>\n'
@@ -114,29 +146,51 @@ def archive(licence):
     for name in SCRIPTS + ASSETS + ['registration.css', 'review.css']:
         files[name] = (BML/name).read_bytes()
     files[ART] = (SITE/'assets/depth'/ART).read_bytes()
-    buffer = BytesIO()
-    with ZipFile(buffer, 'w') as package:
-        for name, blob in sorted(files.items()):
-            info = ZipInfo(ARCHIVE+'/'+name, (2026,12,24,0,0,0))
-            info.external_attr = 0o100644 << 16
-            package.writestr(info, blob, compress_type=ZIP_DEFLATED, compresslevel=9)
-    return buffer.getvalue()
+    if RELEASE:
+        readme = files['README.txt'].decode('utf-8')
+        source = 'registration parameters are in the BML-002 v1.8.1 archive.'
+        prompts = 'generation for BioImago. The original prompts are included in BML-002.\n'
+        if readme.count(source) != 1 or readme.count(prompts) != 1:
+            raise ValueError('Check the release notes in README.txt')
+        shared = registry.latest('BML-002')
+        where = 'registration parameters are in the BML-002 kit.'
+        if shared:
+            where += '\n' + registry.DOI + (shared.get('concept_doi') or shared['doi'])
+        readme = readme.replace(source, where).replace(
+            prompts, prompts + 'The opening picture of review.html, registration.webp, is an AI-generated\n'
+            'illustration made for BioImago.\n')
+        files['README.txt'] = registry.readme(readme, RELEASE, heading()).encode()
+        files['CITATION.cff'] = registry.cff(heading(), summary(), RELEASE, KEYWORDS, LAB_URL)
+    return files
 
 
-def build(check):
+def build(check, kit):
     licence = (SHARED/'LICENSE-MIT.txt').read_bytes()
-    outputs = {BML/'index.html':render().encode(), REVIEW:render(True).encode(),
-               BML/'LICENSE-MIT.txt':licence, BML/(ARCHIVE+'.zip'):archive(licence)}
+    files = archive(licence)
+    if kit:
+        if not RELEASE:
+            raise SystemExit(f'No archived release of BML-003 v{VERSION} in {registry.REGISTER}')
+        print(json.dumps(registry.write_kit(ARCHIVE + '.zip', files, RELEASE)))
+        return
+    outputs = {LAB/'index.html':overview(), BML/'index.html':render().encode(), REVIEW:render(True).encode(),
+               BML/'LICENSE-MIT.txt':licence}
+    if not RELEASE:
+        outputs[BML/(ARCHIVE+'.zip')] = registry.pack(ARCHIVE + '.zip', files, '2026-12-24')
     for dest, blob in outputs.items():
         if check:
             if not dest.is_file() or dest.read_bytes()!=blob:
                 raise SystemExit('Out of date: '+str(dest))
         else:
             dest.write_bytes(blob)
-    print('BML-003 · lesson, critical review, code and archive '+('verified' if check else 'written'))
+    if RELEASE:
+        registry.clear(BML, 'BML-003-v*.zip', check)
+    print('BML-003 · lesson, critical review and code '+('verified' if check else 'written')+
+          (f' · kit v{VERSION} archived at {registry.doi_url(RELEASE)}' if RELEASE else ' · ZIP on the site'))
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check',action='store_true')
-    build(parser.parse_args().check)
+    parser.add_argument('--kit', action='store_true', help='write the kit of the archived release to dist/kits')
+    args = parser.parse_args()
+    build(args.check, args.kit)
