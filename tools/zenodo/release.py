@@ -182,6 +182,12 @@ def ai_sentences(kit):
     return found
 
 
+def unread(kit):
+    """The files of a kit that this script cannot read. Their wording on AI tools is not compared."""
+    with zipfile.ZipFile(kit) as package:
+        return [name.split('/', 1)[-1] for name in sorted(package.namelist()) if name.lower().endswith('.pdf')]
+
+
 # ---------------------------------------------------------------- what Zenodo receives
 
 def cited(about):
@@ -705,6 +711,8 @@ def build(service, args):
         for sentence, files in stated.items():
             print(f'      "{sentence}" · {len(files)} file{"s" if len(files) > 1 else ""}: '
                   + ', '.join(files[:4]) + (' …' if len(files) > 4 else ''))
+    for name in unread(service.dist / 'kits' / entry['kit']):
+        print(f'  to read yourself · {name} is a PDF. Its wording on AI tools was not compared with the record.')
     if missing:
         print('  note ·', missing)
     print(f"{args.key} v{entry['version']} · {entry['kit']} · {entry['bytes']:,} bytes · {entry['files']} files\n"
