@@ -308,13 +308,14 @@ def metadata(about, entry, common, built=True, skip=()):
 
 def readme(about, entry, common, service):
     rows = lambda items: '\n'.join('- ' + item for item in items)
-    every = f"\nAll versions · https://doi.org/{entry['kit_concept_doi']}" if entry.get('kit_concept_doi') else ''
+    # A list, because rendered Markdown joins consecutive lines into one paragraph.
+    every = f"\n- All versions · https://doi.org/{entry['kit_concept_doi']}" if entry.get('kit_concept_doi') else ''
     use = common['use'] + (' ' + about['checks'] if about.get('checks') else '')
     size = entry['bytes'] / 1e6
     return f"""# {about['title']}
 
-Version {entry['version']} · {long_date(entry['date'])} · {byline(common)} · https://orcid.org/{common['creator']['orcid']}
-This version · https://doi.org/{entry['doi']}{every}
+- Version {entry['version']} · {long_date(entry['date'])} · {byline(common)} · https://orcid.org/{common['creator']['orcid']}
+- This version · https://doi.org/{entry['doi']}{every}
 
 {about['summary']}
 
