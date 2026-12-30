@@ -16,18 +16,12 @@ LAB = SITE / 'methods-lab'
 ORIGIN = "https://bioimago.eu/"
 TOPICS = ('image-segmentation', 'image-classification', 'image-processing', 'fourier-analysis')
 NAMES = ('Image segmentation', 'Image classification', 'Convolution', 'Fourier analysis')
-# The four exercises share one archived kit. Until it has an entry in zenodo/releases.json
-# each exercise keeps its own ZIP on the site.
-VERSION = '1.0.0'
-KIT = 'BML-000-v' + VERSION + '.zip'
-RELEASE = registry.release('BML-000', VERSION)
-TITLE = 'Core methods in bioimage analysis'
+# The four exercises share one archived kit, BML-000. Until it has a published release in
+# zenodo/releases.json each exercise keeps its own unversioned ZIP on the site.
+RELEASE = registry.target('BML-000', kit=bool({'--kit','--digest'} & set(sys.argv)))
+VERSION = RELEASE['version'] if RELEASE else None
+KIT = f'BML-000-v{VERSION}.zip'
 LABEL = 'BML-000 · Core methods in bioimage analysis'
-SUMMARY = ('Four short exercises on core methods in bioimage analysis. Separate two objects with a threshold, '
-           'classify twelve synthetic images, compute a 3 × 3 convolution by hand and filter an image in '
-           'Fourier space.')
-KEYWORDS = ['bioimage analysis', 'image segmentation', 'thresholding', 'image classification',
-            'precision and recall', 'convolution', 'Fourier analysis', 'low-pass filter', 'interactive lesson']
 SOURCE = re.compile(r'<a class="source-down"[^>]*>[^<]+</a>')
 
 
@@ -98,9 +92,11 @@ def published(topic):
 
 def kit():
     """One archive with the four exercises, each in a folder that runs on its own."""
+    about = registry.describe('BML-000')
+    TITLE, SUMMARY = about['short_title'], about['summary']
     files = {f'{topic}/{name}': blob for topic in TOPICS for name, blob in assemble(topic).items()}
     files['LICENSE-MIT.txt'] = (LAB / 'bml-001/LICENSE-MIT.txt').read_bytes()
-    files['CITATION.cff'] = registry.cff(TITLE, SUMMARY, RELEASE, KEYWORDS, ORIGIN + 'methods-lab/')
+    files['CITATION.cff'] = registry.cff(RELEASE, ORIGIN + 'methods-lab/')
     links = ''.join(f'<li><a href="{topic}/index.html">{name}</a></li>\n' for topic, name in zip(TOPICS, NAMES))
     files['index.html'] = f"""<!doctype html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -145,21 +141,24 @@ Code is distributed under the MIT licence in LICENSE-MIT.txt.
 
 ## How to cite
 
-{registry.cite_text(TITLE, RELEASE)}{every}
+{registry.cite_text(RELEASE)}{every}
 CITATION.cff carries the same record for reference managers.
+SHA256SUMS lists the SHA-256 checksum of every file in this kit.
 """.encode()
+    files['SHA256SUMS'] = registry.sums(files)
     return files
 
 
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument('--check',action='store_true')
-    parser.add_argument('--kit', action='store_true', help='write the kit of the archived release to dist/kits')
+    parser.add_argument('--kit', action='store_true', help='write the kit of the draft or latest release to dist/kits')
+    parser.add_argument('--digest', action='store_true', help='print the content checksum of the kit as the sources stand')
     args = parser.parse_args()
-    if args.kit:
+    if args.kit or args.digest:
         if not RELEASE:
-            raise SystemExit(f'No archived release of BML-000 v{VERSION} in {registry.REGISTER}')
-        print(json.dumps(registry.write_kit(KIT, kit(), RELEASE)))
+            raise SystemExit(f'BML-000 has no published release in {registry.REGISTER}')
+        print(json.dumps(registry.write_kit(KIT, kit(), RELEASE) if args.kit else registry.facts(KIT, kit(), RELEASE)))
         return
     outputs = {LAB / 'index.html': overview()}
     if RELEASE:

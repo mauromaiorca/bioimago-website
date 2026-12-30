@@ -19,23 +19,16 @@ SITE=ROOT/'site'
 WEB=SITE/'methods-lab/bml-001'
 DOMAIN='https://bioimago.eu/'
 BASE=DOMAIN+'methods-lab/bml-001/'
-VERSION='2.2.5'
+# The release this build refers to. None while the site serves the kit; then 2.2.5 is its last version.
+RELEASE=registry.target('BML-001',kit=bool({'--kit','--digest'} & set(sys.argv)))
+VERSION=RELEASE['version'] if RELEASE else '2.2.5'
 ZIP=f'BML-001-v{VERSION}.zip'
 BIB=f'BML-001-v{VERSION}.bib'
 OFFLINE={'games':'','cases':'cases/','pitfalls':'pitfalls/'}
 LEGACY='BML-001-v1.0.0.zip'
 # The first edition is a build input. Its copy outside site/ stays when the ZIP files leave the site.
 FIRST=ROOT/'methods-lab/BML-001/legacy'/LEGACY
-# None while the site serves the kit. An entry in zenodo/releases.json moves it to Zenodo.
-RELEASE=registry.release('BML-001',VERSION)
-TITLE='Choosing image analysis validation metrics'
 LABEL='BML-001 · Choosing validation metrics'
-SUMMARY=('Explore 30 metrics for masks, objects, rankings and probabilities, work through ten research cases and '
-         'test five validation pitfalls. Each exercise asks which errors would undermine the scientific claim '
-         'before a metric is chosen.')
-KEYWORDS=['bioimage analysis','image analysis validation','validation metrics','segmentation','object detection',
-          'image classification','Dice similarity coefficient','intersection over union','sensitivity and specificity',
-          'machine learning','deep learning','metric pitfalls','interactive lesson']
 TEMPLATE=(WEB/'equal-dice/index.html').read_text(encoding='utf-8')
 REFERENCE='https://doi.org/10.1038/s41592-023-02151-z'
 PITFALLS='https://doi.org/10.1038/s41592-023-02150-0'
@@ -230,7 +223,7 @@ def endmatter(paths,offline):
     downloads=('The extracted folder includes the code, the synthetic examples and the original experiment. See README.md for verification instructions.' if offline else
                registry.kit_link(RELEASE,'mx-primary') if RELEASE else
                f'<a class="mx-primary" download href="{file+ZIP}">Download BML-001 v{VERSION} · ZIP ↓</a>')
-    cite=(registry.cite_html(TITLE,RELEASE) if RELEASE else
+    cite=(registry.cite_html(RELEASE) if RELEASE else
           f'<p id="cite">Mauro Maiorca (curator). <cite>Choosing image analysis validation metrics</cite>. BioImago Methods Lab, BML-001, version {VERSION} (2026). <a href="{file}{BIB}" download>BibTeX</a>.</p>')
     return f'''<section class="mx-notes mx-source" id="downloads"><div><div class="eyebrow"><span class="brand-case">BioImago Methods Lab</span> · BML-001</div>
 <h2>Use the lab offline</h2><p>Explore 30 metrics, work through ten research cases and investigate five validation pitfalls in your browser. Extract the archive and open <code>index.html</code>. Progress lasts until you leave the page. A verification script and worked solutions are included.</p>{downloads}
@@ -322,15 +315,14 @@ def original():
 def bibtex():
     year=RELEASE['date'][:4]
     return f"""@misc{{BioImagoBML001v{VERSION.replace('.','')},
-  editor       = {{Maiorca, Mauro}},
-  title        = {{Choosing image analysis validation metrics}},
-  howpublished = {{BioImago Methods Lab, {{BML-001}}}},
+  author       = {{Maiorca, Mauro}},
+  title        = {{{{{registry.describe('BML-001')['title']}}}}},
   publisher    = {{Zenodo}},
   year         = {{{year}}},
   version      = {{{VERSION}}},
   doi          = {{{RELEASE['doi']}}},
   url          = {{{registry.doi_url(RELEASE)}}},
-  note         = {{Interactive teaching resource curated by Mauro Maiorca}}
+  note         = {{Interactive lesson, curated by Mauro Maiorca}}
 }}
 """.encode()
 
@@ -410,9 +402,10 @@ The first edition includes its own notices in equal-dice/RIGHTS.md. Third-party 
         every=f"\nAll versions · {registry.DOI}{RELEASE['concept_doi']}" if RELEASE.get('concept_doi') else ''
         text=text.replace(dated,f"version {VERSION} ({registry.long_date(RELEASE['date'])}). Curated by Mauro Maiorca.\n{BASE}\n"
                           f"Archived release · {registry.doi_url(RELEASE)}\n")
-        text+=f"\n## How to cite\n\n{registry.cite_text(TITLE,RELEASE)}{every}\nCITATION.cff and {BIB} carry the same record for reference managers.\n"
+        text+=(f"\n## How to cite\n\n{registry.cite_text(RELEASE)}{every}\nCITATION.cff and {BIB} carry the same record for reference managers.\n"
+               "SHA256SUMS lists the SHA-256 checksum of every file in this kit.\n")
         files['README.md']=text.encode()
-        files['CITATION.cff']=registry.cff(TITLE,SUMMARY,RELEASE,KEYWORDS,BASE)
+        files['CITATION.cff']=registry.cff(RELEASE,BASE)
     files['SHA256SUMS']=checksums(files)
     return files
 
@@ -420,12 +413,13 @@ The first edition includes its own notices in equal-dice/RIGHTS.md. Third-party 
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
     parser.add_argument('--check',action='store_true')
-    parser.add_argument('--kit',action='store_true',help='write the kit of the archived release to dist/kits')
+    parser.add_argument('--kit',action='store_true',help='write the kit of the draft or latest release to dist/kits')
+    parser.add_argument('--digest',action='store_true',help='print the content checksum of the kit as the sources stand')
     args=parser.parse_args()
-    if args.kit:
+    if args.kit or args.digest:
         if not RELEASE:
-            raise SystemExit(f'No archived release of BML-001 v{VERSION} in {registry.REGISTER}')
-        print(json.dumps(registry.write_kit(ZIP,archive(),RELEASE)))
+            raise SystemExit(f'BML-001 has no published release in {registry.REGISTER}')
+        print(json.dumps(registry.write_kit(ZIP,archive(),RELEASE) if args.kit else registry.facts(ZIP,archive(),RELEASE)))
         raise SystemExit
     outputs={WEB/p[0]/'index.html':page(k).encode() for k,p in PAGES.items()}
     outputs[WEB.parent/'index.html']=lab_index().encode()

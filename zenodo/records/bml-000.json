@@ -1,0 +1,52 @@
+{
+  "key": "BML-000",
+  "title": "Core methods in bioimage analysis: four short exercises (BioImago Methods Lab, BML-000)",
+  "short_title": "Core methods in bioimage analysis",
+  "builder": "tools/lab/build.py",
+  "online": [
+    "https://bioimago.eu/methods-lab/image-segmentation/",
+    "https://bioimago.eu/methods-lab/image-classification/",
+    "https://bioimago.eu/methods-lab/image-processing/",
+    "https://bioimago.eu/methods-lab/fourier-analysis/"
+  ],
+  "summary": "Four short interactive exercises on core methods in bioimage analysis. Separate two objects with a threshold, classify twelve synthetic images, compute a 3 × 3 convolution by hand and filter an image in Fourier space.",
+  "covers": [
+    "Image segmentation · Separate two objects with a threshold. Threshold an image, inspect the predicted binary mask, count connected regions and measure Dice before and after a background correction.",
+    "Image classification · Which images contain a compact spot? Classify twelve synthetic images, edit predictions and see how precision, recall and the cost of errors respond to a decision threshold.",
+    "Convolution · What does a convolution change? Compute a 3 × 3 convolution on a synthetic test image and follow a single output pixel to understand blur, sharpening and boundary artefacts.",
+    "Fourier analysis · Which frequencies survive the filter? Compute a two-dimensional discrete Fourier transform, vary the phase and orientation of a cosine and inspect how a circular low-pass filter changes the reconstruction."
+  ],
+  "contents": [
+    "index.html lists the four exercises. Each exercise has its own folder: image-segmentation, image-classification, image-processing (convolution) and fourier-analysis.",
+    "Every folder holds the page, the styles and two scripts. models.js contains the numerical methods and practical.js connects them to the controls.",
+    "Each exercise can save its current results as a CSV file.",
+    "README.md, CITATION.cff, SHA256SUMS and LICENSE-MIT.txt."
+  ],
+  "checks": "",
+  "material": [
+    "The images and labels are deterministic synthetic teaching examples made for BioImago. No experimental data are included."
+  ],
+  "ai_parts": "drafting the text, implementing the exercises and testing them",
+  "ai_images": "",
+  "history": "Until this release the four exercises were distributed from bioimago.eu as separate ZIP files without version numbers. Those files remain in the history of the source repository.",
+  "keywords": [
+    "bioimage analysis",
+    "image analysis",
+    "image segmentation",
+    "thresholding",
+    "image classification",
+    "precision and recall",
+    "convolution",
+    "Fourier analysis",
+    "low-pass filter",
+    "interactive lesson",
+    "open educational resource"
+  ],
+  "languages": ["javascript", "html", "css"],
+  "cited_in": [
+    "site/methods-lab/image-segmentation/index.html",
+    "site/methods-lab/image-classification/index.html",
+    "site/methods-lab/image-processing/index.html",
+    "site/methods-lab/fourier-analysis/index.html"
+  ]
+}

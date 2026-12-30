@@ -1,0 +1,51 @@
+{
+  "key": "BML-001",
+  "title": "Which metric fits the question? Choosing image analysis validation metrics (BioImago Methods Lab, BML-001)",
+  "short_title": "Choosing image analysis validation metrics",
+  "builder": "tools/validation/build.py",
+  "online": ["https://bioimago.eu/methods-lab/bml-001/"],
+  "summary": "Three linked routes on choosing validation metrics for image analysis. Edit masks, rankings and probabilities to compare 30 metrics on the same data. Choose a task, an output and a validation metric in ten interactive cases spanning microscopy, MRI, CT and OCT. Test five validation pitfalls around task definition, small structures, prevalence, patient-level aggregation and segmentation thresholds.",
+  "covers": [
+    "Learn metrics interactively · Edit a prediction and compare two measures on the same data. The 30 metrics cover masks, objects, rankings and probabilities, among them accuracy, sensitivity, specificity, precision, Dice, IoU, Hausdorff distance and panoptic quality.",
+    "Ten research cases · Choose a task, an output and a validation metric for classification, detection or segmentation.",
+    "Validation pitfalls · Test different objectives on the same data in five experiments. Changing the unit of analysis or the cost of an error can change which model you would choose.",
+    "Original experiment · Six masks with equal Dice and different object counts, with a worksheet, solutions and Python scripts. This is the first edition of the lesson."
+  ],
+  "contents": [
+    "index.html (metrics), cases/index.html and pitfalls/index.html are the three routes.",
+    "measure.js implements the calculations and play.js controls the exercises. exercises.json contains the synthetic briefs, the answers and the challenge criteria.",
+    "equal-dice/ holds the first edition, version 1.0.0, with its worksheet (PDF), solutions, masks as CSV files and Python scripts.",
+    "README.md, CITATION.cff, a BibTeX file, SHA256SUMS and the licence texts."
+  ],
+  "checks": "Run node verify.cjs with Node.js 18 or later to check all 30 solutions, the parameter ranges and numerical edge cases. No third-party packages are needed.",
+  "material": [
+    "The cases are fictional teaching examples built on synthetic data. They are independent of the cited studies.",
+    "The fonts Manrope and Source Serif 4 are included under the SIL Open Font License 1.1. Their licence texts are in assets/fonts."
+  ],
+  "ai_parts": "drafting the text, writing the code and testing it",
+  "ai_images": "",
+  "history": "Versions 1.0.0 to 2.2.5 of this lesson were distributed from bioimago.eu in December 2026 without a DOI. They remain in the history of the source repository, and version 1.0.0 is included in this kit as equal-dice/.",
+  "keywords": [
+    "bioimage analysis",
+    "image analysis validation",
+    "validation metrics",
+    "segmentation",
+    "object detection",
+    "image classification",
+    "Dice similarity coefficient",
+    "intersection over union",
+    "sensitivity and specificity",
+    "machine learning",
+    "deep learning",
+    "metric pitfalls",
+    "interactive lesson",
+    "open educational resource"
+  ],
+  "languages": ["javascript", "html", "css", "python"],
+  "cited_in": [
+    "site/methods-lab/bml-001/index.html",
+    "site/methods-lab/bml-001/metrics/index.html",
+    "site/methods-lab/bml-001/pitfalls/index.html",
+    "site/methods-lab/bml-001/equal-dice/index.html"
+  ]
+}

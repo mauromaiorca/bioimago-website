@@ -1,0 +1,22 @@
+{
+  "note": "Shared by the four Lab records. tools/zenodo/release.py turns these files into Zenodo metadata; the lesson builders read the titles, summaries and keywords from them.",
+  "series": "BioImago Methods Lab",
+  "site": "https://bioimago.eu/methods-lab/",
+  "repository": "https://github.com/mauromaiorca/bioimago-website",
+  "community": "bioimago",
+  "creator": {
+    "family_name": "Maiorca",
+    "given_name": "Mauro",
+    "orcid": "0000-0001-8329-6967",
+    "affiliation": null
+  },
+  "rights": ["cc-by-4.0", "mit"],
+  "language": "eng",
+  "development_status": "active",
+  "ai_tools": "",
+  "ai_statement": "Generative AI tools{tools} assisted with {parts}. Mauro Maiorca curated the lesson and takes responsibility for its content.",
+  "review_statement": "The lesson has not undergone external peer review.",
+  "licence_statement": "Text, original diagrams and synthetic data are available under CC BY 4.0. Original code is available under the MIT licence. Third-party material keeps its own terms, which the README in the kit lists.",
+  "use": "Extract the ZIP file and open index.html in a current web browser with JavaScript enabled. No installation or server is needed. Links to the literature and to other lessons need an internet connection.",
+  "living_edition": "The online edition may receive corrections after this release. They enter the next archived version."
+}

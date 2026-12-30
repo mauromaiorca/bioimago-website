@@ -1,8 +1,10 @@
 """Register of archived BioImago Lab releases, shared by the lesson builders.
 
-A lesson whose current version has an entry in zenodo/releases.json is served
-from Zenodo: its pages link the DOI and its kit is written to dist/kits/.
-A lesson without an entry keeps the ZIP that the site serves.
+zenodo/releases.json is the only place where the version of an archived lesson
+is written. A lesson with a published release is served from Zenodo: its pages
+cite the DOI of the latest published release and its kit is written to
+dist/kits/. A lesson without one keeps the ZIP that the site serves, so a draft
+on Zenodo changes nothing on the site until it is published and confirmed.
 Standard library only.
 """
 import hashlib
@@ -15,6 +17,7 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parents[2]
 REGISTER = Path(os.environ.get('BIOIMAGO_RELEASES') or ROOT / 'zenodo/releases.json')
+RECORDS = ROOT / 'zenodo/records'
 DIST = Path(os.environ.get('BIOIMAGO_DIST') or ROOT / 'dist')
 KITS = DIST / 'kits'
 DOI = 'https://doi.org/'
@@ -36,24 +39,43 @@ def load():
     return json.loads(REGISTER.read_text(encoding='utf-8'))
 
 
-def release(key, version):
-    """Return the archived release of this version, or None while the site serves the kit."""
+def describe(key):
+    """The descriptor of a record: the title, summary and keywords that Zenodo and the kit share."""
+    return json.loads((RECORDS / (key.lower() + '.json')).read_text(encoding='utf-8'))
+
+
+def _named(record, status):
+    return [item for item in record.get('releases', []) if item.get('status') == status]
+
+
+def target(key, kit=False):
+    """The release that a build refers to.
+
+    Pages cite the latest published release. None means that the site still serves the kit.
+    A kit build takes the open draft when there is one, otherwise the latest published release.
+    """
     record = load()['records'].get(key, {})
-    for item in record.get('releases', []):
-        if item['version'] == version:
-            return dict(item, key=key, concept_doi=record.get('concept_doi'))
-    return None
+    drafts, published = _named(record, 'draft'), _named(record, 'published')
+    if len(drafts) > 1:
+        raise SystemExit(f'{key} has more than one draft in {REGISTER}')
+    chosen = (drafts or published[-1:]) if kit else published[-1:]
+    if kit and not chosen:
+        raise SystemExit(f'{key} has no draft and no published release in {REGISTER}')
+    if not chosen:
+        return None
+    # A kit names the all-versions DOI only if it was known when the kit was built: the first
+    # release cannot, and rebuilding it later must give the same files.
+    every = chosen[-1].get('kit_concept_doi') if kit else record.get('concept_doi')
+    return dict(chosen[-1], key=key, concept_doi=every)
 
 
 def latest(key):
-    """The most recent archived release of a record, or None."""
-    record = load()['records'].get(key, {})
-    items = record.get('releases', [])
-    return dict(items[-1], key=key, concept_doi=record.get('concept_doi')) if items else None
+    """The most recent published release of a record, or None."""
+    return target(key)
 
 
 def archived():
-    return any(record.get('releases') for record in load()['records'].values())
+    return any(_named(record, 'published') for record in load()['records'].values())
 
 
 def long_date(iso):
@@ -74,12 +96,9 @@ def file_url(rel, name):
     return rel['record'].rstrip('/') + '/files/' + name
 
 
-def _sentence(title):
-    return title if title[-1] in '?!.' else title + '.'
-
-
-def cite_text(title, rel):
-    return (f"Maiorca, M. (curator, {rel['date'][:4]}). {_sentence(title)} BioImago Methods Lab, {rel['key']}, "
+def cite_text(rel):
+    """The citation in the form that Zenodo shows, with the version added."""
+    return (f"Maiorca, M. ({rel['date'][:4]}). {describe(rel['key'])['title']}, "
             f"version {rel['version']}. Zenodo. {doi_url(rel)}")
 
 
@@ -89,11 +108,11 @@ def _doi_link(doi):
     return f'<a href="{DOI}{doi}">{DOI}<wbr>{prefix}/<wbr>{suffix}</a>'
 
 
-def cite_html(title, rel, tag='p'):
+def cite_html(rel, tag='p'):
     """One paragraph with the citation, the DOI and the scope of the archived release."""
     every = f' All versions · {_doi_link(rel["concept_doi"])}.' if rel.get('concept_doi') else ''
-    return (f'<{tag} id="cite">Cite as · Maiorca, M. (curator, {rel["date"][:4]}). <cite>{escape(_sentence(title))}</cite> '
-            f'BioImago Methods Lab, {rel["key"]}, version {rel["version"]}. Zenodo. '
+    return (f'<{tag} id="cite">Cite as · Maiorca, M. ({rel["date"][:4]}). '
+            f'<cite>{escape(describe(rel["key"])["title"])}</cite>, version {rel["version"]}. Zenodo. '
             f'{_doi_link(rel["doi"])}.{every} Corrections made online after '
             f'{long_date(rel["date"])} enter the next archived release.</{tag}>')
 
@@ -136,7 +155,7 @@ def overview(page, key, rows):
     return block(page, 'kits link', ARCHIVE_LINK if archived() else LEGACY_LINK)
 
 
-def readme(text, rel, title):
+def readme(text, rel):
     """Date a plain-text README and add the citation of the archived release."""
     lines = text.split('\n')
     for index, line in enumerate(lines[:4]):
@@ -147,19 +166,25 @@ def readme(text, rel, title):
         raise ValueError('README has no version line')
     text = '\n'.join(lines).rstrip('\n')
     every = f"\nAll versions · {DOI}{rel['concept_doi']}" if rel.get('concept_doi') else ''
-    return (text + f"\n\nHow to cite\n-----------\n{cite_text(title, rel)}{every}\n"
-            "CITATION.cff carries the same record for reference managers.\n")
+    return (text + f"\n\nHow to cite\n-----------\n{cite_text(rel)}{every}\n"
+            "CITATION.cff carries the same record for reference managers.\n"
+            "SHA256SUMS lists the SHA-256 checksum of every file in this kit.\n")
 
 
-def cff(title, abstract, rel, keywords, url):
-    """Citation File Format 1.2.0 record for one archived release."""
+def cff(rel, url):
+    """Citation File Format 1.2.0 record for one archived release.
+
+    The format knows two types, software and dataset. A lesson kit is filed as a dataset.
+    """
     def quote(value):
         return json.dumps(value, ensure_ascii=False)
+    about = describe(rel['key'])
+    keywords = about['keywords']
     lines = ['cff-version: 1.2.0',
              'message: "Please cite the DOI of the version you used."',
              'type: dataset',
-             f'title: {quote(title + " (BioImago Methods Lab, " + rel["key"] + ")")}',
-             f'abstract: {quote(abstract)}',
+             f'title: {quote(about["title"])}',
+             f'abstract: {quote(about["summary"])}',
              'authors:',
              '  - family-names: Maiorca',
              '    given-names: Mauro',
@@ -177,10 +202,26 @@ def cff(title, abstract, rel, keywords, url):
     return ('\n'.join(lines) + '\n').encode()
 
 
+def sums(files):
+    """The SHA256SUMS file of a kit, in the format that shasum -c reads."""
+    return ''.join(hashlib.sha256(blob).hexdigest() + '  ' + name + '\n'
+                   for name, blob in sorted(files.items()) if name != 'SHA256SUMS').encode()
+
+
 def digest(files):
-    """Hash of the kit contents, independent of ZIP compression."""
-    listing = ''.join(hashlib.sha256(blob).hexdigest() + '  ' + name + '\n' for name, blob in sorted(files.items()))
-    return hashlib.sha256(listing.encode()).hexdigest()
+    """Checksum of the kit contents: the SHA-256 of its SHA256SUMS file.
+
+    It identifies the release whatever ZIP library packed it.
+    """
+    return hashlib.sha256(sums(files)).hexdigest()
+
+
+def facts(name, files, rel, listing=True):
+    found = {'record': rel['key'], 'version': rel['version'], 'kit': name, 'files': len(files),
+             'content_sha256': digest(files)}
+    if listing:
+        found['listing'] = sums(files).decode()
+    return found
 
 
 def pack(name, files, date, level=9):
@@ -196,13 +237,15 @@ def pack(name, files, date, level=9):
 
 def write_kit(name, files, rel):
     """Write the kit of an archived release to dist/kits with its checksums."""
+    if files.get('SHA256SUMS') != sums(files):
+        raise ValueError(f'{name} needs a current SHA256SUMS file')
     data = pack(name, files, rel['date'])
     KITS.mkdir(parents=True, exist_ok=True)
     (KITS / name).write_bytes(data)
-    facts = {'record': rel['key'], 'version': rel['version'], 'kit': name, 'bytes': len(data),
-             'files': len(files), 'sha256': hashlib.sha256(data).hexdigest(), 'content_sha256': digest(files)}
-    (KITS / (name[:-4] + '.json')).write_text(json.dumps(facts, indent=2) + '\n', encoding='utf-8')
-    return facts
+    found = dict(facts(name, files, rel, listing=False), bytes=len(data), sha256=hashlib.sha256(data).hexdigest(),
+                 md5=hashlib.md5(data).hexdigest())
+    (KITS / (name[:-4] + '.json')).write_text(json.dumps(found, indent=2) + '\n', encoding='utf-8')
+    return found
 
 
 def clear(folder, pattern, check):

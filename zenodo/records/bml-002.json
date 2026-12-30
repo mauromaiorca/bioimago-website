@@ -1,0 +1,62 @@
+{
+  "key": "BML-002",
+  "title": "What decides what you see in an image? Image formation, context and masking (BioImago Methods Lab, BML-002)",
+  "short_title": "What decides what you see in an image?",
+  "builder": "tools/masking/build.py",
+  "online": ["https://bioimago.eu/methods-lab/bml-002/"],
+  "summary": "Test the most common steps between acquisition and a resolution claim, in seven linked experiments. Sample and blur an image to see which structures reach the detector and what fills the missing angles of a tilt series. Filter it, read its histogram and paint a mask. Reshape the mask, soften its edge and remove directions in Fourier space. Then measure how far each choice moves a Fourier ring or shell correlation while the data stay the same.",
+  "covers": [
+    "01 Image formation · Sampling, optical blur, noise, contrast transfer and a missing wedge on five reference images.",
+    "02 Preprocessing · Median filtering, contrast inversion, the intensity histogram and a threshold.",
+    "03 Spatial masking · Paint a mask by hand and compare two readings of an ambiguous figure.",
+    "04 Mask morphology and 05 Mask soft edges · Reshape the region, then taper its edge.",
+    "06 Frequency masks · Remove directions in Fourier space and split a hybrid image into its two bands.",
+    "07 FRC and FSC · Measure how the mask changes a Fourier ring or shell correlation on the same data.",
+    "Essay · “Did the reconstruction improve, or did the mask change?”, with a real-data example on EMDB entry EMD-41230."
+  ],
+  "contents": [
+    "index.html holds the seven experiments and essay.html the companion essay.",
+    "math.js, acquisition.js, lab.js and reference-fields.js contain the simulation, the interface and the sampled reference images.",
+    "sample-references.cjs and portrait-registration.cjs repeat the sampling and the registration of the reference images. apply_mask.py and maps.py belong to the real-data example of the essay.",
+    "Plots and CSV tables derived from EMD-41230. The source volumes are not bundled.",
+    "stimuli/ holds the two AI-generated source portraits and the prompts used to make them.",
+    "README.txt, CITATION.cff, SHA256SUMS and LICENSE-MIT.txt."
+  ],
+  "checks": "Run node verify.cjs to test the numerical model. The lesson itself needs no packages.",
+  "material": [
+    "Branching vessel and Rubin’s vase are original BioImago figures (CC BY 4.0).",
+    "Animal sketch · the duck–rabbit drawing from Fliegende Blätter, 23 October 1892, public domain.",
+    "Hybrid portrait · Albert Einstein, Harris & Ewing Studio, 1921, National Portrait Gallery, Smithsonian Institution (CC0 1.0), and Marilyn Monroe, Korea, 1954, USMC Archives (CC BY 2.0). Both were cropped, aligned, converted to greyscale and filtered. The method follows Oliva, Torralba and Schyns (2006).",
+    "Hybrid animals · a tabby cat and a Labrador puppy, both AI-generated illustrations made for this exercise.",
+    "The real-data example uses EMDB entry EMD-41230 (Aiyer et al.)."
+  ],
+  "ai_parts": "drafting the text, writing the code and testing it, and with the source checks of the essay",
+  "ai_images": "The two animal portraits and the opening picture of the essay are AI-generated illustrations and are labelled as such. No AI-generated image is presented as experimental data.",
+  "history": "Versions 1.0.0 to 1.8.3 of this lesson were distributed from bioimago.eu in December 2026 without a DOI. They remain in the history of the source repository.",
+  "keywords": [
+    "bioimage analysis",
+    "image formation",
+    "sampling",
+    "point spread function",
+    "contrast transfer function",
+    "missing wedge",
+    "cryo-electron tomography",
+    "cryo-EM",
+    "median filter",
+    "intensity histogram",
+    "masking",
+    "mathematical morphology",
+    "soft-edged mask",
+    "Fourier ring correlation",
+    "Fourier shell correlation",
+    "hybrid images",
+    "validation",
+    "interactive lesson",
+    "open educational resource"
+  ],
+  "languages": ["javascript", "html", "css", "python"],
+  "cited_in": [
+    "site/methods-lab/bml-002/index.html",
+    "site/perspectives/masking-and-fourier-correlation.html"
+  ]
+}

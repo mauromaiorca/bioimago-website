@@ -15,14 +15,11 @@ LAB = SITE / 'methods-lab'
 BML = LAB / 'bml-003'
 SHARED = LAB / 'bml-002'
 REVIEW = SITE / 'perspectives/masking-and-local-registration.html'
-VERSION = '1.0.3'
+# The release this build refers to. None while the site serves the kit; then 1.0.3 is its last version.
+RELEASE = registry.target('BML-003', kit=bool({'--kit','--digest'} & set(sys.argv)))
+VERSION = RELEASE['version'] if RELEASE else '1.0.3'
 ARCHIVE = 'BML-003-v' + VERSION
-# None while the site serves the kit. An entry in zenodo/releases.json moves it to Zenodo.
-RELEASE = registry.release('BML-003', VERSION)
 LABEL = 'BML-003 · Image registration'
-KEYWORDS = ['bioimage analysis', 'image registration', 'landmarks', 'piecewise affine transformation',
-            'cost function masking', 'target registration error', 'hybrid images', 'validation',
-            'interactive lesson']
 ASSETS = ['mask-displacement.png', 'fit-and-test.png']
 ART = 'registration.webp'
 SCRIPTS = ['hybrid.js', 'registration-inputs.js', 'registration.js', 'registration-ui.js', 'study.js', 'studio.js']
@@ -35,14 +32,6 @@ DESCRIPTION = ('Align landmarks in hybrid portraits. Change a fitting mask and t
 
 def read(name):
     return (HERE / name).read_text(encoding='utf-8').strip()
-
-
-def heading():
-    return re.search('<h1>(.*?)</h1>', read('lesson.html'))[1]
-
-
-def summary():
-    return re.search('<h1>.*?</h1>\n<p>(.*?)</p>', read('lesson.html'), re.S)[1]
 
 
 def overview():
@@ -71,7 +60,7 @@ def body(article, offline):
     page = read('lesson.html').replace('@VERSION@', VERSION)
     if RELEASE:
         # The closing line keeps the link and gains the citation of the archived release.
-        page = page.replace('@KIT@', kit, 1).replace('@KIT@', kit + '</p>' + registry.cite_html(heading(), RELEASE)[:-4])
+        page = page.replace('@KIT@', kit, 1).replace('@KIT@', kit + '</p>' + registry.cite_html(RELEASE)[:-4])
     return (page.replace('@EDITOR@', read('editor.html')).replace('@LOCAL@', read('local.html'))
             .replace('@LAB@', BASE + 'methods-lab/' if offline else '../')
             .replace('@ESSAY@', 'review.html' if offline else '../../' + REVIEW.relative_to(SITE).as_posix())
@@ -159,18 +148,21 @@ def archive(licence):
         readme = readme.replace(source, where).replace(
             prompts, prompts + 'The opening picture of review.html, registration.webp, is an AI-generated\n'
             'illustration made for BioImago.\n')
-        files['README.txt'] = registry.readme(readme, RELEASE, heading()).encode()
-        files['CITATION.cff'] = registry.cff(heading(), summary(), RELEASE, KEYWORDS, LAB_URL)
+        files['README.txt'] = registry.readme(readme, RELEASE).encode()
+        files['CITATION.cff'] = registry.cff(RELEASE, LAB_URL)
     return files
 
 
-def build(check, kit):
+def build(check, kit, digest=False):
     licence = (SHARED/'LICENSE-MIT.txt').read_bytes()
     files = archive(licence)
-    if kit:
+    if RELEASE:
+        files['SHA256SUMS'] = registry.sums(files)
+    if kit or digest:
         if not RELEASE:
-            raise SystemExit(f'No archived release of BML-003 v{VERSION} in {registry.REGISTER}')
-        print(json.dumps(registry.write_kit(ARCHIVE + '.zip', files, RELEASE)))
+            raise SystemExit(f'BML-003 has no published release in {registry.REGISTER}')
+        print(json.dumps(registry.write_kit(ARCHIVE + '.zip', files, RELEASE) if kit
+                         else registry.facts(ARCHIVE + '.zip', files, RELEASE)))
         return
     outputs = {LAB/'index.html':overview(), BML/'index.html':render().encode(), REVIEW:render(True).encode(),
                BML/'LICENSE-MIT.txt':licence}
@@ -191,6 +183,7 @@ def build(check, kit):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check',action='store_true')
-    parser.add_argument('--kit', action='store_true', help='write the kit of the archived release to dist/kits')
+    parser.add_argument('--kit', action='store_true', help='write the kit of the draft or latest release to dist/kits')
+    parser.add_argument('--digest', action='store_true', help='print the content checksum of the kit as the sources stand')
     args = parser.parse_args()
-    build(args.check, args.kit)
+    build(args.check, args.kit, args.digest)
