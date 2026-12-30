@@ -175,7 +175,7 @@ def jsonld(meta, rel, name):
     meta['dateModified'] = rel['date']
     part = meta.get('hasPart')
     if isinstance(part, dict):
-        part.update(url=file_url(rel, name), version=rel['version'])
+        part.update(url=file_url(rel, name), identifier=doi_url(rel), version=rel['version'])
     return meta
 
 

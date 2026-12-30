@@ -109,6 +109,8 @@ def render(article=False, offline=False):
     # The template is a page of BML-002. Its archive identifiers do not belong here.
     for name in ('identifier', 'sameAs'):
         data.pop(name, None)
+    if isinstance(data.get('hasPart'), dict):
+        data['hasPart'].pop('identifier', None)
     data.update({'@id':url + ('#article' if article else '#lesson'), 'url':url, 'name':title,
                  'image':image, 'description':DESCRIPTION[article], 'citation':registry.cited(refs),
                  'dateModified':'2026-12-24', 'datePublished':'2026-12-22'})

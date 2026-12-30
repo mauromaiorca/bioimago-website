@@ -140,6 +140,8 @@ def render(main, is_lab, offline):
                  'dateModified':'2026-12-29' if is_lab else '2026-12-24', 'license':'https://creativecommons.org/licenses/by/4.0/',
                  'citation':registry.cited(re.findall(r'href="(https://(?:doi.org|pubmed.ncbi.nlm.nih.gov|pmc.ncbi.nlm.nih.gov|scikit-image.org)/[^"]+)"', main))})
     if is_lab:
+        # The template is a page of BML-000. The DOI of its kit does not belong here.
+        meta['hasPart'].pop('identifier', None)
         meta['hasPart'].update(url=LESSON+ARCHIVE, license=LESSON+'LICENSE-MIT.txt', version=VERSION)
         meta.update(version=VERSION, teaches=['Sampling and image formation','Figure and ground','Ambiguous figures','Hybrid images and spatial frequencies','Limited-angle reconstruction','Intensity histograms','Median filtering','Contrast inversion','Spatial calibration','Masking','Mathematical morphology','Mask edge tapering','Missing wedge in electron tomography','Fourier correlation'])
         if RELEASE:
