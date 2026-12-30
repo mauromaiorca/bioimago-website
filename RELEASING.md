@@ -27,8 +27,8 @@ The builders follow the register. A lesson without a published release keeps its
 
 ## Once, before the first release
 
-1. Sign in to [Zenodo](https://zenodo.org/) with ORCID and check that the account e-mail is verified.
-2. In [DataCite Commons](https://commons.datacite.org/), sign in with ORCID and turn on the automatic update of the ORCID record. It only acts on DOIs registered after that moment.
+1. Sign in to [Zenodo](https://zenodo.org/) with ORCID and link an institutional e-mail address to the account. Zenodo's help says that records from unverified accounts may be left out by search engines, and that the status of an account is not shown.
+2. In [DataCite Commons](https://commons.datacite.org/), sign in with ORCID and turn on the automatic update of the ORCID record. It acts on DOIs registered or updated after that moment.
 3. Create the community named in `zenodo/records/common.json`.
 4. Fill the field `contribution` in each record file and decide the wording of `ai_statement` and `ai_tools` in `common.json`. `build` names what is still open.
 5. Rehearse on [sandbox.zenodo.org](https://sandbox.zenodo.org/), which has its own account. See Rehearsals.
