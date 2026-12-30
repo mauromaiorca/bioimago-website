@@ -24,9 +24,9 @@
     "The cat and the Labrador are AI-generated portraits made for BioImago. The prompts are in the BML-002 kit."
   ],
   "contribution": "",
-  "ai_parts": "drafting the text, finding literature, writing the code and testing it",
+  "ai_parts": "drafting the text, finding literature, writing the code and testing it, and with the source checks of the review",
   "ai_images": "The two animal portraits and the opening picture of the review are AI-generated illustrations and are labelled as such. No AI-generated image is presented as experimental data.",
-  "history": "Versions 1.0.0 to 1.0.3 of this lesson were distributed from bioimago.eu in December 2026 without a DOI. They remain in the history of the source repository.",
+  "history": "Versions 1.0.0 to 1.0.4 of this lesson were distributed from bioimago.eu in December 2026 without a DOI. They remain in the history of the source repository.",
   "keywords": [
     "bioimage analysis",
     "image registration",

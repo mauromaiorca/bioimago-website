@@ -1,5 +1,5 @@
 BioImago Methods Lab · BML-002 · What decides what you see in an image?
-Version 1.8.3 · 29 December 2026 · Mauro Maiorca (curator)
+Version 1.8.4 · 30 December 2026 · Mauro Maiorca (curator)
 https://bioimago.eu/methods-lab/bml-002/
 
 Extract the full folder. Open index.html in a modern browser with JavaScript.
@@ -178,8 +178,9 @@ directory after producing the masks and three comparison_setN.csv files.
 Run the optional margin check first to regenerate emd41230-radii.csv as well.
 The plots and derived CSV files in this archive can also be inspected directly.
 
-AI assisted with drafting, coding and testing. BioImago's original text and
-numerical examples are licensed under CC BY 4.0.
+@AI@
+
+BioImago's original text and numerical examples are licensed under CC BY 4.0.
 https://creativecommons.org/licenses/by/4.0/
 Original code is covered by LICENSE-MIT.txt. The original branching vessel is a
 BioImago synthetic mask (CC BY 4.0). These licences do not cover third-party

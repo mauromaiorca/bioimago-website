@@ -15,9 +15,11 @@ LAB = SITE / 'methods-lab'
 BML = LAB / 'bml-003'
 SHARED = LAB / 'bml-002'
 REVIEW = SITE / 'perspectives/masking-and-local-registration.html'
-# The release this build refers to. None while the site serves the kit; then 1.0.3 is its last version.
+# The release this build refers to. None while the site serves the kit; then 1.0.4 is its last version.
 RELEASE = registry.target('BML-003', kit=bool({'--kit','--digest'} & set(sys.argv)))
-VERSION = RELEASE['version'] if RELEASE else '1.0.3'
+VERSION = RELEASE['version'] if RELEASE else '1.0.4'
+# The sentence on AI tools comes from the record files. The review states the editor's part itself.
+AI = registry.ai_statement('BML-003')
 ARCHIVE = 'BML-003-v' + VERSION
 LABEL = 'BML-003 · Image registration'
 ASSETS = ['mask-displacement.png', 'fit-and-test.png']
@@ -43,7 +45,7 @@ def overview():
 
 def body(article, offline):
     if article:
-        content = read('review.html')
+        content = read('review.html').replace('@AI@', registry.ai_use('BML-003'))
         links = content.split('<h2>In this review</h2>')[1].split('</aside>')[0]
         content = content.replace('@CONTENTS@', links)
         content = content.replace('@ART@', '' if offline else '../assets/depth/')
@@ -57,7 +59,7 @@ def body(article, offline):
     kit = ('<a href="README.txt">Offline edition · Read me</a>' if offline else
            registry.kit_link(RELEASE) if RELEASE else
            f'<a download href="{ARCHIVE}.zip">Lab, review and source · ZIP ↓</a>')
-    page = read('lesson.html').replace('@VERSION@', VERSION)
+    page = read('lesson.html').replace('@VERSION@', VERSION).replace('@AI@', AI)
     if RELEASE:
         # The closing line keeps the link and gains the citation of the archived release.
         page = page.replace('@KIT@', kit, 1).replace('@KIT@', kit + '</p>' + registry.cite_html(RELEASE)[:-4])
@@ -113,7 +115,7 @@ def render(article=False, offline=False):
         data['hasPart'].pop('identifier', None)
     data.update({'@id':url + ('#article' if article else '#lesson'), 'url':url, 'name':title,
                  'image':image, 'description':DESCRIPTION[article], 'citation':registry.cited(refs),
-                 'dateModified':'2026-12-24', 'datePublished':'2026-12-22'})
+                 'dateModified':'2026-12-30', 'datePublished':'2026-12-22'})
     if article:
         data.update(headline=title, mainEntityOfPage=url)
     else:
@@ -132,9 +134,12 @@ def render(article=False, offline=False):
 
 def archive(licence):
     css = (SITE/'styles.css').read_text(encoding='utf-8')
+    readme = (HERE/'README.txt').read_text(encoding='utf-8')
+    if readme.count('\n@AI@\n') != 1:
+        raise ValueError('README.txt needs one line that holds @AI@')
     files = {'index.html':render(offline=True).encode(), 'review.html':render(True, True).encode(),
              'styles.css':css[css.index(':root {'):].encode(), 'journal.css':(SITE/'journal.css').read_bytes(),
-             'README.txt':(HERE/'README.txt').read_bytes(), 'LICENSE-MIT.txt':licence}
+             'README.txt':readme.replace('@AI@', registry.wrapped(AI)).encode(), 'LICENSE-MIT.txt':licence}
     for path in [SHARED/'math.js', SHARED/'masking.css', SHARED/'article.css', HERE/'figures.cjs', HERE/'verify.cjs']:
         files[path.name] = path.read_bytes()
     for name in SCRIPTS + ASSETS + ['registration.css', 'review.css']:
@@ -173,7 +178,7 @@ def build(check, kit, digest=False):
     outputs = {LAB/'index.html':overview(), BML/'index.html':render().encode(), REVIEW:render(True).encode(),
                BML/'LICENSE-MIT.txt':licence}
     if not RELEASE:
-        outputs[BML/(ARCHIVE+'.zip')] = registry.pack(ARCHIVE + '.zip', files, '2026-12-24')
+        outputs[BML/(ARCHIVE+'.zip')] = registry.pack(ARCHIVE + '.zip', files, '2026-12-30')
     for dest, blob in outputs.items():
         if check:
             if not dest.is_file() or dest.read_bytes()!=blob:

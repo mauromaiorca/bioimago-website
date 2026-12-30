@@ -1,5 +1,5 @@
 BioImago Methods Lab · BML-003 · Image registration
-Version 1.0.3 · 24 December 2026 · Mauro Maiorca (curator)
+Version 1.0.4 · 30 December 2026 · Mauro Maiorca (curator)
 https://bioimago.eu/methods-lab/bml-003/
 
 Extract the complete folder and open index.html in a modern browser.
@@ -63,7 +63,7 @@ Keep the source attribution, licence link and modification notice on reuse.
 
 The cat and Labrador are synthetic portraits made using OpenAI image
 generation for BioImago. The original prompts are included in BML-002.
-AI assisted with drafting, literature discovery, coding and testing.
+@AI@
 BioImago text, original illustrations and numerical examples use CC BY 4.0
 https://creativecommons.org/licenses/by/4.0/
 Original code uses the MIT licence in LICENSE-MIT.txt.

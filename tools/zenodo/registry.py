@@ -11,6 +11,7 @@ import hashlib
 import io
 import json
 import os
+import textwrap
 from html import escape
 from pathlib import Path
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
@@ -128,6 +129,29 @@ def byline():
 def part():
     """The word a licence note uses for the person to credit."""
     return common()['creator'].get('credit') or 'author'
+
+
+def ai_statement(key):
+    """What a lesson says about AI tools. Its Zenodo record, its pages and its kit use these words."""
+    shared = common()
+    tools = f" ({shared['ai_tools']})" if shared.get('ai_tools') else ''
+    return shared['ai_statement'].format(tools=tools, parts=describe(key)['ai_parts'])
+
+
+def ai_use(key):
+    """The first sentence of that statement, for an article that states the editor's part itself."""
+    return ai_statement(key).split('. ', 1)[0] + '.'
+
+
+def stated(key, text, where):
+    """Stop when a hand-edited page or file words the use of AI tools differently from the record."""
+    if ai_statement(key) not in ' '.join(text.split()):
+        raise ValueError(f'{where} does not carry the sentence on AI tools of {key} from zenodo/records')
+
+
+def wrapped(text, width=79):
+    """A paragraph of a plain-text README."""
+    return textwrap.fill(text, width, break_long_words=False, break_on_hyphens=False)
 
 
 def cite_text(rel):

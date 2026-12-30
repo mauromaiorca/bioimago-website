@@ -19,9 +19,9 @@ SITE=ROOT/'site'
 WEB=SITE/'methods-lab/bml-001'
 DOMAIN='https://bioimago.eu/'
 BASE=DOMAIN+'methods-lab/bml-001/'
-# The release this build refers to. None while the site serves the kit; then 2.2.5 is its last version.
+# The release this build refers to. None while the site serves the kit; then 2.2.6 is its last version.
 RELEASE=registry.target('BML-001',kit=bool({'--kit','--digest'} & set(sys.argv)))
-VERSION=RELEASE['version'] if RELEASE else '2.2.5'
+VERSION=RELEASE['version'] if RELEASE else '2.2.6'
 ZIP=f'BML-001-v{VERSION}.zip'
 BIB=f'BML-001-v{VERSION}.bib'
 OFFLINE={'games':'','cases':'cases/','pitfalls':'pitfalls/'}
@@ -30,6 +30,9 @@ LEGACY='BML-001-v1.0.0.zip'
 FIRST=ROOT/'methods-lab/BML-001/legacy'/LEGACY
 LABEL='BML-001 · Choosing validation metrics'
 TEMPLATE=(WEB/'equal-dice/index.html').read_text(encoding='utf-8')
+# The sentence on AI tools comes from the record files. FIRST_AI is the one the first edition carried.
+AI=registry.ai_statement('BML-001')
+FIRST_AI=b'OpenAI ChatGPT and Codex assisted with the examples, text, programming and computational checks.'
 REFERENCE='https://doi.org/10.1038/s41592-023-02151-z'
 PITFALLS='https://doi.org/10.1038/s41592-023-02150-0'
 MOTIVATION=Path(__file__).with_name('motivation.html').read_text(encoding='utf-8').strip()
@@ -68,7 +71,7 @@ def metadata(mode,up):
     for k in ('encoding','timeRequired','teaches'):
         meta.pop(k)
     meta.update({'@id':url+'#lesson','url':url,'name':title,'description':desc,'version':VERSION,
-                 'dateModified':'2026-12-23','datePublished':'2026-12-22','citation':CITATIONS,
+                 'dateModified':'2026-12-30','datePublished':'2026-12-22','citation':CITATIONS,
                  'learningResourceType':'Interactive exercise','teaches':intro})
     meta['hasPart']['url']=BASE+ZIP
     if RELEASE:
@@ -229,7 +232,7 @@ def endmatter(paths,offline):
 <h2>Use the lab offline</h2><p>Explore 30 metrics, work through ten research cases and investigate five validation pitfalls in your browser. Extract the archive and open <code>index.html</code>. Progress lasts until you leave the page. A verification script and worked solutions are included.</p>{downloads}
 <p><a id="original" href="{paths['legacy']}">Original experiment · Equal Dice, different object counts →</a></p>{companion}
 {cite}
-<p>BioImago text, diagrams and synthetic data are available under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The <a href="{file}LICENSE-MIT.txt">MIT licence</a> covers the code. AI assisted with drafting, coding and testing. The cases are fictional teaching examples.</p></div>
+<p>BioImago text, diagrams and synthetic data are available under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The <a href="{file}LICENSE-MIT.txt">MIT licence</a> covers the code. {e(AI)} The cases are fictional teaching examples.</p></div>
 <div><div class="eyebrow">External literature and implementations</div><h2>Further reading</h2>
 <p>Maier-Hein L, Reinke A, Godau P et al. <a href="{REFERENCE}">Metrics reloaded: recommendations for image analysis validation</a>. <em>Nature Methods</em> 21, 195–212 (2024). <a href="https://www.nature.com/articles/s41592-023-02151-z/figures/1">Figure 1</a> motivates the distinction between four problem categories.</p>
 <p>Reinke A, Tizabi MD, Baumgartner M et al. <a href="{PITFALLS}">Understanding metric-related pitfalls in image analysis validation</a>. <em>Nature Methods</em> 21, 182–194 (2024).</p>
@@ -315,6 +318,7 @@ FIRST_PACKAGE=('Download the <a href="../BML-001-v1.0.0.zip" download>offline pa
 
 def original():
     """The hand-edited first lesson. Its link to the offline package and its citation follow the archived release."""
+    registry.stated('BML-001',TEMPLATE,'site/methods-lab/bml-001/equal-dice/index.html')
     link=(f'<a href="{registry.doi_url(RELEASE)}">Offline lab, data and Python · in the BML-001 kit ↗</a>' if RELEASE else
           '<a href="../BML-001-v1.0.0.zip" download>Offline lab, data and Python ↓</a>')
     cite=FIRST_CITE
@@ -361,7 +365,7 @@ def archive():
         files[name]=re.sub(rb', url\("[^"]+\.ttf"\) format\("truetype"\)',b'',(SITE/name).read_bytes())
     # Pages for editorial content are outside the versioned teaching release.
     files['journal.css']=files['journal.css'].split(b'\n/* Editorial notes and contacts */',1)[0]
-    # Leave the original release intact. Refresh the attribution in the bundled copy.
+    # Leave the original release intact. Refresh the attribution and the sentence on AI tools in the bundled copy.
     lesson={}
     with zipfile.ZipFile(FIRST) as old:
         for name in old.namelist():
@@ -370,11 +374,17 @@ def archive():
             lesson[file]=old.read(name)
             if file.startswith('assets/fonts/'):files[file]=lesson[file]
     lesson['index.html']=lesson['index.html'].replace(b'Bioimago',b'BioImago')
+    if lesson['index.html'].count(FIRST_AI)!=1:
+        raise ValueError('Check the sentence on AI tools in the first edition of BML-001')
+    lesson['index.html']=lesson['index.html'].replace(FIRST_AI,AI.encode())
     for file in ['BML-001-workbook.pdf','BML-001.bib']:
         lesson[file]=(WEB/file).read_bytes()
     for file in ['README.md','RIGHTS.md','explore_counts.py']:
         lesson[file]=(ROOT/'methods-lab/BML-001'/file).read_bytes()
+    registry.stated('BML-001',lesson['README.md'].decode('utf-8'),'methods-lab/BML-001/README.md')
     lesson['SHA256SUMS']=checksums(lesson)
+    note=registry.wrapped('The teaching conventions, example tolerances and case solutions are BioImago choices. '
+                          f'{AI} Inspect the implementation notes before reuse.',100)
     files.update({'equal-dice/'+name:data for name,data in lesson.items()})
     files['verify.cjs']=Path(__file__).with_name('check.cjs').read_bytes()
     files['exercises.json']=json.dumps(dict(cases=cases,categories=categories,games=games,pitfalls=pitfalls),
@@ -399,14 +409,15 @@ inference, prompt design and validation. The synthetic examples are independent 
 ## Source and verification
 
 * equal-dice/index.html opens the original six-mask experiment with its v1 worksheet and Python scripts.
-  This copy updates the spelling of BioImago and includes fresh checksums. The v1.0.0 archive is unchanged.
+  This copy updates the spelling of BioImago and the sentence on AI tools, and includes fresh checksums.
+  The v1.0.0 archive is unchanged. The worksheet PDF keeps its earlier sentence, which names the tools
+  used for the first edition.
 * measure.js implements the calculations. play.js controls the exercises.
 * exercises.json contains the synthetic briefs, answers and challenge criteria.
 * Optionally run `node verify.cjs` with Node.js 18+ to check all 30 solutions, the parameter ranges,
   and numerical edge cases. No third-party packages are needed.
 
-The teaching conventions, example tolerances and case solutions are BioImago choices.
-AI assisted with drafting, coding and testing. Inspect the implementation notes before reuse.
+{note}
 See the linked studies at {REFERENCE} and {PITFALLS} for the scientific context.
 
 Text, original diagrams and synthetic data © 2026 Mauro Maiorca, CC BY 4.0.
@@ -446,7 +457,7 @@ if __name__=='__main__':
     outputs[WEB.parent/'index.html']=lab_index().encode()
     outputs[WEB/'equal-dice/index.html']=original().encode()
     if not RELEASE:
-        outputs[WEB/ZIP]=registry.pack(ZIP,archive(),'2026-12-23',None)
+        outputs[WEB/ZIP]=registry.pack(ZIP,archive(),'2026-12-30',None)
     for f,contents in outputs.items():
         if args.check:
             if not f.exists() or f.read_bytes()!=contents:

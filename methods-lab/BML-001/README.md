@@ -41,7 +41,7 @@ The first command prints the reference and cases A and B. The second checks the 
 
 The lesson extends the [BioImago two-prediction example](https://bioimago.eu/software/equal-dice.html). These are deterministic teaching examples. They contain no microscopy, patient or experimental data. A connected component can represent part of a cell, several cells or an artefact. The frequency distribution depends on the specified grid and constraints. It does not estimate the performance of a real segmentation model.
 
-OpenAI ChatGPT and Codex were used to develop the synthetic cases, draft the text, implement the software and run computational checks. The code defines every mask and supports independent verification. This resource has not undergone external peer review.
+Generative AI tools (OpenAI ChatGPT and Codex, Anthropic Claude) assisted with drafting the text, writing the code and testing it. Mauro Maiorca curated the lesson and takes responsibility for its content. The code defines every mask and supports independent verification. This resource has not undergone external peer review.
 
 ## Attribution and reuse
 

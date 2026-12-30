@@ -23,11 +23,14 @@ VERSION = RELEASE['version'] if RELEASE else None
 KIT = f'BML-000-v{VERSION}.zip'
 LABEL = 'BML-000 · Core methods in bioimage analysis'
 SOURCE = re.compile(r'<a class="source-down"[^>]*>[^<]+</a>')
+# The sentence on AI tools comes from the record files. The four hand-edited pages must carry it.
+AI = registry.ai_statement('BML-000')
 CITE = re.compile(r'\n<p class="scope" id="cite">.*?</p>', re.S)
 
 
 def assemble(topic):
     page = (LAB / topic / 'index.html').read_text(encoding="utf-8")
+    registry.stated('BML-000', page, f'site/methods-lab/{topic}/index.html')
     main = page[page.index('<main '):page.index('</main>')+7]
     main = CITE.sub('', SOURCE.sub('<span>Offline edition</span>', main))
     main = main.replace('href="../../', 'href="'+ORIGIN)
@@ -50,6 +53,9 @@ def assemble(topic):
     for name in ('practice.css','models.js','practical.js'):
         files[name] = (LAB/name).read_bytes()
     title = re.search(r'<h1>(.*?)</h1>',page)[1]
+    note = registry.wrapped('The images and labels are deterministic teaching examples created for BioImago. '
+                            f'No experimental data are included. {AI} models.js contains the numerical methods. '
+                            'practical.js connects them to the controls.', 70)
     files['README.txt'] = f"""BioImago Methods Lab (BML)
 {title}
 
@@ -63,10 +69,7 @@ zero. Image coordinates increase rightwards and downwards. In the Fourier
 example spatial and spectral columns describe different grids. The DC
 coefficient is at the centre of the spectral grid.
 
-The images and labels are deterministic teaching examples created for
-BioImago. No experimental data are included. OpenAI ChatGPT and Codex
-assisted with drafting, implementation and testing. models.js contains
-the numerical methods. practical.js connects them to the controls.
+{note}
 
 Online exercise
 {ORIGIN}methods-lab/{topic}/
@@ -123,6 +126,9 @@ def kit():
 </main></body></html>
 """.encode()
     every = f"\nAll versions · {registry.DOI}{RELEASE['concept_doi']}" if RELEASE.get('concept_doi') else ''
+    note = registry.wrapped('The images and labels are deterministic teaching examples created for BioImago. '
+                            f'No experimental data are included. {AI} This resource has not undergone external '
+                            'peer review.', 103)
     files['README.md'] = f"""# {TITLE}
 
 BioImago Methods Lab, BML-000, version {VERSION} ({registry.long_date(RELEASE['date'])}). Curated by Mauro Maiorca.
@@ -143,9 +149,7 @@ Every folder holds the page, the styles and the two scripts it needs. models.js 
 methods and practical.js connects them to the controls. The README.txt in each folder describes the
 conventions for indices, coordinates and CSV export.
 
-The images and labels are deterministic teaching examples created for BioImago. No experimental data
-are included. AI assisted with drafting, coding and testing. This resource has not undergone external
-peer review.
+{note}
 
 Text, original diagrams and synthetic data © 2026 Mauro Maiorca, CC BY 4.0.
 https://creativecommons.org/licenses/by/4.0/

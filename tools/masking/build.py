@@ -17,9 +17,11 @@ BML = LAB / 'bml-002'
 ESSAY = SITE / 'perspectives/masking-and-fourier-correlation.html'
 LESSON = BASE + 'methods-lab/bml-002/'
 ARTICLE = BASE + ESSAY.relative_to(SITE).as_posix()
-# The release this build refers to. None while the site serves the kit; then 1.8.3 is its last version.
+# The release this build refers to. None while the site serves the kit; then 1.8.4 is its last version.
 RELEASE = registry.target('BML-002', kit=bool({'--kit','--digest'} & set(sys.argv)))
-VERSION = RELEASE['version'] if RELEASE else '1.8.3'
+VERSION = RELEASE['version'] if RELEASE else '1.8.4'
+# The sentence on AI tools comes from the record files. The essay states the editor's part itself.
+AI = registry.ai_statement('BML-002')
 ARCHIVE = 'BML-002-v' + VERSION + '.zip'
 LABEL = 'BML-002 · Image formation, context, and masking'
 CHART = 'masking-fsc.png'
@@ -70,7 +72,7 @@ def lesson(offline):
     if RELEASE:
         # The header keeps the link. The closing note carries the citation of the archived release.
         page = page.replace('@KIT@', kit, 1).replace('@KIT@', registry.cite_html(RELEASE))
-    return (page.replace('@MOTIVATION@', motivation('', '@ESSAY@'))
+    return (page.replace('@MOTIVATION@', motivation('', '@ESSAY@')).replace('@AI@', AI)
             .replace('@LAB@', BASE + 'methods-lab/' if offline else '../')
             .replace('@ESSAY@', 'essay.html' if offline else '../../' + ESSAY.relative_to(SITE).as_posix())
             .replace('@KIT@', kit))
@@ -80,6 +82,7 @@ def essay(offline, values):
     if [round(values[k][5]['value'], 3) for k in ('raw', 'weighted', 'soft')] != [-.015, .934, .171]:
         raise ValueError('Check the 16³ example against the article')
     page = control_values((HERE / 'essay.html').read_text(encoding='utf-8'), values)
+    page = page.replace('@AI@', registry.ai_use('BML-002'))
     if offline:
         page = page.replace('href="../', 'href="' + BASE)
     page = page.replace('@ART@', '' if offline else '../assets/depth/')
@@ -137,7 +140,7 @@ def render(main, is_lab, offline):
 <meta name="twitter:card"''', head, flags=re.S)
     meta.update({'@id':url+('#lesson' if is_lab else '#article'), 'name':title, 'url':url,
                  'image':image, 'description':description, 'datePublished':'2026-12-22',
-                 'dateModified':'2026-12-29' if is_lab else '2026-12-24', 'license':'https://creativecommons.org/licenses/by/4.0/',
+                 'dateModified':'2026-12-30', 'license':'https://creativecommons.org/licenses/by/4.0/',
                  'citation':registry.cited(re.findall(r'href="(https://(?:doi.org|pubmed.ncbi.nlm.nih.gov|pmc.ncbi.nlm.nih.gov|scikit-image.org)/[^"]+)"', main))})
     if is_lab:
         # The template is a page of BML-000. The DOI of its kit does not belong here.
@@ -160,21 +163,23 @@ def render(main, is_lab, offline):
 
 def archive(values, licence):
     css = (SITE/'styles.css').read_text(encoding='utf-8')
+    readme = (HERE/'README.txt').read_text(encoding='utf-8')
+    if readme.count('\n@AI@\n') != 1:
+        raise ValueError('README.txt needs one line that holds @AI@')
+    said = registry.wrapped(AI)
     files = {'index.html':render(lesson(True), True, True).encode(),
              'essay.html':render(essay(True, values), False, True).encode(),
              'styles.css':css[css.index(':root {'):].encode(), 'journal.css':(SITE/'journal.css').read_bytes(),
              'LICENSE-MIT.txt':licence, 'verify.cjs':(HERE/'verify.cjs').read_bytes(),
-             'README.txt':(HERE/'README.txt').read_bytes()}
+             'README.txt':readme.replace('@AI@', said).encode()}
     prompts = (HERE/'stimuli/PROMPTS.md').read_text(encoding='utf-8')
     if RELEASE:
-        notice = "AI assisted with drafting, coding and testing. BioImago's original text and"
         old = ('is available in the [version 1.6.0 archive]'
                '(https://bioimago.eu/methods-lab/bml-002/BML-002-v1.6.0.zip).')
-        readme = files['README.txt'].decode('utf-8')
-        if readme.count(notice) != 1 or prompts.count(old) != 1:
-            raise ValueError('Check the release notes in README.txt and stimuli/PROMPTS.md')
-        readme = readme.replace(notice, 'The opening picture of essay.html, apoferritin.webp, is an AI-generated\n'
-                                'illustration made for BioImago.\n\n' + notice)
+        if prompts.count(old) != 1:
+            raise ValueError('Check the release note in stimuli/PROMPTS.md')
+        readme = readme.replace('@AI@', 'The opening picture of essay.html, apoferritin.webp, is an AI-generated\n'
+                                'illustration made for BioImago.\n\n' + said)
         files['README.txt'] = registry.readme(readme, RELEASE).encode()
         files['CITATION.cff'] = registry.cff(RELEASE, LESSON)
         # Every source image travels with the archived kit. Earlier ZIP files leave the site.
@@ -210,7 +215,7 @@ def build(check, kit, digest=False):
     outputs = {LAB/'index.html':overview(), BML/'index.html':render(lesson(False), True, False).encode(),
                ESSAY:render(essay(False,values),False,False).encode(), BML/'LICENSE-MIT.txt':licence}
     if not RELEASE:
-        outputs[BML/ARCHIVE] = registry.pack(ARCHIVE, files, '2026-12-29')
+        outputs[BML/ARCHIVE] = registry.pack(ARCHIVE, files, '2026-12-30')
     for dest, content in outputs.items():
         if check:
             if not dest.exists() or dest.read_bytes()!=content:

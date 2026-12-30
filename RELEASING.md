@@ -30,7 +30,7 @@ The builders follow the register. A lesson without a published release keeps its
 1. Sign in to [Zenodo](https://zenodo.org/) with ORCID and link an institutional e-mail address to the account. Zenodo's help says that records from unverified accounts may be left out by search engines, and that the status of an account is not shown.
 2. In [DataCite Commons](https://commons.datacite.org/), sign in with ORCID and turn on the automatic update of the ORCID record. It acts on DOIs registered or updated after that moment.
 3. Create the community named in `zenodo/records/common.json`.
-4. Fill the field `contribution` in each record file and decide the wording of `ai_statement` and `ai_tools` in `common.json`. Then bring the sentences on AI tools inside the lessons into line with it. `build` names what is still open and lists every such sentence that it finds in the kit, with its files.
+4. Fill the field `contribution` in each record file. The sentence on AI tools is written once: `ai_statement` and `ai_tools` in `common.json`, `ai_parts` in the record file of the lesson. The builders write it into the lesson pages, the essay, the review and the README files, and they stop when a hand-edited page words it differently. A change to it therefore needs a rebuild and, while the site serves the kit, a new version. `build` names what is still open, lists every sentence in the kit that words the use of AI tools differently from the record, and names the PDF files, which it cannot read.
 5. Rehearse on [sandbox.zenodo.org](https://sandbox.zenodo.org/), which has its own account. See Rehearsals.
 
 ## A release
