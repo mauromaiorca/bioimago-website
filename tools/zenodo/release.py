@@ -455,7 +455,10 @@ def call(service, method, path, body=None, data=None, token=False, raw=False, ab
 
 def published_record(service, entry, saved=None):
     if saved:
-        return current_form(json.loads(Path(saved).read_text(encoding='utf-8')))
+        try:
+            return current_form(json.loads(Path(saved).read_text(encoding='utf-8')))
+        except (OSError, ValueError) as error:
+            fail(f'{saved} could not be read as a saved record · {error}')
     return call(service, 'GET', f"/api/records/{record_id(entry['doi'])}", absent=True)
 
 
