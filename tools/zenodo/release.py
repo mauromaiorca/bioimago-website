@@ -47,6 +47,11 @@ RDM = 'application/vnd.inveniordm.v1+json'
 PAGES = ('tools/lab/build.py', 'tools/validation/build.py', 'tools/masking/build.py',
          'tools/registration/build.py', 'tools/discovery.py')
 CHECKS = PAGES + ('tools/funding/build.py',)
+# The numerical check of each lesson. BML-001, BML-002 and BML-003 carry theirs in the kit as verify.cjs.
+NUMBERS = {'BML-000': 'tools/lab/check.cjs', 'BML-001': 'tools/validation/check.cjs',
+           'BML-002': 'tools/masking/verify.cjs', 'BML-003': 'tools/registration/verify.cjs'}
+# A sentence on AI assistance with text and code, as the lessons word it. Pictures are another matter.
+AI_WORDS = re.compile(r'ChatGPT|Codex|Claude\b|AI assisted|Generative AI tools')
 MONTHS = ('January February March April May June July August '
           'September October November December').split()
 
@@ -142,6 +147,40 @@ def builder(service, key, *flags):
     return done.stdout
 
 
+def recompute(keys):
+    """Run the numerical checks of these lessons with Node.js. Returns a note when Node.js is missing."""
+    if not shutil.which('node'):
+        return 'node is not installed here, so the numerical checks of the lessons were not run'
+    for key in keys:
+        done = subprocess.run(['node', NUMBERS[key]], cwd=ROOT, capture_output=True, text=True)
+        if done.returncode:
+            fail(f'node {NUMBERS[key]} failed\n{done.stdout}{done.stderr}')
+    return None
+
+
+def ai_sentences(kit):
+    """Every sentence in a kit that describes AI assistance with text or code, with the files that hold it."""
+    found = {}
+    with zipfile.ZipFile(kit) as package:
+        for name in sorted(package.namelist()):
+            if not name.lower().endswith(('.html', '.md', '.txt')):
+                continue
+            text = package.read(name).decode('utf-8', 'replace')
+            if not AI_WORDS.search(text):
+                continue
+            if name.lower().endswith('.html'):
+                text = html.unescape(re.sub(r'<[^>]+>', ' ', re.sub(r'(?s)<(script|style)[^>]*>.*?</\1>', ' ', text)))
+            text = re.sub(r'\s+', ' ', text)
+            for hit in AI_WORDS.finditer(text):
+                start = max(text.rfind(mark, 0, hit.start()) for mark in ('. ', '· ', '? ', ': ')) + 2
+                end = text.find('.', hit.end())
+                sentence = text[start:end + 1 if end >= 0 else len(text)].strip()
+                files = found.setdefault(sentence, [])
+                if name.split('/', 1)[-1] not in files:
+                    files.append(name.split('/', 1)[-1])
+    return found
+
+
 # ---------------------------------------------------------------- what Zenodo receives
 
 def cited(about):
@@ -205,10 +244,14 @@ def related(about, entry, common, skip=()):
     return links
 
 
-def ai_note(about, common):
+def ai_statement(about, common):
     tools = f" ({common['ai_tools']})" if common.get('ai_tools') else ''
+    return common['ai_statement'].format(tools=tools, parts=about['ai_parts'])
+
+
+def ai_note(about, common):
     parts = [about['contribution']] if about.get('contribution') else []
-    parts.append(common['ai_statement'].format(tools=tools, parts=about['ai_parts']))
+    parts.append(ai_statement(about, common))
     if about.get('ai_images'):
         parts.append(about['ai_images'])
     parts.append(common['review_statement'])
@@ -490,13 +533,32 @@ def current_form(record):
     }
 
 
+def claimed(meta):
+    """The Zenodo numbers by which the structured data of a page identify the page and its kit.
+    Works that the page cites are left out: a lesson may cite another."""
+    parts = meta.get('hasPart') or []
+    texts = [meta.get(name) for name in ('identifier', 'sameAs')]
+    for part in parts if isinstance(parts, list) else [parts]:
+        if isinstance(part, dict):
+            texts += [part.get(name) for name in ('identifier', 'sameAs', 'url')]
+    text = json.dumps(texts)
+    return sorted(set(re.findall(r'zenodo\.(\d+)', text)) | set(re.findall(r'/records/(\d+)', text)))
+
+
 def page_faults(data):
-    """Two things that a release must never leave on the site: a link to a file that is gone,
-    and the DOI of an archived version that is no longer the latest."""
-    old = {}
+    """Three things that a release must never leave on the site: a link to a file that is gone,
+    the DOI of an archived version that is no longer the latest, and a lesson page whose structured
+    data identify it with the DOI of another lesson. The builders reuse each other's pages as templates."""
+    old, theirs = {}, {}
     for key, record in data['records'].items():
         for item in named(record, 'published')[:-1]:
             old[record_id(item['doi'])] = f"{key} v{item['version']}"
+        for doi in [item.get('doi') for item in record['releases']] + [record.get('concept_doi')]:
+            if doi:
+                theirs[record_id(doi)] = key
+    homes = [(ROOT / 'site' / url.split('://', 1)[1].split('/', 1)[1].strip('/'), key)
+             for key in KEYS for url in describe(key)['online']]
+    pages = {ROOT / name: key for key in KEYS for name in describe(key)['cited_in']}
     found = []
     for page in sorted((ROOT / 'site').rglob('*.html')):
         text = page.read_text(encoding='utf-8', errors='replace')
@@ -507,6 +569,16 @@ def page_faults(data):
         for number in sorted(set(re.findall(r'zenodo\.(\d+)', text)) | set(re.findall(r'/records/(\d+)', text))):
             if number in old:
                 found.append(f'{name} still names {old[number]} (zenodo.{number})')
+        owner = pages.get(page) or next((key for folder, key in homes if folder in page.parents), None)
+        for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', text, re.S) if owner else ():
+            try:
+                meta = json.loads(block)
+            except ValueError:
+                continue
+            for number in claimed(meta) if isinstance(meta, dict) else ():
+                if theirs.get(number, owner) != owner:
+                    found.append(f'{name} is a page of {owner}, and its structured data identify it '
+                                 f'with the DOI of {theirs[number]} (zenodo.{number})')
     return found
 
 
@@ -541,7 +613,7 @@ def status(service, args):
             print(f"  draft      v{item['version']} · {item['date']} · {item['doi']} · {built}")
         print(f'  ZIP files on the site · {zips}\n')
     faults = [] if service.sandbox else page_faults(data)
-    print('Pages · ' + ('no missing file and no outdated DOI' if not faults else f'{len(faults)} to fix'))
+    print('Pages · ' + ('no missing file, no outdated DOI and no DOI of another lesson' if not faults else f'{len(faults)} to fix'))
     for line in faults:
         print('  -', line)
 
@@ -569,7 +641,9 @@ def start(service, args):
         entry['companions'] = {}
         for other in about['companions']:
             out = named(data['records'][other], 'published')
-            entry['companions'][other] = data['records'][other].get('concept_doi') or (out[-1]['doi'] if out else None)
+            if not out:
+                fail(f'The kit of {args.key} names {other}, which has no published release yet. Release {other} first.')
+            entry['companions'][other] = data['records'][other].get('concept_doi') or out[-1]['doi']
     if args.api:
         if published:
             made = call(service, 'POST', f"/api/records/{record_id(published[-1]['doi'])}/versions", token=True)
@@ -600,6 +674,7 @@ def start(service, args):
 def build(service, args):
     data, about, common = service.load(), describe(args.key), read('common.json')
     entry = draft_of(data, args.key)
+    missing = recompute([args.key])
     found = json.loads(builder(service, args.key, '--kit'))
     if found['version'] != entry['version']:
         fail(f"The builder made v{found['version']}, the draft is v{entry['version']}")
@@ -620,6 +695,17 @@ def build(service, args):
     (folder / 'FIELDS.md').write_text(fields(about, entry, common, service, own(data)), encoding='utf-8')
     for line in open_points(about, common):
         print('  to settle before publishing ·', line)
+    said = ai_statement(about, common)
+    stated = {sentence: files for sentence, files in ai_sentences(service.dist / 'kits' / entry['kit']).items()
+              if sentence not in said}
+    if stated:
+        print(f"  to settle before publishing · the record says \"{said}\" "
+              f"The kit words the use of AI tools differently, in {len(stated)} sentence{'s' if len(stated) > 1 else ''}:")
+        for sentence, files in stated.items():
+            print(f'      "{sentence}" · {len(files)} file{"s" if len(files) > 1 else ""}: '
+                  + ', '.join(files[:4]) + (' …' if len(files) > 4 else ''))
+    if missing:
+        print('  note ·', missing)
     print(f"{args.key} v{entry['version']} · {entry['kit']} · {entry['bytes']:,} bytes · {entry['files']} files\n"
           f"  SHA-256           {entry['sha256']}\n  content checksum  {entry['content_sha256']}\n"
           f"Folder for Zenodo · {folder.relative_to(ROOT)}\n"
@@ -721,6 +807,7 @@ def confirm(service, args):
         data['records'][args.key]['concept_doi'] = every
     else:
         notes.append('Zenodo did not return the all-versions DOI. Add it to the register by hand as concept_doi.')
+    before = service.register.read_bytes()
     entry.update(status='published', published=(record.get('created') or '')[:10] or None,
                  record=(record.get('links') or {}).get('self_html') or entry['record'])
     service.save(data)
@@ -732,19 +819,25 @@ def confirm(service, args):
     if service.sandbox:
         print('Rehearsal complete. The site was not touched.')
         return
-    for script in PAGES:
-        builder(service, script)
-    for script in CHECKS:
-        builder(service, script, '--check')
-    faults = page_faults(data)
-    if faults:
-        fail('The pages were rebuilt, but:\n  - ' + '\n  - '.join(faults))
-    if shutil.which('node'):
-        done = subprocess.run(['node', 'tools/lab/check.cjs'], cwd=ROOT, capture_output=True, text=True)
-        if done.returncode:
-            fail('node tools/lab/check.cjs failed\n' + done.stdout + done.stderr)
-    else:
-        print('  note · node is not installed here, so tools/lab/check.cjs was not run')
+    try:
+        for script in PAGES:
+            builder(service, script)
+        for script in CHECKS:
+            builder(service, script, '--check')
+        faults = page_faults(data)
+        if faults:
+            fail('The pages were rebuilt, but:\n  - ' + '\n  - '.join(faults))
+        missing = recompute(KEYS)
+    except BaseException:
+        # The record is published, but nothing here is finished. Leave the release as a draft, so
+        # that `confirm` can run again once the cause is corrected.
+        service.register.write_bytes(before)
+        print(f"The register was put back: {args.key} v{entry['version']} is a draft here again. "
+              f"Correct what is named below and run `confirm` again. `git status` shows the pages rebuilt so far.",
+              file=sys.stderr)
+        raise
+    if missing:
+        print('  note ·', missing)
     print(f"""The pages now cite the DOI and the checks pass. To finish, in this order:
 
   git add -A

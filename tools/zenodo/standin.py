@@ -7,8 +7,8 @@ https://inveniordm.docs.cern.ch/reference/rest_api_drafts_records/. It is not Ze
 and shows nothing about how Zenodo itself behaves.
 
     python3 tools/zenodo/standin.py 8799
-    export ZENODO_HOST=http://127.0.0.1:8799 ZENODO_SANDBOX_TOKEN=rehearsal
-    python3 tools/zenodo/release.py --sandbox start BML-002 1.9.0 --api
+    export ZENODO_HOST=http://127.0.0.1:8799 ZENODO_STANDIN_TOKEN=rehearsal
+    python3 tools/zenodo/release.py --sandbox start BML-000 1.0.0 --api
 
 POST /api/records/{id}/draft/actions/publish plays the person who presses Publish.
 release.py never sends that request.
