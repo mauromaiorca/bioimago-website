@@ -26,6 +26,7 @@
   "material": [
     "The images and labels are deterministic synthetic teaching examples made for BioImago. No experimental data are included."
   ],
+  "contribution": "",
   "ai_parts": "drafting the text, implementing the exercises and testing them",
   "ai_images": "",
   "history": "Until this release the four exercises were distributed from bioimago.eu as separate ZIP files without version numbers. Those files remain in the history of the source repository.",

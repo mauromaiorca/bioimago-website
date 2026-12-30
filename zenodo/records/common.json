@@ -8,13 +8,16 @@
     "family_name": "Maiorca",
     "given_name": "Mauro",
     "orcid": "0000-0001-8329-6967",
-    "affiliation": null
+    "affiliation": null,
+    "role": "editor",
+    "credit": "curator"
   },
   "rights": ["cc-by-4.0", "mit"],
   "language": "eng",
   "development_status": "active",
   "ai_tools": "",
   "ai_statement": "Generative AI tools{tools} assisted with {parts}. Mauro Maiorca curated the lesson and takes responsibility for its content.",
+  "contribution_note": "Each record file has a field named contribution. Write there, in one or two sentences, what Mauro Maiorca did for that lesson: what he chose, designed and checked. It opens the paragraph on authorship in the Zenodo description.",
   "review_statement": "The lesson has not undergone external peer review.",
   "licence_statement": "Text, original diagrams and synthetic data are available under CC BY 4.0. Original code is available under the MIT licence. Third-party material keeps its own terms, which the README in the kit lists.",
   "use": "Extract the ZIP file and open index.html in a current web browser with JavaScript enabled. No installation or server is needed. Links to the literature and to other lessons need an internet connection.",

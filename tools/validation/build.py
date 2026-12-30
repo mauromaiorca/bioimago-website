@@ -304,18 +304,29 @@ def lab_index():
     return registry.overview(page,'BML-001',rows)
 
 
+FIRST_CITE='''<p>Maiorca, M. (curator, 2026). <em>Equal Dice, different object counts.</em> BioImago Methods Lab, BML-001, v1.0.0.</p>
+      <a href="https://bioimago.eu/methods-lab/bml-001/equal-dice/">Permanent lesson URL</a>
+      <a href="../BML-001.bib" download>Download BibTeX ↓</a>'''
+
+
 def original():
-    """The hand-edited first lesson. Only its link to the offline package follows the archived release."""
+    """The hand-edited first lesson. Its link to the offline package and its citation follow the archived release."""
     link=(f'<a href="{registry.doi_url(RELEASE)}">Offline lab, data and Python · in the BML-001 kit ↗</a>' if RELEASE else
           '<a href="../BML-001-v1.0.0.zip" download>Offline lab, data and Python ↓</a>')
-    page=registry.block(TEMPLATE,'BML-001 kit',link)
+    cite=FIRST_CITE
+    if RELEASE:
+        cite=(f'<p>This first edition, v1.0.0, is archived inside the BML-001 kit as the folder equal-dice. Cite the kit.</p>\n'
+              f'      <p>{registry.cite_line(RELEASE)}</p>\n'
+              '      <a href="https://bioimago.eu/methods-lab/bml-001/equal-dice/">Permanent lesson URL</a>')
+    page=registry.block(registry.block(TEMPLATE,'BML-001 kit',link),'BML-001 cite',cite)
     return page.replace(BASE+LEGACY,registry.file_url(RELEASE,ZIP)) if RELEASE else page
 
 
 def bibtex():
     year=RELEASE['date'][:4]
+    person=registry.common()['creator']
     return f"""@misc{{BioImagoBML001v{VERSION.replace('.','')},
-  author       = {{Maiorca, Mauro}},
+  {'editor' if person.get('role')=='editor' else 'author':<12} = {{Maiorca, Mauro}},
   title        = {{{{{registry.describe('BML-001')['title']}}}}},
   publisher    = {{Zenodo}},
   year         = {{{year}}},

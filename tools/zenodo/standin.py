@@ -28,6 +28,7 @@ RELATIONS = set('cites compiles continues describes documents hasmetadata haspar
                 'ismetadatafor isnewversionof isobsoletedby isoriginalformof ispartof ispreviousversionof '
                 'ispublishedin isreferencedby isrequiredby isreviewedby issourceof issupplementto '
                 'issupplementedby isvariantformof isversionof obsoletes references requires reviews'.split())
+ROLES = {'editor', 'datacurator', 'producer', 'researcher', 'projectleader', 'other'}
 NOTES = {'abstract', 'methods', 'notes', 'other', 'series-information', 'table-of-contents', 'technical-info'}
 LANGUAGES = {'javascript', 'html', 'css', 'python'}
 
@@ -43,6 +44,8 @@ def problems(body):
         who = person.get('person_or_org') or {}
         if not who.get('family_name') or who.get('type') != 'personal':
             found.append('creators')
+        if person.get('role') and person['role'].get('id') not in ROLES:
+            found.append('creators:role')
     found += ['rights:' + str(item.get('id')) for item in meta.get('rights') or [] if item.get('id') not in RIGHTS]
     for link in meta.get('related_identifiers') or []:
         if (link.get('relation_type') or {}).get('id') not in RELATIONS or link.get('scheme') not in ('doi', 'url'):

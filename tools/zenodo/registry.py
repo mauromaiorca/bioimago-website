@@ -78,6 +78,16 @@ def archived():
     return any(_named(record, 'published') for record in load()['records'].values())
 
 
+def cited(links):
+    """The works a page cites: its outside links, without the DOIs of the Lab's own records."""
+    own = set()
+    for record in load()['records'].values():
+        own.update(DOI + item['doi'] for item in record.get('releases', []) if item.get('doi'))
+        if record.get('concept_doi'):
+            own.add(DOI + record['concept_doi'])
+    return [link for link in dict.fromkeys(links) if link not in own]
+
+
 def long_date(iso):
     year, month, day = map(int, iso.split('-'))
     return f'{day} {MONTHS[month - 1]} {year}'
@@ -96,9 +106,21 @@ def file_url(rel, name):
     return rel['record'].rstrip('/') + '/files/' + name
 
 
+def common():
+    return json.loads((RECORDS / 'common.json').read_text(encoding='utf-8'))
+
+
+def credit(rel):
+    """The name and year that open a citation, with the word that describes the curator's part."""
+    person = common()['creator']
+    word = person.get('credit')
+    year = rel['date'][:4]
+    return f"{person['family_name']}, {person['given_name'][0]}. ({word + ', ' if word else ''}{year})."
+
+
 def cite_text(rel):
-    """The citation in the form that Zenodo shows, with the version added."""
-    return (f"Maiorca, M. ({rel['date'][:4]}). {describe(rel['key'])['title']}, "
+    """The citation of an archived release."""
+    return (f"{credit(rel)} {describe(rel['key'])['title']}, "
             f"version {rel['version']}. Zenodo. {doi_url(rel)}")
 
 
@@ -108,12 +130,16 @@ def _doi_link(doi):
     return f'<a href="{DOI}{doi}">{DOI}<wbr>{prefix}/<wbr>{suffix}</a>'
 
 
+def cite_line(rel):
+    """The same citation as HTML, with the DOI as a link."""
+    return (f'{credit(rel)} <cite>{escape(describe(rel["key"])["title"])}</cite>, '
+            f'version {rel["version"]}. Zenodo. {_doi_link(rel["doi"])}.')
+
+
 def cite_html(rel, tag='p'):
     """One paragraph with the citation, the DOI and the scope of the archived release."""
     every = f' All versions · {_doi_link(rel["concept_doi"])}.' if rel.get('concept_doi') else ''
-    return (f'<{tag} id="cite">Cite as · Maiorca, M. ({rel["date"][:4]}). '
-            f'<cite>{escape(describe(rel["key"])["title"])}</cite>, version {rel["version"]}. Zenodo. '
-            f'{_doi_link(rel["doi"])}.{every} Corrections made online after '
+    return (f'<{tag} id="cite">Cite as · {cite_line(rel)}{every} Corrections made online after '
             f'{long_date(rel["date"])} enter the next archived release.</{tag}>')
 
 

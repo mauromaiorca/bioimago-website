@@ -18,6 +18,10 @@ into dist/zenodo/ and compares a published record with the kit that was built he
 Standard library only. `start --api` and `upload` read a token from ZENODO_TOKEN
 (ZENODO_SANDBOX_TOKEN with --sandbox). Give the token the scope deposit:write only:
 without deposit:actions it cannot publish. RELEASING.md describes the procedure.
+
+ZENODO_HOST points the script at tools/zenodo/standin.py for a rehearsal without an
+account. It then expects test DOIs and reads its token from ZENODO_STANDIN_TOKEN, so
+that a real token is only ever sent to the service it belongs to.
 """
 import argparse
 import datetime
@@ -52,13 +56,19 @@ class Service:
 
     def __init__(self, sandbox):
         self.sandbox = sandbox
+        self.standin = bool(os.environ.get('ZENODO_HOST'))
         self.host = (os.environ.get('ZENODO_HOST') or
                      ('https://sandbox.zenodo.org' if sandbox else 'https://zenodo.org')).rstrip('/')
-        self.prefix = '10.5072' if sandbox else '10.5281'
+        self.prefix = '10.5072' if sandbox or self.standin else '10.5281'
         self.register = ROOT / ('zenodo/sandbox-releases.json' if sandbox else 'zenodo/releases.json')
         self.dist = ROOT / ('dist/sandbox' if sandbox else 'dist')
-        self.secret = 'ZENODO_SANDBOX_TOKEN' if sandbox else 'ZENODO_TOKEN'
-        self.name = 'the Zenodo sandbox' if sandbox else 'Zenodo'
+        self.secret = ('ZENODO_STANDIN_TOKEN' if self.standin else
+                       'ZENODO_SANDBOX_TOKEN' if sandbox else 'ZENODO_TOKEN')
+        self.name = ('the local stand-in' if self.standin else
+                     'the Zenodo sandbox' if sandbox else 'Zenodo')
+        self.flag = ' --sandbox' if sandbox else ''
+        if self.standin:
+            print(f'Rehearsal against {self.host} · this is not Zenodo and its DOIs are not real\n')
 
     def environment(self):
         return dict(os.environ, BIOIMAGO_RELEASES=str(self.register), BIOIMAGO_DIST=str(self.dist))
@@ -118,6 +128,11 @@ def draft_of(data, key):
     return drafts[0]
 
 
+def git(*words):
+    done = subprocess.run(['git', *words], cwd=ROOT, capture_output=True, text=True)
+    return done.stdout.strip() if done.returncode == 0 else None
+
+
 def builder(service, key, *flags):
     """Run a lesson builder and return what it printed."""
     command = [sys.executable, '-B', describe(key)['builder'] if key in KEYS else key, *flags]
@@ -142,56 +157,86 @@ def cited(about):
     return found
 
 
+# Addresses that carry the DOI of the work they show. Every other address stays a URL.
+DOI_IN_URL = (r'https?://(?:dx\.)?doi\.org/(10\..+)',
+              r'https://www\.frontiersin\.org/(?:journals/[^/]+/)?articles/(10\.3389/[^/]+)(?:/full)?',
+              r'https://iopscience\.iop\.org/article/(10\.\d{4,5}/.+)',
+              r'https://journals\.plos\.org/[a-z]+/article\?id=(10\.1371/.+)')
+
+
 def identifier(url):
-    doi = re.fullmatch(r'https?://(?:dx\.)?doi\.org/(10\..+)', url)
-    if doi:
-        return {'identifier': doi[1], 'scheme': 'doi'}
+    for pattern in DOI_IN_URL:
+        doi = re.fullmatch(pattern, url)
+        if doi:
+            return {'identifier': doi[1], 'scheme': 'doi'}
+    nature = re.fullmatch(r'https://www\.nature\.com/articles/([A-Za-z0-9.-]+)', url)
+    if nature:
+        return {'identifier': '10.1038/' + nature[1], 'scheme': 'doi'}
     record = re.fullmatch(r'https?://zenodo\.org/records?/(\d+)/?', url)
     if record:
         return {'identifier': '10.5281/zenodo.' + record[1], 'scheme': 'doi'}
     return {'identifier': url, 'scheme': 'url'}
 
 
-def related(about, entry, common):
+def own(data):
+    """Every DOI in the register. A record does not list the Lab's own archives among the works it cites."""
+    found = set()
+    for record in data['records'].values():
+        found.update(item['doi'] for item in record['releases'] if item.get('doi'))
+        found.add(record.get('concept_doi'))
+    return found - {None}
+
+
+def related(about, entry, common, skip=()):
     links = [{'identifier': url, 'scheme': 'url', 'relation_type': {'id': 'isvariantformof'},
               'resource_type': {'id': 'lesson'}} for url in about['online']]
     links.append({'identifier': f"{common['repository']}/tree/{entry['tag']}", 'scheme': 'url',
                   'relation_type': {'id': 'isderivedfrom'}, 'resource_type': {'id': 'software'}})
-    links += [dict(identifier(url), relation_type={'id': 'cites'}) for url in cited(about)]
+    # A lesson that builds on another one cites the DOI that its own kit names.
+    links += [{'identifier': doi, 'scheme': 'doi', 'relation_type': {'id': 'cites'}, 'resource_type': {'id': 'lesson'}}
+              for doi in (entry.get('companions') or {}).values() if doi]
+    for url in cited(about):
+        link = identifier(url)
+        if link['identifier'] not in skip and link not in [dict(identifier=item['identifier'], scheme=item['scheme']) for item in links]:
+            links.append(dict(link, relation_type={'id': 'cites'}))
     return links
 
 
 def ai_note(about, common):
     tools = f" ({common['ai_tools']})" if common.get('ai_tools') else ''
-    parts = [common['ai_statement'].format(tools=tools, parts=about['ai_parts'])]
+    parts = [about['contribution']] if about.get('contribution') else []
+    parts.append(common['ai_statement'].format(tools=tools, parts=about['ai_parts']))
     if about.get('ai_images'):
         parts.append(about['ai_images'])
     parts.append(common['review_statement'])
     return ' '.join(parts)
 
 
-def citation(about, entry, service):
-    return (f"Maiorca, M. ({entry['date'][:4]}). {about['title']}, version {entry['version']}. "
-            f"Zenodo. https://doi.org/{entry['doi']}")
+def citation(about, entry, common):
+    person = common['creator']
+    word = person.get('credit')
+    return (f"{person['family_name']}, {person['given_name'][0]}. ({word + ', ' if word else ''}{entry['date'][:4]}). "
+            f"{about['title']}, version {entry['version']}. Zenodo. https://doi.org/{entry['doi']}")
 
 
 def description(about, entry, common):
     e = html.escape
     online = ' and '.join(f'<a href="{e(url)}">{e(url)}</a>' for url in about['online'])
     items = lambda rows: '<ul>' + ''.join(f'<li>{e(row)}</li>' for row in rows) + '</ul>'
+    head = lambda text: f'<p><strong>{e(text)}</strong></p>'
     use = common['use'] + (' ' + about['checks'] if about.get('checks') else '')
     return ''.join([
         f'<p>{e(about["summary"])}</p>',
         f'<p>This record archives version {e(entry["version"])} of an interactive lesson of the '
         f'<a href="{e(common["site"])}">{e(common["series"])}</a>. The lesson runs in a web browser. '
         f'The online edition is at {online}. {e(common["living_edition"])}</p>',
-        '<h2>What the lesson covers</h2>', items(about['covers']),
-        '<h2>Files</h2>',
+        head('What the lesson covers'), items(about['covers']),
+        head('Files'),
         f'<p><strong>{e(entry["kit"])}</strong> is the offline edition of the lesson. README.md describes this record.</p>',
         items(about['contents']),
-        '<h2>How to use it</h2>', f'<p>{e(use)}</p>',
-        '<h2>Material and licences</h2>', f'<p>{e(common["licence_statement"])}</p>', items(about['material']),
-        '<h2>Use of AI tools</h2>', f'<p>{e(ai_note(about, common))}</p>'])
+        head('How to use it'), f'<p>{e(use)}</p>',
+        head('Material and licences'), f'<p>{e(common["licence_statement"])}</p>', items(about['material']),
+        head('Authorship and use of AI tools'), f'<p>{e(ai_note(about, common))}</p>'])
 
 
 def technical(entry, common):
@@ -202,6 +247,16 @@ def technical(entry, common):
             f'SHA256SUMS file inside the kit: {entry["content_sha256"]}.</p>')
 
 
+def open_points(about, common):
+    """What only the curator can supply. Zenodo expects it in the description of a record."""
+    found = []
+    if not about.get('contribution'):
+        found.append(f"{about['key']} has no sentence on the curator's own contribution (zenodo/records/{about['key'].lower()}.json)")
+    if not common.get('ai_tools'):
+        found.append('the AI tools are not named (ai_tools in zenodo/records/common.json)')
+    return found
+
+
 def creator(common):
     person = common['creator']
     made = {'person_or_org': {'type': 'personal', 'given_name': person['given_name'],
@@ -210,10 +265,12 @@ def creator(common):
     place = person.get('affiliation')
     if place:
         made['affiliations'] = [place if isinstance(place, dict) else {'name': place}]
+    if person.get('role'):
+        made['role'] = {'id': person['role']}
     return made
 
 
-def metadata(about, entry, common, built=True):
+def metadata(about, entry, common, built=True, skip=()):
     """The record in the form of the InvenioRDM API that Zenodo runs."""
     fields = {
         'resource_type': {'id': 'lesson'},
@@ -225,7 +282,7 @@ def metadata(about, entry, common, built=True):
         'languages': [{'id': common['language']}],
         'rights': [{'id': name} for name in common['rights']],
         'subjects': [{'subject': word} for word in about['keywords']],
-        'related_identifiers': related(about, entry, common),
+        'related_identifiers': related(about, entry, common, skip),
     }
     if built:
         fields['description'] = description(about, entry, common)
@@ -287,19 +344,19 @@ checksum of every other file, so `shasum -a 256 -c SHA256SUMS` checks an extract
 
 {rows(about['material'])}
 
-## Use of AI tools
+## Authorship and use of AI tools
 
 {ai_note(about, common)}
 
 ## How to cite
 
-{citation(about, entry, service)}
+{citation(about, entry, common)}
 """
 
 
-def fields(about, entry, common, service):
+def fields(about, entry, common, service, skip=()):
     """The same record as a sheet to follow in the Zenodo upload form."""
-    links = related(about, entry, common)
+    links = related(about, entry, common, skip)
     table = '\n'.join(f"| {link['relation_type']['id']} | {link['identifier']} | {link['scheme']} | "
                       f"{link.get('resource_type', {}).get('id', '')} |" for link in links)
     person = common['creator']
@@ -316,7 +373,7 @@ The DOI shown in the form must be **{entry['doi']}**. If it differs, stop: the k
 | Resource type | Lesson |
 | Title | {about['title']} |
 | Publication date | {entry['date']} |
-| Creators | {person['family_name']}, {person['given_name']} · ORCID {person['orcid']} · affiliation: {place} |
+| Creators | {person['family_name']}, {person['given_name']} · ORCID {person['orcid']} · role: {person.get('role') or 'none'} · affiliation: {place} |
 | Description | Open `description.html` from this folder in a browser, select all, copy and paste. |
 | Licences | Creative Commons Attribution 4.0 International, and MIT License |
 | Keywords | {'; '.join(about['keywords'])} |
@@ -357,7 +414,7 @@ class Halt(urllib.request.HTTPRedirectHandler):
         return None
 
 
-def call(service, method, path, body=None, data=None, token=False, raw=False):
+def call(service, method, path, body=None, data=None, token=False, raw=False, absent=False):
     url = path if path.startswith('http') else service.host + path
     headers = {'User-Agent': AGENT, 'Accept': '*/*' if raw else RDM}
     opener = urllib.request.build_opener()
@@ -379,6 +436,8 @@ def call(service, method, path, body=None, data=None, token=False, raw=False):
         with opener.open(request, timeout=300) as answer:
             payload = answer.read()
     except urllib.error.HTTPError as error:
+        if absent and error.code == 404:
+            return None
         fail(f'{method} {url} answered {error.code}\n{error.read()[:800].decode("utf-8", "replace")}')
     except urllib.error.URLError as error:
         fail(f'{method} {url} could not be reached · {error.reason}')
@@ -388,7 +447,7 @@ def call(service, method, path, body=None, data=None, token=False, raw=False):
 def published_record(service, entry, saved=None):
     if saved:
         return json.loads(Path(saved).read_text(encoding='utf-8'))
-    return call(service, 'GET', f"/api/records/{record_id(entry['doi'])}")
+    return call(service, 'GET', f"/api/records/{record_id(entry['doi'])}", absent=True)
 
 
 # ---------------------------------------------------------------- commands
@@ -407,6 +466,9 @@ def status(service, args):
             print(f"  published  v{last['version']} · {last['date']} · https://doi.org/{last['doi']}")
             if record.get('concept_doi'):
                 print(f"  all versions  https://doi.org/{record['concept_doi']}")
+            if not service.sandbox:
+                there = git('rev-parse', '-q', '--verify', 'refs/tags/' + last['tag'])
+                print(f"  tag        {last['tag']} · " + ('present' if there else 'MISSING · the record on Zenodo points to it'))
             if not drafts:
                 now = json.loads(builder(service, key, '--digest'))
                 same = now['content_sha256'] == last['content_sha256']
@@ -433,14 +495,23 @@ def start(service, args):
     number(args.version)
     date = args.date or datetime.date.today().isoformat()
     datetime.date.fromisoformat(date)
+    if not service.sandbox and git('status', '--porcelain') != '':
+        fail('Commit your changes first. A release is built from committed sources, '
+             'and its commit holds the release alone.')
     entry = {'version': args.version, 'date': date, 'doi': None, 'record': None, 'status': 'draft',
              'tag': f'{args.key.lower()}-v{args.version}', 'kit_concept_doi': record.get('concept_doi')}
+    # A kit that names another lesson keeps the DOI known today, so that it can be rebuilt later.
+    if about.get('companions'):
+        entry['companions'] = {}
+        for other in about['companions']:
+            out = named(data['records'][other], 'published')
+            entry['companions'][other] = data['records'][other].get('concept_doi') or (out[-1]['doi'] if out else None)
     if args.api:
         if published:
             made = call(service, 'POST', f"/api/records/{record_id(published[-1]['doi'])}/versions", token=True)
         else:
             made = call(service, 'POST', '/api/records',
-                        body=dict(metadata(about, dict(entry, doi='pending'), common, built=False),
+                        body=dict(metadata(about, dict(entry, doi='pending'), common, built=False, skip=own(data)),
                                   files={'enabled': True}), token=True)
         reserved = call(service, 'POST', f"/api/records/{made['id']}/draft/pids/doi", token=True)
         entry['doi'] = reserved['pids']['doi']['identifier']
@@ -459,7 +530,7 @@ def start(service, args):
     service.save(data)
     print(f"{args.key} v{args.version} · draft registered with DOI {entry['doi']}\n"
           f"Draft · {service.host}/uploads/{record_id(entry['doi'])}\n"
-          f"Next · python3 tools/zenodo/release.py{' --sandbox' if service.sandbox else ''} build {args.key}")
+          f"Next · python3 tools/zenodo/release.py{service.flag} build {args.key}")
 
 
 def build(service, args):
@@ -481,13 +552,15 @@ def build(service, args):
         '<!doctype html><meta charset="utf-8"><title>Description</title>\n' + description(about, entry, common) + '\n',
         encoding='utf-8')
     (folder / 'metadata.json').write_text(
-        json.dumps(metadata(about, entry, common), indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
-    (folder / 'FIELDS.md').write_text(fields(about, entry, common, service), encoding='utf-8')
+        json.dumps(metadata(about, entry, common, skip=own(data)), indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
+    (folder / 'FIELDS.md').write_text(fields(about, entry, common, service, own(data)), encoding='utf-8')
+    for line in open_points(about, common):
+        print('  to settle before publishing ·', line)
     print(f"{args.key} v{entry['version']} · {entry['kit']} · {entry['bytes']:,} bytes · {entry['files']} files\n"
           f"  SHA-256           {entry['sha256']}\n  content checksum  {entry['content_sha256']}\n"
           f"Folder for Zenodo · {folder.relative_to(ROOT)}\n"
           f"Upload README.md and the ZIP file, fill the form from FIELDS.md (or run `upload`), preview, publish.\n"
-          f"Then · python3 tools/zenodo/release.py{' --sandbox' if service.sandbox else ''} confirm {args.key}")
+          f"Then · python3 tools/zenodo/release.py{service.flag} confirm {args.key}")
 
 
 def upload(service, args):
@@ -518,15 +591,19 @@ def upload(service, args):
         if arrived.get(name, {}).get('checksum') != expected:
             fail(f"{name} is on the draft with checksum {arrived.get(name, {}).get('checksum')}, expected {expected}")
     print('  both files are on the draft with the expected checksums')
-    # Read the draft again and change only our fields, so that the reserved DOI stays in it.
-    draft = call(service, 'GET', base, token=True)
-    wanted = metadata(about, entry, common)
-    draft['metadata'], draft['custom_fields'], draft['access'] = wanted['metadata'], wanted['custom_fields'], wanted['access']
-    draft['files'] = {'enabled': True, 'default_preview': 'README.md'}
-    call(service, 'PUT', base, body=draft, token=True)
+    # The descriptive fields are replaced by the ones made here. The identifiers go back as they
+    # were read, so that the reserved DOI stays on the draft.
+    body = dict(metadata(about, entry, common, skip=own(data)), pids=draft.get('pids') or {},
+                files={'enabled': True, 'default_preview': 'README.md'})
+    saved = call(service, 'PUT', base, body=body, token=True)
+    if (saved.get('pids') or {}).get('doi', {}).get('identifier') != entry['doi']:
+        again = call(service, 'POST', base + '/pids/doi', token=True)
+        kept = (again.get('pids') or {}).get('doi', {}).get('identifier')
+        if kept != entry['doi']:
+            fail(f"The draft now holds DOI {kept}, the kit was built for {entry['doi']}. Do not publish it.")
     print(f"Draft updated, not published · {service.host}/uploads/{record_id(entry['doi'])}\n"
           f"Add the community {common['community']} in the form, preview the record and publish it yourself.\n"
-          f"Then · python3 tools/zenodo/release.py{' --sandbox' if service.sandbox else ''} confirm {args.key}")
+          f"Then · python3 tools/zenodo/release.py{service.flag} confirm {args.key}")
 
 
 def confirm(service, args):
@@ -536,7 +613,7 @@ def confirm(service, args):
         fail('Run `build` first')
     record = published_record(service, entry, args.record_json)
     problems, notes = [], []
-    if not record.get('is_published') or record.get('status') != 'published':
+    if not record or not record.get('is_published'):
         fail(f"The record is not published yet · {service.host}/uploads/{record_id(entry['doi'])}")
     meta, files = record.get('metadata', {}), (record.get('files') or {}).get('entries') or {}
     doi = (record.get('pids') or {}).get('doi', {}).get('identifier')

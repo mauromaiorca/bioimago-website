@@ -138,7 +138,7 @@ def render(main, is_lab, offline):
     meta.update({'@id':url+('#lesson' if is_lab else '#article'), 'name':title, 'url':url,
                  'image':image, 'description':description, 'datePublished':'2026-12-22',
                  'dateModified':'2026-12-29' if is_lab else '2026-12-24', 'license':'https://creativecommons.org/licenses/by/4.0/',
-                 'citation':list(dict.fromkeys(re.findall(r'href="(https://(?:doi.org|pubmed.ncbi.nlm.nih.gov|pmc.ncbi.nlm.nih.gov|scikit-image.org)/[^"]+)"', main)))})
+                 'citation':registry.cited(re.findall(r'href="(https://(?:doi.org|pubmed.ncbi.nlm.nih.gov|pmc.ncbi.nlm.nih.gov|scikit-image.org)/[^"]+)"', main))})
     if is_lab:
         meta['hasPart'].update(url=LESSON+ARCHIVE, license=LESSON+'LICENSE-MIT.txt', version=VERSION)
         meta.update(version=VERSION, teaches=['Sampling and image formation','Figure and ground','Ambiguous figures','Hybrid images and spatial frequencies','Limited-angle reconstruction','Intensity histograms','Median filtering','Contrast inversion','Spatial calibration','Masking','Mathematical morphology','Mask edge tapering','Missing wedge in electron tomography','Fourier correlation'])

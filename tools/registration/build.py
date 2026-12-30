@@ -106,8 +106,11 @@ def render(article=False, offline=False):
 <meta name="twitter:card" content="summary_large_image">
 '''
     refs = re.findall(r'href="(https://(?:doi.org|pubmed.ncbi.nlm.nih.gov|pmc.ncbi.nlm.nih.gov|www.nature.com|www.frontiersin.org|tc.copernicus.org|iopscience.iop.org)/[^"]+)"', content)
+    # The template is a page of BML-002. Its archive identifiers do not belong here.
+    for name in ('identifier', 'sameAs'):
+        data.pop(name, None)
     data.update({'@id':url + ('#article' if article else '#lesson'), 'url':url, 'name':title,
-                 'image':image, 'description':DESCRIPTION[article], 'citation':list(dict.fromkeys(refs)),
+                 'image':image, 'description':DESCRIPTION[article], 'citation':registry.cited(refs),
                  'dateModified':'2026-12-24', 'datePublished':'2026-12-22'})
     if article:
         data.update(headline=title, mainEntityOfPage=url)
@@ -141,10 +144,11 @@ def archive(licence):
         prompts = 'generation for BioImago. The original prompts are included in BML-002.\n'
         if readme.count(source) != 1 or readme.count(prompts) != 1:
             raise ValueError('Check the release notes in README.txt')
-        shared = registry.latest('BML-002')
+        # The DOI of BML-002 known when this release was started, kept in the register.
+        shared = (RELEASE.get('companions') or {}).get('BML-002')
         where = 'registration parameters are in the BML-002 kit.'
         if shared:
-            where += '\n' + registry.DOI + (shared.get('concept_doi') or shared['doi'])
+            where += '\n' + registry.DOI + shared
         readme = readme.replace(source, where).replace(
             prompts, prompts + 'The opening picture of review.html, registration.webp, is an AI-generated\n'
             'illustration made for BioImago.\n')

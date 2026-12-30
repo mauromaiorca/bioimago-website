@@ -3,6 +3,7 @@
   "title": "What should line up? Image registration (BioImago Methods Lab, BML-003)",
   "short_title": "What should line up?",
   "builder": "tools/registration/build.py",
+  "companions": ["BML-002"],
   "online": ["https://bioimago.eu/methods-lab/bml-003/"],
   "summary": "When two images share a coordinate system, do the same features meet? Align landmarks in hybrid portraits, change a fitting mask and test the registration on independent targets. Three interactive experiments with source code, and a critical review of masking in image registration.",
   "covers": [
@@ -22,6 +23,7 @@
     "Albert Einstein, Harris & Ewing Studio, 1921, National Portrait Gallery, Smithsonian Institution (CC0 1.0), and Marilyn Monroe, Korea, 1954, USMC Archives (CC BY 2.0). Both were cropped, aligned, converted to greyscale and filtered.",
     "The cat and the Labrador are AI-generated portraits made for BioImago. The prompts are in the BML-002 kit."
   ],
+  "contribution": "",
   "ai_parts": "drafting the text, finding literature, writing the code and testing it",
   "ai_images": "The two animal portraits and the opening picture of the review are AI-generated illustrations and are labelled as such. No AI-generated image is presented as experimental data.",
   "history": "Versions 1.0.0 to 1.0.3 of this lesson were distributed from bioimago.eu in December 2026 without a DOI. They remain in the history of the source repository.",

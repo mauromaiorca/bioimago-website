@@ -22,6 +22,7 @@
     "The cases are fictional teaching examples built on synthetic data. They are independent of the cited studies.",
     "The fonts Manrope and Source Serif 4 are included under the SIL Open Font License 1.1. Their licence texts are in assets/fonts."
   ],
+  "contribution": "",
   "ai_parts": "drafting the text, writing the code and testing it",
   "ai_images": "",
   "history": "Versions 1.0.0 to 2.2.5 of this lesson were distributed from bioimago.eu in December 2026 without a DOI. They remain in the history of the source repository, and version 1.0.0 is included in this kit as equal-dice/.",

@@ -30,6 +30,7 @@
     "Hybrid animals · a tabby cat and a Labrador puppy, both AI-generated illustrations made for this exercise.",
     "The real-data example uses EMDB entry EMD-41230 (Aiyer et al.)."
   ],
+  "contribution": "",
   "ai_parts": "drafting the text, writing the code and testing it, and with the source checks of the essay",
   "ai_images": "The two animal portraits and the opening picture of the essay are AI-generated illustrations and are labelled as such. No AI-generated image is presented as experimental data.",
   "history": "Versions 1.0.0 to 1.8.3 of this lesson were distributed from bioimago.eu in December 2026 without a DOI. They remain in the history of the source repository.",
