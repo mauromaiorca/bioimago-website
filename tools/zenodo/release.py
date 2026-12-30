@@ -51,7 +51,8 @@ CHECKS = PAGES + ('tools/funding/build.py',)
 NUMBERS = {'BML-000': 'tools/lab/check.cjs', 'BML-001': 'tools/validation/check.cjs',
            'BML-002': 'tools/masking/verify.cjs', 'BML-003': 'tools/registration/verify.cjs'}
 # A sentence on AI assistance with text and code, as the lessons word it. Pictures are another matter.
-AI_WORDS = re.compile(r'ChatGPT|Codex|Claude\b|AI assisted|Generative AI tools')
+# A person is not a tool: "Claude Shannon" and "Albert Claude" are left alone.
+AI_WORDS = re.compile(r'ChatGPT|Codex|Anthropic|(?<!Albert )\bClaude\b(?! [A-Z][a-z])|AI assisted|[Gg]enerative AI')
 MONTHS = ('January February March April May June July August '
           'September October November December').split()
 
