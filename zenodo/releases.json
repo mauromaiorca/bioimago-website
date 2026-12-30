@@ -3,9 +3,21 @@
   "note": "One entry per archived release. Written by tools/zenodo/release.py. A lesson whose current version is listed here is served from Zenodo.",
   "community": "bioimago",
   "records": {
-    "BML-000": {"concept_doi": null, "releases": []},
-    "BML-001": {"concept_doi": null, "releases": []},
-    "BML-002": {"concept_doi": null, "releases": []},
-    "BML-003": {"concept_doi": null, "releases": []}
+    "BML-000": {
+      "concept_doi": null,
+      "releases": []
+    },
+    "BML-001": {
+      "concept_doi": null,
+      "releases": []
+    },
+    "BML-002": {
+      "concept_doi": null,
+      "releases": []
+    },
+    "BML-003": {
+      "concept_doi": null,
+      "releases": []
+    }
   }
 }
