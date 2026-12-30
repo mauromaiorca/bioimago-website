@@ -215,6 +215,11 @@ def ai_note(about, common):
     return ' '.join(parts)
 
 
+def byline(common):
+    person = common['creator']
+    return f"{person['given_name']} {person['family_name']}" + (f" ({person['credit']})" if person.get('credit') else '')
+
+
 def citation(about, entry, common):
     person = common['creator']
     word = person.get('credit')
@@ -308,7 +313,7 @@ def readme(about, entry, common, service):
     size = entry['bytes'] / 1e6
     return f"""# {about['title']}
 
-Version {entry['version']} · {long_date(entry['date'])} · Mauro Maiorca (curator) · https://orcid.org/{common['creator']['orcid']}
+Version {entry['version']} · {long_date(entry['date'])} · {byline(common)} · https://orcid.org/{common['creator']['orcid']}
 This version · https://doi.org/{entry['doi']}{every}
 
 {about['summary']}

@@ -118,6 +118,18 @@ def credit(rel):
     return f"{person['family_name']}, {person['given_name'][0]}. ({word + ', ' if word else ''}{year})."
 
 
+def byline():
+    """The name as a README shows it, with the word for the curator's part when there is one."""
+    person = common()['creator']
+    word = person.get('credit')
+    return f"{person['given_name']} {person['family_name']}" + (f' ({word})' if word else '')
+
+
+def part():
+    """The word a licence note uses for the person to credit."""
+    return common()['creator'].get('credit') or 'author'
+
+
 def cite_text(rel):
     """The citation of an archived release."""
     return (f"{credit(rel)} {describe(rel['key'])['title']}, "
@@ -186,7 +198,7 @@ def readme(text, rel):
     lines = text.split('\n')
     for index, line in enumerate(lines[:4]):
         if line.startswith('Version '):
-            lines[index] = f"Version {rel['version']} · {long_date(rel['date'])} · Mauro Maiorca (curator)"
+            lines[index] = f"Version {rel['version']} · {long_date(rel['date'])} · {byline()}"
             break
     else:
         raise ValueError('README has no version line')

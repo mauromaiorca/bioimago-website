@@ -149,7 +149,7 @@ peer review.
 
 Text, original diagrams and synthetic data © 2026 Mauro Maiorca, CC BY 4.0.
 https://creativecommons.org/licenses/by/4.0/
-Credit the curator and BioImago, link the licence and indicate changes.
+Credit the {registry.part()} and BioImago, link the licence and indicate changes.
 Code is distributed under the MIT licence in LICENSE-MIT.txt.
 
 ## How to cite

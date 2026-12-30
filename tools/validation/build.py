@@ -411,7 +411,7 @@ See the linked studies at {REFERENCE} and {PITFALLS} for the scientific context.
 
 Text, original diagrams and synthetic data © 2026 Mauro Maiorca, CC BY 4.0.
 https://creativecommons.org/licenses/by/4.0/
-Credit the curator and BioImago, link the licence and indicate changes. See {BIB}.
+Credit the {registry.part()} and BioImago, link the licence and indicate changes. See {BIB}.
 Code is distributed under the MIT licence in LICENSE-MIT.txt. Font licences are in assets/fonts.
 The first edition includes its own notices in equal-dice/RIGHTS.md. Third-party works retain their licences.
 """.encode()
