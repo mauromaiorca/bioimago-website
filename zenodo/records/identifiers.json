@@ -1,0 +1,30 @@
+{
+  "note": "The DOI of each work that a lesson page cites by another address. Read from the PubMed and PMC records of these works and confirmed at doi.org on 30 December 2026. tools/zenodo/release.py uses the table so that a Zenodo record cites works by DOI. Add a line when a page gains a reference of this kind.",
+  "doi": {
+    "https://aclanthology.org/2023.emnlp-main.741/": "10.18653/v1/2023.emnlp-main.741",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC13123574/": "10.1016/j.phro.2026.100965",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC3834153/": "10.1016/j.ultramic.2013.06.004",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC4098971/": "10.1016/j.jsb.2013.02.004",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC5287356/": "10.1016/j.jsb.2016.06.007",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC6692911/": "10.1016/j.jsb.2018.11.012",
+    "https://pubmed.ncbi.nlm.nih.gov/11467921/": "10.1006/nimg.2001.0845",
+    "https://pubmed.ncbi.nlm.nih.gov/17574974/": "10.2967/jnumed.107.039792",
+    "https://pubmed.ncbi.nlm.nih.gov/17616402/": "10.1016/j.neuroimage.2007.04.065",
+    "https://pubmed.ncbi.nlm.nih.gov/19396166/": "10.1038/nn.2303",
+    "https://pubmed.ncbi.nlm.nih.gov/20542122/": "10.1016/j.neuroimage.2010.06.003",
+    "https://pubmed.ncbi.nlm.nih.gov/21827972/": "10.1109/TMI.2011.2163944",
+    "https://pubmed.ncbi.nlm.nih.gov/22019881/": "10.1016/j.neuroimage.2011.10.018",
+    "https://pubmed.ncbi.nlm.nih.gov/26745916/": "10.1118/1.4938412",
+    "https://pubmed.ncbi.nlm.nih.gov/29856314/": "10.7554/eLife.36861",
+    "https://pubmed.ncbi.nlm.nih.gov/29925602/": "10.1073/pnas.1801582115",
+    "https://pubmed.ncbi.nlm.nih.gov/31235795/": "10.1038/s41598-019-43958-1",
+    "https://pubmed.ncbi.nlm.nih.gov/32464426/": "10.1016/j.visres.2020.04.012",
+    "https://pubmed.ncbi.nlm.nih.gov/33592552/": "10.1016/j.ejrad.2021.109587",
+    "https://pubmed.ncbi.nlm.nih.gov/35601683/": "10.1016/j.yjsbx.2022.100068",
+    "https://pubmed.ncbi.nlm.nih.gov/38157562/": "10.1021/acs.jmedchem.3c01134",
+    "https://pubmed.ncbi.nlm.nih.gov/40704773/": "10.2340/1651-226X.2025.43567",
+    "https://pubmed.ncbi.nlm.nih.gov/42361771/": "10.1016/j.media.2026.104175",
+    "https://pubmed.ncbi.nlm.nih.gov/9874293/": "10.1109/42.736021",
+    "https://tc.copernicus.org/articles/5/271/2011/": "10.5194/tc-5-271-2011"
+  }
+}

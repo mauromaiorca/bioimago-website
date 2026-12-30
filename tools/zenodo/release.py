@@ -175,6 +175,9 @@ def identifier(url):
     record = re.fullmatch(r'https?://zenodo\.org/records?/(\d+)/?', url)
     if record:
         return {'identifier': '10.5281/zenodo.' + record[1], 'scheme': 'doi'}
+    known = read('identifiers.json')['doi'].get(url)
+    if known:
+        return {'identifier': known, 'scheme': 'doi'}
     return {'identifier': url, 'scheme': 'url'}
 
 
