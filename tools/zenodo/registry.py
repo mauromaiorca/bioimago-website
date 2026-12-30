@@ -83,15 +83,18 @@ def cite_text(title, rel):
             f"version {rel['version']}. Zenodo. {doi_url(rel)}")
 
 
+def _doi_link(doi):
+    """A DOI link that may break after each slash on a narrow screen. The copied text stays whole."""
+    prefix, suffix = doi.split('/', 1)
+    return f'<a href="{DOI}{doi}">{DOI}<wbr>{prefix}/<wbr>{suffix}</a>'
+
+
 def cite_html(title, rel, tag='p'):
     """One paragraph with the citation, the DOI and the scope of the archived release."""
-    every = ''
-    if rel.get('concept_doi'):
-        url = DOI + rel['concept_doi']
-        every = f' All versions · <a href="{url}">{url}</a>.'
+    every = f' All versions · {_doi_link(rel["concept_doi"])}.' if rel.get('concept_doi') else ''
     return (f'<{tag} id="cite">Cite as · Maiorca, M. (curator, {rel["date"][:4]}). <cite>{escape(_sentence(title))}</cite> '
             f'BioImago Methods Lab, {rel["key"]}, version {rel["version"]}. Zenodo. '
-            f'<a href="{doi_url(rel)}">{doi_url(rel)}</a>.{every} Corrections made online after '
+            f'{_doi_link(rel["doi"])}.{every} Corrections made online after '
             f'{long_date(rel["date"])} enter the next archived release.</{tag}>')
 
 
