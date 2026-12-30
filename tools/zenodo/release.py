@@ -454,8 +454,36 @@ def call(service, method, path, body=None, data=None, token=False, raw=False, ab
 
 def published_record(service, entry, saved=None):
     if saved:
-        return json.loads(Path(saved).read_text(encoding='utf-8'))
+        return current_form(json.loads(Path(saved).read_text(encoding='utf-8')))
     return call(service, 'GET', f"/api/records/{record_id(entry['doi'])}", absent=True)
+
+
+def current_form(record):
+    """A browser that opens /api/records/NUMBER receives Zenodo's older JSON form. The fields
+    that `confirm` reads are brought into the current one. The older form names one licence
+    only, so it is marked and the licences are not compared."""
+    if not isinstance(record, dict) or 'pids' in record or 'conceptrecid' not in record:
+        return record
+    meta = record.get('metadata') or {}
+    kind = meta.get('resource_type') or {}
+    return {
+        'older_form': True,
+        'is_published': record.get('state') == 'done',
+        'pids': {'doi': {'identifier': record.get('doi')}},
+        'parent': {'pids': {'doi': {'identifier': record.get('conceptdoi')}}},
+        'created': record.get('created'),
+        'links': {'self_html': (record.get('links') or {}).get('self_html')},
+        'files': {'entries': {item.get('key'): item for item in record.get('files') or []}},
+        'metadata': {
+            'version': meta.get('version'),
+            'publication_date': meta.get('publication_date'),
+            'resource_type': {'id': '-'.join(filter(None, (kind.get('type'), kind.get('subtype'))))},
+            'creators': [{'person_or_org': {'identifiers': [{'scheme': 'orcid', 'identifier': person['orcid']}]
+                                            if person.get('orcid') else []}}
+                         for person in meta.get('creators') or []],
+            'related_identifiers': [{'relation_type': {'id': (link.get('relation') or '').lower()}}
+                                    for link in meta.get('related_identifiers') or []]},
+    }
 
 
 def page_faults(data):
@@ -645,8 +673,11 @@ def confirm(service, args):
         fail('Run `build` first')
     record = published_record(service, entry, args.record_json)
     problems, notes = [], []
-    if not record or not record.get('is_published'):
-        fail(f"The record is not published yet · {service.host}/uploads/{record_id(entry['doi'])}")
+    if not isinstance(record, dict) or not record.get('is_published'):
+        fail(f"{args.record_json} does not hold a published record. In the browser, open "
+             f"{service.host}/api/records/{record_id(entry['doi'])} and save what it shows."
+             if args.record_json else
+             f"The record is not published yet · {service.host}/uploads/{record_id(entry['doi'])}")
     meta, files = record.get('metadata', {}), (record.get('files') or {}).get('entries') or {}
     doi = (record.get('pids') or {}).get('doi', {}).get('identifier')
     if doi != entry['doi']:
@@ -666,7 +697,9 @@ def confirm(service, args):
     if 'README.md' not in files:
         notes.append('README.md is not among the files')
     rights = {item.get('id') for item in meta.get('rights') or []}
-    if not set(common['rights']) <= rights:
+    if record.get('older_form'):
+        notes.append('read from a saved file in the older form, which names one licence only: licences not compared')
+    elif not set(common['rights']) <= rights:
         notes.append(f"licences on Zenodo: {', '.join(sorted(filter(None, rights))) or 'none'}")
     people = meta.get('creators') or [{}]
     if not any(item.get('scheme') == 'orcid' for item in people[0].get('person_or_org', {}).get('identifiers', [])):
@@ -789,7 +822,7 @@ def main():
         commands.add_parser(name).add_argument('key')
     done = commands.add_parser('confirm')
     done.add_argument('key')
-    done.add_argument('--record-json', help='read the published record from a saved file instead of Zenodo')
+    done.add_argument('--record-json', help='read the published record from a file saved from /api/records/NUMBER')
     check = commands.add_parser('verify')
     check.add_argument('key')
     check.add_argument('--remote', action='store_true', help='download the kit from Zenodo and check it too')

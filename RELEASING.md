@@ -126,6 +126,7 @@ The stand-in follows the published description of the API. It shows that the scr
 | The DOI in the form differs from the one in `FIELDS.md` | Stop. The kit names its DOI. Run `abandon`, then `start` again with the right DOI |
 | A source changed after `build` | Run `build` again and replace the files of the draft |
 | The draft is no longer wanted | `python3 tools/zenodo/release.py abandon BML-002`, then delete the draft on Zenodo. A reserved DOI that is never published is never registered |
+| `confirm` cannot read the record from Zenodo, for example because Zenodo refuses the automatic request | In the browser, open `https://zenodo.org/api/records/NUMBER`, with the number of the record, and save what it shows as a file. Then `python3 tools/zenodo/release.py confirm BML-002 --record-json FILE`. The same checks run on the saved file. That form of the record names one licence only, so the licences are not compared |
 | `confirm` reports a different file | Nothing was changed here. Zenodo lets the owner replace the files of a record for a limited time after publication. Otherwise publish a new version |
 | A mistake in title, description or keywords after publication | Edit the record on Zenodo and the record file here. The DOI stays |
 | A mistake in the lesson after publication | Correct it on the site, then release a new version |
