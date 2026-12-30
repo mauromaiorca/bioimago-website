@@ -23,12 +23,13 @@ VERSION = RELEASE['version'] if RELEASE else None
 KIT = f'BML-000-v{VERSION}.zip'
 LABEL = 'BML-000 · Core methods in bioimage analysis'
 SOURCE = re.compile(r'<a class="source-down"[^>]*>[^<]+</a>')
+CITE = re.compile(r'\n<p class="scope" id="cite">.*?</p>', re.S)
 
 
 def assemble(topic):
     page = (LAB / topic / 'index.html').read_text(encoding="utf-8")
     main = page[page.index('<main '):page.index('</main>')+7]
-    main = SOURCE.sub('<span>Offline edition</span>', main)
+    main = CITE.sub('', SOURCE.sub('<span>Offline edition</span>', main))
     main = main.replace('href="../../', 'href="'+ORIGIN)
     html = page[:page.index('<meta name="theme-color"')] + '''<meta name="robots" content="noindex">
 <link rel="stylesheet" href="styles.css">
@@ -87,7 +88,18 @@ def published(topic):
     if len(SOURCE.findall(page)) != 1:
         raise ValueError(f'Expected one kit link in {topic}')
     page = SOURCE.sub(lambda _: registry.kit_link(RELEASE, 'source-down'), page)
-    return page.replace(f'{ORIGIN}methods-lab/{topic}/bioimago-{topic}.zip', registry.file_url(RELEASE, KIT)).encode()
+    # The structured data name the archived kit, whatever address they held before.
+    block = re.search(r'<script type="application/ld\+json">(.*?)</script>', page, re.S)
+    meta = json.loads(block[1])
+    meta['hasPart'].update(url=registry.file_url(RELEASE, KIT), identifier=registry.doi_url(RELEASE),
+                           version=RELEASE['version'])
+    page = page[:block.start(1)] + json.dumps(meta, ensure_ascii=False, indent=2) + page[block.end(1):]
+    page = CITE.sub('', page)
+    if page.count('<p class="scope">') != 1:
+        raise ValueError(f'Expected one closing note in {topic}')
+    close = page.index('</p>', page.index('<p class="scope">')) + 4
+    cite = registry.cite_html(RELEASE).replace('<p id="cite">', '<p class="scope" id="cite">')
+    return (page[:close] + '\n' + cite + page[close:]).encode()
 
 
 def kit():
@@ -107,6 +119,7 @@ def kit():
 <ul>
 {links}</ul>
 <p>BioImago Methods Lab · BML-000 · version {VERSION} · Offline edition. See README.md.</p>
+<p>Cite as · {registry.cite_line(RELEASE)}</p>
 </main></body></html>
 """.encode()
     every = f"\nAll versions · {registry.DOI}{RELEASE['concept_doi']}" if RELEASE.get('concept_doi') else ''

@@ -450,6 +450,26 @@ def published_record(service, entry, saved=None):
     return call(service, 'GET', f"/api/records/{record_id(entry['doi'])}", absent=True)
 
 
+def page_faults(data):
+    """Two things that a release must never leave on the site: a link to a file that is gone,
+    and the DOI of an archived version that is no longer the latest."""
+    old = {}
+    for key, record in data['records'].items():
+        for item in named(record, 'published')[:-1]:
+            old[record_id(item['doi'])] = f"{key} v{item['version']}"
+    found = []
+    for page in sorted((ROOT / 'site').rglob('*.html')):
+        text = page.read_text(encoding='utf-8', errors='replace')
+        name = page.relative_to(ROOT).as_posix()
+        for link in sorted(set(re.findall(r'(?:href|src)="([^":#?]+\.(?:zip|bib|pdf|csv|py|txt))"', text))):
+            if not (page.parent / link).resolve().exists():
+                found.append(f'{name} links to {link}, which is not on the site')
+        for number in sorted(set(re.findall(r'zenodo\.(\d+)', text)) | set(re.findall(r'/records/(\d+)', text))):
+            if number in old:
+                found.append(f'{name} still names {old[number]} (zenodo.{number})')
+    return found
+
+
 # ---------------------------------------------------------------- commands
 
 def status(service, args):
@@ -480,6 +500,10 @@ def status(service, args):
             built = 'kit built' if item.get('sha256') else 'kit not built yet'
             print(f"  draft      v{item['version']} · {item['date']} · {item['doi']} · {built}")
         print(f'  ZIP files on the site · {zips}\n')
+    faults = [] if service.sandbox else page_faults(data)
+    print('Pages · ' + ('no missing file and no outdated DOI' if not faults else f'{len(faults)} to fix'))
+    for line in faults:
+        print('  -', line)
 
 
 def start(service, args):
@@ -667,6 +691,9 @@ def confirm(service, args):
         builder(service, script)
     for script in CHECKS:
         builder(service, script, '--check')
+    faults = page_faults(data)
+    if faults:
+        fail('The pages were rebuilt, but:\n  - ' + '\n  - '.join(faults))
     if shutil.which('node'):
         done = subprocess.run(['node', 'tools/lab/check.cjs'], cwd=ROOT, capture_output=True, text=True)
         if done.returncode:

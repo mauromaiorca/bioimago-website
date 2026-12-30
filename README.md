@@ -35,6 +35,10 @@ python3 -B tools/funding/build.py --check
 
 The home page shows the four nearest dates among open and scheduled records. `site/funding/next.js` drops dates that have passed since the review.
 
+## Archived releases on Zenodo
+
+`zenodo/releases.json` is the register of archived Lab releases. While a lesson has no published release there, the builders write its ZIP into `site/` as the sections below describe. Once a release is published on Zenodo and confirmed, the builders take the version of that lesson from the register, cite its DOI on the pages and write the kit to `dist/kits/` only. [RELEASING.md](RELEASING.md) gives the procedure. `tools/zenodo/release.py` keeps the register and `zenodo/records/` holds the text of each record.
+
 ## Editorial structure and lab checks
 
 News separates the source paper and authors from the editorial analysis and proposed tests. Include the DOI, the scope of the reading, and a distinct credit for each figure. Home, News and In Depth use labelled editorial illustrations. Keep the technical diagram sources in site/assets/diagrams. Place a discreet byline linked to Editor just before the reading record, state relevant interests and record dated substantive changes. Confirm human review only when the editor has checked that article. News links in the archive populate the RSS feed. The In Depth essays retain their established URLs. The earlier Images, Methods, Resources and Software pages are compatibility redirects. Leave them outside the sitemap.

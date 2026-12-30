@@ -309,6 +309,10 @@ FIRST_CITE='''<p>Maiorca, M. (curator, 2026). <em>Equal Dice, different object c
       <a href="../BML-001.bib" download>Download BibTeX ↓</a>'''
 
 
+FIRST_PACKAGE=('Download the <a href="../BML-001-v1.0.0.zip" download>offline package</a>, extract it and run '
+               '<code>python3 explore_counts.py</code> from its directory')
+
+
 def original():
     """The hand-edited first lesson. Its link to the offline package and its citation follow the archived release."""
     link=(f'<a href="{registry.doi_url(RELEASE)}">Offline lab, data and Python · in the BML-001 kit ↗</a>' if RELEASE else
@@ -319,7 +323,13 @@ def original():
               f'      <p>{registry.cite_line(RELEASE)}</p>\n'
               '      <a href="https://bioimago.eu/methods-lab/bml-001/equal-dice/">Permanent lesson URL</a>')
     page=registry.block(registry.block(TEMPLATE,'BML-001 kit',link),'BML-001 cite',cite)
-    return page.replace(BASE+LEGACY,registry.file_url(RELEASE,ZIP)) if RELEASE else page
+    if not RELEASE:
+        return registry.block(page,'BML-001 package',FIRST_PACKAGE)
+    page=registry.block(page,'BML-001 package',
+                        f'Download the <a href="{registry.doi_url(RELEASE)}">BML-001 kit</a>, extract it and run '
+                        '<code>python3 explore_counts.py</code> from its <code>equal-dice</code> folder')
+    # The address of the kit, whether it still points to the site or to an earlier archived version.
+    return re.sub(r'https?://[^"\s]+/BML-001-v[0-9.]+\.zip',lambda _:registry.file_url(RELEASE,ZIP),page)
 
 
 def bibtex():
