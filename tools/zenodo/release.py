@@ -673,7 +673,7 @@ def confirm(service, args):
         problems.append('the sources no longer give the kit that was built: something changed after `build`')
     if problems:
         fail('The published record does not match.\n  - ' + '\n  - '.join(problems) +
-             '\nNothing was changed here. Within 30 days Zenodo lets the owner replace the files of a record.')
+             '\nNothing was changed here. For a limited time after publication Zenodo lets the owner replace the files of a record.')
     every = ((record.get('parent') or {}).get('pids') or {}).get('doi', {}).get('identifier')
     if every:
         data['records'][args.key]['concept_doi'] = every
