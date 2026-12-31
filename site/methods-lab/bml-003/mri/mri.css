@@ -1,25 +1,19 @@
 /* BML-003 · paired 1 mm T1 sections and repeated landmark measurements. */
 .reg-page .ms-nav a{flex:1 1 22%}
-#experiment-mri .mr-head p{max-width:95ch}
-#experiment-mri .mr-head{padding-bottom:22px}
 .mr-controls{display:grid;grid-template-columns:1fr 1.65fr 1fr auto;align-items:end;gap:12px 18px;margin-top:20px}
 .mr-controls select,.mr-lesson select{display:block;width:100%;margin-top:5px;text-overflow:ellipsis}
 .mr-controls label span{font-weight:500;color:var(--muted)}
 .mr-board{display:grid;grid-template-columns:minmax(0,2fr) minmax(295px,1fr);gap:clamp(20px,2.4vw,36px);padding:clamp(15px,2.25vw,30px);--a:#87efe0;--b:#ffcb86}
 .mr-left{align-self:center}
-.mr-bar,.mr-bar>div,.mr-images figcaption,.mr-scales,.mr-pair-head,.mr-ticks,.mr-stats{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.mr-bar,.mr-bar>div,.mr-images figcaption,.mr-pair-head,.mr-ticks,.mr-stats{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
 .mr-bar{gap:7px 12px}
 .mask-lab .mr-bar button{min-height:35px;font-size:.81rem;padding:6px 11px}
 .mask-lab .mr-bar button[aria-pressed=true]:not(:disabled){background:var(--cyan);color:var(--night);border-color:var(--cyan)}
 .mr-images{display:grid;grid-template-columns:1fr 1fr;gap:clamp(9px,1.3vw,16px);margin:10px 0}
 .mask-lab .mr-images figcaption{color:#d6e0e5;font-size:.84rem;margin:6px 0 8px;line-height:1.35}
 .mr-images figcaption span{font:500 .78rem var(--mono)}
-#mri-a-who{color:var(--a)}
-#mri-b-who{color:var(--b)}
 .mr-image{position:relative;background:#000;aspect-ratio:1;border-radius:4px;overflow:hidden}
 .mr-image canvas{display:block;width:100%;height:auto}
-.mr-scales{margin-top:14px;gap:4px 14px;font-variant-numeric:tabular-nums}
-.mr-scales span{font:500 .82rem/1.6 var(--mono);white-space:pre-wrap;color:#e0e9ed}
 .mask-lab .mr-credit{color:#c3d1db;margin:10px 0 0;font-size:.81rem;line-height:1.5}
 .mr-credit a{color:var(--a)}
 .mr-credit a:hover{color:white}
@@ -40,7 +34,7 @@
 .mr-stats{border-top:1px solid #485d6c;padding-top:13px;margin-top:12px}
 .mr-stats strong{display:block;font:600 clamp(1.3rem,2.1vw,1.72rem)/1.35 var(--serif);font-variant-numeric:tabular-nums}
 .mr-stats div:last-child strong{color:var(--b)}
-.mask-lab #mri-axis{margin:8px 0 0;font-size:.87rem;color:#d4e4ea}
+.mask-lab :is(#mri-summary,#mri-view-note){margin:10px 0;font-size:.88rem;line-height:1.5;color:#d4e4ea}
 .mr-board .ms-range{margin:13px 0 0}
 .mask-lab .mr-notes{padding-block:18px 6px}
 .mask-lab .mr-notes p:first-child{margin-top:0}
@@ -80,7 +74,6 @@
   .mr-images{gap:5px}
   .mr-images figcaption{display:block}
   .mr-images figcaption span{display:block;margin-top:3px}
-  .mr-scales span{font-size:.72rem;white-space:normal;word-spacing:1px}
   .mr-stats{column-gap:16px}
   .mr-data :is(th,td){padding:6px 2px;font-size:.74rem}
   .mask-lab .mr-discussion p{font-size:1.06rem}
@@ -89,3 +82,57 @@
 }
 .mr-discussion details{margin-top:16px}
 .mr-discussion .ms-math{overflow-wrap:anywhere}
+
+/* The alignment stays fixed. The selected marks determine the illustrative alert. */
+#experiment-mri .mr-head p{max-width:92ch;margin:9px 0}
+#experiment-mri .mr-head{padding-block:22px 18px}
+#experiment-mri h2{margin:0 0 10px}
+.mr-choices,.mr-legend{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mr-choices{margin-top:16px}
+.mask-lab .mr-choices button[aria-pressed=true]:not(:disabled){color:white;background:#20594e;border-color:#20594e}
+.mr-outcome{background:#e7f0eb;display:grid;grid-template-columns:1fr 1fr 2.2fr;align-items:center;gap:14px;padding:14px clamp(20px,2.6vw,34px);border-top:1px solid #d5e0dc}
+.mr-outcome span{display:block;color:#365652;font-size:.86rem;font-weight:600;line-height:1.3}
+.mr-outcome strong{display:block;font:600 clamp(1.7rem,2.9vw,2.16rem)/1.2 var(--serif);font-variant-numeric:tabular-nums;color:#12372f}
+#mri-decision{padding:1px 0 1px 18px;border-left:3px solid #347364}
+#mri-decision.mr-alert{border-color:#ad5417}
+#mri-outcome{font:740 1rem/1.3 var(--sans);color:#20594e}
+.mr-alert #mri-outcome{color:#8e4009}
+.mask-lab #mri-why{font-size:.91rem;margin:3px 0 0;line-height:1.4}
+.mr-legend{gap:8px 22px;font-size:.9rem;font-weight:680}
+.mr-legend span{display:flex;align-items:center;gap:8px}
+.mr-legend span:before{content:"";width:13px;height:13px;border:3px solid #73fff1;border-radius:50%;box-sizing:border-box}
+.mr-legend span+span:before{background:#ffbf63;border:0;width:10px;height:10px}
+.mr-jump{display:block;color:var(--a);font-size:.9rem;line-height:1.45;font-weight:650;margin-top:12px}
+.mr-jump:hover{color:white}
+.mr-return{display:none}
+@media(max-width:1020px){
+  .mask-lab .mr-return{display:inline-block;font-size:.88rem;color:#d4e4ea}
+}
+.mask-lab .mr-notes h3{margin:0}
+.mask-lab .mr-notes p{margin:8px 0}
+.mask-lab .mr-notes details{margin:22px 0 14px}
+.mr-notes .mr-controls{margin-top:14px}
+.mr-notes .mr-controls select{max-width:100%;min-width:0}
+.mr-notes .mr-controls label{min-width:0}
+#mri-answers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-bottom:16px}
+#mri-answers span{background:#fcfffd;color:#23483f;border:1px solid #c9d8d2;border-radius:4px;padding:7px 3px;text-align:center;font-size:.86rem;font-weight:660;line-height:1.4}
+#mri-answers small{font:500 .75rem/1.5 var(--mono);display:block}
+#mri-answers .mr-flag{background:#fff4e5;color:#7a3d12;border-color:#e2c6a9}
+@media(max-width:850px){
+  .mr-outcome{grid-template-columns:1fr 1fr}
+  #mri-decision{grid-column:span 2;padding-left:12px}
+  .mr-outcome span{font-size:.81rem}
+}
+@media(max-width:540px){
+  #experiment-mri .mr-head{padding:16px 13px}
+  .mr-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+  .mask-lab .mr-choices button{padding:6px 5px;line-height:1.35;font-size:.8rem;text-wrap:balance;min-height:50px}
+  .mr-outcome{padding:12px 13px;gap:10px}
+  .mr-legend{font-size:.83rem;gap:6px 14px}
+  .mask-lab #mri-why{font-size:.86rem}
+  .mask-lab .mr-images figcaption{font-size:.78rem}
+  #mri-answers span{font-size:.8rem}
+  #mri-answers small{font-size:.68rem}
+  .mr-controls{grid-template-columns:minmax(0,1fr) auto}
+  .mask-lab .mr-controls button{font-size:.82rem;padding-inline:8px}
+}

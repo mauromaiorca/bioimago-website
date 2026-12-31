@@ -15,9 +15,9 @@ LAB = SITE / 'methods-lab'
 BML = LAB / 'bml-003'
 SHARED = LAB / 'bml-002'
 REVIEW = SITE / 'perspectives/masking-and-local-registration.html'
-# The release this build refers to. None while the site serves the kit; then 1.1.0 is its last version.
+# The release this build refers to. None while the site serves the kit; then 1.2.0 is its last version.
 RELEASE = registry.target('BML-003', kit=bool({'--kit','--digest'} & set(sys.argv)))
-VERSION = RELEASE['version'] if RELEASE else '1.1.0'
+VERSION = RELEASE['version'] if RELEASE else '1.2.0'
 # The sentence on AI tools comes from the record files. The review states the editor's part itself.
 AI = registry.ai_statement('BML-003')
 ARCHIVE = 'BML-003-v' + VERSION

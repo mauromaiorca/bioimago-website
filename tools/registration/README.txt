@@ -1,5 +1,5 @@
 BioImago Methods Lab · BML-003 · Image registration
-Version 1.1.0 · 31 December 2026 · Mauro Maiorca (curator)
+Version 1.2.0 · 31 December 2026 · Mauro Maiorca (curator)
 https://bioimago.eu/methods-lab/bml-003/
 
 Extract the complete folder and open index.html in a modern browser.
@@ -44,11 +44,15 @@ displacements to 3+b and 9-b. The local linear model predicts 3 and 9.
 Compare its RMS on both targets with the translation from step 02.
 
 04  Compare MRI landmarks
-Choose a T1 template, an anatomical landmark and two raters or two means.
-Click a distance bar to see the two marks in the nearest 1 mm sections.
-Display controls change the view only. For the training example, the
-image and patch centre stay fixed while the label varies by rater pair.
-The browser calculates the best constant for the selected loss.
+Open index.html#mri. The template is compared with itself. Try readers
+1 & 2 and then 3 & 4. Only the marks change. The 3D gap falls from 6.87
+to 1.58 mm, so an example rule that flags gaps over 2 mm changes its
+decision. Copy a mark to check the zero baseline. Use the bars to try
+other pairs. The fixed views show projections. Select “Slice at each
+mark” to inspect the original sections. Choose another landmark,
+template or group average below the images. The training calculation
+uses all reader pairs or all group splits, excluding the copied mark.
+It holds the image patch fixed and varies only the training labels.
 See mri/SOURCES.txt for instructions, source versions, notices and licences.
 mri/landmarks.csv and mri/distances.csv carry the numerical data.
 The 6Asym MRI sections are restricted to non-commercial use under

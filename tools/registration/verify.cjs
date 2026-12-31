@@ -65,6 +65,15 @@ for(const [key,tmpl] of Object.entries(data.templates)){
     assert.deepEqual(pts,coords.filter(match).map(c=>c.slice(4).map(Number)));
     for(const mode of ['single','means']){
       const r=geometry.compare(pts,mode,2), expected=rows.filter(a=>match(a)&&a[3]===mode);
+      for(const plane of ['coronal','sagittal'])for(const zoom of [true,false]){
+        const fixed=geometry.tile(data,key,plane,r.focus,r.focus,zoom);
+        for(const pt of pts){
+          const projected=geometry.tile(data,key,plane,pt,r.focus,zoom);
+          const [h,v]=data.axes[plane];
+          near((projected.x-fixed.x)*fixed.side,pt[h]-r.focus[h]);
+          near((fixed.y-projected.y)*fixed.side,pt[v]-r.focus[v]);
+        }
+      }
       assert.equal(r.pairs.length,mode==='single'?6:3);
       assert.equal(r.pairs.length,expected.length);
       near(r.parts.reduce((s,x)=>s+x,0),1);

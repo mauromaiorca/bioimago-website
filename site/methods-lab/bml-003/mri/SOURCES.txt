@@ -40,10 +40,12 @@ Intensity is linearly windowed from 0 to 10,000 into eight-bit greyscale.
 201 mm square sections are centred at RAS (0, -23, 18) mm in the displayed
 axes and padded with black where needed. The 3× view takes a common 67 mm
 square about the four-mark centroid, bounded by the displayed field. The
-browser scales the section and overlays the mark. The marks are hidden on
-request. The displayed section is nearest in physical space. A tie goes
-towards positive coordinates. Distances use the unrounded three-dimensional
-positions, independent of which sections are visible.
+browser scales the sections. Fixed views project both marks onto coronal
+and sagittal slices nearest the centroid of the four marks. Individual
+views show the slice nearest each mark. A tie goes towards positive
+coordinates. Distances use full three-dimensional positions, independent
+of the visible slices. The copied mark is a zero-distance control and is
+excluded from the pair summaries and training labels.
 
 02   Landmark coordinates
 

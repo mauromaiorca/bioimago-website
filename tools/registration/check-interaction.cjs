@@ -8,7 +8,7 @@ const lab=path.resolve(__dirname,'../../site/methods-lab');
 async function load(dir,hash,search=''){
   const {document,window}=parseHTML(fs.readFileSync(path.join(dir,'index.html'),'utf8'));
   Object.defineProperty(window.HTMLSelectElement.prototype,'value',{
-    get(){return this._value??this.querySelector('option').getAttribute('value');},
+    get(){return this._value??(this.querySelector('option[selected]')||this.querySelector('option')).getAttribute('value');},
     set(v){this._value=String(v);},configurable:true
   });
   const canvas=window.HTMLCanvasElement.prototype;
@@ -19,7 +19,8 @@ async function load(dir,hash,search=''){
   canvas.toBlob=function(f,type){f(new Blob([this.bitmap],{type}));};
   const events={},location={protocol:'https:',hash,search};
   let blob;
-  const context=vm.createContext({document,location,console,URLSearchParams,Blob,setTimeout:f=>f(),
+  // The headless DOM has no image decoder. Exercise UI state while the slices are pending.
+  const context=vm.createContext({document,location,console,URLSearchParams,Blob,Image:class {},setTimeout:f=>f(),
     addEventListener:(k,f)=>{events[k]=f;},
     URL:{createObjectURL:b=>{blob=b;return 'blob:test';},revokeObjectURL(){}}});
   context.window=context;
@@ -88,6 +89,23 @@ async function test(dir,online){
   click('reg-apply');
   assert(location.href.endsWith('bml-002/?landmarks=pets.'+draft.registration.moving.flat().join('.')+'#context'));
   click('reg-reset');assert(animals.equals(pixels()));
+  go('mri');
+  assert.equal(text('mri-gap'),'6.87 mm');assert.equal(text('mri-outcome'),'Review · false alarm');
+  assert.equal(text('mri-optimum'),'83.3%');assert.equal(text('mri-count'),'5 of 6');
+  const levels=()=>[text('mri-a-slice'),text('mri-b-slice')], fixed=levels();
+  click('mri-last');assert.equal(text('mri-gap'),'1.58 mm');assert.equal(text('mri-outcome'),'Pass');
+  assert.deepEqual(levels(),fixed);
+  click('mri-copy');assert.equal(text('mri-gap'),'0 mm');assert.equal(text('mri-count'),'5 of 6');
+  click('mri-separate');assert.equal(levels()[0],levels()[1]);
+  click('mri-first');assert.deepEqual(levels(),['y = 2 mm','y = 8 mm']);
+  click('mri-overlay');assert.deepEqual(levels(),fixed);
+  change('mri-threshold',7);assert.equal(text('mri-outcome'),'Pass');assert.equal(text('mri-optimum'),'0.0%');
+  change('mri-loss','mse','change');assert.equal(text('mri-optimum'),'3.79 mm');
+  change('mri-loss','mae','change');assert.equal(text('mri-optimum'),'3.45 mm');
+  change('mri-mode','means','change');assert.equal($('mri-pairs').children.length,3);
+  click('mri-reset');assert.equal(text('mri-count'),'5 of 6');assert.equal(text('mri-optimum'),'83.3%');
+  change('mri-id',19,'change');assert.equal(text('mri-count'),'0 of 6');
+  console.log('Verified fixed MRI views, reader changes, copied mark, thresholds, training labels and reset.');
   if(online){
     const query=new URL(location.href,'https://bioimago.eu/methods-lab/bml-003/').search;
     const dest=path.join(lab,'bml-002');
