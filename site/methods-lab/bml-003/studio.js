@@ -83,18 +83,26 @@
     $(id.startsWith('bend')?'reg-bend':'reg-weight').value=v;graphs();
   });
   for(const id of ['reg-weight','reg-bend'])listen(id,graphs,'input');
-  const pages=['landmarks','local','validate'];
+  let mriReady=false;
+  const pages=['landmarks','local','validate','mri'];
   function route(){
     const hash=location.hash.slice(1);
-    const page=pages.includes(hash)?hash:'landmarks';
+    const note=hash==='training'||hash==='mri-sources';
+    const page=note?'mri':pages.includes(hash)?hash:'landmarks';
     for(const id of pages){
       $('experiment-'+id).hidden=page!==id;
       if(id===page)$(id).setAttribute('aria-current','step');
       else $(id).removeAttribute('aria-current');
     }
     if(page==='landmarks')editor.open(hash==='animals'?'pets':hash==='portraits'?'hybrid':null);
-    else graphs();
+    else if(page==='mri'){
+      if(!mriReady){
+        window.BMLMRIViewer();
+        mriReady=true;
+      }
+    }else graphs();
     $('reg-interactive').hidden=false;
+    if(note)$(hash).scrollIntoView({block:'start',behavior:'instant'});
   }
   window.addEventListener('hashchange',route);
   route();

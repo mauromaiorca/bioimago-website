@@ -1,9 +1,9 @@
 BioImago Methods Lab · BML-003 · Image registration
-Version 1.0.4 · 30 December 2026 · Mauro Maiorca (curator)
+Version 1.1.0 · 31 December 2026 · Mauro Maiorca (curator)
 https://bioimago.eu/methods-lab/bml-003/
 
 Extract the complete folder and open index.html in a modern browser.
-The three experiments and review.html work locally without a server.
+The four experiments and review.html work locally without a server.
 Links to BML-002, external readings and other lessons require internet.
 
 01  Align the landmarks
@@ -43,6 +43,17 @@ The controls stay fixed. A hidden change b modifies the two target
 displacements to 3+b and 9-b. The local linear model predicts 3 and 9.
 Compare its RMS on both targets with the translation from step 02.
 
+04  Compare MRI landmarks
+Choose a T1 template, an anatomical landmark and two raters or two means.
+Click a distance bar to see the two marks in the nearest 1 mm sections.
+Display controls change the view only. For the training example, the
+image and patch centre stay fixed while the label varies by rater pair.
+The browser calculates the best constant for the selected loss.
+See mri/SOURCES.txt for instructions, source versions, notices and licences.
+mri/landmarks.csv and mri/distances.csv carry the numerical data.
+The 6Asym MRI sections are restricted to non-commercial use under
+mri/LICENCE-FSL.txt. Keep both MNI notices and licence files with the kit.
+
 Optional code checks
 Run node verify.cjs to verify the two transformations and numerical models.
 Run node figures.cjs with sharp 0.34.5 installed to redraw the review charts.
@@ -67,4 +78,4 @@ generation for BioImago. The original prompts are included in BML-002.
 BioImago text, original illustrations and numerical examples use CC BY 4.0
 https://creativecommons.org/licenses/by/4.0/
 Original code uses the MIT licence in LICENSE-MIT.txt.
-Third-party images and cited papers retain their own terms.
+Third-party images, annotations and cited papers retain their own terms.

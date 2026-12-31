@@ -1,0 +1,103 @@
+BioImago Methods Lab · BML-003 · Experiment 04
+Compare MRI landmarks
+
+Sources and rights
+
+The T1 sections and anatomical annotations have separate sources and terms.
+Keep this file, both notices and both licence files with the images.
+
+01   MRI templates
+
+Each view is a section of a population average. No individual scan is included.
+The two inputs are the exact 1 mm T1 files identified in the AFIDs git-annex
+records. The source versions are pinned because a template can be repackaged
+or replaced under the same name. The NIfTI files are not included.
+
+MNI152NLin6Asym · A. L. Janke · FSL, University of Oxford
+https://www.templateflow.org/templates/MNI152NLin6Asym/
+https://github.com/afids/tpl-MNI152NLin6Asym/tree/3fe7da44a7ce069a08ec4066723ef7e6b816583c
+https://templateflow.s3.amazonaws.com/tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_res-01_T1w.nii.gz?versionId=NzW5B7UVDfPGGb6xHTgg0YYfCMzuvusS
+MD5 of original .nii.gz  a50c78510a328cbb12d37e7d566109fe
+The 6-*.png sections are distributed without financial return for
+non-commercial use only, subject to all conditions in LICENCE-FSL.txt.
+Keep the MNI notice shipped with the source in NOTICE-6.txt as well.
+https://fsl.fmrib.ox.ac.uk/fsl/docs/license.html
+
+MNI152NLin2009cAsym · V. Fonov et al. · Montreal Neurological Institute
+McGill University, McConnell Brain Imaging Centre, Louis Collins
+https://doi.org/10.1016/j.neuroimage.2010.07.033
+https://www.templateflow.org/templates/MNI152NLin2009cAsym/
+https://github.com/afids/tpl-MNI152NLin2009cAsym/tree/a44e5a7f5227a6219416ef842f149c05961133ab
+https://templateflow.s3.amazonaws.com/tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-01_T1w.nii.gz?versionId=TRRzRhgxEMxpNQDW_CZbInvRiTIUPlV5
+MD5 of original .nii.gz  6c64ebf985fe30d93e49a4baa41b9278
+The 09-*.png sections retain LICENCE-MNI.txt and NOTICE-09.txt.
+For information on earlier files see https://www.templateflow.org/usage/versions/
+
+The original 1 mm voxels are shown in neurological orientation, with anatomical
+right on the right in coronal and axial views. Anterior is up in axial views
+and to the right in sagittal views. Superior is up in the other two views.
+Intensity is linearly windowed from 0 to 10,000 into eight-bit greyscale.
+201 mm square sections are centred at RAS (0, -23, 18) mm in the displayed
+axes and padded with black where needed. The 3× view takes a common 67 mm
+square about the four-mark centroid, bounded by the displayed field. The
+browser scales the section and overlays the mark. The marks are hidden on
+request. The displayed section is nearest in physical space. A tie goes
+towards positive coordinates. Distances use the unrounded three-dimensional
+positions, independent of which sections are visible.
+
+02   Landmark coordinates
+
+Alaa Taha et al. (2023). Magnetic resonance imaging datasets with anatomical
+fiducials for quality control and registration. Scientific Data.
+https://doi.org/10.1038/s41597-023-02330-9
+https://github.com/afids/afids-data/tree/998c8df9405bbafef699ad9fd0ea8404ce5120f4
+https://github.com/afids/afids-data/blob/main/README.md
+https://afids.github.io/afids-protocol/afids_protocol/human_protocol.html
+CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/
+
+The four rater files in each template repository are used separately.
+We matched numbers and acronyms, converted the tables from Slicer FCSV,
+computed six pairwise distances and three distances between group means per
+point, and prepared the displays. No precomputed consensus file was used.
+Group order is arbitrary. In distances.csv each delta is B minus A in mm.
+Numbers identify rater files within a template. This is a secondary teaching
+analysis. Nothing implies endorsement by the original authors.
+
+03   Reproduction
+
+The BML-003 offline kit contains mri/inputs.json (pinned URLs and SHA-256)
+and mri/prepare.py. Both are also in tools/registration/mri in the repository.
+https://github.com/mauromaiorca/bioimago-website/tree/main/tools/registration/mri
+Use node verify.cjs at the root of the extracted kit to check all 576 distances,
+the objectives and display geometry offline. No external modules are needed.
+To reproduce the images as well, use a separate environment with Python 3.11+
+and NumPy, Pillow and SimpleITK. Tested with NumPy 2.5.4, Pillow 12.3.0
+and SimpleITK 2.5.6. Read the above terms before fetching the source files.
+
+From the extracted kit, with an internet connection for the first run only
+    python3 mri/prepare.py ../mri-inputs --fetch --check
+    python3 mri/prepare.py ../mri-inputs --check
+
+Within a repository checkout replace mri/prepare.py with
+tools/registration/mri/prepare.py. Omit --check to regenerate outputs.
+The check compares decoded pixels and complete numerical tables. The viewer
+loads only the requested orientation and template, entirely locally in the kit.
+
+04   Training example
+
+Each pair contributes one label for the same hypothetical image input. No
+fitting or accuracy claims on subjects are made. The optimum is the sample
+mean for squared error, one sample median for absolute error, and the fraction
+strictly above the selected threshold for binary cross-entropy. The repeated
+marks are dependent and do not give independent test cases. The observed
+spread is specific to these files and is not an error threshold.
+
+Related studies
+Peter et al. (2021), uncertainty-aware annotations for evaluating registration
+https://doi.org/10.1109/TMI.2021.3070842
+RegQCNET, quality control for brain MRI affine registration
+https://doi.org/10.1088/1361-6560/abb6be
+
+The source code of this exercise is under the MIT licence in ../LICENSE-MIT.txt.
+The original teaching text is CC BY 4.0. The image terms above take precedence
+for the MRI sections.

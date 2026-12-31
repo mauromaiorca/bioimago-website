@@ -15,20 +15,24 @@ LAB = SITE / 'methods-lab'
 BML = LAB / 'bml-003'
 SHARED = LAB / 'bml-002'
 REVIEW = SITE / 'perspectives/masking-and-local-registration.html'
-# The release this build refers to. None while the site serves the kit; then 1.0.4 is its last version.
+# The release this build refers to. None while the site serves the kit; then 1.1.0 is its last version.
 RELEASE = registry.target('BML-003', kit=bool({'--kit','--digest'} & set(sys.argv)))
-VERSION = RELEASE['version'] if RELEASE else '1.0.4'
+VERSION = RELEASE['version'] if RELEASE else '1.1.0'
 # The sentence on AI tools comes from the record files. The review states the editor's part itself.
 AI = registry.ai_statement('BML-003')
 ARCHIVE = 'BML-003-v' + VERSION
 LABEL = 'BML-003 · Image registration'
 ASSETS = ['mask-displacement.png', 'fit-and-test.png']
 ART = 'registration.webp'
-SCRIPTS = ['hybrid.js', 'registration-inputs.js', 'registration.js', 'registration-ui.js', 'study.js', 'studio.js']
+MRI = ['mri/data.js','mri/model.js','mri/viewer.js']
+MRI_FILES = ['mri/mri.css','mri/landmarks.csv','mri/distances.csv','mri/SOURCES.txt',
+             'mri/LICENCE-FSL.txt','mri/LICENCE-MNI.txt','mri/NOTICE-6.txt','mri/NOTICE-09.txt']
+MRI_FILES.extend(f'mri/{key}-{plane}.png' for key in ('6','09') for plane in ('coronal','axial','sagittal'))
+SCRIPTS = ['hybrid.js', 'registration-inputs.js', 'registration.js', 'registration-ui.js', 'study.js'] + MRI + ['studio.js']
 LAB_URL = BASE + 'methods-lab/bml-003/'
 REVIEW_URL = BASE + REVIEW.relative_to(SITE).as_posix()
 ALT = 'A synthetic peak moves three samples. Its mean inside the fixed mask falls from 0.679 to 0.213.'
-DESCRIPTION = ('Align landmarks in hybrid portraits. Change a fitting mask and test registration on independent targets. Interactive image registration experiments with source code.',
+DESCRIPTION = ('Test image registration on independent targets. Compare four raters on two brain MRI templates and see how landmark uncertainty affects training labels.',
                'How masks and local registration change conclusions in fMRI, PET/CT, biopsy, radiotherapy, microscopy and cryo-EM. Evidence, failure modes and validation checks.')
 
 
@@ -60,6 +64,7 @@ def body(article, offline):
            registry.kit_link(RELEASE) if RELEASE else
            f'<a download href="{ARCHIVE}.zip">Lab, review and source · ZIP ↓</a>')
     page = read('lesson.html').replace('@VERSION@', VERSION).replace('@AI@', AI)
+    page = page.replace('@MRI@', read('mri.html').replace('@MRIKIT@', kit))
     if RELEASE:
         # The closing line keeps the link and gains the citation of the archived release.
         page = page.replace('@KIT@', kit, 1).replace('@KIT@', kit + '</p>' + registry.cite_html(RELEASE)[:-4])
@@ -74,7 +79,7 @@ def render(article=False, offline=False):
     title = re.search('<h1>(.*?)</h1>', content)[1]
     prefix = '' if offline else '../methods-lab/bml-002/' if article else '../bml-002/'
     review_css = 'review.css' if offline else '../methods-lab/bml-003/review.css'
-    styles = [prefix + 'article.css', review_css] if article else [prefix + 'masking.css', 'registration.css']
+    styles = [prefix + 'article.css', review_css] if article else [prefix + 'masking.css', 'registration.css', 'mri/mri.css']
     scripts = [] if article else [prefix + 'math.js'] + SCRIPTS
     tag = '' if offline else '?v=' + VERSION
     extra = ''.join(f'<link rel="stylesheet" href="{name}{tag}">\n' for name in styles)
@@ -115,13 +120,15 @@ def render(article=False, offline=False):
         data['hasPart'].pop('identifier', None)
     data.update({'@id':url + ('#article' if article else '#lesson'), 'url':url, 'name':title,
                  'image':image, 'description':DESCRIPTION[article], 'citation':registry.cited(refs),
-                 'dateModified':'2026-12-30', 'datePublished':'2026-12-22'})
+                 'dateModified':'2026-12-31', 'datePublished':'2026-12-22'})
     if article:
         data.update(headline=title, mainEntityOfPage=url)
     else:
         data['hasPart'].update(url=LAB_URL+ARCHIVE+'.zip', version=VERSION, license=LAB_URL+'LICENSE-MIT.txt')
-        data.update(version=VERSION, teaches=['Image registration', 'Hybrid images', 'Cost function masking',
-                                              'Landmark displacement', 'Target registration error'])
+        data['hasPart']['programmingLanguage'] = ['JavaScript', 'Python']
+        data.update(usageInfo=LAB_URL+'#mri-sources', version=VERSION, teaches=['Image registration', 'Hybrid images', 'Cost function masking',
+                                              'Landmark displacement', 'Target registration error',
+                                              'Brain MRI', 'Inter-rater variability', 'Training labels'])
         if RELEASE:
             registry.jsonld(data, RELEASE, ARCHIVE + '.zip')
     crumbs['itemListElement'][-1].update(item=url, name=title)
@@ -142,8 +149,10 @@ def archive(licence):
              'README.txt':readme.replace('@AI@', registry.wrapped(AI)).encode(), 'LICENSE-MIT.txt':licence}
     for path in [SHARED/'math.js', SHARED/'masking.css', SHARED/'article.css', HERE/'figures.cjs', HERE/'verify.cjs']:
         files[path.name] = path.read_bytes()
-    for name in SCRIPTS + ASSETS + ['registration.css', 'review.css']:
+    for name in SCRIPTS + ASSETS + MRI_FILES + ['registration.css', 'review.css']:
         files[name] = (BML/name).read_bytes()
+    for name in ['mri/prepare.py','mri/inputs.json']:
+        files[name] = (HERE / name).read_bytes()
     files[ART] = (SITE/'assets/depth'/ART).read_bytes()
     if RELEASE:
         readme = files['README.txt'].decode('utf-8')
@@ -178,7 +187,7 @@ def build(check, kit, digest=False):
     outputs = {LAB/'index.html':overview(), BML/'index.html':render().encode(), REVIEW:render(True).encode(),
                BML/'LICENSE-MIT.txt':licence}
     if not RELEASE:
-        outputs[BML/(ARCHIVE+'.zip')] = registry.pack(ARCHIVE + '.zip', files, '2026-12-30')
+        outputs[BML/(ARCHIVE+'.zip')] = registry.pack(ARCHIVE + '.zip', files, '2026-12-31')
     for dest, blob in outputs.items():
         if check:
             if not dest.is_file() or dest.read_bytes()!=blob:

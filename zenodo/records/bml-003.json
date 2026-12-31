@@ -5,28 +5,32 @@
   "builder": "tools/registration/build.py",
   "companions": ["BML-002"],
   "online": ["https://bioimago.eu/methods-lab/bml-003/"],
-  "summary": "When two images share a coordinate system, do the same features meet? Align landmarks in hybrid portraits, change a fitting mask and test the registration on independent targets. Three interactive experiments with source code, and a critical review of masking in image registration.",
+  "summary": "When two images share a coordinate system, do the same features meet? Align landmarks in hybrid portraits, change a fitting mask and test the registration on independent targets. Compare anatomical landmarks on brain MRI and test how variation between raters changes training labels. Four interactive experiments with source code and a critical review of masking in image registration.",
   "covers": [
     "01 Align the landmarks · Move eight points on a registered pair of portraits and see the hybrid image change. Motion is bounded and every triangle is resampled from the original grid.",
     "02 Fit a region · Change the weight of two groups in the fit and see how the fitted translation and its residual respond.",
     "03 Validate the result · Compare a translation and a local linear model on two targets that did not enter the fit.",
+    "04 Compare MRI landmarks · Inspect four placements per point on each of two T1 templates and explore how the training objective changes predictions for a fixed input.",
     "Critical review · “Can a mask make the wrong alignment look right?”, with the cited literature."
   ],
   "contents": [
-    "index.html holds the three experiments and review.html the critical review.",
+    "index.html holds the four experiments and review.html the critical review.",
     "registration.js, hybrid.js, studio.js, study.js, registration-ui.js and math.js contain the transformations, the hybrid filter and the interface.",
     "registration-inputs.js carries the four registered 256 × 256 greyscale images from BML-002.",
+    "mri/ contains the MRI viewer, T1 sections, landmark coordinates, distances, source versions, reproduction scripts, notices and licences.",
     "README.txt, CITATION.cff, SHA256SUMS and LICENSE-MIT.txt."
   ],
   "checks": "Run node verify.cjs to verify the two transformations and the numerical models. figures.cjs redraws the charts of the review.",
   "material": [
     "Albert Einstein, Harris & Ewing Studio, 1921, National Portrait Gallery, Smithsonian Institution (CC0 1.0), and Marilyn Monroe, Korea, 1954, USMC Archives (CC BY 2.0). Both were cropped, aligned, converted to greyscale and filtered.",
-    "The cat and the Labrador are AI-generated portraits made for BioImago. The prompts are in the BML-002 kit."
+    "The cat and the Labrador are AI-generated portraits made for BioImago. The prompts are in the BML-002 kit.",
+    "MRI sections from MNI152NLin6Asym (FSL, University of Oxford, non-commercial use only) and MNI152NLin2009cAsym (MNI, McGill University) via TemplateFlow. The image terms and notices are under mri/.",
+    "AFIDs coordinates from Taha et al. (2023), doi:10.1038/s41597-023-02330-9, CC BY 4.0. Coordinates were reformatted and distances calculated for this exercise."
   ],
   "contribution": "",
   "ai_parts": "drafting the text, finding literature, writing the code and testing it, and with the source checks of the review",
   "ai_images": "The two animal portraits and the opening picture of the review are AI-generated illustrations and are labelled as such. No AI-generated image is presented as experimental data.",
-  "history": "Versions 1.0.0 to 1.0.4 of this lesson were distributed from bioimago.eu in December 2026 without a DOI. They remain in the history of the source repository.",
+  "history": "Versions 1.0.0 to 1.1.0 of this lesson were distributed from bioimago.eu in December 2026 without a DOI. They remain in the history of the source repository.",
   "keywords": [
     "bioimage analysis",
     "image registration",
@@ -37,9 +41,12 @@
     "hybrid images",
     "validation",
     "interactive lesson",
-    "open educational resource"
+    "open educational resource",
+    "brain MRI",
+    "inter-rater variability",
+    "label uncertainty"
   ],
-  "languages": ["javascript", "html", "css"],
+  "languages": ["javascript", "html", "css", "python"],
   "cited_in": [
     "site/methods-lab/bml-003/index.html",
     "site/perspectives/masking-and-local-registration.html"

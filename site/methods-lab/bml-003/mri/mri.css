@@ -1,0 +1,91 @@
+/* BML-003 · paired 1 mm T1 sections and repeated landmark measurements. */
+.reg-page .ms-nav a{flex:1 1 22%}
+#experiment-mri .mr-head p{max-width:95ch}
+#experiment-mri .mr-head{padding-bottom:22px}
+.mr-controls{display:grid;grid-template-columns:1fr 1.65fr 1fr auto;align-items:end;gap:12px 18px;margin-top:20px}
+.mr-controls select,.mr-lesson select{display:block;width:100%;margin-top:5px;text-overflow:ellipsis}
+.mr-controls label span{font-weight:500;color:var(--muted)}
+.mr-board{display:grid;grid-template-columns:minmax(0,2fr) minmax(295px,1fr);gap:clamp(20px,2.4vw,36px);padding:clamp(15px,2.25vw,30px);--a:#87efe0;--b:#ffcb86}
+.mr-left{align-self:center}
+.mr-bar,.mr-bar>div,.mr-images figcaption,.mr-scales,.mr-pair-head,.mr-ticks,.mr-stats{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.mr-bar{gap:7px 12px}
+.mask-lab .mr-bar button{min-height:35px;font-size:.81rem;padding:6px 11px}
+.mask-lab .mr-bar button[aria-pressed=true]:not(:disabled){background:var(--cyan);color:var(--night);border-color:var(--cyan)}
+.mr-images{display:grid;grid-template-columns:1fr 1fr;gap:clamp(9px,1.3vw,16px);margin:10px 0}
+.mask-lab .mr-images figcaption{color:#d6e0e5;font-size:.84rem;margin:6px 0 8px;line-height:1.35}
+.mr-images figcaption span{font:500 .78rem var(--mono)}
+#mri-a-who{color:var(--a)}
+#mri-b-who{color:var(--b)}
+.mr-image{position:relative;background:#000;aspect-ratio:1;border-radius:4px;overflow:hidden}
+.mr-image canvas{display:block;width:100%;height:auto}
+.mr-scales{margin-top:14px;gap:4px 14px;font-variant-numeric:tabular-nums}
+.mr-scales span{font:500 .82rem/1.6 var(--mono);white-space:pre-wrap;color:#e0e9ed}
+.mask-lab .mr-credit{color:#c3d1db;margin:10px 0 0;font-size:.81rem;line-height:1.5}
+.mr-credit a{color:var(--a)}
+.mr-credit a:hover{color:white}
+.mr-right{align-self:center;padding-left:clamp(16px,2vw,26px);border-left:1px solid #485d6c}
+.mr-pair-head{font-size:.87rem;margin-bottom:10px}
+.mr-pair-head span,.mr-stats span{font-size:.8rem;color:#cbd9df}
+#mri-pairs{display:grid;gap:3px}
+#mri-pairs button{display:grid;grid-template-columns:74px minmax(0,1fr) 57px;align-items:center;width:100%;min-height:36px;border:1px solid transparent;border-radius:4px;background:transparent;padding:5px 7px;text-align:left;font:550 .77rem/1.35 var(--mono);color:#e6f4f4}
+#mri-pairs button[aria-pressed=true]{background:#263f4c;border-color:#95b9c9;color:white}
+#mri-pairs button:hover{background:#324e60}
+#mri-pairs button span:last-child{text-align:right}
+#mri-pairs .mr-over span:last-child{color:var(--b)}
+.mr-track{display:block;background:#3c5464;position:relative;height:10px}
+.mr-track i{height:100%;display:block;background:var(--a)}
+.mr-over .mr-track i{background:var(--b)}
+.mr-track:after{content:"";position:absolute;inset:-6px auto -6px var(--mr-line);width:1px;background:white}
+.mr-ticks{margin:2px 62px 0 79px;color:#c7d7e0;font:500 .74rem var(--mono);flex-wrap:nowrap}
+.mr-stats{border-top:1px solid #485d6c;padding-top:13px;margin-top:12px}
+.mr-stats strong{display:block;font:600 clamp(1.3rem,2.1vw,1.72rem)/1.35 var(--serif);font-variant-numeric:tabular-nums}
+.mr-stats div:last-child strong{color:var(--b)}
+.mask-lab #mri-axis{margin:8px 0 0;font-size:.87rem;color:#d4e4ea}
+.mr-board .ms-range{margin:13px 0 0}
+.mask-lab .mr-notes{padding-block:18px 6px}
+.mask-lab .mr-notes p:first-child{margin-top:0}
+.mr-data,.mr-learn,.mr-discussion{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px clamp(22px,4vw,55px);align-items:start}
+.mr-data{font-size:.95rem;align-items:center}
+.mr-data .reg-table th{text-align:right}
+.mr-data .reg-table th:first-child{text-align:left}
+.mr-data .reg-table{margin-top:0}
+.mr-lesson{border-radius:6px;padding:clamp(15px,2vw,26px);align-self:center}
+.mr-prediction strong{font:600 clamp(2.1rem,3.8vw,3rem)/1.15 var(--serif);color:var(--accent);font-variant-numeric:tabular-nums}
+.mr-learn p:last-child,.mr-discussion p:last-child{margin-bottom:0}
+.mr-discussion{border-top:1px solid var(--rule);row-gap:30px}
+.mask-lab .mr-discussion h3{margin:0 0 10px}
+.mask-lab .mr-discussion p{font:425 1.14rem/1.59 var(--serif)}
+.mask-lab .mr-sources p{max-width:105ch;font-size:.89rem}
+.mask-lab .mr-board :is(button,input):focus-visible{outline:2px solid #ffca85;outline-offset:2px}
+@media(max-width:1020px){
+  .mr-controls{grid-template-columns:1fr 1fr}
+  .mr-controls button{justify-self:start}
+  .mr-board{grid-template-columns:1fr}
+  .mr-right{padding:18px 0 0;border:0;border-top:1px solid #485d6c}
+  .reg-page .ms-nav a{flex-basis:45%}
+  .mr-left{width:100%;max-width:810px;justify-self:center}
+  .mr-stats{justify-content:start;column-gap:44px}
+}
+@media(max-width:740px){
+  .mr-data,.mr-learn,.mr-discussion{grid-template-columns:1fr}
+  .mr-controls{grid-template-columns:1fr auto}
+  .mr-controls label:nth-child(-n+2){grid-column:span 2}
+  .mr-controls select,.mr-lesson select{font-size:1rem}
+  .mr-bar>div{gap:4px}
+  .mask-lab .mr-bar button{padding:7px 9px}
+}
+@media(max-width:540px){
+  .mr-controls{gap:10px}
+  .mr-board{padding:14px 10px}
+  .mr-images{gap:5px}
+  .mr-images figcaption{display:block}
+  .mr-images figcaption span{display:block;margin-top:3px}
+  .mr-scales span{font-size:.72rem;white-space:normal;word-spacing:1px}
+  .mr-stats{column-gap:16px}
+  .mr-data :is(th,td){padding:6px 2px;font-size:.74rem}
+  .mask-lab .mr-discussion p{font-size:1.06rem}
+  .mask-lab .mr-lesson select{font-size:.87rem}
+  .reg-page .ms-nav a{flex-basis:100%}
+}
+.mr-discussion details{margin-top:16px}
+.mr-discussion .ms-math{overflow-wrap:anywhere}

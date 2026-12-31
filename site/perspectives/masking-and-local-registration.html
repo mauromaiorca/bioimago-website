@@ -42,7 +42,7 @@
   "headline": "Can a mask make the wrong alignment look right?",
   "mainEntityOfPage": "https://bioimago.eu/perspectives/masking-and-local-registration.html",
   "datePublished": "2026-12-22",
-  "dateModified": "2026-12-30",
+  "dateModified": "2026-12-31",
   "image": "https://bioimago.eu/assets/depth/registration.jpg",
   "citation": [
     "https://pubmed.ncbi.nlm.nih.gov/22019881/",
@@ -112,8 +112,8 @@
 <link rel="icon" type="image/png" href="../assets/favicon.png">
 <link rel="stylesheet" href="../styles.css">
 <link rel="stylesheet" href="../journal.css">
-<link rel="stylesheet" href="../methods-lab/bml-002/article.css?v=1.0.4">
-<link rel="stylesheet" href="../methods-lab/bml-003/review.css?v=1.0.4">
+<link rel="stylesheet" href="../methods-lab/bml-002/article.css?v=1.1.0">
+<link rel="stylesheet" href="../methods-lab/bml-003/review.css?v=1.1.0">
 </head>
 <body class="edition">
 <a href="#main" class="skip">Skip to content</a>
@@ -239,9 +239,10 @@
 <li><strong>Separate development from evaluation.</strong> In deep learning, split at the level of independent patients or specimens before making patches or pairs. Learn preprocessing and tune masks on the development data. Check performance across sites and devices. In a study of chest radiographs, <a href="https://www.nature.com/articles/s42256-021-00338-7">DeGrave et al. (2021)</a> showed that classifiers could exploit shortcuts associated with the acquisition. For a registration study, a separate BioImago proposal is to predict the study group from masks alone. Success would prompt an audit of anatomical differences, cropping and annotation practice before attributing the result to tissue appearance.</li>
 </ol>
 <div class="callout"><strong>Return to the fMRI example.</strong> Report the mean in a fixed region, the mean in an independently localised region and the position of the localiser. A difference confined to the first estimate warrants a spatial explanation. To distinguish true topographic variation from registration error, inspect the native anatomy and the uncertainty of the independent correspondences.</div>
+<p>In the <a href="../methods-lab/bml-003/#mri">brain MRI experiment</a>, hold the image fixed, vary the raters and <a href="../methods-lab/bml-003/#training">test what the resulting labels would teach a model</a>.</p>
 <h3 id="scope">Scope and sources</h3>
 <p class="scope">This is a critical narrative review of selected primary studies, methodological papers and professional guidance available by 23 December 2026. We selected examples in which region choice or spatial correspondence can change a measurable outcome. The studies use different endpoints and populations. We did not perform a systematic search with formal screening or pool event rates. The clinical reports describe specific workflows and do not establish current diagnostic risk for an individual patient.</p>
-<p class="scope">The explanatory figures and the two numerical experiments are original teaching examples. Code, source credits and this review are in the <a href="../methods-lab/bml-003/BML-003-v1.0.4.zip">BML-003 kit</a>. Original BioImago text and figures use <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Cited research belongs to its respective authors.</p>
+<p class="scope">The explanatory figures and the two numerical experiments are original teaching examples. Code, source credits and this review are in the <a href="../methods-lab/bml-003/BML-003-v1.1.0.zip">BML-003 kit</a>. Original BioImago text and figures use <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Cited research belongs to its respective authors.</p>
 
 <p class="end-credit">By <a href="../editor/" rel="author">Mauro Maiorca</a></p>
 <section class="reading-note" id="reading-record" aria-labelledby="reading-label">
@@ -251,6 +252,7 @@
 <p><strong>Editorial status.</strong> Generative AI tools (OpenAI ChatGPT and Codex, Anthropic Claude) assisted with drafting the text, finding literature, writing the code and testing it, and with the source checks of the review. The editor’s review is pending.</p>
 <p><strong>Declaration of interest.</strong> The editor develops <a href="https://gitlab.com/topf-lab/janas">JANAS</a>, software for assessing particle contributions to local cryo-EM map quality. The article links to a BioImago calculation with this software.</p>
 <h2 id="corrections">Corrections and updates</h2>
+<p><time datetime="2026-12-31">31 December 2026</time> · Added a link to the companion MRI experiment and its training note. The scope of the review is unchanged.</p>
 <p><time datetime="2026-12-23">23 December 2026</time> · Corrected the LUMIR training count from 4,014 to 3,384 images. In the thoracic study, 18 of 21 counts the cases with assessable landmarks. The previous description implied a general pass rate. Clarified the biopsy denominator and separated calculated dose differences from patient outcomes.</p>
 </section>
 </article><aside class="read-next"><h2>In this review</h2>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>What should line up? | BioImago Lab</title>
-<meta name="description" content="Align landmarks in hybrid portraits. Change a fitting mask and test registration on independent targets. Interactive image registration experiments with source code.">
+<meta name="description" content="Test image registration on independent targets. Compare four raters on two brain MRI templates and see how landmark uncertainty affects training labels.">
 <meta name="theme-color" content="#122a30">
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://bioimago.eu/methods-lab/bml-003/">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_GB">
 <meta property="og:title" content="What should line up? | BioImago Lab">
-<meta property="og:description" content="Align landmarks in hybrid portraits. Change a fitting mask and test registration on independent targets. Interactive image registration experiments with source code.">
+<meta property="og:description" content="Test image registration on independent targets. Compare four raters on two brain MRI templates and see how landmark uncertainty affects training labels.">
 <meta property="og:url" content="https://bioimago.eu/methods-lab/bml-003/">
 <meta property="og:image" content="https://bioimago.eu/methods-lab/bml-003/mask-displacement.png">
 <meta property="og:image:width" content="1200">
@@ -26,7 +26,7 @@
   "@id": "https://bioimago.eu/methods-lab/bml-003/#lesson",
   "url": "https://bioimago.eu/methods-lab/bml-003/",
   "name": "What should line up?",
-  "description": "Align landmarks in hybrid portraits. Change a fitting mask and test registration on independent targets. Interactive image registration experiments with source code.",
+  "description": "Test image registration on independent targets. Compare four raters on two brain MRI templates and see how landmark uncertainty affects training labels.",
   "inLanguage": "en-GB",
   "editor": {
     "@type": "Person",
@@ -43,27 +43,38 @@
   "educationalUse": "Practice",
   "isAccessibleForFree": true,
   "citation": [
+    "https://doi.org/10.1038/s41597-023-02330-9",
+    "https://doi.org/10.1109/TMI.2021.3070842",
+    "https://doi.org/10.1088/1361-6560/abb6be",
+    "https://doi.org/10.1016/j.neuroimage.2010.07.033",
     "https://doi.org/10.1145/1141911.1141919",
     "https://pubmed.ncbi.nlm.nih.gov/21827972/"
   ],
   "hasPart": {
     "@type": "SoftwareSourceCode",
-    "url": "https://bioimago.eu/methods-lab/bml-003/BML-003-v1.0.4.zip",
-    "programmingLanguage": "JavaScript",
+    "url": "https://bioimago.eu/methods-lab/bml-003/BML-003-v1.1.0.zip",
+    "programmingLanguage": [
+      "JavaScript",
+      "Python"
+    ],
     "license": "https://bioimago.eu/methods-lab/bml-003/LICENSE-MIT.txt",
-    "version": "1.0.4"
+    "version": "1.1.0"
   },
   "datePublished": "2026-12-22",
-  "dateModified": "2026-12-30",
+  "dateModified": "2026-12-31",
   "license": "https://creativecommons.org/licenses/by/4.0/",
-  "version": "1.0.4",
+  "version": "1.1.0",
   "teaches": [
     "Image registration",
     "Hybrid images",
     "Cost function masking",
     "Landmark displacement",
-    "Target registration error"
-  ]
+    "Target registration error",
+    "Brain MRI",
+    "Inter-rater variability",
+    "Training labels"
+  ],
+  "usageInfo": "https://bioimago.eu/methods-lab/bml-003/#mri-sources"
 }</script>
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -92,15 +103,19 @@
 <link rel="icon" type="image/png" href="../../assets/favicon.png">
 <link rel="stylesheet" href="../../styles.css">
 <link rel="stylesheet" href="../../journal.css">
-<link rel="stylesheet" href="../bml-002/masking.css?v=1.0.4">
-<link rel="stylesheet" href="registration.css?v=1.0.4">
-<script defer src="../bml-002/math.js?v=1.0.4"></script>
-<script defer src="hybrid.js?v=1.0.4"></script>
-<script defer src="registration-inputs.js?v=1.0.4"></script>
-<script defer src="registration.js?v=1.0.4"></script>
-<script defer src="registration-ui.js?v=1.0.4"></script>
-<script defer src="study.js?v=1.0.4"></script>
-<script defer src="studio.js?v=1.0.4"></script>
+<link rel="stylesheet" href="../bml-002/masking.css?v=1.1.0">
+<link rel="stylesheet" href="registration.css?v=1.1.0">
+<link rel="stylesheet" href="mri/mri.css?v=1.1.0">
+<script defer src="../bml-002/math.js?v=1.1.0"></script>
+<script defer src="hybrid.js?v=1.1.0"></script>
+<script defer src="registration-inputs.js?v=1.1.0"></script>
+<script defer src="registration.js?v=1.1.0"></script>
+<script defer src="registration-ui.js?v=1.1.0"></script>
+<script defer src="study.js?v=1.1.0"></script>
+<script defer src="mri/data.js?v=1.1.0"></script>
+<script defer src="mri/model.js?v=1.1.0"></script>
+<script defer src="mri/viewer.js?v=1.1.0"></script>
+<script defer src="studio.js?v=1.1.0"></script>
 </head>
 <body class="edition">
 <a href="#main" class="skip">Skip to content</a>
@@ -121,13 +136,14 @@
 <header class="ms-head">
 <div class="eyebrow"><a href="../"><span class="brand-case">BioImago Lab</span></a> &nbsp; / &nbsp; BML-003 &nbsp; · &nbsp; Image registration</div>
 <h1>What should line up?</h1>
-<p>When two images share a coordinate system, do the same features meet? Move landmarks on a face, then test how fitting one region can hide a large error in another.</p>
-<div class="ms-links"><a href="../../perspectives/masking-and-local-registration.html">Read the In Depth review →</a><a href="#sources">Methods and sources ↓</a><a download href="BML-003-v1.0.4.zip">Lab, review and source · ZIP ↓</a></div>
+<p>When two images share a coordinate system, do the same features meet? Move landmarks on a face, test an alignment outside the fitting mask and compare four people’s marks on the same brain MRI.</p>
+<div class="ms-links"><a href="../../perspectives/masking-and-local-registration.html">Read the In Depth review →</a><a href="#sources">Methods and sources ↓</a><a download href="BML-003-v1.1.0.zip">Lab, review and source · ZIP ↓</a></div>
 </header>
 <nav class="ms-nav" aria-label="Image registration experiments">
 <a href="#landmarks" id="landmarks"><b>01</b> Align the landmarks</a>
 <a href="#local" id="local"><b>02</b> Fit a region</a>
 <a href="#validate" id="validate"><b>03</b> Validate the result</a>
+<a href="#mri" id="mri"><b>04</b> Compare MRI landmarks</a>
 </nav>
 <noscript>Enable JavaScript to move landmarks. The review and reference notes are available without scripts.</noscript>
 <div id="reg-interactive" data-formation="../bml-002/" hidden>
@@ -250,7 +266,140 @@
 <p>The slider adds a displacement to test target A and subtracts it from B. Both fitted models stay fixed. For translation the fit score uses the mask weights, while the linear field fits both endpoints. The two test scores always give the withheld targets equal weight.</p>
 <p><strong>Try equal weights and Hidden change.</strong> The test targets now move together, even though the controls move apart. In real images, use separate landmarks for model selection and reserve an untouched test set for final evaluation. Repeatedly choosing the best setting on the same test targets makes them part of model development.</p>
 </section>
-<div class="ms-footer"><a href="../../perspectives/masking-and-local-registration.html" class="go">Read the review on masking and local registration →</a><a href="#landmarks">Return to the hybrid images ↑</a></div>
+<div class="ms-footer"><a href="#mri" class="go">Next · Compare MRI landmarks →</a><a href="../../perspectives/masking-and-local-registration.html">Read the review on masking and local registration →</a></div>
+</div>
+<div id="experiment-mri" hidden>
+<section class="ms-board" aria-labelledby="mr-title">
+<div class="ms-pane mr-head">
+<div class="eyebrow">04 &nbsp; / &nbsp; Brain MRI · Landmark uncertainty</div>
+<h2 id="mr-title">How far apart can two marks be on the same MRI?</h2>
+<p>Each brain template has four sets of marks for the same 32 anatomical landmarks. The brain stays fixed. Choose a pair to see where each rater placed the point, then decide whether you would use that distance to <a href="#training">train a registration quality model</a>.</p>
+<div class="mr-controls">
+<label>Brain template<select id="mri-template"><option value="6">MNI152NLin6Asym</option><option value="09">MNI152NLin2009cAsym</option></select></label>
+<label>Landmark <span>· AFID</span><select id="mri-id">
+<option value="1">01 · Anterior commissure (AC)</option>
+<option value="2">02 · Posterior commissure (PC)</option>
+<option value="3">03 · Infracollicular sulcus</option>
+<option value="4">04 · Pontomesencephalic junction</option>
+<option value="5">05 · Superior interpeduncular fossa</option>
+<option value="6">06 · Right superior lateral mesencephalic sulcus</option>
+<option value="7">07 · Left superior lateral mesencephalic sulcus</option>
+<option value="8">08 · Right inferior lateral mesencephalic sulcus</option>
+<option value="9">09 · Left inferior lateral mesencephalic sulcus</option>
+<option value="10">10 · Culmen</option>
+<option value="11">11 · Intermammillary sulcus</option>
+<option value="12">12 · Right mammillary body</option>
+<option value="13">13 · Left mammillary body</option>
+<option value="14">14 · Pineal gland</option>
+<option value="15" selected>15 · Right frontal horn at AC</option>
+<option value="16">16 · Left frontal horn at AC</option>
+<option value="17">17 · Right frontal horn at PC</option>
+<option value="18">18 · Left frontal horn at PC</option>
+<option value="19">19 · Genu of corpus callosum</option>
+<option value="20">20 · Splenium of corpus callosum</option>
+<option value="21">21 · Right anterolateral temporal horn</option>
+<option value="22">22 · Left anterolateral temporal horn</option>
+<option value="23">23 · Right superior AM temporal horn</option>
+<option value="24">24 · Left superior AM temporal horn</option>
+<option value="25">25 · Right inferior AM temporal horn</option>
+<option value="26">26 · Left inferior AM temporal horn</option>
+<option value="27">27 · Right indusium griseum origin</option>
+<option value="28">28 · Left indusium griseum origin</option>
+<option value="29">29 · Right ventral occipital horn</option>
+<option value="30">30 · Left ventral occipital horn</option>
+<option value="31">31 · Right olfactory sulcal fundus</option>
+<option value="32">32 · Left olfactory sulcal fundus</option>
+</select></label>
+<label>Compare<select id="mri-mode"><option value="single">Individual raters</option><option value="means">Means of two raters</option></select></label>
+<button id="mri-reset">Reset</button>
+</div></div>
+<div class="mr-board ms-dark">
+<div class="mr-left">
+<div class="mr-bar"><div role="group" aria-label="Section orientation">
+<button data-plane="coronal" aria-pressed="true">Coronal</button>
+<button data-plane="axial" aria-pressed="false">Axial</button>
+<button data-plane="sagittal" aria-pressed="false">Sagittal</button>
+</div><div role="group" aria-label="MRI display">
+<button id="mri-zoom" aria-pressed="false">Zoom ×3</button>
+<button id="mri-marks" aria-pressed="true">Marks</button></div></div>
+<div class="mr-images"><figure>
+<figcaption><b id="mri-a-who"></b><span id="mri-a-slice"></span></figcaption>
+<div class="mr-image"><canvas id="mri-a" role="img" width="640" height="640"></canvas></div>
+</figure>
+<figure>
+<figcaption><b id="mri-b-who"></b><span id="mri-b-slice"></span></figcaption>
+<div class="mr-image"><canvas id="mri-b" role="img" width="640" height="640"></canvas></div>
+</figure></div>
+<p id="mri-message" role="status" hidden></p>
+<div class="mr-scales"><b id="mri-gap"></b><span id="mri-delta"></span></div>
+<p class="mr-credit">T1 MRI · <a id="mri-credit" href="https://www.templateflow.org/templates/MNI152NLin6Asym/">MNI152NLin6Asym</a> via TemplateFlow. Marks from <a href="https://doi.org/10.1038/s41597-023-02330-9">Taha et al.</a> · <a href="#mri-sources">Image credits and terms</a></p>
+</div>
+<div class="mr-right">
+<div class="mr-pair-head"><strong>Select a pair</strong><span>3D distance · mm</span></div>
+<div id="mri-pairs" role="group" aria-label="Select a pair of placements"></div>
+<div class="mr-ticks" aria-hidden="true"><span>0</span><span>2</span><span>4</span><span>6</span><span>8</span></div>
+<label class="ms-range">Example threshold <span class="ms-value" id="mri-limit"></span><input id="mri-threshold" type="range" min="0" max="8" value="2" step="0.1"></label>
+<div class="mr-stats"><div><span>Median distance</span><strong id="mri-median"></strong></div><div><span>Above threshold *</span><strong id="mri-count"></strong></div></div>
+<p id="mri-axis" role="status"></p>
+</div>
+</div>
+<div class="ms-pane mr-notes">
+<p id="mri-guide"></p>
+<p class="ms-small">Each view shows the nearest 1 mm slice to its mark. Distances use the original 3D coordinates. With two raters per group the crosshair shows their mean position, which neither person may have marked. The threshold is illustrative. An asterisk marks a distance strictly above it.</p>
+<details><summary>Inspect the coordinates and repeat the measurements</summary>
+<div class="mr-data">
+<table class="reg-table"><caption>Right, anterior and superior coordinates in mm (RAS)</caption>
+<thead><tr><th>Mark</th><th>Right</th><th>Anterior</th><th>Superior</th></tr></thead><tbody id="mri-xyz"></tbody></table>
+<div><p>We use the six ways of choosing two of four marks. For the second comparison, we divide the four raters into two groups of two in all three possible ways. We average each group’s coordinates before measuring the Euclidean distance.</p>
+<p>The axis percentage is the sum of squared differences along one axis divided by the sum of squared 3D distances across the comparisons. The same four marks enter several pairs. The comparisons are dependent. Rater numbers identify files within a template only.</p>
+<p><a href="mri/landmarks.csv" download>256 marks · CSV ↓</a> &nbsp; <a href="mri/distances.csv" download>576 distances · CSV ↓</a></p></div></div>
+</details>
+</div>
+</section>
+<section class="ms-board" id="training" aria-labelledby="mr-train-title">
+<div class="ms-pane mr-learn">
+<div><div class="eyebrow">Training a local quality model</div>
+<h2 id="mr-train-title">What would a model learn from these labels?</h2>
+<p>Register an image to itself with the identity transform. The true displacement is zero. Now give a model the same pair of image patches repeatedly, once for each distance above. Keep the patch centre fixed and hide the raters’ identities. What single prediction minimises its loss?</p>
+<p>Change the objective, then <a href="#mri">try another landmark</a>. All comparisons have equal weight. The calculation shows the exact optimum for this one repeated input. No network has been trained.</p>
+</div>
+<div class="mr-lesson ms-tint">
+<label>Training objective<select id="mri-loss">
+<option value="mse">Squared error on distance</option><option value="mae">Absolute error on distance</option><option value="binary">Cross-entropy on threshold labels</option>
+</select></label>
+<p id="mri-labels" class="ms-small"></p>
+<div class="mr-prediction" aria-live="polite"><strong id="mri-optimum"></strong><p id="mri-reason"></p></div>
+</div></div>
+<div class="ms-pane mr-discussion">
+<div><h3>Why a perfect match can receive a positive error label</h3>
+<p>Take the right frontal horn at the anterior commissure (AFID 15) on MNI152NLin6Asym. Raters 1 and 2 differ by 6.87 mm. Raters 3 and 4 differ by 1.58 mm. A 2 mm rule sends the first comparison for review and accepts the second. Both use the same anatomy. A model fitted to the six distances by squared error would predict 3.79 mm here, even with perfect alignment.</p>
+<p>With two scans, the observed residual combines a spatial mismatch with placement errors in both scans. Even when signed offsets cancel on average, their lengths stay positive. A model can learn which landmarks are hard to place. Subtracting a fixed number of millimetres ignores both the direction of the uncertainty and how the transformation changes it.</p>
+<details><summary>How does a local deformation affect the label?</summary>
+<p>Let <i>T</i> map a source point <i>x</i> into the target image, with corresponding point <i>y</i>. Write <i>r</i> = <i>T</i>(<i>x</i>) − <i>y</i>. For small annotation errors <i>u</i> and <i>v</i>, the measured vector is approximately</p>
+<p class="ms-math">r<sub>obs</sub> ≈ r + J u − v,</p>
+<p>where <i>J</i> is the local Jacobian matrix of the fixed transformation at <i>x</i>. Stretching the image can amplify placement noise along one direction. For independent, zero-mean errors with covariances Σ<sub>u</sub> and Σ<sub>v</sub>, this linearisation gives</p>
+<p class="ms-math">E‖r<sub>obs</sub>‖² ≈ ‖r‖² + tr(J Σ<sub>u</sub> Jᵀ) + tr(Σ<sub>v</sub>).</p>
+<p>This describes a squared distance. It does not give a correction for the mean distance above. If the same marks influenced the fit, or both raters share a bias, the assumptions require further checks.</p></details>
+</div>
+<div><h3>Check the plane before combining marks</h3>
+<p>The <a href="https://afids.github.io/afids-protocol/afids_protocol/human_protocol.html">AFIDs protocol</a> places landmarks 15 and 16 in the coronal plane through the anterior commissure. For landmark 15 on the first template, about 74% of the total squared disagreement lies along the anterior–posterior axis. A useful next test would ask raters to mark the point twice, once choosing the plane independently and once using a shared plane, with the order balanced across raters. How much disagreement remains?</p>
+<p>This observation motivates the test. The coordinates alone cannot establish why raters differed. Averaging may reduce independent variation while preserving a shared bias. Keep the individual marks and document any adjudication. <a href="https://doi.org/10.1109/TMI.2021.3070842">Peter et al. (2021)</a> describe how to incorporate annotation uncertainty into registration evaluation.</p>
+</div>
+<div><h3>Decide what the target should predict</h3>
+<p>For a model that estimates local displacement, start with identity controls and apply known shifts to a copy of the image. Propagate the same reference point analytically, keep the target separate from the registration fit and vary the direction and magnitude of the shift. <a href="https://doi.org/10.1088/1361-6560/abb6be">RegQCNET</a> used simulated transformations to study affine brain MRI registration. For a local test, apply the same known displacement to easy and difficult landmarks. If the model predicts larger errors at the difficult points, compare its predictions with a baseline that uses landmark identity alone.</p>
+<p>For a model that prioritises scans for review, collect a separate decision from readers blinded to the predictions on real registrations. Record whether the mismatch changes the intended measurement. A threshold on rater disagreement answers a different question.</p>
+</div>
+<div><h3>Test on new people and new centres</h3>
+<p>Keep all landmarks, repeat scans and simulated variants from each person in the same split. Reserve a centre for final evaluation. Compare local predictions with independent readings, including repeat annotations on a subset. For a fixed number of scans reviewed, count how many consequential mismatches each method finds. Check the false alarms separately in scans with enlarged ventricles.</p>
+<p>The two templates here illustrate a source of label variation. They cannot establish a clinical threshold, a population error rate or the accuracy of a registration method. <a href="https://doi.org/10.1038/s41597-023-02330-9">Taha et al. (2023)</a> provide the original annotations. The pair comparisons and training exercise are BioImago analyses.</p>
+</div></div>
+</section>
+<section id="mri-sources" class="mr-sources">
+<h3>Brain images, annotations and reuse</h3>
+<p>These are sections from two T1-weighted population templates. <a href="https://www.templateflow.org/templates/MNI152NLin6Asym/">MNI152NLin6Asym</a> comes from FSL (A. L. Janke, University of Oxford). Its sections are supplied for non-commercial use under the <a href="mri/LICENCE-FSL.txt">FSL licence</a>. Retain the <a href="mri/NOTICE-6.txt">original MNI notice</a>. <a href="https://www.templateflow.org/templates/MNI152NLin2009cAsym/">MNI152NLin2009cAsym</a> is the ICBM 2009c asymmetric template (<a href="https://doi.org/10.1016/j.neuroimage.2010.07.033">Fonov et al.</a>, Montreal Neurological Institute, McGill University). Retain the <a href="mri/LICENCE-MNI.txt">MNI licence</a> and <a href="mri/NOTICE-09.txt">source notice</a>. Both volumes were obtained from TemplateFlow. Sections are cropped or padded, windowed to greyscale and shown with optional overlays.</p>
+<p>Landmark coordinates from the <a href="https://github.com/afids/afids-data/blob/main/README.md">AFIDs release</a> by Taha et al. are reformatted under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <a href="mri/SOURCES.txt">Source versions, credits and reconstruction instructions</a> · <a download href="BML-003-v1.1.0.zip">Lab, review and source · ZIP ↓</a></p>
+</section>
+<div class="ms-footer"><a href="#validate">← Validate the result</a><a href="../../perspectives/masking-and-local-registration.html" class="go">Read the review on masking and local registration →</a></div>
 </div>
 </div>
 <section class="ms-notes" id="sources">
@@ -258,13 +407,14 @@
 <p>Image registration estimates a mapping between coordinate systems. A translation moves every point by the same amount. A rigid transform can also rotate the field. A local deformation can move one region relative to another. The right model depends on the motion you expect and the change you want to measure.</p>
 <p>The initial photographs share 35 estimated landmarks, aligned using a smoothed thin-plate spline. The interactive experiment starts from these registered images. It gives you eight additional handles on the broad source, with the frame fixed. Displacements are relative to that starting geometry. Points are specified in reference pixels, with the origin at the top left pixel centre.</p>
 <p>Following <a href="https://doi.org/10.1145/1141911.1141919">Oliva, Torralba and Schyns (2006)</a>, the two sources contribute different frequency bands. After local contrast adjustment, the high-pass weight rises over 14–20 cycles per field. The low-pass weight falls over 10–14 for Monroe and 8–14 for the dog. The code standardises, combines and quantises the two bands once.</p>
-<p>The second experiment uses a synthetic displacement field. Inspect the error at points that did not influence the fit. See <a href="https://pubmed.ncbi.nlm.nih.gov/21827972/">Rohlfing (2012)</a> on the limits of image similarity as a check on registration.</p></div>
+<p>Experiments 02 and 03 use a synthetic displacement field. Inspect the error at points that did not influence the fit. See <a href="https://pubmed.ncbi.nlm.nih.gov/21827972/">Rohlfing (2012)</a> on the limits of image similarity as a check on registration.</p>
+<p>The <a href="#mri">brain MRI experiment</a> holds anatomy fixed and varies the reference point. <a href="#training">Read the training note</a> to see how annotation differences affect predictions.</p></div>
 <div><div class="eyebrow">Image sources and reuse</div><h2>Credit the original images</h2>
 <p><strong>Albert Einstein, 1921.</strong> Harris &amp; Ewing Studio, National Portrait Gallery, Smithsonian Institution, gift of Aileen Conkey. <a href="https://www.si.edu/object/albert-einstein%3Anpg_S_NPG.84.288">Collection record</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>.</p>
 <p><strong>Marilyn Monroe, Korea, 1954.</strong> USMC Archives, Robert H. McKinley Collection (COLL/4802), Marine Corps Archives and Special Collections. <a href="https://www.flickr.com/photos/usmcarchives/6780274176/">Source</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>. Both photos have been cropped, aligned, converted to greyscale and filtered. Describe your edits when sharing a hybrid.</p>
 <p>The cat and dog are synthetic portraits made with OpenAI’s image generation tool for BioImago. <a href="../bml-002/#image-sources">BML-002</a> documents the source images and initial alignment.</p>
-<p>BioImago Methods Lab · Mauro Maiorca, curator. BioImago’s text and synthetic numerical examples use <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Original code uses the <a href="LICENSE-MIT.txt">MIT licence</a>. The photographs retain their own terms. Generative AI tools (OpenAI ChatGPT and Codex, Anthropic Claude) assisted with drafting the text, finding literature, writing the code and testing it, and with the source checks of the review. Mauro Maiorca curated the lesson and takes responsibility for its content.</p>
-<p>BML-003 · v1.0.4 · <a download href="BML-003-v1.0.4.zip">Lab, review and source · ZIP ↓</a></p></div>
+<p>BioImago Methods Lab · Mauro Maiorca, curator. BioImago’s text and synthetic numerical examples use <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Original code uses the <a href="LICENSE-MIT.txt">MIT licence</a>. The photographs and <a href="#mri-sources">MRI sections</a> retain their own terms. Generative AI tools (OpenAI ChatGPT and Codex, Anthropic Claude) assisted with drafting the text, finding literature, writing the code and testing it, and with the source checks of the review. Mauro Maiorca curated the lesson and takes responsibility for its content.</p>
+<p>BML-003 · v1.1.0 · <a download href="BML-003-v1.1.0.zip">Lab, review and source · ZIP ↓</a></p></div>
 </section>
 </main>
 <footer class="journal-foot shell">

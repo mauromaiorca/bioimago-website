@@ -1,0 +1,46 @@
+{
+  "09-rater01.fcsv": {
+    "url": "https://raw.githubusercontent.com/afids/tpl-MNI152NLin2009cAsym/a44e5a7f5227a6219416ef842f149c05961133ab/raters/tpl-MNI152NLin2009cAsym_res-01_desc-rater01_afids.fcsv",
+    "sha256": "fcd286a42288ea5e3297007df864137a3ea252d3eec24a7ec05d4d6148d18b83"
+  },
+  "09-rater02.fcsv": {
+    "url": "https://raw.githubusercontent.com/afids/tpl-MNI152NLin2009cAsym/a44e5a7f5227a6219416ef842f149c05961133ab/raters/tpl-MNI152NLin2009cAsym_res-01_desc-rater02_afids.fcsv",
+    "sha256": "6bd8e6df13933661d1754261484013aa103640e04006b915eaab3c8320a76c50"
+  },
+  "09-rater03.fcsv": {
+    "url": "https://raw.githubusercontent.com/afids/tpl-MNI152NLin2009cAsym/a44e5a7f5227a6219416ef842f149c05961133ab/raters/tpl-MNI152NLin2009cAsym_res-01_desc-rater03_afids.fcsv",
+    "sha256": "5cb0eb1a67a14461a5bd118091d3bdc7e0eab1d1a99c202b18fd5e5c89e69c77"
+  },
+  "09-rater04.fcsv": {
+    "url": "https://raw.githubusercontent.com/afids/tpl-MNI152NLin2009cAsym/a44e5a7f5227a6219416ef842f149c05961133ab/raters/tpl-MNI152NLin2009cAsym_res-01_desc-rater04_afids.fcsv",
+    "sha256": "b822939725ffb44d7101304981c7dd802512e250e9fe9a677f4e49584482f7fc"
+  },
+  "09.nii.gz": {
+    "url": "https://templateflow.s3.amazonaws.com/tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-01_T1w.nii.gz?versionId=TRRzRhgxEMxpNQDW_CZbInvRiTIUPlV5",
+    "sha256": "1f27aabea9f7183dc0c69dafa71e1787b921ca778d655d9c1bf302b273d5627a"
+  },
+  "6-rater01.fcsv": {
+    "url": "https://raw.githubusercontent.com/afids/tpl-MNI152NLin6Asym/3fe7da44a7ce069a08ec4066723ef7e6b816583c/raters/tpl-MNI152NLin6Asym_res-01_desc-rater01_afids.fcsv",
+    "sha256": "8571ec0742760d937d63b82bd730753abae5a5ae19d225a0472a0153b6bd570d"
+  },
+  "6-rater02.fcsv": {
+    "url": "https://raw.githubusercontent.com/afids/tpl-MNI152NLin6Asym/3fe7da44a7ce069a08ec4066723ef7e6b816583c/raters/tpl-MNI152NLin6Asym_res-01_desc-rater02_afids.fcsv",
+    "sha256": "5af041f31cb62e1848d51285852f1b1e5b2da685781045c37685abfe98a56c7a"
+  },
+  "6-rater03.fcsv": {
+    "url": "https://raw.githubusercontent.com/afids/tpl-MNI152NLin6Asym/3fe7da44a7ce069a08ec4066723ef7e6b816583c/raters/tpl-MNI152NLin6Asym_res-01_desc-rater03_afids.fcsv",
+    "sha256": "3c715e6bde1b750ce68de1792df13cd03896748017a00281abe55866ea63da15"
+  },
+  "6-rater04.fcsv": {
+    "url": "https://raw.githubusercontent.com/afids/tpl-MNI152NLin6Asym/3fe7da44a7ce069a08ec4066723ef7e6b816583c/raters/tpl-MNI152NLin6Asym_res-01_desc-rater04_afids.fcsv",
+    "sha256": "5804cf9fc7ef743d684acd09703bad415b01674a834012c3028db6242a09ce3c"
+  },
+  "6.nii.gz": {
+    "url": "https://templateflow.s3.amazonaws.com/tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_res-01_T1w.nii.gz?versionId=NzW5B7UVDfPGGb6xHTgg0YYfCMzuvusS",
+    "sha256": "f675946c0a077e0682885c3d6085f10acb0dd22b2274a6cbbf04969c08a77258"
+  },
+  "afids.csv": {
+    "url": "https://raw.githubusercontent.com/afids/afids-data/998c8df9405bbafef699ad9fd0ea8404ce5120f4/other/afids.csv",
+    "sha256": "8ce453d84c9ccda8cbf2ed7beedf05bc83d498e3de75f32532c4392a1866872b"
+  }
+}
