@@ -15,10 +15,10 @@
 <meta property="og:title" content="In Depth | BioImago essays on imaging and measurement">
 <meta property="og:description" content="Critical reviews of image registration, masking, AI validation and microscopy. Explore the evidence behind local measurement errors from fMRI to cryo-EM.">
 <meta property="og:url" content="https://bioimago.eu/perspectives/">
-<meta property="og:image" content="https://bioimago.eu/assets/depth/registration.jpg">
-<meta property="og:image:width" content="1672">
-<meta property="og:image:height" content="941">
-<meta property="og:image:alt" content="AI-generated illustration. Offset blue and amber sections of a brain with a small region highlighted on a cortical fold.">
+<meta property="og:image" content="https://bioimago.eu/assets/depth/mri-landmarks.jpg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="Coronal T1 MRI of the MNI152NLin6Asym template with the right frontal horn marked, and a sagittal detail showing four projected landmarks.">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -38,8 +38,14 @@
   "isPartOf": {
     "@id": "https://bioimago.eu/#website"
   },
-  "image": "https://bioimago.eu/assets/depth/registration.jpg",
+  "image": "https://bioimago.eu/assets/depth/mri-landmarks.jpg",
   "hasPart": [
+    {
+      "@type": "Article",
+      "url": "https://bioimago.eu/perspectives/mri-registration-and-landmark-error.html",
+      "name": "When a worse MRI alignment gets a better score",
+      "image": "https://bioimago.eu/assets/depth/mri-landmarks.jpg"
+    },
     {
       "@type": "Article",
       "url": "https://bioimago.eu/perspectives/masking-and-local-registration.html",
@@ -116,7 +122,15 @@
 <p>Which conclusions survive a change in the analysis? Each essay traces a decision in biological imaging from the measurement to its interpretation.</p>
 </header>
 <article class="depth-row">
-<figure><a class="depth-art" href="masking-and-local-registration.html" aria-hidden="true" tabindex="-1"><img class="feature-art" src="../assets/depth/registration-800.webp" alt="" width="800" height="451" fetchpriority="high"></a><figcaption>Artistic representation of cortical misalignment outside the fitting mask.</figcaption></figure>
+<figure><a class="depth-art" href="mri-registration-and-landmark-error.html" aria-hidden="true" tabindex="-1"><img class="feature-art" src="../assets/depth/mri-landmarks-800.webp" alt="" width="800" height="450" fetchpriority="high"></a><figcaption>Cropped T1 template, A. L. Janke via TemplateFlow · FSL non-commercial. Projected marks from Taha et al., CC BY 4.0. <a href="mri-registration-and-landmark-error.html#reproduce">T1 and AFID sources and terms</a></figcaption></figure>
+<div>
+<div class="depth-meta"><span class="eyebrow">MRI registration and quality control</span><span>Review and experiment</span></div>
+<h2><a href="mri-registration-and-landmark-error.html">When a worse MRI alignment gets a better score</a></h2>
+<p>A known 2 mm shift can bring two readers’ marks closer together. Explore 32 anatomical landmarks and see how a quality model can learn to reward the wrong alignment.</p>
+<a class="go" href="mri-registration-and-landmark-error.html" aria-label="Read the review of MRI quality control and landmark error">Read review <span aria-hidden="true">→</span></a>
+</div></article>
+<article class="depth-row">
+<figure><a class="depth-art" href="masking-and-local-registration.html" aria-hidden="true" tabindex="-1"><img class="feature-art" src="../assets/depth/registration-800.webp" alt="" width="800" height="451" loading="lazy" decoding="async"></a><figcaption>Artistic representation of cortical misalignment outside the fitting mask.</figcaption></figure>
 <div>
 <div class="depth-meta"><span class="eyebrow">Masking and local registration</span><span>Critical review</span></div>
 <h2><a href="masking-and-local-registration.html">Can a mask make the wrong alignment look right?</a></h2>
@@ -155,7 +169,7 @@
 <p>The brighter nucleus becomes the dimmer one after local background subtraction. Which part of the measured signal did the correction remove?</p>
 <a class="go" href="image-to-evidence.html" aria-label="Read essay about quantitative fluorescence">Read essay <span aria-hidden="true">→</span></a>
 </div></article>
-<p class="art-credit">Cover illustrations generated with AI for BioImago. <a href="../about/#image-credits">Image credits and sources</a></p>
+<p class="art-credit">The MRI cover uses a research template. Artistic illustrations were generated with AI for BioImago. <a href="../about/#image-credits">Image credits and sources</a></p>
 </main>
 <footer class="journal-foot shell">
   <div><a href="../">BioImago</a> <span>Independent writing on biological imaging</span></div>

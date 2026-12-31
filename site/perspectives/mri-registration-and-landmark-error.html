@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When a worse MRI alignment gets a better score | BioImago</title>
+<meta name="description" content="How uncertainty in MRI landmarks affects registration quality control, machine learning and population studies. Explore 32 anatomical points on two brain templates.">
+<meta name="theme-color" content="#122a30">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://bioimago.eu/perspectives/mri-registration-and-landmark-error.html">
+<link rel="alternate" type="application/rss+xml" title="BioImago research news" href="https://bioimago.eu/feed.xml">
+<meta property="og:site_name" content="BioImago">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="When a worse MRI alignment gets a better score | BioImago">
+<meta property="og:description" content="How uncertainty in MRI landmarks affects registration quality control, machine learning and population studies. Explore 32 anatomical points on two brain templates.">
+<meta property="og:url" content="https://bioimago.eu/perspectives/mri-registration-and-landmark-error.html">
+<meta property="og:image" content="https://bioimago.eu/assets/depth/mri-landmarks.jpg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="Coronal T1 MRI of the MNI152NLin6Asym template with the right frontal horn marked, and a sagittal detail showing four projected landmarks.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "inLanguage": "en-GB",
+  "editor": {
+    "@type": "Person",
+    "@id": "https://bioimago.eu/editor/#mauro-maiorca",
+    "name": "Mauro Maiorca",
+    "url": "https://bioimago.eu/editor/",
+    "sameAs": "https://orcid.org/0000-0001-8329-6967"
+  },
+  "isPartOf": {
+    "@id": "https://bioimago.eu/perspectives/#collection"
+  },
+  "articleSection": "In Depth",
+  "@id": "https://bioimago.eu/perspectives/mri-registration-and-landmark-error.html#article",
+  "url": "https://bioimago.eu/perspectives/mri-registration-and-landmark-error.html",
+  "name": "When a worse MRI alignment gets a better score",
+  "description": "How uncertainty in MRI landmarks affects registration quality control, machine learning and population studies. Explore 32 anatomical points on two brain templates.",
+  "headline": "When a worse MRI alignment gets a better score",
+  "mainEntityOfPage": "https://bioimago.eu/perspectives/mri-registration-and-landmark-error.html",
+  "datePublished": "2026-12-31",
+  "dateModified": "2026-12-31",
+  "image": "https://bioimago.eu/assets/depth/mri-landmarks.jpg",
+  "author": {
+    "@type": "Person",
+    "@id": "https://bioimago.eu/editor/#mauro-maiorca",
+    "name": "Mauro Maiorca",
+    "url": "https://bioimago.eu/editor/",
+    "sameAs": "https://orcid.org/0000-0001-8329-6967"
+  },
+  "citation": [
+    "https://doi.org/10.1002/hbm.24693",
+    "https://doi.org/10.1038/s41597-023-02330-9",
+    "https://doi.org/10.1007/s00429-021-02408-3",
+    "https://doi.org/10.1111/biom.12146",
+    "https://doi.org/10.1109/tmi.2021.3070842",
+    "https://doi.org/10.1016/j.neuroimage.2024.120646",
+    "https://doi.org/10.1186/s40708-024-00223-0",
+    "https://doi.org/10.1109/tmi.2011.2163944",
+    "https://doi.org/10.1016/j.media.2020.101698",
+    "https://doi.org/10.3389/fninf.2020.00007",
+    "https://doi.org/10.1162/imag_a_00100",
+    "https://doi.org/10.3389/fnins.2024.1296357",
+    "https://doi.org/10.1038/s41593-025-01990-7",
+    "https://doi.org/10.1109/jbhi.2015.2460012",
+    "https://doi.org/10.1016/j.neuroimage.2017.10.034",
+    "https://doi.org/10.1002/hbm.70094",
+    "https://doi.org/10.1162/imag_a_00022",
+    "https://doi.org/10.1088/1361-6560/abb6be",
+    "https://doi.org/10.1016/j.neuroimage.2022.119266",
+    "https://doi.org/10.1016/j.media.2019.05.005",
+    "https://doi.org/10.1016/j.mri.2026.110859",
+    "https://doi.org/10.1038/s41593-026-02202-6",
+    "https://doi.org/10.1016/j.neuroimage.2020.117002",
+    "https://doi.org/10.1073/pnas.2117203119",
+    "https://doi.org/10.1371/journal.pone.0184661",
+    "https://doi.org/10.1007/s10278-026-01878-3",
+    "https://doi.org/10.1073/pnas.1801582115",
+    "https://doi.org/10.1371/journal.pone.0278776",
+    "https://wiki.humanconnectome.org/docs/HCP%20Data%20Release%20Updates%20Known%20Issues%20and%20Planned%20fixes.html",
+    "https://www.thetransmitter.org/spectrum/poor-image-quality-introduces-systematic-bias-into-large-neuroimaging-datasets/",
+    "https://www.thetransmitter.org/spectrum/pooling-autism-brain-imaging-data-can-distort-results/",
+    "https://engineering.berkeley.edu/news/2022/03/off-label-use-of-imaging-databases-could-lead-to-bias-in-ai-algorithms/"
+  ],
+  "hasPart": [
+    {
+      "@type": "ImageObject",
+      "contentUrl": "https://bioimago.eu/assets/diagrams/mri-landmarks/01-shift.png",
+      "caption": "Two coronal sections and a distance plot. A 2 mm anterior shift decreases the 1 to 4 distance from 2.77 to 1.27 mm and increases the reverse distance to 4.66 mm.",
+      "creditText": "BioImago, using AFIDs (Taha et al., 2023) and MNI152NLin6Asym via TemplateFlow"
+    },
+    {
+      "@type": "ImageObject",
+      "contentUrl": "https://bioimago.eu/assets/diagrams/mri-landmarks/02-landmarks.png",
+      "caption": "All six pairwise distances at each of 32 points on two templates. At AFID 15 the means are 3.79 and 2.11 mm. At AFID 19 the means are 0.57 and 0.80 mm.",
+      "creditText": "BioImago, using AFIDs (Taha et al., 2023)"
+    },
+    {
+      "@type": "ImageObject",
+      "contentUrl": "https://bioimago.eu/assets/diagrams/mri-landmarks/03-reversals.png",
+      "caption": "After a 2 mm anterior shift, distances decrease for 74 of 384 ordered comparisons on the first template and 54 on the second. Rightward shifts give 41 and 45, superior shifts 77 and 65.",
+      "creditText": "BioImago, using AFIDs (Taha et al., 2023)"
+    }
+  ]
+}</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://bioimago.eu/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "In Depth",
+      "item": "https://bioimago.eu/perspectives/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "When a worse MRI alignment gets a better score",
+      "item": "https://bioimago.eu/perspectives/mri-registration-and-landmark-error.html"
+    }
+  ]
+}</script>
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../journal.css">
+<link rel="stylesheet" href="../methods-lab/bml-002/article.css?v=1.1.0">
+<link rel="stylesheet" href="../methods-lab/bml-003/review.css?v=1.1.0">
+<link rel="stylesheet" href="../assets/diagrams/mri-landmarks/article.css">
+<script defer src="../methods-lab/bml-003/mri/data.js"></script>
+<script defer src="../assets/diagrams/mri-landmarks/shift.js"></script>
+</head>
+<body class="edition">
+<a href="#main" class="skip">Skip to content</a>
+<header class="journal-head">
+  <div class="shell journal-bar">
+    <a class="wordmark" href="../" aria-label="BioImago home"><span class="symbol" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="brand-name">BioImago</span><span class="brand-note" aria-hidden="true">Biological imaging<br>and analysis</span></a>
+    <nav aria-label="Main navigation">
+      <a href="../">Home</a>
+      <a href="../news/">News</a>
+      <a href="../funding/">Funding</a>
+      <a href="../perspectives/" aria-current="true">In Depth</a>
+      <a href="../methods-lab/">BioImago Lab</a>
+      <a href="../about/">About</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="shell mri-review">
+<header class="entry-head depth-head">
+<div class="depth-intro">
+<div class="eyebrow"><a href="../perspectives/">In Depth</a> &nbsp; / &nbsp; MRI registration and quality control</div>
+<h1>When a worse MRI alignment gets a better score</h1>
+<p>Four people mark the same point on a brain scan. How much of the distance between their marks should a machine learn to correct?</p>
+<div class="signature">BioImago review &nbsp; · &nbsp; <time datetime="2026-12-31">31 December 2026</time></div>
+</div>
+<figure class="editorial-cover">
+<img class="feature-art" src="../assets/depth/mri-landmarks.webp" alt="Coronal T1 MRI of the MNI152NLin6Asym template with the right frontal horn marked, and a sagittal detail showing four projected landmarks." width="1600" height="900" fetchpriority="high">
+<figcaption>Right frontal horn on a coronal T1 section and a sagittal detail. The marks are projected onto the sections. Cyan and amber identify files 1 and 4, white the other two. <a href="https://www.templateflow.org/templates/MNI152NLin6Asym/">MNI152NLin6Asym</a> via TemplateFlow, A. L. Janke · <a href="../methods-lab/bml-003/mri/LICENCE-FSL.txt">FSL, non-commercial use</a> · <a href="../methods-lab/bml-003/mri/NOTICE-6.txt">© Louis Collins, McGill</a>. Marks from <a href="https://doi.org/10.1038/s41597-023-02330-9">Taha et al.</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <a href="../assets/diagrams/mri-landmarks/cover.svg">View cover</a>.</figcaption>
+</figure>
+</header>
+<details class="review-contents"><summary>In this review · Browse eight sections</summary>
+<nav class="read-next" aria-label="Review sections">
+<a href="#one-point"><small>01 · The experiment</small>Two readings of one ventricle</a>
+<a href="#spread"><small>02 · All 32 landmarks</small>What a mean can hide</a>
+<a href="#labels"><small>03 · Learning targets</small>Six answers for one image</a>
+<a href="#quality"><small>04 · Quality assessment</small>What has to pass?</a>
+<a href="#cohorts"><small>05 · Population studies</small>How errors travel</a>
+<a href="#training"><small>06 · Model development</small>Training a local quality model</a>
+<a href="#review"><small>07 · Validation</small>Which cases need review?</a>
+<a href="#reproduce"><small>08 · Reproducibility</small>Data, code and references</a>
+<a href="../methods-lab/bml-003/#mri"><small><span class="brand-case">BioImago Lab</span></small>Compare the four readers →</a>
+</nav></details>
+<div class="article-shell"><article class="prose essay map-study">
+<p class="lead-para">Suppose you are training a model to find poor MRI registrations. You give it two copies of the same brain image, perfectly aligned. Its training label says the error is 2.77 mm. You deliberately introduce a 2 mm error. The label drops to 1.27 mm.</p>
+<p>The model could learn this lesson perfectly and still recommend the worse alignment. Image registration maps locations in one image to their counterparts in another. The difficulty begins with a reasonable choice of reference for checking that map. Ask two people to mark the same anatomical point, one on each image, then measure how far apart the marks fall after registration. Part of that distance comes from where each person placed the point.</p>
+<p>In a population study this distinction matters twice. It affects which examples teach a network to recognise a failure. Later, if the network decides which images to keep, it can also affect whose anatomy contributes to the scientific result.</p>
+
+<div class="part">01 &nbsp; / &nbsp; A controlled error</div>
+<h2 id="one-point">Two readings of the same ventricle</h2>
+<p>The <a href="../methods-lab/bml-003/#mri">fourth BML-003 experiment</a> uses anatomical fiducials, or AFIDs, defined at recognisable locations in the brain. <a href="https://doi.org/10.1002/hbm.24693">Lau and colleagues</a> developed this framework to evaluate local correspondence. <a href="https://doi.org/10.1038/s41597-023-02330-9">Taha and colleagues</a> released the images and individual placements that make this test possible.</p>
+<p>Consider AFID 15, the lateral edge of the frontal horn of the right lateral ventricle in the coronal plane of the anterior commissure. The <a href="https://afids.github.io/afids-protocol/afids_protocol/human_protocol.html">placement protocol</a> requires the reader to establish a plane as well as an edge. On the MNI152NLin6Asym template, the marks in files 1 and 4 differ by 0.21 mm from left to right, 2.52 mm from back to front and 1.14 mm vertically. Most of the separation lies along the axis that determines which coronal section we inspect. The coordinates alone cannot tell us why the readers chose different positions.</p>
+<p>Use the first mark as the source and the fourth as the target. Since the image is identical on both sides, the correct transformation leaves every coordinate unchanged. Now move the source 2 mm anteriorly. This takes it closer to the other reader’s mark. Swap the readers and repeat the same anterior shift. The distance now rises to <strong>4.66 mm</strong>.</p>
+<figure id="figure-1"><a href="../assets/diagrams/mri-landmarks/01-shift.png" aria-label="Open figure 1 at full resolution"><img src="../assets/diagrams/mri-landmarks/01-shift.png" alt="Two coronal sections and a distance plot. A 2 mm anterior shift decreases the 1 to 4 distance from 2.77 to 1.27 mm and increases the reverse distance to 4.66 mm." width="1020" height="910" loading="lazy" decoding="async"></a>
+<figcaption><strong>1 · The direction of the disagreement matters.</strong> <b>a,b</b> Coronal T1 sections nearest the two placements, at anterior coordinates +2 and +5 mm. Anatomical right is on the right. Rings centre on the projected marks. <b>c</b> Solid curves give the three-dimensional distances after translating the source coordinates. The dashed line gives the known displacement. The vertical guide marks 2 mm. No image was moved. Crops of <a href="https://www.templateflow.org/templates/MNI152NLin6Asym/">MNI152NLin6Asym</a> via TemplateFlow, A. L. Janke · <a href="../methods-lab/bml-003/mri/LICENCE-FSL.txt">FSL, non-commercial use</a> · <a href="../methods-lab/bml-003/mri/NOTICE-6.txt">© Louis Collins, McGill</a>. Landmarks adapted from <a href="https://doi.org/10.1038/s41597-023-02330-9">Taha et al.</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.<span class="figure-files"><a href="../assets/diagrams/mri-landmarks/01-shift.png" download>High-resolution PNG</a> · <a href="../assets/diagrams/mri-landmarks/01-shift.svg" download>Vector figure</a> · <a href="../assets/diagrams/mri-landmarks/profile.csv" download>Source data</a></span></figcaption></figure>
+<p>There is a simple way to predict the reversal. Let <i>h</i> be the anterior shift, <i>Δ</i> the target’s anterior coordinate minus the source’s, and <i>d</i> the three-dimensional distance between marks. Expanding the squared distance gives</p>
+<p class="formula" aria-label="d of h squared minus d of zero squared equals h squared minus two h times delta"><i>d</i>(<i>h</i>)² − <i>d</i>(0)² = <i>h</i>² − 2<i>h</i>Δ.</p>
+<p>For a 2 mm shift, any target more than 1 mm anterior to the source will look closer. Here Δ is 2.517 mm. An optimiser rewarded solely for reducing this distance would move the source about 2.52 mm away from the correct position.</p>
+
+<div class="part">02 &nbsp; / &nbsp; All 32 landmarks</div>
+<h2 id="spread">How much does the choice of point matter?</h2>
+<p>We chose the opening example after inspecting the data. To see the rest, take four placements at each of 32 points on each of two population templates. Four readers give six distinct pairs per point. We compare marks <em>within</em> each template throughout. There is no registration between the two templates in this analysis.</p>
+<p>With both images left in their original positions, the mean of the 192 distances is 1.90 mm on MNI152NLin6Asym and 1.67 mm on MNI152NLin2009cAsym, reproducing <a href="https://doi.org/10.1038/s41597-023-02330-9">Table 4 of the data paper</a>. On the first template, every pair at the genu of the corpus callosum (AFID 19) agrees to within 1 mm. At the ventricular landmark the six distances range from 1.58 to 6.87 mm. A single allowance for annotation error would treat these points alike.</p>
+<figure id="figure-2"><a href="../assets/diagrams/mri-landmarks/02-landmarks.png" aria-label="Open figure 2 at full resolution"><img src="../assets/diagrams/mri-landmarks/02-landmarks.png" alt="All six pairwise distances at each of 32 points on two templates. At AFID 15 the means are 3.79 and 2.11 mm. At AFID 19 the means are 0.57 and 0.80 mm." width="1020" height="1064" loading="lazy" decoding="async"></a>
+<figcaption><strong>2 · Disagreement depends on the landmark.</strong> <b>a,b</b> Each row shows all six unordered pairs for one point, with small vertical offsets for visibility. Symbols can overlap. Diamonds show arithmetic means. The thin line spans the range. The dashed line marks an illustrative 2 mm threshold. See the <a href="https://afids.github.io/afids-protocol/afids_protocol/human_protocol.html">AFID definitions</a>. BioImago calculations from <a href="https://doi.org/10.1038/s41597-023-02330-9">Taha et al.</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.<span class="figure-files"><a href="../assets/diagrams/mri-landmarks/02-landmarks.png" download>High-resolution PNG</a> · <a href="../assets/diagrams/mri-landmarks/02-landmarks.svg" download>Vector figure</a> · <a href="../assets/diagrams/mri-landmarks/ordered-pairs.csv" download>Source data</a></span></figcaption></figure>
+<p>To test the shift, each reader takes a turn as source and each of the other three as target. That makes 12 ordered comparisons per point. The 2 mm anterior shift <strong>reduces 74 of 384 distances</strong> on the first template and <strong>54 of 384</strong> on the second. If a review queue flags distances strictly above 2 mm, 30 and 23 comparisons respectively leave the queue after we introduce the error. Another 144 and 180 enter it. This cut-off is an illustration, with no clinical status.</p>
+<figure id="figure-3"><a href="../assets/diagrams/mri-landmarks/03-reversals.png" aria-label="Open figure 3 at full resolution"><img src="../assets/diagrams/mri-landmarks/03-reversals.png" alt="After a 2 mm anterior shift, distances decrease for 74 of 384 ordered comparisons on the first template and 54 on the second. Rightward shifts give 41 and 45, superior shifts 77 and 65." width="1020" height="912" loading="lazy" decoding="async"></a>
+<figcaption><strong>3 · A known error can improve an individual score.</strong> <b>a,b</b> Each symbol represents one ordered pair before and after the same 2 mm anterior shift. Orange diamonds below the diagonal indicate a decrease. The ring marks the example in Fig. 1. Dashed lines mark 2 mm. <b>c</b> Counts of decreases for three separate directions, each out of 384 comparisons per template. BioImago calculations from <a href="https://doi.org/10.1038/s41597-023-02330-9">Taha et al.</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.<span class="figure-files"><a href="../assets/diagrams/mri-landmarks/03-reversals.png" download>High-resolution PNG</a> · <a href="../assets/diagrams/mri-landmarks/03-reversals.svg" download>Vector figure</a> · <a href="../assets/diagrams/mri-landmarks/ordered-pairs.csv" download>Source data</a></span></figcaption></figure>
+<p>Yet the average squared distance increases by <strong>exactly 4 mm²</strong> on both templates. Swapping the files reverses the sign of Δ, so the two cross-terms cancel. A benchmark can therefore recover the imposed change perfectly on average while giving the wrong ranking for a particular site in the brain. The cancellation relies on this symmetric test. In a real study a fixed atlas, different readers or a nonlinear transformation can break that symmetry.</p>
+<section class="shift-test" id="shift-test" aria-labelledby="shift-label" hidden>
+<h3 id="shift-label">Can both file orders look better?</h3>
+<p>Move the source in either direction. The first row follows AFID 15 on MNI152NLin6Asym. The second counts every distance that decreases relative to identity.</p>
+<div class="controls"><label for="shift-axis">Axis</label>
+<select id="shift-axis"><option value="0">Left to right</option><option value="1" selected>Posterior to anterior</option><option value="2">Inferior to superior</option></select></div>
+<div class="control-line"><label for="shift-size">Signed shift</label><output id="shift-mm" for="shift-size shift-axis">+2.0 mm</output></div>
+<input type="range" min="-5" max="5" step="0.1" value="2" id="shift-size">
+<div class="controls"><button id="shift-zero" type="button">Set to zero</button><button id="shift-reset" type="button">Restore example</button></div>
+<div aria-live="polite" aria-atomic="true">
+<dl>
+<div><dt>File 1 to 4</dt><dd id="shift-d0">1.27 mm</dd></div>
+<div><dt>File 4 to 1</dt><dd id="shift-d1">4.66 mm</dd></div>
+<div><dt>Smaller on MNI152NLin6Asym</dt><dd id="shift-n0">74 / 384</dd></div>
+<div><dt>Smaller on MNI152NLin2009cAsym</dt><dd id="shift-n1">54 / 384</dd></div>
+</dl>
+<p id="shift-note"></p>
+</div></section>
+
+<div class="part">03 &nbsp; / &nbsp; Training labels</div>
+<h2 id="labels">What would a network learn from six answers?</h2>
+<p>Keep the images, coordinates of the image patch and transformation fixed. Hide the readers’ identities. Present the six pairwise distances at AFID 15 on the first template equally often. The input is identical on every presentation, so a deterministic model must give one answer. Change only the training objective and three very different answers become optimal.</p>
+<ul>
+<li><strong>Squared error</strong> favours the mean distance, <strong>3.79 mm</strong>.</li>
+<li><strong>Absolute error</strong> favours any value between the two middle observations, 2.77 and 4.13 mm. Their midpoint is <strong>3.45 mm</strong>.</li>
+<li><strong>Binary cross-entropy</strong> for a label of “above 2 mm” favours <strong>5/6</strong>, or about 83%. Five of the six pairs meet that condition even though the transformation is exact.</li>
+</ul>
+<p>That 83% describes the chance of drawing a pair above the cut-off from these six. Reading it as the probability that the registration failed would invert the meaning of the experiment. <a href="../methods-lab/bml-003/#training">Change the point and threshold in the training exercise</a> to see which answer moves. These are analytical optima for one repeated input. We did not fit a network.</p>
+<p>Consensus changes the reference too. In a Parkinson’s disease cohort, <a href="https://doi.org/10.1007/s00429-021-02408-3">Abbass and colleagues</a> reported a mean error of 3.34 mm for nonlinear registration with individual placements and 2.82 mm using consensus placements. The registration procedure was the same. Averaging reduces some variation among readers, but a shared convention can displace all their marks in the same direction.</p>
+<details class="map-control"><summary>How annotation uncertainty enters a local error estimate</summary>
+<p>Let <i>T</i> be a fixed transformation, <i>r</i> the residual vector between the true corresponding points, and <i>u</i> and <i>v</i> their respective placement errors. The local derivative <i>J</i> of <i>T</i> stretches or compresses source errors as it maps them into target space. To first order, the observed residual is <i>r</i> + <i>Ju</i> − <i>v</i>.</p>
+<p>With independent, zero-mean errors and fixed anatomy and transformation, the expected squared length is approximately</p>
+<p class="formula">E‖<i>r</i><sub>obs</sub>‖² ≈ ‖<i>r</i>‖² + tr(<i>J</i>Σ<sub>u</sub><i>J</i>ᵀ) + tr(Σ<sub>v</sub>).</p>
+<p>The covariance matrices Σ describe the directional spread of each reader’s errors. The trace adds variances across the three axes. A common reader, shared landmarks used to fit the transformation, or systematic offsets can invalidate the assumptions. Subtracting a mean inter-reader distance in millimetres from every measured distance has no justification in this expression.</p>
+<p><a href="https://doi.org/10.1111/biom.12146">Liu and colleagues</a> modelled observer and registration errors jointly in thoracic CT. <a href="https://doi.org/10.1109/tmi.2021.3070842">Peter and colleagues</a> incorporated spatial uncertainty supplied by annotators or estimated across experts. Both approaches require information about how the reference was produced. A dense error map interpolated from sparse points adds assumptions between those points.</p>
+</details>
+
+<div class="part">04 &nbsp; / &nbsp; Quality assessment</div>
+<h2 id="quality">What does a scan have to pass?</h2>
+<p>A T1 scan may be sharp enough to trace a ventricle. Its atlas warp may still put the boundary in the wrong place. Even a poor warp may leave a volume measured on the original scan usable. A quality record should follow the measurement through these stages.</p>
+<h3>Acquisition and reconstruction</h3>
+<p>Inspect the native image for motion, missing coverage and intensity artefacts. <a href="https://doi.org/10.1016/j.neuroimage.2024.120646">Vakli and colleagues</a> tested two brain-age networks with scans of the same participants acquired with and without motion. Both predicted older brains as image quality worsened, even among images considered clinically usable. <a href="https://doi.org/10.1186/s40708-024-00223-0">Hanson and colleagues</a> found substantial differences in motion sensitivity across five algorithms. A clinical usability rating leaves the robustness of a particular prediction open.</p>
+<h3>Correspondence</h3>
+<p>Image similarity can guide a registration algorithm. Its value after fitting provides limited independent evidence of success. <a href="https://doi.org/10.1109/tmi.2011.2163944">Rohlfing’s deliberate counterexamples</a> achieved favourable similarity or broad tissue overlap despite poor correspondence. For a regional test, <a href="https://doi.org/10.1016/j.media.2020.101698">Dubost and colleagues</a> compared ventricular segmentations on clinical FLAIR MRI with warped atlas ventricles. That test can inform atlas selection near the ventricles. Establishing correspondence in a distant cortical area needs evidence there.</p>
+<p>Visual judgements also have a scale. In a <a href="https://doi.org/10.3389/fninf.2020.00007">standardised brain registration study</a>, nine experts rated 100 validation images. Their average κ, a measure of agreement beyond chance, was 0.54. They agreed most readily on outright failures. Retaining an “uncertain” response gives a training team an opportunity to examine difficult cases before collapsing them into a binary label.</p>
+<h3>Consequences for the intended analysis</h3>
+<p><a href="https://doi.org/10.1162/imag_a_00100">Lange and colleagues</a> tested multimodal registration on 100 unrelated Human Connectome Project participants using anatomical overlap, diffusion tensor similarity, task-fMRI responses and deformation measures. The task data offered a useful check because they did not drive the fit. Functional variation across people still limits how literally we can interpret that check.</p>
+<p>Local discrepancies need not change every conclusion. In 122 stroke patients, <a href="https://doi.org/10.3389/fnins.2024.1296357">Jühling and colleagues</a> found residual misalignment around the ventricles even after nonlinear registration, yet the regions associated with outcome were broadly consistent across the four approaches. Measuring both the spatial discrepancy and the stability of the endpoint tells us when the difference matters.</p>
+
+<div class="part">05 &nbsp; / &nbsp; Consequences at scale</div>
+<h2 id="cohorts">How an error travels through a cohort</h2>
+<p>Consider a study of ageing that uses one T1-derived transformation to move a lesion map, a diffusion measurement and a functional contrast into common space. A local error can assign all three measurements to the wrong side of a ventricular boundary. Agreement between modalities then looks like corroboration, even though each inherits the same error. Tracing which outputs share a transformation is an essential part of quality assessment.</p>
+<h3>A processing error that crossed field strengths</h3>
+<p>On 9 March 2020, the <a href="https://wiki.humanconnectome.org/docs/HCP%20Data%20Release%20Updates%20Known%20Issues%20and%20Planned%20fixes.html">Human Connectome Project reported a processing error</a> affecting right-to-left phase-encoded 3 T functional runs in 25 participants. Using the wrong direction during preprocessing also affected the MSM-All surface registration derived from those data. Seven participants had 7 T data. Some cross-subject 7 T analyses relied on the affected 3 T alignment, even though the 7 T runs themselves had been processed correctly. The warning concerned specific data products and releases. An audit needs to identify the versions actually used.</p>
+<h3>What goes wrong if the checks are missing?</h3>
+<p>In the Adolescent Brain Cognitive Development study, <a href="https://doi.org/10.1038/s41593-025-01990-7">Elyounssi and colleagues</a> visually assessed 11,263 T1 scans of children aged nine to ten. Quality-related biases in cortical thickness and surface area could both create apparent associations with clinical measures and obscure others. <a href="https://www.thetransmitter.org/spectrum/poor-image-quality-introduces-systematic-bias-into-large-neuroimaging-datasets/">Natalia Mesa’s report in <i>The Transmitter</i></a> explains why adding participants can give a more precise estimate of a biased effect. This is evidence from cortical reconstruction. The landmark experiment above isolates a different mechanism that can enter the same analysis.</p>
+<p>Scanner effects can also vary by region. <a href="https://doi.org/10.1109/jbhi.2015.2460012">Auzias and colleagues</a> found interactions between age and scanner in some cortical thickness estimates across three scanners. <a href="https://www.thetransmitter.org/spectrum/pooling-autism-brain-imaging-data-can-distort-results/">Rachel Nuwer reported on the implications for pooling studies</a>. A single average difference between centres can miss a change in the slope of an age trajectory.</p>
+<h3>What goes wrong if the checks are too strict?</h3>
+<p>The <a href="https://doi.org/10.1016/j.neuroimage.2017.10.034">UK Biobank imaging team</a> explicitly recorded registration failures associated with large ventricles. If a study investigates ventricular enlargement, automatically discarding every difficult registration could preferentially remove people near the very end of the distribution it seeks to measure. That is a risk to test. Large ventricles alone are no reason to reject a scan.</p>
+<p>There is evidence that exclusion can change the sample. <a href="https://doi.org/10.1002/hbm.70094">Peverill and colleagues</a> found that exclusion from resting-state functional MRI analyses was associated with behavioural, demographic and health characteristics across several quality-control choices. In structural MRI, <a href="https://doi.org/10.1162/imag_a_00022">Bedford and colleagues</a> showed how changing quality thresholds altered regional cortical thickness comparisons in autism. Report who leaves the analysis and which estimates move when they do.</p>
+
+<div class="part">06 &nbsp; / &nbsp; Learning from many centres</div>
+<h2 id="training">How to train a model that can flag local failures</h2>
+<p>First decide what the output means. <a href="https://doi.org/10.1088/1361-6560/abb6be">RegQCNET</a> used simulated transformations to estimate affine misalignment. <a href="https://doi.org/10.1016/j.neuroimage.2022.119266">DARQ</a> learned to reproduce human quality judgements of linear brain registration. <a href="https://doi.org/10.1016/j.media.2019.05.005">Sokooti and colleagues</a> predicted local registration errors from annotated correspondences in chest CT. Their mean absolute <em>prediction</em> error rose from 1.07 mm within one database to 1.76 mm across databases. These studies tackle different tasks. A ranking based on their headline performance would have little meaning.</p>
+<p>A local brain MRI model could start with a concrete decision. <strong>Should a reviewer inspect this particular boundary before we use the regional measurement?</strong> The following is a proposed study design.</p>
+<h3>Pair a known displacement with a real failure</h3>
+<p>Use repeated annotations on a subset of real registrations, stratified by region, scanner, age and anatomy. Ask readers to mark points independently, indicate whether the target is identifiable, and review each proposed correspondence without seeing the model score. Reserve separate landmarks for evaluation. At an ambiguous edge, record the direction in which a reader could move the mark and still defend the choice.</p>
+<p>In a second set, apply known smooth local perturbations to checked alignments. Keep both signs, several amplitudes, identity controls and an equally resampled control for each example. Otherwise a network can learn to recognise interpolation. A perturbation specifies the <em>change</em> introduced into a real registration. Its starting error remains uncertain. Test the final model separately on naturally occurring failures. Include cases with incomplete coverage and anatomy that differs markedly from the atlas, alongside correctly aligned examples of both.</p>
+<h3>What would constitute a useful local quality map?</h3>
+<p>Train the model to predict, for each reviewed region, whether independent readers would change the correspondence enough to affect the measurement. Keep “cannot assess” as a separate outcome. In regions with repeated readings, retain the fraction of readers requesting correction and the number who could judge the case. Compute the training loss only where a decision was recorded. Treating every unmarked voxel as a success would teach the model where the team looked.</p>
+<p>Compare three inputs on the same held-out people. Start with the deformation field alone, then use paired image patches, then combine the two. A large local expansion can be appropriate for a large ventricle. A small, smooth displacement can still misplace its wall. Include a baseline that knows only the landmark and another that knows only the centre. If either matches the network, investigate what information the images contribute. To test a dense prediction between annotated landmarks, reserve entire anatomical regions for blinded inspection and show where the model has yet to be evaluated.</p>
+<p>In structural MRI quality assessment, <a href="https://doi.org/10.1016/j.mri.2026.110859">Kaur and colleagues</a> reported an area under the receiver operating characteristic curve of 0.848 for site identity alone on ABIDE. The network retained discrimination within sites. Both findings matter. Keep all visits, patches and synthetic derivatives of a person in one partition, then hold out entire centres and, where possible, a later scanner upgrade. Estimate uncertainty by resampling people, with centre-level variation reported separately.</p>
+<h3>Audit the data used for pretraining</h3>
+<p>Self-supervised learning removes the need for many manual labels. It still depends on how examples are assembled. <a href="https://doi.org/10.1038/s41593-026-02202-6">BrainIAC</a>, for example, was trained and validated across 48,965 brain MRI scans. For a model trained to associate corresponding patches across modalities, an erroneous warp could repeatedly pair ventricular fluid in one modality with adjacent tissue in another. This is a proposed stress test for that training strategy, separate from the published results of BrainIAC.</p>
+<p>Record which input sequences were available and how each derived image was made. In one <a href="https://doi.org/10.1016/j.neuroimage.2020.117002">UK Biobank analysis</a>, FreeSurfer processing used T1 alone for 1,301 datasets and T1 with FLAIR for 38,173. Compare predictions within each processing route. In a different MRI task, <a href="https://doi.org/10.1073/pnas.2117203119">Shimron and colleagues</a> showed that hidden preprocessing could inflate reconstruction results. <a href="https://engineering.berkeley.edu/news/2022/03/off-label-use-of-imaging-databases-could-lead-to-bias-in-ai-algorithms/">Marni Ellery’s account for Berkeley Engineering</a> describes how an attempt to reproduce a result exposed the problem.</p>
+<p>Freeze the image encoder and test how well a simple classifier can recover centre, processing route or quality rating from its features. Recovering that information is a warning to investigate. A stronger test holds the person fixed, changes only the relevant processing step and measures how far the scientific prediction moves.</p>
+
+<div class="part">07 &nbsp; / &nbsp; Validation in practice</div>
+<h2 id="review">Which cases should a person see?</h2>
+<p>Imagine that a team can inspect 100 of every 1,000 scans. Reviewing the 100 highest scores tells the team how many problems it found. It learns very little about the problems it missed. In <a href="https://doi.org/10.1371/journal.pone.0184661">MRIQC’s held-out structural image test</a>, overall accuracy reached 76%, but the model identified only 21 of the 75 scans marked for exclusion. The denominator changes the impression of success.</p>
+<p>Here is one way to spend the same budget while measuring missed failures.</p>
+<ol>
+<li><strong>Review 80 high-scoring cases and draw 20 at random from the remaining 920.</strong> Conceal the scores from reviewers. For an estimate of the total number of failures, each randomly sampled case represents 46 cases and each high-scoring case represents itself. Report uncertainty. Even zero failures in a random sample of 20 leaves considerable room for missed cases.</li>
+<li><strong>Record a reason and a decision for each endpoint.</strong> An unreadable landmark, a displaced cortical boundary and a missing sequence need different remedies. Show the reviewer native and registered views in three planes, the proposed correspondence and the downstream region. Retain a valid native-space measure where the atlas-based measure fails.</li>
+<li><strong>Compare policies at equal cost.</strong> Against a global score and random review, measure how many consequential failures each strategy finds in a fully adjudicated test sample. Count unnecessary reviews and missed failures by centre, age and ventricular size. If the score claims a 20% risk, check how often the specified failure occurs among comparable cases assigned that risk.</li>
+</ol>
+<p>Uncertainty estimates need an equally explicit reference. <a href="https://doi.org/10.1007/s10278-026-01878-3">CONReg</a> calibrated intervals for predicted displacements and examined coverage at keypoints. Good coverage across a test set can coexist with poor coverage at one boundary or on a new scanner. Recheck both the region and the centre before relying on an interval to waive review.</p>
+<h3>Preserve the question the cohort was built to answer</h3>
+<p>For an age trajectory, fit the same prespecified model before and after adjudication, after correcting recoverable failures, and under plausible exclusion rules. Compare age slopes, the extremes of the reference distribution and individual deviations. In a longitudinal sample, inspect abrupt changes at scanner or software upgrades against repeated acquisitions. For cortical measures, compare surface and volume correspondence where appropriate, given the localisation differences documented by <a href="https://doi.org/10.1073/pnas.1801582115">Coalson and colleagues</a>.</p>
+<p>Where images must remain at their centres, each centre can run the same tests locally and return disclosure-checked counts, denominators and calibration summaries. <a href="https://doi.org/10.1371/journal.pone.0278776">Kia and colleagues</a> demonstrated a way to adapt normative models across sites without pooling individual records. A shared quality protocol would make it easier to tell whether a difference between two local reference curves survives a change in the processing pipeline.</p>
+<p>Return to the first two marks. If the task is to place a point more consistently, the next experiment is to agree how to choose the coronal plane and repeat the annotation. If the task is to measure ventricular enlargement, the next experiment is to ask how much the estimated change in volume survives a plausible range of boundary placements. The same 2.77 mm observation can motivate both experiments. It cannot decide either one.</p>
+
+<div class="part">08 &nbsp; / &nbsp; Data and further reading</div>
+<h2 id="reproduce">Repeat the analysis</h2>
+<p>Start with <a href="../methods-lab/bml-003/#mri">BML-003, experiment 04</a>. Select MNI152NLin6Asym, AFID 15 and the first and fourth files. The template data include one expert and three novices, each contributing one placement per point. We use file numbers within each template without assigning expertise to an individual mark. Each comparison reuses coordinates. Neither the 768 ordered comparisons nor the two population averages constitute independent patient observations.</p>
+<p>The imposed displacements are translations of source coordinates only. All displayed images are unchanged sections of a population average. No registration software was evaluated. Counts use unrounded distances. A decrease greater than 10<sup>−10</sup> mm is counted to exclude numerical ties.</p>
+<ul class="sources-list">
+<li><a href="../methods-lab/bml-003/mri/landmarks.csv" download>256 original placements in millimetres</a> · <a href="../methods-lab/bml-003/mri/SOURCES.txt">Source versions, attribution and licences</a></li>
+<li><a href="../assets/diagrams/mri-landmarks/profile.csv" download>Figure 1 curve</a> · <a href="../assets/diagrams/mri-landmarks/ordered-pairs.csv" download>All 768 ordered comparisons, including three shift directions</a></li>
+<li><a href="../assets/diagrams/mri-landmarks/README.txt">Methods and reproduction instructions</a> · <a href="../assets/diagrams/mri-landmarks/generate.cjs" download>Figure and analysis code</a> · <a href="../assets/diagrams/mri-landmarks/shift.js" download>Interactive calculation</a></li>
+</ul>
+<p class="end-credit">By <a href="../editor/" rel="author">Mauro Maiorca</a></p>
+<section class="reading-note" id="reading-record" aria-labelledby="reading-label">
+<h2 id="reading-label">Reading record</h2>
+<p>This narrative review follows three questions through the literature. How precise is the anatomical reference? What does a quality model predict? How do decisions about image usability alter population estimates? Searches of PubMed, Europe PMC, journal sites and research news combined terms for anatomical fiducials, registration uncertainty, MRI quality control, scanner effects, brain age and exclusions. We prioritised studies with repeated measurements, external tests or direct comparisons of analysis choices. The selection is not exhaustive.</p>
+<p>Links in the text lead to the underlying studies or to explicitly identified reporting. The bibliography distinguishes checks of full-text methods or results from checks based on abstracts and indexed records. The perturbation experiment, interactive calculations and proposed review budget are BioImago analyses and proposals.</p>
+<details id="sources"><summary>Research articles (28)</summary>
+<ol>
+<li>Lau JC et al. (2019). <a href="https://doi.org/10.1002/hbm.24693">A framework for evaluating correspondence between brain images using anatomical fiducials</a>. <i>Hum Brain Mapp</i>. Abstract and indexed record.</li>
+<li>Taha A et al. (2023). <a href="https://doi.org/10.1038/s41597-023-02330-9">Magnetic resonance imaging datasets with anatomical fiducials for quality control and registration</a>. <i>Sci Data</i>. Methods or results checked in full text.</li>
+<li>Abbass M et al. (2022). <a href="https://doi.org/10.1007/s00429-021-02408-3">Application of the anatomical fiducials framework to a clinical dataset of patients with Parkinson&#x27;s disease</a>. <i>Brain Struct Funct</i>. Methods or results checked in full text.</li>
+<li>Liu S et al. (2014). <a href="https://doi.org/10.1111/biom.12146">Evaluation of image registration spatial accuracy using a Bayesian hierarchical model</a>. <i>Biometrics</i>. Methods or results checked in full text.</li>
+<li>Peter L et al. (2021). <a href="https://doi.org/10.1109/tmi.2021.3070842">Uncertainty-Aware Annotation Protocol to Evaluate Deformable Registration Algorithms</a>. <i>IEEE Trans Med Imaging</i>. Abstract and indexed record.</li>
+<li>Vakli P et al. (2024). <a href="https://doi.org/10.1016/j.neuroimage.2024.120646">The effect of head motion on brain age prediction using deep convolutional neural networks</a>. <i>NeuroImage</i>. Abstract and indexed record.</li>
+<li>Hanson JL et al. (2024). <a href="https://doi.org/10.1186/s40708-024-00223-0">Examining the reliability of brain age algorithms under varying degrees of participant motion</a>. <i>Brain Inform</i>. Abstract and indexed record.</li>
+<li>Rohlfing T. (2012). <a href="https://doi.org/10.1109/tmi.2011.2163944">Image similarity and tissue overlaps as surrogates for image registration accuracy: widely used but unreliable</a>. <i>IEEE Trans Med Imaging</i>. Methods or results checked in full text.</li>
+<li>Dubost F et al. (2020). <a href="https://doi.org/10.1016/j.media.2020.101698">Multi-atlas image registration of clinical data with automated quality assessment using ventricle segmentation</a>. <i>Med Image Anal</i>. Methods or results checked in full text.</li>
+<li>Benhajali Y et al. (2020). <a href="https://doi.org/10.3389/fninf.2020.00007">A Standardized Protocol for Efficient and Reliable Quality Control of Brain Registration in Functional MRI Studies</a>. <i>Front Neuroinform</i>. Abstract and indexed record.</li>
+<li>Lange FJ et al. (2024). <a href="https://doi.org/10.1162/imag_a_00100">MMORF-FSL&#x27;s MultiMOdal Registration Framework</a>. <i>Imaging Neurosci (Camb)</i>. Methods or results checked in full text.</li>
+<li>Jühling D et al. (2024). <a href="https://doi.org/10.3389/fnins.2024.1296357">Spatial normalization for voxel-based lesion symptom mapping: impact of registration approaches</a>. <i>Front Neurosci</i>. Abstract and indexed record.</li>
+<li>Elyounssi S et al. (2025). <a href="https://doi.org/10.1038/s41593-025-01990-7">Addressing artifactual bias in large, automated MRI analyses of brain development</a>. <i>Nat Neurosci</i>. Methods or results checked in full text.</li>
+<li>Auzias G et al. (2016). <a href="https://doi.org/10.1109/jbhi.2015.2460012">On the Influence of Confounding Factors in Multisite Brain Morphometry Studies of Developmental Pathologies: Application to Autism Spectrum Disorder</a>. <i>IEEE J Biomed Health Inform</i>. Abstract and indexed record.</li>
+<li>Alfaro-Almagro F et al. (2018). <a href="https://doi.org/10.1016/j.neuroimage.2017.10.034">Image processing and Quality Control for the first 10,000 brain imaging datasets from UK Biobank</a>. <i>NeuroImage</i>. Methods or results checked in full text.</li>
+<li>Peverill M et al. (2025). <a href="https://doi.org/10.1002/hbm.70094">Balancing Data Quality and Bias: Investigating Functional Connectivity Exclusions in the Adolescent Brain Cognitive Development℠ (ABCD Study) Across Quality Control Pathways</a>. <i>Hum Brain Mapp</i>. Abstract and indexed record.</li>
+<li>Bedford SA et al. (2023). <a href="https://doi.org/10.1162/imag_a_00022">The impact of quality control on cortical morphometry comparisons in autism</a>. <i>Imaging Neurosci (Camb)</i>. Methods or results checked in full text.</li>
+<li>Denis de Senneville B et al. (2020). <a href="https://doi.org/10.1088/1361-6560/abb6be">RegQCNET: Deep quality control for image-to-template brain MRI affine registration</a>. <i>Phys Med Biol</i>. Abstract and indexed record.</li>
+<li>Fonov VS et al. (2022). <a href="https://doi.org/10.1016/j.neuroimage.2022.119266">DARQ: Deep learning of quality control for stereotaxic registration of human brain MRI to the T1w MNI-ICBM 152 template</a>. <i>NeuroImage</i>. Abstract and indexed record.</li>
+<li>Sokooti H et al. (2019). <a href="https://doi.org/10.1016/j.media.2019.05.005">Quantitative error prediction of medical image registration using regression forests</a>. <i>Med Image Anal</i>. Abstract and indexed record.</li>
+<li>Kaur T et al. (2026). <a href="https://doi.org/10.1016/j.mri.2026.110859">Cross-dataset structural brain MRI quality assessment with a 25,857 parameter CNN: Capacity is not the limiting factor</a>. <i>Magn Reson Imaging</i>. Abstract and indexed record.</li>
+<li>Tak D et al. (2026). <a href="https://doi.org/10.1038/s41593-026-02202-6">A generalizable foundation model for analysis of human brain MRI</a>. <i>Nat Neurosci</i>. Abstract and indexed record.</li>
+<li>Alfaro-Almagro F et al. (2021). <a href="https://doi.org/10.1016/j.neuroimage.2020.117002">Confound modelling in UK Biobank brain imaging</a>. <i>NeuroImage</i>. Methods or results checked in full text.</li>
+<li>Shimron E et al. (2022). <a href="https://doi.org/10.1073/pnas.2117203119">Implicit data crimes: Machine learning bias arising from misuse of public data</a>. <i>Proc Natl Acad Sci U S A</i>. Abstract and indexed record.</li>
+<li>Esteban O et al. (2017). <a href="https://doi.org/10.1371/journal.pone.0184661">MRIQC: Advancing the automatic prediction of image quality in MRI from unseen sites</a>. <i>PLoS One</i>. Methods or results checked in full text.</li>
+<li>Gheiji B et al. (2026). <a href="https://doi.org/10.1007/s10278-026-01878-3">CONReg: Uncertainty-Aware Medical Image Registration Using Conformal Prediction</a>. <i>J Imaging Inform Med</i>. Abstract and indexed record.</li>
+<li>Coalson TS et al. (2018). <a href="https://doi.org/10.1073/pnas.1801582115">The impact of traditional neuroimaging methods on the spatial localization of cortical areas</a>. <i>Proc Natl Acad Sci U S A</i>. Abstract and indexed record.</li>
+<li>Kia SM et al. (2022). <a href="https://doi.org/10.1371/journal.pone.0278776">Closing the life-cycle of normative modeling using federated hierarchical Bayesian regression</a>. <i>PLoS One</i>. Abstract and indexed record.</li></ol></details>
+<details id="reporting"><summary>Research news and data release notices (4)</summary><ul>
+<li>Human Connectome Project (9 March 2020). <a href="https://wiki.humanconnectome.org/docs/HCP%20Data%20Release%20Updates%20Known%20Issues%20and%20Planned%20fixes.html">Preprocessing and surface alignment in the HCP Young Adult release</a>.</li>
+<li>Natalia Mesa, The Transmitter (31 July 2025). <a href="https://www.thetransmitter.org/spectrum/poor-image-quality-introduces-systematic-bias-into-large-neuroimaging-datasets/">MRI quality and bias in estimates of cortical development</a>.</li>
+<li>Rachel Nuwer, Spectrum / The Transmitter (31 August 2015). <a href="https://www.thetransmitter.org/spectrum/pooling-autism-brain-imaging-data-can-distort-results/">Scanner differences in pooled studies of cortical thickness</a>.</li>
+<li>Marni Ellery, Berkeley Engineering (21 March 2022). <a href="https://engineering.berkeley.edu/news/2022/03/off-label-use-of-imaging-databases-could-lead-to-bias-in-ai-algorithms/">Hidden preprocessing in databases used for MRI reconstruction</a>.</li>
+</ul></details>
+<p><strong>Editorial status.</strong> OpenAI ChatGPT and Codex assisted with the literature search, source checks, analysis, writing, figure code and testing. The MRI panels use the cited T1 template. The editor’s review is pending.</p>
+<p><strong>Declaration of interest.</strong> BioImago publishes BML-003. The calculations in this review reuse its data and provide no independent validation of the exercise.</p>
+<h2 id="corrections">Corrections and updates</h2>
+<p><time datetime="2026-12-31">31 December 2026</time> · First publication, with the three figures, source data, code and interactive shift test.</p>
+</section>
+</article>
+<aside class="read-next"><h2>In this review</h2>
+<a href="#one-point"><small>01 · The experiment</small>Two readings of one ventricle</a>
+<a href="#spread"><small>02 · All 32 landmarks</small>What a mean can hide</a>
+<a href="#labels"><small>03 · Learning targets</small>Six answers for one image</a>
+<a href="#quality"><small>04 · Quality assessment</small>What has to pass?</a>
+<a href="#cohorts"><small>05 · Population studies</small>How errors travel</a>
+<a href="#training"><small>06 · Model development</small>Training a local quality model</a>
+<a href="#review"><small>07 · Validation</small>Which cases need review?</a>
+<a href="#reproduce"><small>08 · Reproducibility</small>Data, code and references</a>
+<a href="../methods-lab/bml-003/#mri"><small><span class="brand-case">BioImago Lab</span></small>Compare the four readers →</a>
+</aside></div>
+</main>
+<footer class="journal-foot shell">
+  <div><a href="../">BioImago</a> <span>Independent writing on biological imaging</span></div>
+  <div><a href="../funding/">Funding</a><a href="../about/#editorial">Editorial approach</a><a href="../about/#image-credits">Image credits</a><a href="../feed.xml">News RSS</a></div>
+</footer>
+</body>
+</html>

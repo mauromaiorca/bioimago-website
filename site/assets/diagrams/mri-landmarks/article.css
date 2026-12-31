@@ -1,0 +1,27 @@
+.mri-review .editorial-cover a,.mri-review .figure-files a {color:var(--accent)}
+.mri-review .essay h3 {margin:1.55em 0 .45em;font:720 1.15rem/1.36 var(--sans);letter-spacing:-.02em}
+.mri-review .figure-files {display:block;margin-top:.5em;font-size:.86rem}
+.mri-review .part {margin:2.2em 0 0;padding-top:1.9em}
+.mri-review .formula {font:normal clamp(1.05rem,2.2vw,1.34rem)/1.7 var(--serif);text-align:center;margin:1.1em 0;background:#f3f6f7;padding:.7em .4em;letter-spacing:.01em}
+.mri-review .shift-test {padding:clamp(14px,2.6vw,27px);border-block:2px solid var(--accent);background:#f1f7f6;margin:1.7em 0;font:500 1rem/1.55 var(--sans);color:var(--ink)}
+.mri-review .shift-test h3 {margin:0 0 .6rem;font-size:1.2rem}
+.mri-review .shift-test p {font:inherit;margin:.7em 0}
+.shift-test .controls {display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:15px 0}
+.shift-test label,.shift-test output {font-weight:680}
+.shift-test select,.shift-test button {font:600 .94rem/1.5 var(--sans);cursor:pointer;padding:9px 13px;border:1px solid var(--accent);color:var(--accent);background:#fff;border-radius:4px;max-width:100%;min-height:44px}
+.shift-test button:hover {background:var(--accent);color:#fff}
+.shift-test input {width:100%;accent-color:var(--accent);cursor:pointer;min-height:34px;margin:0}
+.shift-test .control-line {display:flex;justify-content:space-between;align-items:center;gap:.5em}
+.shift-test output {color:var(--accent);min-width:5.2em;text-align:right;font-size:1.16rem}
+.shift-test dl {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 24px;margin:1.1em 0 .95em}
+.shift-test dl div {border-top:1px solid #b9cdca;padding-top:10px;display:grid;grid-template-rows:1fr auto}
+.shift-test dt {font-size:.89rem;line-height:1.4;margin-bottom:.3em}
+.shift-test dd {font:650 clamp(1.2rem,2.4vw,1.45rem)/1.25 var(--sans);margin:0;color:var(--ink)}
+.shift-test :is(output,dd) {font-variant-numeric:tabular-nums}
+.mri-review .shift-test #shift-note {margin-bottom:0;font-size:.94rem;color:var(--ink)}
+.mri-review .sources-list {padding-left:1.3em}
+.mri-review .reading-note details {margin:1em 0}
+.mri-review .reading-note ol {padding-left:1.35em}
+.mri-review .reading-note li {padding-left:.24em}
+@media (max-width:545px){.shift-test .controls{gap:7px}.shift-test dl{gap:14px 12px}.shift-test dt{font-size:.85rem}.shift-test select,.shift-test button{font-size:1rem;padding:8px}.mri-review .essay figure{margin-inline:0}}
+@media print{.mri-review .shift-test,.mri-review .review-contents,.mri-review .figure-files {display:none}.mri-review .essay figure{break-inside:avoid}.mri-review .essay figure img{max-height:17cm;object-fit:contain}}

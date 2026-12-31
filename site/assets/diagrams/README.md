@@ -11,6 +11,8 @@ Technical diagrams from the 23 December 2026 edition, retained here for referenc
 
 ## In Depth examples
 
+- [MRI registration and landmark uncertainty](mri-landmarks/README.txt). Sources, code, figures and numerical results for [the review](../../perspectives/mri-registration-and-landmark-error.html), 31 December 2026. Non-commercial terms apply to the T1 template. See the [original notices](../../methods-lab/bml-003/mri/SOURCES.txt).
+
 - [Dice](dice.svg). Two constructed examples with 900 and 100 foreground pixels. Model A scores 0.98 and 0.40, model B 0.88 and 0.80. Weights change from 90/10 to 50/50.
 - [Registration](fit.svg). BML-003 teaching example. Control shifts of 2 and 10 pixels imply translations of 2 or 6. Withheld targets shift by 3 and 9 pixels.
 - [FSC](fsc.svg). BioImago calculations with JANAS on the two deposited half-maps of [EMD-41230](https://www.ebi.ac.uk/emdb/EMD-41230). The [analysis](../../perspectives/masking-and-fourier-correlation.html) documents the uncorrected 0.143 crossings.

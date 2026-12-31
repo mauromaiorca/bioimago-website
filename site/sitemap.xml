@@ -2,7 +2,7 @@
 <urlset xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://bioimago.eu/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://bioimago.eu/about/</loc>
@@ -105,7 +105,7 @@
   </url>
   <url>
     <loc>https://bioimago.eu/perspectives/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://bioimago.eu/perspectives/beyond-a-single-score.html</loc>
@@ -155,6 +155,19 @@
     </image:image>
     <image:image>
       <image:loc>https://bioimago.eu/methods-lab/bml-003/fit-and-test.png</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://bioimago.eu/perspectives/mri-registration-and-landmark-error.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <image:image>
+      <image:loc>https://bioimago.eu/assets/diagrams/mri-landmarks/01-shift.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bioimago.eu/assets/diagrams/mri-landmarks/02-landmarks.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bioimago.eu/assets/diagrams/mri-landmarks/03-reversals.png</image:loc>
     </image:image>
   </url>
 </urlset>

@@ -4,7 +4,7 @@ BioImago created these editorial illustrations with OpenAI’s image generation 
 
 ## In Depth
 
-Each of the five covers was generated from a text prompt in December 2026. No journal cover or figure was supplied as a reference. Each image is served in two WebP sizes and as a JPEG for link previews.
+The [MRI quality review](../perspectives/mri-registration-and-landmark-error.html) uses a [data-derived cover with separate credits](IMAGE_CREDITS.md#mri-registration-and-quality-control). Each of the five illustrations below was generated from a text prompt in December 2026. No journal cover or figure was supplied as a reference. Each image is served in two WebP sizes and as a JPEG for link previews.
 
 ### Segmentation validation
 

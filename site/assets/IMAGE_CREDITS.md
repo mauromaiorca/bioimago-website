@@ -82,7 +82,14 @@ The four research news covers are conceptual editorial illustrations generated w
 
 Both plots in [Masking and local registration](https://bioimago.eu/perspectives/masking-and-local-registration.html) are original BioImago numerical illustrations (2026, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). The samples and displacements are synthetic.
 
-## In Depth covers
+## MRI registration and quality control
+
+[Review](../perspectives/mri-registration-and-landmark-error.html) · [Source files and methods](diagrams/mri-landmarks/README.txt) · [Input provenance](../methods-lab/bml-003/mri/SOURCES.txt)
+
+- Cover, preview, thumbnail and Figure 1. Coronal and sagittal sections from [MNI152NLin6Asym](https://www.templateflow.org/templates/MNI152NLin6Asym/), 1 mm T1, A. L. Janke via TemplateFlow. FSL, University of Oxford, [non-commercial terms](../methods-lab/bml-003/mri/LICENCE-FSL.txt). [Copyright © 1993–2009 Louis Collins, McConnell Brain Imaging Centre, Montreal Neurological Institute, McGill University](../methods-lab/bml-003/mri/NOTICE-6.txt). Crops, display window, enlargement, scale bars and projected marks. The cover and diagrams were rendered from the BML-003 measurements.
+- Cover, Figures 1–3 and interactive comparison. [Taha et al. (2023)](https://doi.org/10.1038/s41597-023-02330-9), AFIDs, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Four rater files for each of two templates. BioImago calculated within-template distances and simulated source translations. No individual scan is shown. MRI terms apply separately.
+
+## In Depth illustrated covers
 
 BioImago created these editorial illustrations with OpenAI’s image generation tool in December 2026. They illustrate the measurement questions in the essays. Data figures and microscopy images carry separate source notes. See the [complete prompts](COVER_ART.md#in-depth).
 
