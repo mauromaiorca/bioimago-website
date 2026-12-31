@@ -62,11 +62,11 @@ window.BMLMRIViewer = function(){
     const {a,groups}=current.result.pairs[0];
     return {a,b:a,groups:[groups[0],groups[0]],delta:[0,0,0],d:0,above:false};
   }
-  const reader=g=>(g.includes('+')?'Mean of ':'Reader ')+g;
+  const markName=g=>g.includes('+')?'Mean of marks '+g.replace('+',' & '):'Mark '+g;
   function showViews(){
     const {key,result,template}=current, p=displayPair(), version=++renderID;
-    const names=p.groups.map(reader);
-    if(copied)names[1]='Copy of first mark';
+    const names=p.groups.map(markName);
+    if(copied)names[1]='Same position';
     put('reader-a',names[0]);put('reader-b',names[1]);
     const views=['a','b'].map((id,j)=>{
       const orientation=overlay?(j?'sagittal':'coronal'):plane;
@@ -80,7 +80,7 @@ window.BMLMRIViewer = function(){
           ', '+slice.normal+' = '+slice.level+' mm. '+(marks?info:'Marks hidden.'));
       return {id,slice,points,path:'mri/'+key+'-'+orientation+'.png'};
     });
-    put('view-note',overlay?'Both marks are projected onto the same two fixed slices. The gap includes depth, so it can look shorter in one view.':
+    put('view-note',overlay&&!marks?'Both panels show the same MRI from different angles. Turn on Marks to see the selected positions.':overlay?'Both panels show the same MRI from different angles. The ring and dot show the two selected positions in each view. The 3D gap includes depth.':
         'Each panel shows the slice nearest its mark. Different slice positions mean the marks lie at different depths in the same MRI.');
     $('planes').hidden=overlay;
     $('overlay').setAttribute('aria-pressed',String(overlay));
@@ -88,9 +88,10 @@ window.BMLMRIViewer = function(){
     put('gap',copied?'0 mm':mm(p.d));
     put('outcome',p.above?'Review · false alarm':'Pass');
     $('decision').classList.toggle('mr-alert',p.above);
-    if(copied)put('why','We copied the first mark exactly. Both the marks and the images line up.');
-    else if(p.above)put('why','The gap exceeds '+current.threshold+' mm. The marks differ, yet the images line up exactly.');
-    else put('why','The gap is within '+current.threshold+' mm. The images still line up exactly.');
+    const compared=p.groups[0].includes('+')?'The two means':'Marks '+p.groups.join(' and ');
+    if(copied)put('why',names[0]+' is used on both copies. The gap is zero.');
+    else if(p.above)put('why',compared+' are more than '+current.threshold+' mm apart. The images still line up exactly.');
+    else put('why',compared+' are within '+current.threshold+' mm of each other. The alignment is unchanged.');
     if(current.id>=15&&current.id<=18){
       const ac=current.id<17,refs=template.marks[ac?1:2];
       const offset=group=>{
@@ -99,11 +100,11 @@ window.BMLMRIViewer = function(){
       };
       put('guide','The protocol uses the coronal plane through the '+
         (ac?'anterior commissure (AC, point 1).':'posterior commissure (PC, point 2).')+
-        ' Relative to each '+(p.groups[0].includes('+')?'group’s mean':'reader’s')+
+        ' Relative to each '+(p.groups[0].includes('+')?'group’s mean':'annotator’s')+
         ' commissure mark, the two y offsets in template coordinates are '+p.groups.map(g=>signed(offset(g))).join(' and ')+
         ' mm. In the side view this axis runs from back to front.');
     }else{
-      put('guide','Compare two pairs. Which direction accounts for most of the disagreement?');
+      put('guide','Choose two different marks. Which direction accounts for most of the disagreement?');
     }
     put('delta','Difference between displayed positions in mm (second minus first) · '+
         ['Δx','Δy','Δz'].map((v,j)=>v+' '+signed(p.delta[j])).join('  ·  '));
@@ -123,15 +124,15 @@ window.BMLMRIViewer = function(){
   function lesson(){
     const {result:r,threshold,template,id}=current;
     const binary=$('loss').value==='binary', n=r.pairs.length;
-    put('labels',template.name+' · AFID '+id+' · '+(n===6?'Six reader pairs':'Three group comparisons'));
-    put('repeat',n===6?'six times, once for each pair of readers':'three times, once for each split into two groups');
-    put('task',binary?'Each time we give it the decision for that pair.':'Each time we give it the measured distance between the two marks.');
+    put('labels',template.name+' · AFID '+id+' · '+(n===6?'Six ways to choose two marks':'Three ways to group four marks'));
+    put('repeat',n===6?'six times, once for each choice of two marks':'three times, once for each split into two groups');
+    put('task',binary?'Each time we give it the decision for that comparison.':'Each time we give it the measured distance between the two marks.');
     put('explain',binary?
       'The same images receive '+r.count+' review '+(r.count===1?'label':'labels')+' and '+(n-r.count)+' pass '+(n-r.count===1?'label':'labels')+'. '+
         (r.count&&r.count<n?'These labels contradict one another. ':'')+
         'The prediction reflects how often the marks differ by more than '+threshold+' mm. The alignment is perfect in every case.':
       'Each distance measures how far apart the marks fall. If we called it an alignment error, the training examples would give a positive error to images that line up exactly.');
-    $('answers').innerHTML=r.pairs.map(p=>'<span'+(binary&&p.above?' class="mr-flag"':'')+'><small>'+p.groups.join(' / ')+'</small>'+
+    $('answers').innerHTML=r.pairs.map(p=>'<span'+(binary&&p.above?' class="mr-flag"':'')+'><small>'+p.groups.join(n===6?' vs ':' / ')+'</small>'+
       (binary?(p.above?'Review':'Pass'):mm(p.d))+'</span>').join('');
     if(binary){
       put('optimum',(100*r.rate).toFixed(1)+'%');
@@ -160,17 +161,20 @@ window.BMLMRIViewer = function(){
     current={key,id,threshold,template,result:r};
     if(selected>=r.pairs.length)selected=0;
     const individual=mode==='single';
-    const target=id===15?'the same point on the edge of the right lateral ventricle':
+    const target=id===15?'the same landmark on the edge of the right lateral ventricle':
         'the same anatomical landmark ('+$('id').querySelector('option[value="'+id+'"]').textContent.split(' · ')[1]+')';
     put('target',target);
     put('rule',threshold+' mm');
-    put('try', individual?'Switch from readers 1 & 2 to readers 3 & 4.':
-        'Try a different split between the two groups of readers.');
-    put('first',individual?'Readers 1 & 2':'1+2 vs 3+4');
-    put('last',individual?'Readers 3 & 4':'1+4 vs 2+3');
-    put('pair-title',individual?'Try any reader pair':'Try any group split');
-    put('summary',(individual?'Four readers give six pairs.':'Four readers give three group splits.')+
-        ' Each star marks a false alarm at this threshold. The copied mark is excluded.');
+    put('try',individual?'Choose marks 1 and 2, then 3 and 4. We assign one mark to each copy.':
+        'Split the four marks into two groups. We assign the mean position of each group to one copy.');
+    put('copy',individual?'Mark 1 twice':'Mean 1+2 twice');
+    put('first',individual?'Marks 1 & 2':'1+2 vs 3+4');
+    put('last',individual?'Marks 3 & 4':'1+4 vs 2+3');
+    put('pair-title',individual?'Compare any two marks':'Compare group means');
+    $('pairs').setAttribute('aria-label',individual?'Choose two of the four marks':'Choose how to group the four marks');
+    put('summary',(individual?'Four people placed one mark each. There are six ways to choose two marks.':
+        'Each value compares two means. For example, 1+2 is the midpoint between marks 1 and 2.')+
+        ' A star indicates a false alarm. The zero-gap control is excluded.');
     put('credit',template.name);
     $('credit').href='https://www.templateflow.org/templates/'+template.name+'/';
     put('limit',threshold.toFixed(1)+' mm');
@@ -188,13 +192,13 @@ window.BMLMRIViewer = function(){
         b=document.createElement('button');b.type='button';
         b.addEventListener('click',()=>choose(i));container.appendChild(b);
       }
-      const label=p.groups.join(' / ');
-      b.setAttribute('aria-label','Compare '+p.groups.join(' and ')+', '+mm(p.d)+(p.above?', above threshold':', within threshold'));
+      const label=p.groups.join(individual?' vs ':' / ');
+      b.setAttribute('aria-label','Compare '+p.groups.map(markName).join(' with ')+', '+mm(p.d)+(p.above?', above threshold':', within threshold'));
       b.className=p.above?'mr-over':'';
       b.innerHTML='<span>'+label+'</span><span class="mr-track"><i style="width:'+p.d*12.5+'%"></i></span>'+
           '<span>'+fixed(p.d)+(p.above?' *':'')+'</span>';
     });
-    $('xyz').innerHTML=points.map((pt,i)=>'<tr><th>Reader '+(i+1)+'</th>'+
+    $('xyz').innerHTML=points.map((pt,i)=>'<tr><th>Mark '+(i+1)+'</th>'+
       pt.map(x=>'<td>'+x.toFixed(3)+'</td>').join('')+'</tr>').join('');
     for(const b of buttons)b.setAttribute('aria-pressed',String(b.dataset.plane===plane));
     $('marks').setAttribute('aria-pressed',String(marks));

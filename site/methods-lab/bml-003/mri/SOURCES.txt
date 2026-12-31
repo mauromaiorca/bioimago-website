@@ -57,13 +57,25 @@ https://github.com/afids/afids-data/blob/main/README.md
 https://afids.github.io/afids-protocol/afids_protocol/human_protocol.html
 CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/
 
-The four rater files in each template repository are used separately.
+Taha et al. (2023), Table 2 and Methods, TemplateFlow templates
+Each template was annotated once per person in 3D Slicer by four trained
+people (one expert and three novices). For a given landmark we use one
+position from each person's file. The numbers 1 to 4 identify files
+rater01 to rater04 within a template. They do not designate experience
+levels. We make the comparisons here from the published coordinates.
+The study describes separate placements without specifying whether the
+annotators could see one another's marks.
+
+For AFID 15 on MNI152NLin6Asym, comparing the marks in files 01 and 02
+gives 6.87 mm. Comparing 03 and 04 gives 1.58 mm. The same template is
+on both sides of the comparison. The illustrative 2 mm rule belongs to
+this exercise. It is not a pass criterion from the AFIDs study.
 We matched numbers and acronyms, converted the tables from Slicer FCSV,
 computed six pairwise distances and three distances between group means per
 point, and prepared the displays. No precomputed consensus file was used.
 Group order is arbitrary. In distances.csv each delta is B minus A in mm.
-Numbers identify rater files within a template. This is a secondary teaching
-analysis. Nothing implies endorsement by the original authors.
+This is a secondary teaching analysis. Nothing implies endorsement by the
+original authors.
 
 03   Reproduction
 

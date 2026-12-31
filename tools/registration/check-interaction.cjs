@@ -90,12 +90,19 @@ async function test(dir,online){
   assert(location.href.endsWith('bml-002/?landmarks=pets.'+draft.registration.moving.flat().join('.')+'#context'));
   click('reg-reset');assert(animals.equals(pixels()));
   go('mri');
+  const marks=()=>[text('mri-reader-a'),text('mri-reader-b')];
+  assert.deepEqual(marks(),['Mark 1','Mark 2']);
+  assert.equal(text('mri-first'),'Marks 1 & 2');
+  assert.match(text('mri-why'),/^Marks 1 and 2 /);
   assert.equal(text('mri-gap'),'6.87 mm');assert.equal(text('mri-outcome'),'Review · false alarm');
   assert.equal(text('mri-optimum'),'83.3%');assert.equal(text('mri-count'),'5 of 6');
   const levels=()=>[text('mri-a-slice'),text('mri-b-slice')], fixed=levels();
   click('mri-last');assert.equal(text('mri-gap'),'1.58 mm');assert.equal(text('mri-outcome'),'Pass');
   assert.deepEqual(levels(),fixed);
-  click('mri-copy');assert.equal(text('mri-gap'),'0 mm');assert.equal(text('mri-count'),'5 of 6');
+  assert.deepEqual(marks(),['Mark 3','Mark 4']);
+  assert.equal(text('mri-last'),'Marks 3 & 4');
+  assert.match(text('mri-why'),/^Marks 3 and 4 /);
+  click('mri-copy');assert.deepEqual(marks(),['Mark 1','Same position']);assert.equal(text('mri-gap'),'0 mm');assert.equal(text('mri-count'),'5 of 6');
   click('mri-separate');assert.equal(levels()[0],levels()[1]);
   click('mri-first');assert.deepEqual(levels(),['y = 2 mm','y = 8 mm']);
   click('mri-overlay');assert.deepEqual(levels(),fixed);
@@ -103,9 +110,11 @@ async function test(dir,online){
   change('mri-loss','mse','change');assert.equal(text('mri-optimum'),'3.79 mm');
   change('mri-loss','mae','change');assert.equal(text('mri-optimum'),'3.45 mm');
   change('mri-mode','means','change');assert.equal($('mri-pairs').children.length,3);
-  click('mri-reset');assert.equal(text('mri-count'),'5 of 6');assert.equal(text('mri-optimum'),'83.3%');
+  assert.equal(text('mri-copy'),'Mean 1+2 twice');
+  assert.deepEqual(marks(),['Mean of marks 1 & 2','Mean of marks 3 & 4']);
+  click('mri-reset');assert.equal(text('mri-copy'),'Mark 1 twice');assert.equal(text('mri-count'),'5 of 6');assert.equal(text('mri-optimum'),'83.3%');
   change('mri-id',19,'change');assert.equal(text('mri-count'),'0 of 6');
-  console.log('Verified fixed MRI views, reader changes, copied mark, thresholds, training labels and reset.');
+  console.log('Verified fixed MRI views, annotator labels, copied mark, thresholds, training labels and reset.');
   if(online){
     const query=new URL(location.href,'https://bioimago.eu/methods-lab/bml-003/').search;
     const dest=path.join(lab,'bml-002');

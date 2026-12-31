@@ -15,9 +15,9 @@ LAB = SITE / 'methods-lab'
 BML = LAB / 'bml-003'
 SHARED = LAB / 'bml-002'
 REVIEW = SITE / 'perspectives/masking-and-local-registration.html'
-# The release this build refers to. None while the site serves the kit; then 1.2.0 is its last version.
+# The release this build refers to. None while the site serves the kit; then 1.2.1 is its last version.
 RELEASE = registry.target('BML-003', kit=bool({'--kit','--digest'} & set(sys.argv)))
-VERSION = RELEASE['version'] if RELEASE else '1.2.0'
+VERSION = RELEASE['version'] if RELEASE else '1.2.1'
 # The sentence on AI tools comes from the record files. The review states the editor's part itself.
 AI = registry.ai_statement('BML-003')
 ARCHIVE = 'BML-003-v' + VERSION
@@ -32,7 +32,7 @@ SCRIPTS = ['hybrid.js', 'registration-inputs.js', 'registration.js', 'registrati
 LAB_URL = BASE + 'methods-lab/bml-003/'
 REVIEW_URL = BASE + REVIEW.relative_to(SITE).as_posix()
 ALT = 'A synthetic peak moves three samples. Its mean inside the fixed mask falls from 0.679 to 0.213.'
-DESCRIPTION = ('Test image registration on independent targets. Compare four raters on two brain MRI templates and see how landmark uncertainty affects training labels.',
+DESCRIPTION = ('Test image registration on independent targets. Compare four people’s marks of the same landmark on brain MRI and see how their choices affect training labels.',
                'How masks and local registration change conclusions in fMRI, PET/CT, biopsy, radiotherapy, microscopy and cryo-EM. Evidence, failure modes and validation checks.')
 
 

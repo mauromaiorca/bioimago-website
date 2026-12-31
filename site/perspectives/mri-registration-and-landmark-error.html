@@ -18,7 +18,7 @@
 <meta property="og:image" content="https://bioimago.eu/assets/depth/mri-landmarks.jpg">
 <meta property="og:image:width" content="1600">
 <meta property="og:image:height" content="900">
-<meta property="og:image:alt" content="Coronal T1 MRI of the MNI152NLin6Asym template with the right frontal horn marked, and a sagittal detail showing four projected landmarks.">
+<meta property="og:image:alt" content="Coronal T1 MRI of the MNI152NLin6Asym template with the right frontal horn marked, and a sagittal detail showing four projected marks of the same landmark.">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -163,13 +163,13 @@
 <div class="signature">BioImago review &nbsp; · &nbsp; <time datetime="2026-12-31">31 December 2026</time></div>
 </div>
 <figure class="editorial-cover">
-<img class="feature-art" src="../assets/depth/mri-landmarks.webp" alt="Coronal T1 MRI of the MNI152NLin6Asym template with the right frontal horn marked, and a sagittal detail showing four projected landmarks." width="1600" height="900" fetchpriority="high">
-<figcaption>Right frontal horn on a coronal T1 section and a sagittal detail. The marks are projected onto the sections. Cyan and amber identify files 1 and 4, white the other two. <a href="https://www.templateflow.org/templates/MNI152NLin6Asym/">MNI152NLin6Asym</a> via TemplateFlow, A. L. Janke · <a href="../methods-lab/bml-003/mri/LICENCE-FSL.txt">FSL, non-commercial use</a> · <a href="../methods-lab/bml-003/mri/NOTICE-6.txt">© Louis Collins, McGill</a>. Marks from <a href="https://doi.org/10.1038/s41597-023-02330-9">Taha et al.</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <a href="../assets/diagrams/mri-landmarks/cover.svg">View cover</a>.</figcaption>
+<img class="feature-art" src="../assets/depth/mri-landmarks.webp" alt="Coronal T1 MRI of the MNI152NLin6Asym template with the right frontal horn marked, and a sagittal detail showing four projected marks of the same landmark." width="1600" height="900" fetchpriority="high">
+<figcaption>Right frontal horn on a coronal T1 section and a sagittal detail. Four people marked the same landmark. Their marks are projected onto the sections. Cyan and amber show marks 1 and 4, white shows 2 and 3. <a href="https://www.templateflow.org/templates/MNI152NLin6Asym/">MNI152NLin6Asym</a> via TemplateFlow, A. L. Janke · <a href="../methods-lab/bml-003/mri/LICENCE-FSL.txt">FSL, non-commercial use</a> · <a href="../methods-lab/bml-003/mri/NOTICE-6.txt">© Louis Collins, McGill</a>. Marks from <a href="https://doi.org/10.1038/s41597-023-02330-9">Taha et al.</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <a href="../assets/diagrams/mri-landmarks/cover.svg">View cover</a>.</figcaption>
 </figure>
 </header>
 <details class="review-contents"><summary>In this review · Browse eight sections</summary>
 <nav class="read-next" aria-label="Review sections">
-<a href="#one-point"><small>01 · The experiment</small>Two readings of one ventricle</a>
+<a href="#one-point"><small>01 · The experiment</small>Four marks of one landmark</a>
 <a href="#spread"><small>02 · All 32 landmarks</small>What a mean can hide</a>
 <a href="#labels"><small>03 · Learning targets</small>Six answers for one image</a>
 <a href="#quality"><small>04 · Quality assessment</small>What has to pass?</a>
@@ -177,7 +177,7 @@
 <a href="#training"><small>06 · Model development</small>Training a local quality model</a>
 <a href="#review"><small>07 · Validation</small>Which cases need review?</a>
 <a href="#reproduce"><small>08 · Reproducibility</small>Data, code and references</a>
-<a href="../methods-lab/bml-003/#mri"><small><span class="brand-case">BioImago Lab</span></small>Compare the four readers →</a>
+<a href="../methods-lab/bml-003/#mri"><small><span class="brand-case">BioImago Lab</span></small>Compare the four marks →</a>
 </nav></details>
 <div class="article-shell"><article class="prose essay map-study">
 <p class="lead-para">Suppose you are training a model to find poor MRI registrations. You give it two copies of the same brain image, perfectly aligned. Its training label says the error is 2.77 mm. You deliberately introduce a 2 mm error. The label drops to 1.27 mm.</p>
@@ -185,10 +185,11 @@
 <p>In a population study this distinction matters twice. It affects which examples teach a network to recognise a failure. Later, if the network decides which images to keep, it can also affect whose anatomy contributes to the scientific result.</p>
 
 <div class="part">01 &nbsp; / &nbsp; A controlled error</div>
-<h2 id="one-point">Two readings of the same ventricle</h2>
-<p>The <a href="../methods-lab/bml-003/#mri">fourth BML-003 experiment</a> uses anatomical fiducials, or AFIDs, defined at recognisable locations in the brain. <a href="https://doi.org/10.1002/hbm.24693">Lau and colleagues</a> developed this framework to evaluate local correspondence. <a href="https://doi.org/10.1038/s41597-023-02330-9">Taha and colleagues</a> released the images and individual placements that make this test possible.</p>
+<h2 id="one-point">Four people marked the same landmark</h2>
+<p>The <a href="../methods-lab/bml-003/#mri">fourth BML-003 experiment</a> uses anatomical fiducials, or AFIDs, defined at recognisable locations in the brain. <a href="https://doi.org/10.1002/hbm.24693">Lau and colleagues</a> developed this framework to evaluate local correspondence. <a href="https://doi.org/10.1038/s41597-023-02330-9">Taha and colleagues</a> released the individual placements used here.</p>
+<p>On each of the two MRI templates used here, four people trained in the AFIDs protocol (one expert and three novices) placed one mark per landmark in 3D Slicer. We refer to these people as <em>readers</em>. The numbers 1 to 4 identify their annotation files within that template. We form each comparison by choosing two of the four saved marks. This requires no further annotation.</p>
 <p>Consider AFID 15, the lateral edge of the frontal horn of the right lateral ventricle in the coronal plane of the anterior commissure. The <a href="https://afids.github.io/afids-protocol/afids_protocol/human_protocol.html">placement protocol</a> requires the reader to establish a plane as well as an edge. On the MNI152NLin6Asym template, the marks in files 1 and 4 differ by 0.21 mm from left to right, 2.52 mm from back to front and 1.14 mm vertically. Most of the separation lies along the axis that determines which coronal section we inspect. The coordinates alone cannot tell us why the readers chose different positions.</p>
-<p>Use the first mark as the source and the fourth as the target. Since the image is identical on both sides, the correct transformation leaves every coordinate unchanged. Now move the source 2 mm anteriorly. This takes it closer to the other reader’s mark. Swap the readers and repeat the same anterior shift. The distance now rises to <strong>4.66 mm</strong>.</p>
+<p>Put mark 1 on one copy of the template and mark 4 on the other. We will move the first copy (the source) and hold the second (the target) fixed. Since the image is identical on both sides, the correct transformation leaves every coordinate unchanged. Moving the source 2 mm anteriorly brings mark 1 closer to mark 4. Now put mark 4 on the moving copy and mark 1 on the fixed copy. Repeat the same shift. The distance now rises to <strong>4.66 mm</strong>.</p>
 <figure id="figure-1"><a href="../assets/diagrams/mri-landmarks/01-shift.png" aria-label="Open figure 1 at full resolution"><img src="../assets/diagrams/mri-landmarks/01-shift.png" alt="Two coronal sections and a distance plot. A 2 mm anterior shift decreases the 1 to 4 distance from 2.77 to 1.27 mm and increases the reverse distance to 4.66 mm." width="1020" height="910" loading="lazy" decoding="async"></a>
 <figcaption><strong>1 · The direction of the disagreement matters.</strong> <b>a,b</b> Coronal T1 sections nearest the two placements, at anterior coordinates +2 and +5 mm. Anatomical right is on the right. Rings centre on the projected marks. <b>c</b> Solid curves give the three-dimensional distances after translating the source coordinates. The dashed line gives the known displacement. The vertical guide marks 2 mm. No image was moved. Crops of <a href="https://www.templateflow.org/templates/MNI152NLin6Asym/">MNI152NLin6Asym</a> via TemplateFlow, A. L. Janke · <a href="../methods-lab/bml-003/mri/LICENCE-FSL.txt">FSL, non-commercial use</a> · <a href="../methods-lab/bml-003/mri/NOTICE-6.txt">© Louis Collins, McGill</a>. Landmarks adapted from <a href="https://doi.org/10.1038/s41597-023-02330-9">Taha et al.</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.<span class="figure-files"><a href="../assets/diagrams/mri-landmarks/01-shift.png" download>High-resolution PNG</a> · <a href="../assets/diagrams/mri-landmarks/01-shift.svg" download>Vector figure</a> · <a href="../assets/diagrams/mri-landmarks/profile.csv" download>Source data</a></span></figcaption></figure>
 <p>There is a simple way to predict the reversal. Let <i>h</i> be the anterior shift, <i>Δ</i> the target’s anterior coordinate minus the source’s, and <i>d</i> the three-dimensional distance between marks. Expanding the squared distance gives</p>
@@ -197,17 +198,17 @@
 
 <div class="part">02 &nbsp; / &nbsp; All 32 landmarks</div>
 <h2 id="spread">How much does the choice of point matter?</h2>
-<p>We chose the opening example after inspecting the data. To see the rest, take four placements at each of 32 points on each of two population templates. Four readers give six distinct pairs per point. We compare marks <em>within</em> each template throughout. There is no registration between the two templates in this analysis.</p>
+<p>We chose the opening example after inspecting the data. To see the rest, take four placements at each of 32 points on each of two population templates. There are six ways to choose two of the four marks for each point. We compare marks <em>within</em> each template throughout. There is no registration between the two templates in this analysis.</p>
 <p>With both images left in their original positions, the mean of the 192 distances is 1.90 mm on MNI152NLin6Asym and 1.67 mm on MNI152NLin2009cAsym, reproducing <a href="https://doi.org/10.1038/s41597-023-02330-9">Table 4 of the data paper</a>. On the first template, every pair at the genu of the corpus callosum (AFID 19) agrees to within 1 mm. At the ventricular landmark the six distances range from 1.58 to 6.87 mm. A single allowance for annotation error would treat these points alike.</p>
 <figure id="figure-2"><a href="../assets/diagrams/mri-landmarks/02-landmarks.png" aria-label="Open figure 2 at full resolution"><img src="../assets/diagrams/mri-landmarks/02-landmarks.png" alt="All six pairwise distances at each of 32 points on two templates. At AFID 15 the means are 3.79 and 2.11 mm. At AFID 19 the means are 0.57 and 0.80 mm." width="1020" height="1064" loading="lazy" decoding="async"></a>
 <figcaption><strong>2 · Disagreement depends on the landmark.</strong> <b>a,b</b> Each row shows all six unordered pairs for one point, with small vertical offsets for visibility. Symbols can overlap. Diamonds show arithmetic means. The thin line spans the range. The dashed line marks an illustrative 2 mm threshold. See the <a href="https://afids.github.io/afids-protocol/afids_protocol/human_protocol.html">AFID definitions</a>. BioImago calculations from <a href="https://doi.org/10.1038/s41597-023-02330-9">Taha et al.</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.<span class="figure-files"><a href="../assets/diagrams/mri-landmarks/02-landmarks.png" download>High-resolution PNG</a> · <a href="../assets/diagrams/mri-landmarks/02-landmarks.svg" download>Vector figure</a> · <a href="../assets/diagrams/mri-landmarks/ordered-pairs.csv" download>Source data</a></span></figcaption></figure>
 <p>To test the shift, each reader takes a turn as source and each of the other three as target. That makes 12 ordered comparisons per point. The 2 mm anterior shift <strong>reduces 74 of 384 distances</strong> on the first template and <strong>54 of 384</strong> on the second. If a review queue flags distances strictly above 2 mm, 30 and 23 comparisons respectively leave the queue after we introduce the error. Another 144 and 180 enter it. This cut-off is an illustration, with no clinical status.</p>
 <figure id="figure-3"><a href="../assets/diagrams/mri-landmarks/03-reversals.png" aria-label="Open figure 3 at full resolution"><img src="../assets/diagrams/mri-landmarks/03-reversals.png" alt="After a 2 mm anterior shift, distances decrease for 74 of 384 ordered comparisons on the first template and 54 on the second. Rightward shifts give 41 and 45, superior shifts 77 and 65." width="1020" height="912" loading="lazy" decoding="async"></a>
 <figcaption><strong>3 · A known error can improve an individual score.</strong> <b>a,b</b> Each symbol represents one ordered pair before and after the same 2 mm anterior shift. Orange diamonds below the diagonal indicate a decrease. The ring marks the example in Fig. 1. Dashed lines mark 2 mm. <b>c</b> Counts of decreases for three separate directions, each out of 384 comparisons per template. BioImago calculations from <a href="https://doi.org/10.1038/s41597-023-02330-9">Taha et al.</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.<span class="figure-files"><a href="../assets/diagrams/mri-landmarks/03-reversals.png" download>High-resolution PNG</a> · <a href="../assets/diagrams/mri-landmarks/03-reversals.svg" download>Vector figure</a> · <a href="../assets/diagrams/mri-landmarks/ordered-pairs.csv" download>Source data</a></span></figcaption></figure>
-<p>Yet the average squared distance increases by <strong>exactly 4 mm²</strong> on both templates. Swapping the files reverses the sign of Δ, so the two cross-terms cancel. A benchmark can therefore recover the imposed change perfectly on average while giving the wrong ranking for a particular site in the brain. The cancellation relies on this symmetric test. In a real study a fixed atlas, different readers or a nonlinear transformation can break that symmetry.</p>
+<p>Yet the average squared distance increases by <strong>exactly 4 mm²</strong> on both templates. Reversing the order of the marks reverses the sign of Δ, so the two cross-terms cancel. A benchmark can therefore recover the imposed change perfectly on average while giving the wrong ranking for a particular site in the brain. The cancellation relies on this symmetric test. In a real study a fixed atlas, different readers or a nonlinear transformation can break that symmetry.</p>
 <section class="shift-test" id="shift-test" aria-labelledby="shift-label" hidden>
-<h3 id="shift-label">Can both file orders look better?</h3>
-<p>Move the source in either direction. The first row follows AFID 15 on MNI152NLin6Asym. The second counts every distance that decreases relative to identity.</p>
+<h3 id="shift-label">Can the distance decrease in both directions?</h3>
+<p>Move one copy of the template. In the first row, the first number identifies the mark on the moving copy, the second the mark on the fixed copy. Both refer to AFID 15 on MNI152NLin6Asym. The second counts every distance that decreases relative to identity.</p>
 <div class="controls"><label for="shift-axis">Axis</label>
 <select id="shift-axis"><option value="0">Left to right</option><option value="1" selected>Posterior to anterior</option><option value="2">Inferior to superior</option></select></div>
 <div class="control-line"><label for="shift-size">Signed shift</label><output id="shift-mm" for="shift-size shift-axis">+2.0 mm</output></div>
@@ -215,8 +216,8 @@
 <div class="controls"><button id="shift-zero" type="button">Set to zero</button><button id="shift-reset" type="button">Restore example</button></div>
 <div aria-live="polite" aria-atomic="true">
 <dl>
-<div><dt>File 1 to 4</dt><dd id="shift-d0">1.27 mm</dd></div>
-<div><dt>File 4 to 1</dt><dd id="shift-d1">4.66 mm</dd></div>
+<div><dt>Mark 1 to 4</dt><dd id="shift-d0">1.27 mm</dd></div>
+<div><dt>Mark 4 to 1</dt><dd id="shift-d1">4.66 mm</dd></div>
 <div><dt>Smaller on MNI152NLin6Asym</dt><dd id="shift-n0">74 / 384</dd></div>
 <div><dt>Smaller on MNI152NLin2009cAsym</dt><dd id="shift-n1">54 / 384</dd></div>
 </dl>
@@ -225,7 +226,7 @@
 
 <div class="part">03 &nbsp; / &nbsp; Training labels</div>
 <h2 id="labels">What would a network learn from six answers?</h2>
-<p>Keep the images, coordinates of the image patch and transformation fixed. Hide the readers’ identities. Present the six pairwise distances at AFID 15 on the first template equally often. The input is identical on every presentation, so a deterministic model must give one answer. Change only the training objective and three very different answers become optimal.</p>
+<p>Keep the images, patch coordinates and transformation fixed. At AFID 15 on MNI152NLin6Asym, marks 1 and 2 are 6.87 mm apart. Marks 3 and 4 are 1.58 mm apart. At a 2 mm threshold this changes the decision from “Review” to “Pass”. Now use all six distances equally often, without telling the model whose marks were used. The input is identical on every presentation, so a deterministic model must give one answer. Change only the training objective and three very different answers become optimal.</p>
 <ul>
 <li><strong>Squared error</strong> favours the mean distance, <strong>3.79 mm</strong>.</li>
 <li><strong>Absolute error</strong> favours any value between the two middle observations, 2.77 and 4.13 mm. Their midpoint is <strong>3.45 mm</strong>.</li>
@@ -349,11 +350,11 @@
 <p><strong>Editorial status.</strong> OpenAI ChatGPT and Codex assisted with the literature search, source checks, analysis, writing, figure code and testing. The MRI panels use the cited T1 template. The editor’s review is pending.</p>
 <p><strong>Declaration of interest.</strong> BioImago publishes BML-003. The calculations in this review reuse its data and provide no independent validation of the exercise.</p>
 <h2 id="corrections">Corrections and updates</h2>
-<p><time datetime="2026-12-31">31 December 2026</time> · First publication, with the three figures, source data, code and interactive shift test.</p>
+<p><time datetime="2026-12-31">31 December 2026</time> · First publication, with the three figures, source data, code and interactive shift test. Clarified who placed the four marks and how the exercise compares them.</p>
 </section>
 </article>
 <aside class="read-next"><h2>In this review</h2>
-<a href="#one-point"><small>01 · The experiment</small>Two readings of one ventricle</a>
+<a href="#one-point"><small>01 · The experiment</small>Four marks of one landmark</a>
 <a href="#spread"><small>02 · All 32 landmarks</small>What a mean can hide</a>
 <a href="#labels"><small>03 · Learning targets</small>Six answers for one image</a>
 <a href="#quality"><small>04 · Quality assessment</small>What has to pass?</a>
@@ -361,7 +362,7 @@
 <a href="#training"><small>06 · Model development</small>Training a local quality model</a>
 <a href="#review"><small>07 · Validation</small>Which cases need review?</a>
 <a href="#reproduce"><small>08 · Reproducibility</small>Data, code and references</a>
-<a href="../methods-lab/bml-003/#mri"><small><span class="brand-case">BioImago Lab</span></small>Compare the four readers →</a>
+<a href="../methods-lab/bml-003/#mri"><small><span class="brand-case">BioImago Lab</span></small>Compare the four marks →</a>
 </aside></div>
 </main>
 <footer class="journal-foot shell">

@@ -10,7 +10,7 @@
     "01 Align the landmarks · Move eight points on a registered pair of portraits and see the hybrid image change. Motion is bounded and every triangle is resampled from the original grid.",
     "02 Fit a region · Change the weight of two groups in the fit and see how the fitted translation and its residual respond.",
     "03 Validate the result · Compare a translation and a local linear model on two targets that did not enter the fit.",
-    "04 Compare MRI landmarks · Inspect four placements per point on each of two T1 templates and explore how the training objective changes predictions for a fixed input.",
+    "04 Compare MRI landmarks · Compare marks placed by four people at the same landmark on a T1 template. See how the choice of marks can change a training label while the images stay fixed.",
     "Critical review · “Can a mask make the wrong alignment look right?”, with the cited literature."
   ],
   "contents": [
@@ -30,7 +30,7 @@
   "contribution": "",
   "ai_parts": "drafting the text, finding literature, writing the code and testing it, and with the source checks of the review",
   "ai_images": "The two animal portraits and the opening picture of the review are AI-generated illustrations and are labelled as such. No AI-generated image is presented as experimental data.",
-  "history": "Versions 1.0.0 to 1.2.0 of this lesson were distributed from bioimago.eu in December 2026 without a DOI. They remain in the history of the source repository.",
+  "history": "Versions 1.0.0 to 1.2.1 of this lesson were distributed from bioimago.eu in December 2026 without a DOI. They remain in the history of the source repository.",
   "keywords": [
     "bioimage analysis",
     "image registration",
